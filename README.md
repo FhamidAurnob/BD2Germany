@@ -76,10 +76,11 @@ public health and the humanities.
 BD2Germany also runs in the browser, with the same features: program search, universities, VPD and ECTS
 calculators, admission chances, guides and checklists, German phrases, the translator and My applications.
 
-- **Live site:** https://fhamidaurnob.github.io/BD2Germany/ (once GitHub Pages is switched on, see below)
 - **Code:** [`docs/`](docs/): plain HTML, CSS and JavaScript, no build step. Data is in `docs/data/`.
-- **Hosting:** free on GitHub Pages. In the repository's *Settings → Pages*, choose *Deploy from a branch*,
-  branch `main`, folder `/docs`.
+- **Hosting:** free on [Netlify](https://www.netlify.com/). `netlify.toml` tells Netlify to publish the `docs/`
+  folder with no build step. Connect the repository once (*Add new site → Import an existing project → GitHub →
+  BD2Germany*), keep the detected settings and deploy; every push to `main` then updates the site.
+  GitHub Pages works too (*Settings → Pages → branch `main`, folder `/docs`*).
 - **Try it locally:** run `python -m http.server` inside `docs/` and open http://localhost:8000.
 - **Translator on the web:** Chrome's on-device Translator where the browser supports it, otherwise the free
   MyMemory service (limited per day). Voice input uses the browser's speech recognition (Chrome or Edge);
