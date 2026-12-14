@@ -1,0 +1,83 @@
+package com.bd2germany.app.data.programs
+
+import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.stringSetPreferencesKey
+import androidx.datastore.preferences.preferencesDataStore
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
+import org.json.JSONArray
+import org.json.JSONObject
+
+private val Context.userPrefs: DataStore<Preferences> by preferencesDataStore(name = "user_prefs")
+
+/** Reads the bundled programs.json and keeps the student's saved programs. */
+class ProgramRepository(context: Context) {
+
+    private val appContext = context.applicationContext
+    private val prefs = appContext.userPrefs
+    private val mutex = Mutex()
+    private var cache: List<Program>? = null
+
+    suspend fun all(): List<Program> = mutex.withLock {
+        cache ?: withContext(Dispatchers.IO) {
+            val text = appContext.assets.open("programs.json").bufferedReader().use { it.readText() }
+            parse(text)
+        }.also { cache = it }
+    }
+
+    suspend fun byId(id: String): Program? = all().firstOrNull { it.id == id }
+
+    val savedIds: Flow<Set<String>> = prefs.data.map { it[SAVED] ?: emptySet() }
+
+    suspend fun toggleSaved(id: String) {
+        prefs.edit {
+            val current = it[SAVED] ?: emptySet()
+            it[SAVED] = if (id in current) current - id else current + id
+        }
+    }
+
+    private fun parse(text: String): List<Program> {
+        val arr = JSONObject(text).getJSONArray("programs")
+        return List(arr.length()) { i -> arr.getJSONObject(i).toProgram() }
+    }
+
+    private fun JSONObject.toProgram() = Program(
+        id = getString("id"),
+        university = getString("university"),
+        city = getString("city"),
+        state = getString("state"),
+        uniType = getString("uniType"),
+        name = getString("name"),
+        degree = Degree.valueOf(getString("degree")),
+        field = getString("field"),
+        language = getString("language"),
+        intakes = getJSONArray("intakes").strings().map { Intake.valueOf(it) },
+        winterDeadline = optStringOrNull("winterDeadline"),
+        summerDeadline = optStringOrNull("summerDeadline"),
+        ieltsMin = optDoubleOrNull("ieltsMin"),
+        germanLevel = optStringOrNull("germanLevel"),
+        competitiveGrade = optDoubleOrNull("competitiveGrade"),
+        uniAssist = getBoolean("uniAssist"),
+        tuitionPerSemester = getInt("tuitionPerSemester"),
+        semesterContribution = getInt("semesterContribution"),
+        durationSemesters = getInt("durationSemesters"),
+        ects = getInt("ects"),
+        requirements = getString("requirements"),
+        website = getString("website"),
+    )
+
+    private fun JSONArray.strings() = List(length()) { getString(it) }
+    private fun JSONObject.optStringOrNull(key: String) = if (isNull(key)) null else optString(key)
+    private fun JSONObject.optDoubleOrNull(key: String) = if (isNull(key)) null else optDouble(key)
+
+    private companion object {
+        val SAVED = stringSetPreferencesKey("saved_programs")
+    }
+}

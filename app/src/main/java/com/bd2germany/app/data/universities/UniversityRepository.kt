@@ -1,0 +1,73 @@
+package com.bd2germany.app.data.universities
+
+import android.content.Context
+import android.net.Uri
+import com.bd2germany.app.data.programs.Program
+import com.bd2germany.app.data.programs.ProgramRepository
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
+import org.json.JSONObject
+
+data class University(
+    val id: String,
+    val name: String,
+    val city: String?,
+    val state: String?,
+    val type: String,
+    val website: String,
+    val domains: List<String>,
+    /** Detailed programs from programs.json that belong to this university. */
+    val programs: List<Program>,
+) {
+    val location: String get() = listOfNotNull(city, state).joinToString(", ").ifEmpty { "Germany" }
+}
+
+/**
+ * Directory of German universities from assets/universities.json
+ * (Hipolabs list, MIT License; cities from GeoNames, CC BY 4.0).
+ * Programs are linked to a university when their website shares its domain.
+ */
+class UniversityRepository(context: Context, private val programs: ProgramRepository) {
+    private val appContext = context.applicationContext
+    private val mutex = Mutex()
+    private var cache: List<University>? = null
+
+    suspend fun all(): List<University> = mutex.withLock {
+        cache ?: load().also { cache = it }
+    }
+
+    suspend fun byId(id: String): University? = all().firstOrNull { it.id == id }
+
+    private suspend fun load(): List<University> {
+        val allPrograms = programs.all()
+        return withContext(Dispatchers.IO) {
+            val text = appContext.assets.open("universities.json").bufferedReader().use { it.readText() }
+            val arr = JSONObject(text).getJSONArray("universities")
+            List(arr.length()) { i ->
+                val o = arr.getJSONObject(i)
+                val website = o.getString("website")
+                val domains = o.getJSONArray("domains").let { d -> List(d.length()) { d.getString(it) } }
+                val hosts = (domains + host(website)).filter { it.isNotEmpty() }.toSet()
+                University(
+                    id = o.getString("id"),
+                    name = o.getString("name"),
+                    city = if (o.isNull("city")) null else o.getString("city"),
+                    state = if (o.isNull("state")) null else o.getString("state"),
+                    type = o.getString("type"),
+                    website = website,
+                    domains = domains,
+                    programs = allPrograms.filter { host(it.website) in hosts },
+                )
+            }
+        }
+    }
+
+    companion object {
+        fun host(url: String): String {
+            val h = Uri.parse(if ("//" in url) url else "https://$url").host?.lowercase() ?: return ""
+            return h.removePrefix("www.")
+        }
+    }
+}

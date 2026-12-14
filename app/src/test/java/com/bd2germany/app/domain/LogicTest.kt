@@ -1,0 +1,40 @@
+package com.bd2germany.app.domain
+
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class LogicTest {
+    @Test fun bavarian() {
+        val r = GradeConverter.convert(3.5, 4.0, 2.0) as GradeConverter.Result.Ok
+        assertEquals(1.75, r.exact, 1e-9); assertEquals(1.7, r.truncated, 1e-9)
+        val r2 = GradeConverter.convert(3.0, 4.0, 2.0) as GradeConverter.Result.Ok
+        assertEquals(2.5, r2.truncated, 1e-9)
+        val r3 = GradeConverter.convert(4.0, 4.0, 2.0) as GradeConverter.Result.Ok
+        assertEquals(1.0, r3.truncated, 1e-9)
+        val r4 = GradeConverter.convert(2.0, 4.0, 2.0) as GradeConverter.Result.Ok
+        assertEquals(4.0, r4.truncated, 1e-9)
+        assertTrue(GradeConverter.convert(4.5, 4.0, 2.0) is GradeConverter.Result.Invalid)
+        val p = GradeConverter.convert(70.0, 100.0, 40.0) as GradeConverter.Result.Ok
+        assertEquals(2.5, p.truncated, 1e-9)
+    }
+    @Test fun ects() {
+        val f = EctsCalculator.factor(160.0, 4.0)!!
+        assertEquals(1.5, f, 1e-9)
+        val cats = listOf(EctsCalculator.Category(1, "Math", 30.0), EctsCalculator.Category(2, "Prog", 30.0))
+        val courses = listOf(EctsCalculator.Course(3, "Calc", 12.0, 1), EctsCalculator.Course(4, "Java", 30.0, 2))
+        val m = EctsCalculator.match(cats, courses, f)
+        assertEquals(18.0, m[0].matchedEcts, 1e-9); assertTrue(m[1].isMet)
+        assertEquals(80, EctsCalculator.overallPercent(m))
+    }
+    @Test fun chances() {
+        val p = ChanceEstimator.Profile(2.0, 7.0, 90, 1, false, false)
+        val e = ChanceEstimator.estimate(p, 2.5, 6.5)
+        assertTrue(e.level >= ChanceEstimator.Level.GoodMatch)
+        assertEquals(ChanceEstimator.Level.NotEligible, ChanceEstimator.estimate(p.copy(ielts = 6.0), 2.5, 6.5).level)
+        val weak = ChanceEstimator.estimate(p.copy(germanGrade = 3.2, ectsMatchPercent = 60), 2.3, 6.5)
+        assertTrue(weak.level <= ChanceEstimator.Level.Ambitious)
+    }
+    @Test fun guides() { assertTrue(com.bd2germany.app.data.guides.GuideContent.guides.size >= 9) }
+}

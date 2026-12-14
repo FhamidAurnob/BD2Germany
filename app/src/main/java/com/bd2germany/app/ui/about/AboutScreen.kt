@@ -1,0 +1,282 @@
+package com.bd2germany.app.ui.about
+
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
+import androidx.compose.material.icons.filled.Flight
+import androidx.compose.material.icons.outlined.Favorite
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.outlined.Source
+import androidx.compose.material.icons.outlined.WarningAmber
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.bd2germany.app.ui.components.ScreenScaffold
+import com.bd2germany.app.ui.theme.BdGreen
+import com.bd2germany.app.ui.theme.BdRed
+import com.bd2germany.app.ui.theme.Brand
+import com.bd2germany.app.ui.theme.DeGold
+import com.bd2germany.app.ui.theme.InkMuted
+import com.bd2germany.app.ui.web.LocalOpenWeb
+import kotlinx.coroutines.delay
+
+/** About the app: who made it, what it does, where the data comes from and what it can't promise. */
+@Composable
+fun AboutScreen(onBack: () -> Unit) {
+    val context = LocalContext.current
+    val openWeb = LocalOpenWeb.current
+    val version = remember {
+        runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull() ?: "—"
+    }
+
+    ScreenScaffold(title = "About", subtitle = "BD2Germany · version $version", onBack = onBack) {
+        Column(
+            Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(16.dp)
+                .navigationBarsPadding(),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            HeroCard()
+            Appear(1) {
+                Section(Icons.Outlined.Favorite, BdRed, "Why this app") {
+                    Body(
+                        "Applying to Germany from Bangladesh means juggling uni-assist, VPD, ECTS, blocked accounts, the visa portal and a new language. " +
+                            "BD2Germany puts the tools and steps in one place, for every subject: engineering, business, environmental science, languages, social sciences and more.",
+                    )
+                }
+            }
+            Appear(2) {
+                Section(Icons.Outlined.Info, Color(0xFF6366F1), "What's inside") {
+                    listOf(
+                        "Program and university search with winter/summer intakes",
+                        "VPD grade calculator and ECTS matcher",
+                        "Admission chance estimate",
+                        "Step-by-step guides, including the visa portal (CSP)",
+                        "German for daily life with pronunciation, English and Bangla",
+                        "My applications: your list of favourites and progress",
+                        "Live translator by typing, voice and camera",
+                    ).forEach { Bullet(it) }
+                }
+            }
+            Appear(3) {
+                Section(Icons.Outlined.Source, Color(0xFF0EA5E9), "Data and credits") {
+                    Bullet("University list: Hipolabs world universities list (MIT licence)")
+                    Bullet("City data: GeoNames (CC BY 4.0)")
+                    Bullet("Translation and text recognition: Google ML Kit, on the phone")
+                    Bullet("Visa information: German Embassy Dhaka, plus tips shared by students in the SiGBa community")
+                    Bullet("Program details were compiled for this pilot and must be checked on each university's website")
+                    Spacer(Modifier.height(6.dp))
+                    LinkRow("DAAD International Programmes database") {
+                        openWeb("https://www.daad.de/international-programmes", "DAAD programmes")
+                    }
+                    LinkRow("German Embassy Dhaka: visa information") {
+                        openWeb("https://dhaka.diplo.de/bd-en/service/2685884-2685884", "German Embassy Dhaka")
+                    }
+                }
+            }
+            Appear(4) {
+                Section(Icons.Outlined.Lock, BdGreen, "Your privacy") {
+                    Body("Your account, saved programs, checklist and application list stay on this phone. Nothing is uploaded to a server.")
+                }
+            }
+            Appear(5) {
+                Section(Icons.Outlined.WarningAmber, Color(0xFFB7791F), "Please note") {
+                    Body(
+                        "BD2Germany is an independent student project. It is not affiliated with DAAD, uni-assist, the German Embassy or any university. " +
+                            "Rules, fees and deadlines change often: always confirm on the official websites before you act.",
+                    )
+                }
+            }
+            Text(
+                buildAnnotatedString {
+                    append("Made with ")
+                    withStyle(SpanStyle(color = BdRed)) { append("♥") }
+                    append(" by ")
+                    withStyle(SpanStyle(color = BdGreen)) { append("Fhamid") }
+                    append(" for students from Bangladesh")
+                },
+                style = MaterialTheme.typography.labelLarge,
+                color = InkMuted,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 12.dp),
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+            )
+        }
+    }
+}
+
+@Composable
+private fun HeroCard() {
+    val loop = rememberInfiniteTransition(label = "about")
+    val float by loop.animateFloat(
+        initialValue = 0f,
+        targetValue = (2 * Math.PI).toFloat(),
+        animationSpec = infiniteRepeatable(tween(3000, easing = LinearEasing)),
+        label = "float",
+    )
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(28.dp))
+            .background(Brand.nightSky)
+            .padding(24.dp),
+    ) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
+            Box(
+                Modifier
+                    .size(76.dp)
+                    .graphicsLayer { translationY = (kotlin.math.sin(float) * 6).dp.toPx() }
+                    .clip(CircleShape)
+                    .background(Brand.goldAccent),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    Icons.Filled.Flight,
+                    contentDescription = null,
+                    tint = Color(0xFF0B1630),
+                    modifier = Modifier
+                        .size(38.dp)
+                        .graphicsLayer { rotationZ = 45f + kotlin.math.sin(float) * 6f },
+                )
+            }
+            Spacer(Modifier.height(14.dp))
+            Text(
+                buildAnnotatedString {
+                    withStyle(SpanStyle(color = BdGreen)) { append("BD") }
+                    withStyle(SpanStyle(color = DeGold)) { append("2") }
+                    withStyle(SpanStyle(color = Color.White)) { append("Germany") }
+                },
+                style = MaterialTheme.typography.headlineMedium.copy(fontSize = 30.sp),
+            )
+            Text("Your path from Bangladesh to German universities", color = Color.White.copy(alpha = 0.72f), style = MaterialTheme.typography.bodyMedium)
+            Spacer(Modifier.height(16.dp))
+            Surface(shape = RoundedCornerShape(50), color = Color.White.copy(alpha = 0.12f)) {
+                Text(
+                    buildAnnotatedString {
+                        withStyle(SpanStyle(color = Color.White.copy(alpha = 0.7f))) { append("Made by ") }
+                        withStyle(SpanStyle(color = DeGold)) { append("Fhamid") }
+                    },
+                    style = MaterialTheme.typography.labelLarge,
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun Appear(index: Int, content: @Composable () -> Unit) {
+    val a = remember { Animatable(0f) }
+    LaunchedEffect(Unit) {
+        delay(90L * index)
+        a.animateTo(1f, spring(dampingRatio = Spring.DampingRatioLowBouncy, stiffness = Spring.StiffnessLow))
+    }
+    Box(
+        Modifier.graphicsLayer {
+            alpha = a.value.coerceIn(0f, 1f)
+            translationY = (1f - a.value) * 30.dp.toPx()
+        },
+    ) { content() }
+}
+
+@Composable
+private fun Section(icon: ImageVector, tint: Color, title: String, content: @Composable () -> Unit) {
+    Surface(shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surface, shadowElevation = 1.dp, modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    Modifier
+                        .size(34.dp)
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(tint.copy(alpha = 0.12f)),
+                    contentAlignment = Alignment.Center,
+                ) { Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(18.dp)) }
+                Spacer(Modifier.width(10.dp))
+                Text(title, style = MaterialTheme.typography.titleMedium)
+            }
+            Spacer(Modifier.height(10.dp))
+            content()
+        }
+    }
+}
+
+@Composable
+private fun Body(text: String) {
+    Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
+}
+
+@Composable
+private fun Bullet(text: String) {
+    Row(Modifier.padding(vertical = 3.dp), verticalAlignment = Alignment.Top) {
+        Box(
+            Modifier
+                .padding(top = 7.dp)
+                .size(6.dp)
+                .clip(CircleShape)
+                .background(BdGreen),
+        )
+        Spacer(Modifier.width(10.dp))
+        Text(text, style = MaterialTheme.typography.bodyMedium)
+    }
+}
+
+@Composable
+private fun LinkRow(text: String, onClick: () -> Unit) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .clickable(onClick = onClick)
+            .padding(vertical = 8.dp, horizontal = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(text, style = MaterialTheme.typography.labelLarge, color = Color(0xFF1D4ED8), modifier = Modifier.weight(1f))
+        Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, contentDescription = null, tint = Color(0xFF1D4ED8))
+    }
+}

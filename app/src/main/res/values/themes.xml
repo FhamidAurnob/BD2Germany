@@ -1,0 +1,14 @@
+<resources>
+    <style name="Theme.BD2Germany" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowBackground">@color/splash_background</item>
+    </style>
+
+    <!-- System splash: same dark navy as the animated splash so the hand-off is seamless -->
+    <style name="Theme.BD2Germany.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/splash_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.BD2Germany</item>
+    </style>
+</resources>
