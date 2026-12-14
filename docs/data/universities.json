@@ -1,3562 +1,2018 @@
 {
- "note": "University names and websites: Hipolabs university-domains-list (MIT License). Cities: GeoNames (CC BY 4.0), matched automatically from the university name, so some may be missing or wrong. Types are guessed from the name.",
- "universities": [
-  {
-   "id": "akad-hochschulen-fur-berufstatige-fachhochschule-leipzig",
-   "name": "AKAD Hochschulen für Berufstätige, Fachhochschule Leipzig",
-   "city": "Leipzig",
-   "state": "Saxony",
-   "type": "University of Applied Sciences",
-   "website": "http://www.akad.de/",
-   "domains": [
-    "akad.de"
-   ]
-  },
-  {
-   "id": "albert-ludwigs-universitat-freiburg",
-   "name": "Albert-Ludwigs-Universität Freiburg",
-   "city": "Freiburg",
-   "state": "Baden-Württemberg",
-   "type": "University",
-   "website": "http://www.uni-freiburg.de/",
-   "domains": [
-    "uni-freiburg.de"
-   ]
-  },
-  {
-   "id": "alice-salomon-fachhochschule-fur-sozialarbeit-und-sozialpada",
-   "name": "Alice-Salomon-Fachhochschule für Sozialarbeit und Sozialpädagogik Berlin",
-   "city": "Berlin",
-   "state": "Berlin",
-   "type": "University of Applied Sciences",
-   "website": "http://www.asfh-berlin.de/",
-   "domains": [
-    "asfh-berlin.de"
-   ]
-  },
-  {
-   "id": "augustana-hochschule-neuendettelsau",
-   "name": "Augustana Hochschule Neuendettelsau",
-   "city": null,
-   "state": null,
-   "type": "University of Applied Sciences",
-   "website": "http://www.augustana.de/",
-   "domains": [
-    "augustana.de"
-   ]
-  },
-  {
-   "id": "bauhaus-universitat-weimar",
-   "name": "Bauhaus Universität Weimar",
-   "city": "Weimar",
-   "state": "Thuringia",
-   "type": "University",
-   "website": "http://www.uni-weimar.de/",
-   "domains": [
-    "uni-weimar.de"
-   ]
-  },
-  {
-   "id": "bayerische-julius-maximilians-universitat-wurzburg",
-   "name": "Bayerische Julius-Maximilians-Universität Würzburg",
-   "city": "Würzburg",
-   "state": "Bavaria",
-   "type": "University",
-   "website": "http://www.uni-wuerzburg.de/",
-   "domains": [
-    "uni-wuerzburg.de"
-   ]
-  },
-  {
-   "id": "bergische-universitat-gesamthochschule-wuppertal",
-   "name": "Bergische Universität Gesamthochschule Wuppertal",
-   "city": "Wuppertal",
-   "state": "North Rhine-Westphalia",
-   "type": "University",
-   "website": "http://www.uni-wuppertal.de/",
-   "domains": [
-    "uni-wuppertal.de"
-   ]
-  },
-  {
-   "id": "bits-business-and-information-technology-school-ggmbh",
-   "name": "BiTS - Business and Information Technology School gGmbH",
-   "city": null,
-   "state": null,
-   "type": "University",
-   "website": "http://www.bits-iserlohn.de/",
-   "domains": [
-    "bits-iserlohn.de"
-   ]
-  },
-  {
-   "id": "brandenburg-university-of-technology-cottbus-senftenberg",
-   "name": "Brandenburg University of Technology Cottbus - Senftenberg",
-   "city": "Brandenburg an der Havel",
-   "state": "Brandenburg",
-   "type": "University",
-   "website": "https://www.b-tu.de/",
-   "domains": [
-    "b-tu.de"
-   ]
-  },
-  {
-   "id": "brandenburgische-technische-universitat-cottbus",
-   "name": "Brandenburgische Technische Universität Cottbus",
-   "city": "Cottbus",
-   "state": "Brandenburg",
-   "type": "University",
-   "website": "http://www.tu-cottbus.de/",
-   "domains": [
-    "tu-cottbus.de"
-   ]
-  },
-  {
-   "id": "carl-von-ossietzky-universitat-oldenburg",
-   "name": "Carl von Ossietzky Universität Oldenburg",
-   "city": "Oldenburg",
-   "state": "Lower Saxony",
-   "type": "University",
-   "website": "https://uol.de/",
-   "domains": [
-    "uol.de",
-    "uni-oldenburg.de"
-   ]
-  },
-  {
-   "id": "charite-universitatsmedizin-berlin",
-   "name": "Charité – Universitätsmedizin Berlin",
-   "city": "Berlin",
-   "state": "Berlin",
-   "type": "University",
-   "website": "https://www.charite.de/",
-   "domains": [
-    "charite.de"
-   ]
-  },
-  {
-   "id": "christian-albrechts-universitat-kiel",
-   "name": "Christian-Albrechts-Universität Kiel",
-   "city": "Kiel",
-   "state": "Schleswig-Holstein",
-   "type": "University",
-   "website": "http://www.uni-kiel.de/",
-   "domains": [
-    "uni-kiel.de"
-   ]
-  },
-  {
-   "id": "code-university-of-applied-sciences-berlin",
-   "name": "CODE University of Applied Sciences Berlin",
-   "city": "Berlin",
-   "state": "Berlin",
-   "type": "University of Applied Sciences",
-   "website": "http://code.berlin/",
-   "domains": [
-    "code.berlin"
-   ]
-  },
-  {
-   "id": "cologne-business-school",
-   "name": "Cologne Business School",
-   "city": "Köln",
-   "state": "North Rhine-Westphalia",
-   "type": "University",
-   "website": "http://www.cbs.de/",
-   "domains": [
-    "cbs.de"
-   ]
-  },
-  {
-   "id": "deutsch-ordens-fachhochschule-riedlingen-hochschule-fur-wirt",
-   "name": "Deutsch-Ordens Fachhochschule Riedlingen, Hochschule für Wirtschaft",
-   "city": null,
-   "state": null,
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-riedlingen.de/",
-   "domains": [
-    "fh-riedlingen.de"
-   ]
-  },
-  {
-   "id": "deutsche-hochschule-fur-verwaltungswissenschaften-speyer",
-   "name": "Deutsche Hochschule für Verwaltungswissenschaften Speyer",
-   "city": "Speyer",
-   "state": "Rhineland-Palatinate",
-   "type": "Specialised University",
-   "website": "http://www.dhv-speyer.de/",
-   "domains": [
-    "dhv-speyer.de"
-   ]
-  },
-  {
-   "id": "deutsche-sporthochschule-koln",
-   "name": "Deutsche Sporthochschule Köln",
-   "city": "Köln",
-   "state": "North Rhine-Westphalia",
-   "type": "University of Applied Sciences",
-   "website": "http://www.dshs-koeln.de/",
-   "domains": [
-    "dshs-koeln.de"
-   ]
-  },
-  {
-   "id": "deutsche-telekom-fachhochschule-leipzig",
-   "name": "Deutsche Telekom Fachhochschule Leipzig",
-   "city": "Leipzig",
-   "state": "Saxony",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-telekom-leipzig.de/",
-   "domains": [
-    "fh-telekom-leipzig.de"
-   ]
-  },
-  {
-   "id": "deutsche-universitat-fur-verwaltungswissenschaften-speyer",
-   "name": "Deutsche Universität für Verwaltungswissenschaften Speyer",
-   "city": "Speyer",
-   "state": "Rhineland-Palatinate",
-   "type": "Specialised University",
-   "website": "https://www.uni-speyer.de/",
-   "domains": [
-    "uni-speyer.de"
-   ]
-  },
-  {
-   "id": "diploma-fachhochschule-olsnitz-vogtland",
-   "name": "DIPLOMA-Fachhochschule Ölsnitz/Vogtland",
-   "city": null,
-   "state": null,
-   "type": "University of Applied Sciences",
-   "website": "http://www.diploma.de/",
-   "domains": [
-    "diploma.de"
-   ]
-  },
-  {
-   "id": "duale-hochschule-baden-wuerttemberg-mannheim",
-   "name": "Duale Hochschule Baden-Wuerttemberg Mannheim",
-   "city": "Baden-Baden",
-   "state": "Baden-Württemberg",
-   "type": "University of Applied Sciences",
-   "website": "http://www.dhbw-mannheim.de/",
-   "domains": [
-    "dhbw-mannheim.de",
-    "mannheim.dhbw.de"
-   ]
-  },
-  {
-   "id": "duale-hochschule-baden-wurttemberg",
-   "name": "Duale Hochschule Baden-Württemberg",
-   "city": null,
-   "state": null,
-   "type": "University of Applied Sciences",
-   "website": "http://www.dhbw.de/",
-   "domains": [
-    "dhbw.de"
-   ]
-  },
-  {
-   "id": "duale-hochschule-baden-wurttemberg-center-for-advanced-studi",
-   "name": "Duale Hochschule Baden-Württemberg Center for Advanced Studies (CAS)",
-   "city": null,
-   "state": "null",
-   "type": "University of Applied Sciences",
-   "website": "http://www.cas.dhbw.de/",
-   "domains": [
-    "cas.dhbw.de"
-   ]
-  },
-  {
-   "id": "duale-hochschule-baden-wurttemberg-heidenheim",
-   "name": "Duale Hochschule Baden-Württemberg Heidenheim",
-   "city": "Heidenheim an der Brenz",
-   "state": "Baden-Württemberg",
-   "type": "University of Applied Sciences",
-   "website": "http://www.heidenheim.dhbw.de/",
-   "domains": [
-    "heidenheim.dhbw.de"
-   ]
-  },
-  {
-   "id": "duale-hochschule-baden-wurttemberg-heilbronn",
-   "name": "Duale Hochschule Baden-Württemberg Heilbronn",
-   "city": "Heilbronn",
-   "state": "Baden-Württemberg",
-   "type": "University of Applied Sciences",
-   "website": "http://www.heilbronn.dhbw.de/",
-   "domains": [
-    "heilbronn.dhbw.de"
-   ]
-  },
-  {
-   "id": "duale-hochschule-baden-wurttemberg-karlsruhe",
-   "name": "Duale Hochschule Baden-Württemberg Karlsruhe",
-   "city": "Karlsruhe",
-   "state": "Baden-Württemberg",
-   "type": "University of Applied Sciences",
-   "website": "http://www.dhbw-karlsruhe.de/",
-   "domains": [
-    "dhbw-karlsruhe.de",
-    "karlsruhe.dhbw.de"
-   ]
-  },
-  {
-   "id": "duale-hochschule-baden-wurttemberg-lorrach",
-   "name": "Duale Hochschule Baden-Württemberg Lörrach",
-   "city": "Lörrach",
-   "state": "Baden-Württemberg",
-   "type": "University of Applied Sciences",
-   "website": "http://www.dhbw-loerrach.de/",
-   "domains": [
-    "dhbw-loerrach.de"
-   ]
-  },
-  {
-   "id": "duale-hochschule-baden-wurttemberg-mosbach",
-   "name": "Duale Hochschule Baden-Württemberg Mosbach",
-   "city": "Mosbach",
-   "state": "Baden-Württemberg",
-   "type": "University of Applied Sciences",
-   "website": "http://www.dhbw-mosbach.de/",
-   "domains": [
-    "dhbw-mosbach.de",
-    "mosbach.dhbw.de"
-   ]
-  },
-  {
-   "id": "duale-hochschule-baden-wurttemberg-ravensburg",
-   "name": "Duale Hochschule Baden-Württemberg Ravensburg",
-   "city": "Ravensburg",
-   "state": "Baden-Württemberg",
-   "type": "University of Applied Sciences",
-   "website": "http://www.ravensburg.dhbw.de/",
-   "domains": [
-    "ravensburg.dhbw.de"
-   ]
-  },
-  {
-   "id": "duale-hochschule-baden-wurttemberg-stuttgart",
-   "name": "Duale Hochschule Baden-Württemberg Stuttgart",
-   "city": "Stuttgart",
-   "state": "Baden-Württemberg",
-   "type": "University of Applied Sciences",
-   "website": "http://www.dhbw-stuttgart.de/",
-   "domains": [
-    "dhbw-stuttgart.de"
-   ]
-  },
-  {
-   "id": "duale-hochschule-baden-wurttemberg-villingen-schwenningen",
-   "name": "Duale Hochschule Baden-Württemberg Villingen-Schwenningen",
-   "city": "Villingen-Schwenningen",
-   "state": "Baden-Württemberg",
-   "type": "University of Applied Sciences",
-   "website": "http://www.dhbw-vs.de/",
-   "domains": [
-    "dhbw-vs.de"
-   ]
-  },
-  {
-   "id": "e-a-p-europaische-wirtschaftshochschule-berlin",
-   "name": "E.A.P. Europäische Wirtschaftshochschule Berlin",
-   "city": "Berlin",
-   "state": "Berlin",
-   "type": "University of Applied Sciences",
-   "website": "http://www.eap.net/",
-   "domains": [
-    "eap.net"
-   ]
-  },
-  {
-   "id": "eberhard-karls-universitat-tubingen",
-   "name": "Eberhard-Karls-Universität Tübingen",
-   "city": "Tübingen",
-   "state": "Baden-Württemberg",
-   "type": "University",
-   "website": "http://www.uni-tuebingen.de/",
-   "domains": [
-    "uni-tuebingen.de"
-   ]
-  },
-  {
-   "id": "ebs-universitat",
-   "name": "EBS Universität",
-   "city": null,
-   "state": null,
-   "type": "University",
-   "website": "https://www.ebs.edu/",
-   "domains": [
-    "ebs.edu"
-   ]
-  },
-  {
-   "id": "ernst-moritz-arndt-universitat-greifswald",
-   "name": "Ernst-Moritz-Arndt Universität Greifswald",
-   "city": "Universitäts- und Hansestadt Greifswald",
-   "state": "Mecklenburg-Western Pomerania",
-   "type": "University",
-   "website": "http://www.uni-greifswald.de/",
-   "domains": [
-    "uni-greifswald.de"
-   ]
-  },
-  {
-   "id": "europa-fachhochschule-fresenius",
-   "name": "Europa Fachhochschule Fresenius",
-   "city": null,
-   "state": null,
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-fresenius.de/",
-   "domains": [
-    "fh-fresenius.de"
-   ]
-  },
-  {
-   "id": "europa-universitat-viadrina",
-   "name": "Europa-Universität Viadrina",
-   "city": null,
-   "state": "Brandenburg",
-   "type": "University",
-   "website": "https://www.europa-uni.de/",
-   "domains": [
-    "europa-uni.de"
-   ]
-  },
-  {
-   "id": "europa-universitat-viadrina-frankfurt-oder",
-   "name": "Europa-Universität Viadrina Frankfurt (Oder)",
-   "city": "Frankfurt am Main",
-   "state": "Hesse",
-   "type": "University",
-   "website": "http://www.euv-frankfurt-o.de/",
-   "domains": [
-    "euv-frankfurt-o.de"
-   ]
-  },
-  {
-   "id": "european-business-school-schlo-reichartshausen",
-   "name": "European Business School Schloß Reichartshausen",
-   "city": null,
-   "state": null,
-   "type": "Art, Music & Design",
-   "website": "http://www.ebs.de/",
-   "domains": [
-    "ebs.de"
-   ]
-  },
-  {
-   "id": "european-college-of-liberal-arts",
-   "name": "European College of Liberal Arts",
-   "city": null,
-   "state": null,
-   "type": "Art, Music & Design",
-   "website": "http://www.ecla.de/",
-   "domains": [
-    "ecla.de"
-   ]
-  },
-  {
-   "id": "european-management-school",
-   "name": "European Management School",
-   "city": null,
-   "state": null,
-   "type": "University",
-   "website": "http://www.ems-mainz.de/",
-   "domains": [
-    "ems-mainz.de"
-   ]
-  },
-  {
-   "id": "europaische-betriebswirtschafts-akademie",
-   "name": "Europäische Betriebswirtschafts-Akademie",
-   "city": null,
-   "state": null,
-   "type": "University",
-   "website": "http://www.eba-muenchen.de/",
-   "domains": [
-    "eba-muenchen.de"
-   ]
-  },
-  {
-   "id": "europaische-fachhochschule",
-   "name": "Europäische Fachhochschule",
-   "city": null,
-   "state": null,
-   "type": "University of Applied Sciences",
-   "website": "http://www.eufh.de/",
-   "domains": [
-    "eufh.de"
-   ]
-  },
-  {
-   "id": "evangelische-fachhochschule-berlin-fachhochschule-fur-sozial",
-   "name": "Evangelische Fachhochschule Berlin, Fachhochschule für Sozialarbeit und Sozialpädagogik",
-   "city": "Berlin",
-   "state": "Berlin",
-   "type": "University of Applied Sciences",
-   "website": "http://www.evfh-berlin.de/",
-   "domains": [
-    "evfh-berlin.de"
-   ]
-  },
-  {
-   "id": "evangelische-fachhochschule-darmstadt",
-   "name": "Evangelische Fachhochschule Darmstadt",
-   "city": "Darmstadt",
-   "state": "Hesse",
-   "type": "University of Applied Sciences",
-   "website": "https://www.eh-darmstadt.de/",
-   "domains": [
-    "eh-darmstadt.de"
-   ]
-  },
-  {
-   "id": "evangelische-fachhochschule-freiburg-hochschule-fur-soziale-",
-   "name": "Evangelische Fachhochschule Freiburg, Hochschule für Soziale Arbeit, Diakonie und Religionspädagogik",
-   "city": "Freiburg",
-   "state": "Baden-Württemberg",
-   "type": "University of Applied Sciences",
-   "website": "http://www.efh-freiburg.de/",
-   "domains": [
-    "efh-freiburg.de"
-   ]
-  },
-  {
-   "id": "evangelische-fachhochschule-fur-religionspadagogik-und-gemei",
-   "name": "Evangelische Fachhochschule für Religionspädagogik, und Gemeindediakonie Moritzburg",
-   "city": null,
-   "state": null,
-   "type": "University of Applied Sciences",
-   "website": "http://www.fhs-moritzburg.de/",
-   "domains": [
-    "fhs-moritzburg.de"
-   ]
-  },
-  {
-   "id": "evangelische-fachhochschule-fur-sozialpadagogik-der-diakonen",
-   "name": "Evangelische Fachhochschule für Sozialpädagogik der \"Diakonenanstalt des Rauhen Hauses\" Hamburg",
-   "city": "Hamburg",
-   "state": "Hamburg",
-   "type": "University of Applied Sciences",
-   "website": "http://www.rauheshaus.de/",
-   "domains": [
-    "rauheshaus.de"
-   ]
-  },
-  {
-   "id": "evangelische-fachhochschule-hannover",
-   "name": "Evangelische Fachhochschule Hannover",
-   "city": "Hannover",
-   "state": "Lower Saxony",
-   "type": "University of Applied Sciences",
-   "website": "http://www.efh-hannover.de/",
-   "domains": [
-    "efh-hannover.de"
-   ]
-  },
-  {
-   "id": "evangelische-fachhochschule-ludwigshafen-hochschule-fur-sozi",
-   "name": "Evangelische Fachhochschule Ludwigshafen Hochschule für Sozial- und Gesundheitswesen",
-   "city": "Ludwigshafen am Rhein",
-   "state": "Rhineland-Palatinate",
-   "type": "University of Applied Sciences",
-   "website": "http://www.efhlu.de/",
-   "domains": [
-    "efhlu.de"
-   ]
-  },
-  {
-   "id": "evangelische-fachhochschule-nurnberg",
-   "name": "Evangelische Fachhochschule Nürnberg",
-   "city": "Nuremberg",
-   "state": "Bavaria",
-   "type": "University of Applied Sciences",
-   "website": "http://www.evfh-nuernberg.de/",
-   "domains": [
-    "evfh-nuernberg.de"
-   ]
-  },
-  {
-   "id": "evangelische-fachhochschule-reutlingen-ludwigsburg-hochschul",
-   "name": "Evangelische Fachhochschule Reutlingen-Ludwigsburg, Hochschule für Soziale Arbeit, Religionspädagogik und Diakonie",
-   "city": "Reutlingen",
-   "state": "Baden-Württemberg",
-   "type": "University of Applied Sciences",
-   "website": "http://www.efh-reutlingen-ludwigsburg.de/",
-   "domains": [
-    "efh-reutlingen-ludwigsburg.de"
-   ]
-  },
-  {
-   "id": "evangelische-fachhochschule-rheinland-westfalen-lippe",
-   "name": "Evangelische Fachhochschule Rheinland-Westfalen-Lippe",
-   "city": null,
-   "state": null,
-   "type": "University of Applied Sciences",
-   "website": "http://www.efh-bochum.de/",
-   "domains": [
-    "efh-bochum.de"
-   ]
-  },
-  {
-   "id": "evangelische-hochschule-fur-soziale-arbeit-dresden-fh",
-   "name": "Evangelische Hochschule für Soziale Arbeit Dresden (FH)",
-   "city": "Dresden",
-   "state": "Saxony",
-   "type": "University of Applied Sciences",
-   "website": "http://www.ehs-dresden.de/",
-   "domains": [
-    "ehs-dresden.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-aachen",
-   "name": "Fachhochschule Aachen",
-   "city": "Aachen",
-   "state": "North Rhine-Westphalia",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-aachen.de/",
-   "domains": [
-    "fh-aachen.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-aschaffenburg",
-   "name": "Fachhochschule Aschaffenburg",
-   "city": "Aschaffenburg",
-   "state": "Bavaria",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-aschaffenburg.de/",
-   "domains": [
-    "fh-aschaffenburg.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-biberach-hochschule-fur-bauwesen-und-wirtscha",
-   "name": "Fachhochschule Biberach, Hochschule für Bauwesen und Wirtschaft",
-   "city": "Biberach an der Riß",
-   "state": "Baden-Württemberg",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-biberach.de/",
-   "domains": [
-    "fh-biberach.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-bielefeld",
-   "name": "Fachhochschule Bielefeld",
-   "city": "Bielefeld",
-   "state": "North Rhine-Westphalia",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-bielefeld.de/",
-   "domains": [
-    "fh-bielefeld.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-bingen",
-   "name": "Fachhochschule Bingen",
-   "city": "Bingen am Rhein",
-   "state": "Rhineland-Palatinate",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-bingen.de/",
-   "domains": [
-    "fh-bingen.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-bochum",
-   "name": "Fachhochschule Bochum",
-   "city": "Bochum",
-   "state": "North Rhine-Westphalia",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-bochum.de/",
-   "domains": [
-    "fh-bochum.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-brandenburg",
-   "name": "Fachhochschule Brandenburg",
-   "city": "Brandenburg an der Havel",
-   "state": "Brandenburg",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-brandenburg.de/",
-   "domains": [
-    "fh-brandenburg.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-der-wirtschaft",
-   "name": "Fachhochschule der Wirtschaft",
-   "city": null,
-   "state": null,
-   "type": "University of Applied Sciences",
-   "website": "http://www.fhdw.de/",
-   "domains": [
-    "fhdw.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-des-mittelstandes-fhm",
-   "name": "Fachhochschule des Mittelstandes (FHM)",
-   "city": null,
-   "state": null,
-   "type": "University of Applied Sciences",
-   "website": "http://www.fhm-mittelstand.de/",
-   "domains": [
-    "fhm-mittelstand.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-dortmund",
-   "name": "Fachhochschule Dortmund",
-   "city": "Dortmund",
-   "state": "North Rhine-Westphalia",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-dortmund.de/",
-   "domains": [
-    "fh-dortmund.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-eberswalde",
-   "name": "Fachhochschule Eberswalde",
-   "city": "Eberswalde",
-   "state": "Brandenburg",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-eberswalde.de/",
-   "domains": [
-    "fh-eberswalde.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-erfurt",
-   "name": "Fachhochschule Erfurt",
-   "city": "Erfurt",
-   "state": "Thuringia",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-erfurt.de/",
-   "domains": [
-    "fh-erfurt.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-flensburg",
-   "name": "Fachhochschule Flensburg",
-   "city": "Flensburg",
-   "state": "Schleswig-Holstein",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-flensburg.de/",
-   "domains": [
-    "fh-flensburg.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-frankfurt-am-main",
-   "name": "Fachhochschule Frankfurt am Main",
-   "city": "Frankfurt am Main",
-   "state": "Hesse",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-frankfurt.de/",
-   "domains": [
-    "fh-frankfurt.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-furtwangen-hochschule-fur-technik-und-wirtsch",
-   "name": "Fachhochschule Furtwangen, Hochschule für Technik und Wirtschaft",
-   "city": null,
-   "state": null,
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-furtwangen.de/",
-   "domains": [
-    "fh-furtwangen.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-fur-das-offentliche-bibliothekswesen-bonn",
-   "name": "Fachhochschule für das öffentliche Bibliothekswesen Bonn",
-   "city": "Bonn",
-   "state": "North Rhine-Westphalia",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fhoebb.de/",
-   "domains": [
-    "fhoebb.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-fur-die-wirtschaft",
-   "name": "Fachhochschule für die Wirtschaft",
-   "city": null,
-   "state": null,
-   "type": "University of Applied Sciences",
-   "website": "http://www.fhdw.bib.de/",
-   "domains": [
-    "fhdw.bib.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-fur-oekonomie-und-management-fom",
-   "name": "Fachhochschule für Oekonomie und Management (FOM)",
-   "city": null,
-   "state": null,
-   "type": "University of Applied Sciences",
-   "website": "http://www.fom.de/",
-   "domains": [
-    "fom.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-fur-verwaltung-und-rechtspflege-berlin",
-   "name": "Fachhochschule für Verwaltung und Rechtspflege Berlin",
-   "city": "Berlin",
-   "state": "Berlin",
-   "type": "Specialised University",
-   "website": "http://www.fhvr.berlin.de/",
-   "domains": [
-    "fhvr.berlin.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-fur-wirtschaft-berlin",
-   "name": "Fachhochschule für Wirtschaft Berlin",
-   "city": "Berlin",
-   "state": "Berlin",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fhw-berlin.de/",
-   "domains": [
-    "fhw-berlin.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-gelsenkirchen",
-   "name": "Fachhochschule Gelsenkirchen",
-   "city": "Gelsenkirchen",
-   "state": "North Rhine-Westphalia",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-gelsenkirchen.de/",
-   "domains": [
-    "fh-gelsenkirchen.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-gieen-friedberg",
-   "name": "Fachhochschule Gießen-Friedberg",
-   "city": "Gießen",
-   "state": "Hesse",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-giessen.de/",
-   "domains": [
-    "fh-giessen.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-hamburg",
-   "name": "Fachhochschule Hamburg",
-   "city": "Hamburg",
-   "state": "Hamburg",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-hamburg.de/",
-   "domains": [
-    "fh-hamburg.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-hannover",
-   "name": "Fachhochschule Hannover",
-   "city": "Hannover",
-   "state": "Lower Saxony",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-hannover.de/",
-   "domains": [
-    "fh-hannover.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-heidelberg",
-   "name": "Fachhochschule Heidelberg",
-   "city": "Heidelberg",
-   "state": "Baden-Württemberg",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-heidelberg.de/",
-   "domains": [
-    "fh-heidelberg.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-heilbronn-hochschule-fur-technik-und-wirtscha",
-   "name": "Fachhochschule Heilbronn, Hochschule für Technik und Wirtschaft",
-   "city": "Heilbronn",
-   "state": "Baden-Württemberg",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-heilbronn.de/",
-   "domains": [
-    "fh-heilbronn.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-hildesheim-holzminden-gottingen-hochschule-fu",
-   "name": "Fachhochschule Hildesheim/Holzminden/Göttingen, Hochschule für angewandte Wissenschaft und Kunst",
-   "city": "Hildesheim",
-   "state": "Lower Saxony",
-   "type": "Art, Music & Design",
-   "website": "http://www.fh-hildesheim.de/",
-   "domains": [
-    "fh-hildesheim.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-hof",
-   "name": "Fachhochschule Hof",
-   "city": "Hof",
-   "state": "Bavaria",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-hof.de/",
-   "domains": [
-    "fh-hof.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-jena",
-   "name": "Fachhochschule Jena",
-   "city": "Jena",
-   "state": "Thuringia",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-jena.de/",
-   "domains": [
-    "fh-jena.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-kaiserslautern",
-   "name": "Fachhochschule Kaiserslautern",
-   "city": "Kaiserslautern",
-   "state": "Rhineland-Palatinate",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-kl.de/",
-   "domains": [
-    "fh-kl.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-karlsruhe-hochschule-fur-technik",
-   "name": "Fachhochschule Karlsruhe, Hochschule für Technik",
-   "city": "Karlsruhe",
-   "state": "Baden-Württemberg",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-karlsruhe.de/",
-   "domains": [
-    "fh-karlsruhe.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-kempten-hochschule-fur-technik-und-wirtschaft",
-   "name": "Fachhochschule Kempten, Hochschule für Technik und Wirtschaft",
-   "city": "Kempten (Allgäu)",
-   "state": "Bavaria",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-Kempten.de/",
-   "domains": [
-    "fh-kempten.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-kiel",
-   "name": "Fachhochschule Kiel",
-   "city": "Kiel",
-   "state": "Schleswig-Holstein",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-kiel.de/",
-   "domains": [
-    "fh-kiel.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-koblenz",
-   "name": "Fachhochschule Koblenz",
-   "city": "Koblenz",
-   "state": "Rhineland-Palatinate",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-koblenz.de/",
-   "domains": [
-    "fh-koblenz.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-konstanz-hochschule-fur-technik-wirtschaft-un",
-   "name": "Fachhochschule Konstanz, Hochschule für Technik, Wirtschaft und Gestaltung",
-   "city": "Konstanz",
-   "state": "Baden-Württemberg",
-   "type": "Art, Music & Design",
-   "website": "http://www.fh-konstanz.de/",
-   "domains": [
-    "fh-konstanz.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-landshut-hochschule-fur-wirtschaft-sozialwese",
-   "name": "Fachhochschule Landshut, Hochschule für Wirtschaft - Sozialwesen - Technik",
-   "city": "Landshut",
-   "state": "Bavaria",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-landshut.de/",
-   "domains": [
-    "fh-landshut.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-lausitz",
-   "name": "Fachhochschule Lausitz",
-   "city": null,
-   "state": null,
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-lausitz.de/",
-   "domains": [
-    "fh-lausitz.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-lippe",
-   "name": "Fachhochschule Lippe",
-   "city": null,
-   "state": null,
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-lippe.de/",
-   "domains": [
-    "fh-lippe.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-ludwigshafen-hochschule-fur-wirtschaft",
-   "name": "Fachhochschule Ludwigshafen, Hochschule für Wirtschaft",
-   "city": "Ludwigshafen am Rhein",
-   "state": "Rhineland-Palatinate",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-ludwigshafen.de/",
-   "domains": [
-    "fh-ludwigshafen.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-lubeck",
-   "name": "Fachhochschule Lübeck",
-   "city": "Lübeck",
-   "state": "Schleswig-Holstein",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-luebeck.de/",
-   "domains": [
-    "fh-luebeck.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-mainz",
-   "name": "Fachhochschule Mainz",
-   "city": "Mainz",
-   "state": "Rhineland-Palatinate",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-mainz.de/",
-   "domains": [
-    "fh-mainz.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-mannheim-hochschule-fur-sozialwesen",
-   "name": "Fachhochschule Mannheim, Hochschule für Sozialwesen",
-   "city": "Mannheim",
-   "state": "Baden-Württemberg",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fhs-mannheim.de/",
-   "domains": [
-    "fhs-mannheim.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-mannheim-hochschule-fur-technik-und-gestaltun",
-   "name": "Fachhochschule Mannheim, Hochschule für Technik und Gestaltung",
-   "city": "Mannheim",
-   "state": "Baden-Württemberg",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-mannheim.de/",
-   "domains": [
-    "fh-mannheim.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-merseburg",
-   "name": "Fachhochschule Merseburg",
-   "city": "Merseburg",
-   "state": "Saxony-Anhalt",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-merseburg.de/",
-   "domains": [
-    "fh-merseburg.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-munchen",
-   "name": "Fachhochschule München",
-   "city": "Munich",
-   "state": "Bavaria",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-muenchen.de/",
-   "domains": [
-    "fh-muenchen.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-munster",
-   "name": "Fachhochschule Münster",
-   "city": "Münster",
-   "state": "North Rhine-Westphalia",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-muenster.de/",
-   "domains": [
-    "fh-muenster.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-neubrandenburg",
-   "name": "Fachhochschule Neubrandenburg",
-   "city": "Neubrandenburg",
-   "state": "Mecklenburg-Western Pomerania",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-nb.de/",
-   "domains": [
-    "fh-nb.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-niederrhein",
-   "name": "Fachhochschule Niederrhein",
-   "city": null,
-   "state": null,
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-niederrhein.de/",
-   "domains": [
-    "fh-niederrhein.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-nordhausen",
-   "name": "Fachhochschule Nordhausen",
-   "city": "Nordhausen",
-   "state": "Thuringia",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-nordhausen.de/",
-   "domains": [
-    "fh-nordhausen.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-nordostniedersachsen",
-   "name": "Fachhochschule Nordostniedersachsen",
-   "city": null,
-   "state": null,
-   "type": "University of Applied Sciences",
-   "website": "http://www.fhnon.de/",
-   "domains": [
-    "fhnon.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-nurtingen-hochschule-fur-wirtschaft-landwirts",
-   "name": "Fachhochschule Nürtingen, Hochschule für Wirtschaft, Landwirtschaft und Landespflege",
-   "city": "Nürtingen",
-   "state": "Baden-Württemberg",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-nuertingen.de/",
-   "domains": [
-    "fh-nuertingen.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-offenburg-hochschule-fur-technik-und-wirtscha",
-   "name": "Fachhochschule Offenburg, Hochschule für Technik und Wirtschaft",
-   "city": "Offenburg",
-   "state": "Baden-Württemberg",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-offenburg.de/",
-   "domains": [
-    "fh-offenburg.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-oldenburg-ostfriesland-wilhelmshaven",
-   "name": "Fachhochschule Oldenburg/Ostfriesland/Wilhelmshaven",
-   "city": "Oldenburg",
-   "state": "Lower Saxony",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-oow.de/",
-   "domains": [
-    "fh-oow.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-osnabruck",
-   "name": "Fachhochschule Osnabrück",
-   "city": "Osnabrück",
-   "state": "Lower Saxony",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-osnabrueck.de/",
-   "domains": [
-    "fh-osnabrueck.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-pforzheim-hochschule-fur-gestaltung-technik-u",
-   "name": "Fachhochschule Pforzheim, Hochschule für Gestaltung, Technik und Wirtschaft",
-   "city": "Pforzheim",
-   "state": "Baden-Württemberg",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-pforzheim.de/",
-   "domains": [
-    "fh-pforzheim.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-potsdam",
-   "name": "Fachhochschule Potsdam",
-   "city": "Potsdam",
-   "state": "Brandenburg",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-potsdam.de/",
-   "domains": [
-    "fh-potsdam.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-ravensburg-weingarten",
-   "name": "Fachhochschule Ravensburg-Weingarten",
-   "city": "Ravensburg",
-   "state": "Baden-Württemberg",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-weingarten.de/",
-   "domains": [
-    "fh-weingarten.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-regensburg",
-   "name": "Fachhochschule Regensburg",
-   "city": "Regensburg",
-   "state": "Bavaria",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-regensburg.de/",
-   "domains": [
-    "fh-regensburg.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-reutlingen-hochschule-fur-technik-und-wirtsch",
-   "name": "Fachhochschule Reutlingen, Hochschule für Technik und Wirtschaft",
-   "city": "Reutlingen",
-   "state": "Baden-Württemberg",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-reutlingen.de/",
-   "domains": [
-    "fh-reutlingen.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-rosenheim-hochschule-fur-technik-und-wirtscha",
-   "name": "Fachhochschule Rosenheim, Hochschule für Technik und Wirtschaft",
-   "city": "Rosenheim",
-   "state": "Bavaria",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-rosenheim.de/",
-   "domains": [
-    "fh-rosenheim.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-rottenburg-hochschule-fur-forstwirtschaft",
-   "name": "Fachhochschule Rottenburg, Hochschule für Forstwirtschaft",
-   "city": "Rottenburg",
-   "state": "Baden-Württemberg",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-rottenburg.de/",
-   "domains": [
-    "fh-rottenburg.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-schmalkalden",
-   "name": "Fachhochschule Schmalkalden",
-   "city": "Schmalkalden",
-   "state": "Thuringia",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-schmalkalden.de/",
-   "domains": [
-    "fh-schmalkalden.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-schwabisch-gmund-hochschule-fur-gestaltung",
-   "name": "Fachhochschule Schwäbisch Gmünd, Hochschule für Gestaltung",
-   "city": "Schwäbisch Gmünd",
-   "state": "Baden-Württemberg",
-   "type": "University of Applied Sciences",
-   "website": "http://www.hfg-gmuend.de/",
-   "domains": [
-    "hfg-gmuend.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-schwabisch-hall-hochschule-fur-gestaltung",
-   "name": "Fachhochschule Schwäbisch Hall, Hochschule für Gestaltung",
-   "city": "Schwäbisch Hall",
-   "state": "Baden-Württemberg",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-schwaebischhall.de/",
-   "domains": [
-    "fh-schwaebischhall.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-stralsund",
-   "name": "Fachhochschule Stralsund",
-   "city": "Stralsund",
-   "state": "Mecklenburg-Western Pomerania",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-stralsund.de/",
-   "domains": [
-    "fh-stralsund.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-stuttgart-hochschule-der-medien",
-   "name": "Fachhochschule Stuttgart, Hochschule der Medien",
-   "city": "Stuttgart",
-   "state": "Baden-Württemberg",
-   "type": "Art, Music & Design",
-   "website": "http://www.hdm-stuttgart.de/",
-   "domains": [
-    "hdm-stuttgart.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-stuttgart-hochschule-fur-technik",
-   "name": "Fachhochschule Stuttgart, Hochschule für Technik",
-   "city": "Stuttgart",
-   "state": "Baden-Württemberg",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fht-stuttgart.de/",
-   "domains": [
-    "fht-stuttgart.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-trier-hochschule-fur-technik-wirtschaft-und-g",
-   "name": "Fachhochschule Trier, Hochschule für Technik, Wirtschaft und Gestaltung",
-   "city": "Trier",
-   "state": "Rhineland-Palatinate",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-trier.de/",
-   "domains": [
-    "fh-trier.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-und-berufskollegs-nta-prof-dr-grubler-gemein-",
-   "name": "Fachhochschule und Berufskollegs NTA, Prof.Dr. Grübler gemein. GmbH",
-   "city": null,
-   "state": null,
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-isny.de/",
-   "domains": [
-    "fh-isny.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-wedel",
-   "name": "Fachhochschule Wedel",
-   "city": "Wedel",
-   "state": "Schleswig-Holstein",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-wedel.de/",
-   "domains": [
-    "fh-wedel.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-weihenstephan",
-   "name": "Fachhochschule Weihenstephan",
-   "city": null,
-   "state": null,
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-weihenstephan.de/",
-   "domains": [
-    "fh-weihenstephan.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-westkuste-hochschule-fur-wirtschaft-und-techn",
-   "name": "Fachhochschule Westküste, Hochschule für Wirtschaft und Technik",
-   "city": null,
-   "state": null,
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-westkueste.de/",
-   "domains": [
-    "fh-westkueste.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-wiesbaden",
-   "name": "Fachhochschule Wiesbaden",
-   "city": "Wiesbaden",
-   "state": "Hesse",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-wiesbaden.de/",
-   "domains": [
-    "fh-wiesbaden.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-worms",
-   "name": "Fachhochschule Worms",
-   "city": "Worms",
-   "state": "Rhineland-Palatinate",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-worms.de/",
-   "domains": [
-    "fh-worms.de"
-   ]
-  },
-  {
-   "id": "fachhochschule-wurzburg-schweinfurt",
-   "name": "Fachhochschule Würzburg - Schweinfurt",
-   "city": "Würzburg",
-   "state": "Bavaria",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-wuerzburg.de/",
-   "domains": [
-    "fh-wuerzburg.de"
-   ]
-  },
-  {
-   "id": "fern-fachhochschule-hamburg",
-   "name": "Fern-Fachhochschule Hamburg",
-   "city": "Hamburg",
-   "state": "Hamburg",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fern-fh.de/",
-   "domains": [
-    "fern-fh.de"
-   ]
-  },
-  {
-   "id": "fernuniversitat-gesamthochschule-hagen",
-   "name": "Fernuniversität Gesamthochschule Hagen",
-   "city": "Hagen",
-   "state": "North Rhine-Westphalia",
-   "type": "University",
-   "website": "http://www.fernuni-hagen.de/",
-   "domains": [
-    "fernuni-hagen.de"
-   ]
-  },
-  {
-   "id": "frankfurt-school-of-finance-management",
-   "name": "Frankfurt School of Finance & Management",
-   "city": "Frankfurt am Main",
-   "state": "Hesse",
-   "type": "University",
-   "website": "https://www.frankfurt-school.de/",
-   "domains": [
-    "fs.de",
-    "fs-students.de"
-   ]
-  },
-  {
-   "id": "freie-kunst-studienstatte-ottersberg",
-   "name": "Freie Kunst-Studienstätte Ottersberg",
-   "city": null,
-   "state": null,
-   "type": "Art, Music & Design",
-   "website": "http://www.fh-ottersberg.de/",
-   "domains": [
-    "fh-ottersberg.de"
-   ]
-  },
-  {
-   "id": "freie-universitat-berlin",
-   "name": "Freie Universität Berlin",
-   "city": "Berlin",
-   "state": "Berlin",
-   "type": "University",
-   "website": "http://www.fu-berlin.de/",
-   "domains": [
-    "fu-berlin.de"
-   ]
-  },
-  {
-   "id": "friedrich-alexander-universitat-erlangen-nurnberg",
-   "name": "Friedrich-Alexander Universität Erlangen-Nürnberg",
-   "city": "Erlangen",
-   "state": "Bavaria",
-   "type": "University",
-   "website": "https://www.fau.de/",
-   "domains": [
-    "fau.de",
-    "uni-erlangen.de"
-   ]
-  },
-  {
-   "id": "friedrich-schiller-universitat-jena",
-   "name": "Friedrich-Schiller Universität Jena",
-   "city": "Jena",
-   "state": "Thuringia",
-   "type": "University",
-   "website": "http://www.uni-jena.de/",
-   "domains": [
-    "uni-jena.de"
-   ]
-  },
-  {
-   "id": "georg-august-universitat-gottingen",
-   "name": "Georg-August Universität Göttingen",
-   "city": "Göttingen",
-   "state": "Lower Saxony",
-   "type": "University",
-   "website": "http://www.uni-goettingen.de/",
-   "domains": [
-    "uni-goettingen.de"
-   ]
-  },
-  {
-   "id": "georg-simon-ohm-fachhochschule-nurnberg",
-   "name": "Georg-Simon-Ohm-Fachhochschule Nürnberg",
-   "city": "Nuremberg",
-   "state": "Bavaria",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-nuernberg.de/",
-   "domains": [
-    "fh-nuernberg.de"
-   ]
-  },
-  {
-   "id": "gustav-siewerth-akademie",
-   "name": "Gustav-Siewerth-Akademie",
-   "city": null,
-   "state": null,
-   "type": "University",
-   "website": "http://www.siewerth-akademie.de/",
-   "domains": [
-    "siewerth-akademie.de"
-   ]
-  },
-  {
-   "id": "hafencity-universitat-hamburg",
-   "name": "Hafencity Universität Hamburg",
-   "city": "Hamburg",
-   "state": "Hamburg",
-   "type": "University",
-   "website": "http://www.hcu-hamburg.de/",
-   "domains": [
-    "hcu-hamburg.de"
-   ]
-  },
-  {
-   "id": "hamburg-university-of-applied-sciences-haw-hamburg",
-   "name": "Hamburg University of Applied Sciences (HAW Hamburg)",
-   "city": "Hamburg",
-   "state": "Hamburg",
-   "type": "University of Applied Sciences",
-   "website": "https://haw-hamburg.de/",
-   "domains": [
-    "haw-hamburg.de"
-   ]
-  },
-  {
-   "id": "handelshochschule-leipzig",
-   "name": "Handelshochschule Leipzig",
-   "city": "Leipzig",
-   "state": "Saxony",
-   "type": "University of Applied Sciences",
-   "website": "http://www.hhl.de/",
-   "domains": [
-    "hhl.de"
-   ]
-  },
-  {
-   "id": "heinrich-heine-universitat-dusseldorf",
-   "name": "Heinrich-Heine Universität Düsseldorf",
-   "city": "Düsseldorf",
-   "state": "North Rhine-Westphalia",
-   "type": "University",
-   "website": "http://www.uni-duesseldorf.de/",
-   "domains": [
-    "uni-duesseldorf.de",
-    "hhu.de"
-   ]
-  },
-  {
-   "id": "hertie-school-of-governance",
-   "name": "Hertie School of Governance",
-   "city": null,
-   "state": null,
-   "type": "University",
-   "website": "http://www.hertie-school.org/",
-   "domains": [
-    "hertie-school.org"
-   ]
-  },
-  {
-   "id": "hochschule-albstadt-sigmaringen",
-   "name": "Hochschule Albstadt-Sigmaringen",
-   "city": "Albstadt",
-   "state": "Baden-Württemberg",
-   "type": "University of Applied Sciences",
-   "website": "http://www.hs-albsig.de/",
-   "domains": [
-    "hs-albsig.de"
-   ]
-  },
-  {
-   "id": "hochschule-anhalt-fh-hochschule-fur-angewandte-wissenschafte",
-   "name": "Hochschule Anhalt (FH), Hochschule für angewandte Wissenschaften",
-   "city": "Köthen",
-   "state": "Saxony-Anhalt",
-   "type": "University of Applied Sciences",
-   "website": "http://www.hs-anhalt.de/",
-   "domains": [
-    "hs-anhalt.de",
-    "student.hs-anhalt.de"
-   ]
-  },
-  {
-   "id": "hochschule-bonn-rhein-sieg",
-   "name": "Hochschule Bonn-Rhein-Sieg",
-   "city": "Bonn",
-   "state": "North Rhine-Westphalia",
-   "type": "University of Applied Sciences",
-   "website": "http://www.hochschule-bonn-rhein-sieg.de/",
-   "domains": [
-    "hochschule-bonn-rhein-sieg.de",
-    "h-brs.de"
-   ]
-  },
-  {
-   "id": "hochschule-bremen",
-   "name": "Hochschule Bremen",
-   "city": "Bremen",
-   "state": "Bremen",
-   "type": "University of Applied Sciences",
-   "website": "http://www.hs-bremen.de/",
-   "domains": [
-    "hs-bremen.de"
-   ]
-  },
-  {
-   "id": "hochschule-bremerhaven",
-   "name": "Hochschule Bremerhaven",
-   "city": "Bremerhaven",
-   "state": "Bremen",
-   "type": "University of Applied Sciences",
-   "website": "http://www.hs-bremerhaven.de/",
-   "domains": [
-    "hs-bremerhaven.de"
-   ]
-  },
-  {
-   "id": "hochschule-coburg",
-   "name": "Hochschule Coburg",
-   "city": "Coburg",
-   "state": "Bavaria",
-   "type": "University of Applied Sciences",
-   "website": "http://www.hs-coburg.de/",
-   "domains": [
-    "hs-coburg.de"
-   ]
-  },
-  {
-   "id": "hochschule-darmstadt",
-   "name": "Hochschule Darmstadt",
-   "city": "Darmstadt",
-   "state": "Hesse",
-   "type": "University of Applied Sciences",
-   "website": "https://www.h-da.de/",
-   "domains": [
-    "h-da.de"
-   ]
-  },
-  {
-   "id": "hochschule-dusseldorf",
-   "name": "Hochschule Düsseldorf",
-   "city": "Düsseldorf",
-   "state": "North Rhine-Westphalia",
-   "type": "University of Applied Sciences",
-   "website": "http://www.hs-duesseldorf.de/",
-   "domains": [
-    "hs-duesseldorf.de"
-   ]
-  },
-  {
-   "id": "hochschule-esslingen",
-   "name": "Hochschule Esslingen",
-   "city": "Esslingen",
-   "state": "Baden-Württemberg",
-   "type": "University of Applied Sciences",
-   "website": "http://www.hs-esslingen.de/",
-   "domains": [
-    "hs-esslingen.de"
-   ]
-  },
-  {
-   "id": "hochschule-fulda",
-   "name": "Hochschule Fulda",
-   "city": "Fulda",
-   "state": "Hesse",
-   "type": "University of Applied Sciences",
-   "website": "http://www.hs-fulda.de/",
-   "domains": [
-    "hs-fulda.de"
-   ]
-  },
-  {
-   "id": "hochschule-fur-bankwirtschaft-hfb-private-fachhochschule-der",
-   "name": "Hochschule für Bankwirtschaft (HfB), Private Fachhochschule der Bankakademie",
-   "city": null,
-   "state": null,
-   "type": "University of Applied Sciences",
-   "website": "http://www.hfb.de/",
-   "domains": [
-    "hfb.de"
-   ]
-  },
-  {
-   "id": "hochschule-fur-fernsehen-und-film-munchen",
-   "name": "Hochschule für Fernsehen und Film München",
-   "city": "Munich",
-   "state": "Bavaria",
-   "type": "Art, Music & Design",
-   "website": "https://www.hff-muenchen.de/",
-   "domains": [
-    "hff-muenchen.de"
-   ]
-  },
-  {
-   "id": "hochschule-fur-internationales-management",
-   "name": "Hochschule für Internationales Management",
-   "city": null,
-   "state": null,
-   "type": "University of Applied Sciences",
-   "website": "http://www.himh.de/",
-   "domains": [
-    "himh.de"
-   ]
-  },
-  {
-   "id": "hochschule-fur-judische-studien-heidelberg",
-   "name": "Hochschule für Jüdische Studien Heidelberg",
-   "city": "Heidelberg",
-   "state": "Baden-Württemberg",
-   "type": "University of Applied Sciences",
-   "website": "http://www.hjs.uni-heidelberg.de/",
-   "domains": [
-    "hjs.uni-heidelberg.de"
-   ]
-  },
-  {
-   "id": "hochschule-fur-kunste-bremen",
-   "name": "Hochschule für Künste Bremen",
-   "city": "Bremen",
-   "state": "Bremen",
-   "type": "University of Applied Sciences",
-   "website": "https://www.hfk-bremen.de/",
-   "domains": [
-    "hfk-bremen.de",
-    "hfk2020.de"
-   ]
-  },
-  {
-   "id": "hochschule-fur-musik-carl-maria-von-weber",
-   "name": "Hochschule für Musik Carl Maria von Weber",
-   "city": null,
-   "state": "Saxony",
-   "type": "Art, Music & Design",
-   "website": "https://www.hfmdd.de/",
-   "domains": [
-    "hfmdd.de"
-   ]
-  },
-  {
-   "id": "hochschule-fur-musik-detmold",
-   "name": "Hochschule für Musik Detmold",
-   "city": "Detmold",
-   "state": "North Rhine-Westphalia",
-   "type": "Art, Music & Design",
-   "website": "https://www.hfm-detmold.de/",
-   "domains": [
-    "hfm-detmold.de"
-   ]
-  },
-  {
-   "id": "hochschule-fur-musik-und-darstellende-kunst-stuttgart",
-   "name": "Hochschule für Musik und Darstellende Kunst Stuttgart",
-   "city": "Stuttgart",
-   "state": "Baden-Württemberg",
-   "type": "Art, Music & Design",
-   "website": "https://www.hmdk-stuttgart.de/",
-   "domains": [
-    "hmdk-stuttgart.de"
-   ]
-  },
-  {
-   "id": "hochschule-fur-musik-und-tanz-koln",
-   "name": "Hochschule für Musik und Tanz Köln",
-   "city": "Köln",
-   "state": "North Rhine-Westphalia",
-   "type": "Art, Music & Design",
-   "website": "https://www.hfmt-koeln.de/",
-   "domains": [
-    "hfmt-koeln.de"
-   ]
-  },
-  {
-   "id": "hochschule-fur-musik-und-theater-munchen",
-   "name": "Hochschule für Musik und Theater München",
-   "city": "Munich",
-   "state": "Bavaria",
-   "type": "Art, Music & Design",
-   "website": "https://website.musikhochschule-muenchen.de/",
-   "domains": [
-    "musikhochschule-muenchen.de",
-    "hmtm.de"
-   ]
-  },
-  {
-   "id": "hochschule-fur-musik-und-theater-felix-mendelssohn-bartholdy",
-   "name": "Hochschule für Musik und Theater „Felix Mendelssohn Bartholdy“ Leipzig",
-   "city": "Leipzig",
-   "state": "Saxony",
-   "type": "Art, Music & Design",
-   "website": "https://www.hmt-leipzig.de/",
-   "domains": [
-    "hmt-leipzig.de"
-   ]
-  },
-  {
-   "id": "hochschule-fur-musik-theater-und-medien-hannover",
-   "name": "Hochschule für Musik, Theater und Medien Hannover",
-   "city": "Hannover",
-   "state": "Lower Saxony",
-   "type": "Art, Music & Design",
-   "website": "https://www.hmtm-hannover.de/",
-   "domains": [
-    "hmtm-hannover.de"
-   ]
-  },
-  {
-   "id": "hochschule-fur-philosophie-munchen",
-   "name": "Hochschule für Philosophie München",
-   "city": "Munich",
-   "state": "Bavaria",
-   "type": "Specialised University",
-   "website": "http://www.hfph.mwn.de/",
-   "domains": [
-    "hfph.mwn.de"
-   ]
-  },
-  {
-   "id": "hochschule-fur-politik-hfp",
-   "name": "Hochschule für Politik (HFP)",
-   "city": null,
-   "state": null,
-   "type": "University of Applied Sciences",
-   "website": "http://www.hfp.mhn.de/",
-   "domains": [
-    "hfp.mhn.de"
-   ]
-  },
-  {
-   "id": "hochschule-fur-technik-und-wirtschaft-berlin",
-   "name": "Hochschule für Technik und Wirtschaft Berlin",
-   "city": "Berlin",
-   "state": "Berlin",
-   "type": "University of Applied Sciences",
-   "website": "https://www.htw-berlin.de/",
-   "domains": [
-    "fhtw-berlin.de",
-    "htw-berlin.de"
-   ]
-  },
-  {
-   "id": "hochschule-fur-technik-und-wirtschaft-des-saarlandes",
-   "name": "Hochschule für Technik und Wirtschaft des Saarlandes",
-   "city": null,
-   "state": null,
-   "type": "University of Applied Sciences",
-   "website": "http://www.htw-saarland.de/",
-   "domains": [
-    "htw-saarland.de"
-   ]
-  },
-  {
-   "id": "hochschule-fur-technik-und-wirtschaft-dresden-fh",
-   "name": "Hochschule für Technik und Wirtschaft Dresden (FH)",
-   "city": "Dresden",
-   "state": "Saxony",
-   "type": "University of Applied Sciences",
-   "website": "http://www.htw-dresden.de/",
-   "domains": [
-    "htw-dresden.de"
-   ]
-  },
-  {
-   "id": "hochschule-fur-technik-wirtschaft-und-kultur-leipzig-fh",
-   "name": "Hochschule für Technik, Wirtschaft und Kultur Leipzig (FH)",
-   "city": "Leipzig",
-   "state": "Saxony",
-   "type": "University of Applied Sciences",
-   "website": "http://www.htwk-leipzig.de/",
-   "domains": [
-    "htwk-leipzig.de"
-   ]
-  },
-  {
-   "id": "hochschule-fur-wirtschaft-und-gesellschaft-ludwigshafen",
-   "name": "Hochschule für Wirtschaft und Gesellschaft Ludwigshafen",
-   "city": "Ludwigshafen am Rhein",
-   "state": "Rhineland-Palatinate",
-   "type": "University of Applied Sciences",
-   "website": "https://www.hwg-lu.de/",
-   "domains": [
-    "hwg-lu.de"
-   ]
-  },
-  {
-   "id": "hochschule-hannover",
-   "name": "Hochschule Hannover",
-   "city": "Hannover",
-   "state": "Lower Saxony",
-   "type": "University of Applied Sciences",
-   "website": "https://www.hs-hannover.de/",
-   "domains": [
-    "hs-hannover.de",
-    "stud.hs-hannover.de"
-   ]
-  },
-  {
-   "id": "hochschule-harz-hochschule-fur-angewandte-wissenschaften-fh",
-   "name": "Hochschule Harz, Hochschule für angewandte Wissenschaften (FH)",
-   "city": null,
-   "state": null,
-   "type": "University of Applied Sciences",
-   "website": "http://www.hs-harz.de/",
-   "domains": [
-    "hs-harz.de"
-   ]
-  },
-  {
-   "id": "hochschule-magdeburg-stendal-fh",
-   "name": "Hochschule Magdeburg-Stendal (FH)",
-   "city": "Magdeburg",
-   "state": "Saxony-Anhalt",
-   "type": "University of Applied Sciences",
-   "website": "http://www.hs-magdeburg.de/",
-   "domains": [
-    "hs-magdeburg.de"
-   ]
-  },
-  {
-   "id": "hochschule-mittweida-university-of-applied-sciences",
-   "name": "Hochschule Mittweida, University of Applied Sciences",
-   "city": "Mittweida",
-   "state": "Saxony",
-   "type": "University of Applied Sciences",
-   "website": "http://www.htwm.de/",
-   "domains": [
-    "htwm.de",
-    "hs-mittweida.de",
-    "campus-m-university.de",
-    "campusm21.de"
-   ]
-  },
-  {
-   "id": "hochschule-munchen",
-   "name": "Hochschule München",
-   "city": "Munich",
-   "state": "Bavaria",
-   "type": "University of Applied Sciences",
-   "website": "http://www.hm.edu/",
-   "domains": [
-    "hm.edu"
-   ]
-  },
-  {
-   "id": "hochschule-neu-ulm-hochschule-neu-ulm-university-of-applied-",
-   "name": "Hochschule Neu-Ulm, Hochschule Neu-Ulm University of applied sciences",
-   "city": "Neu-Ulm",
-   "state": "Bavaria",
-   "type": "University of Applied Sciences",
-   "website": "http://www.hs-neu-ulm.de/",
-   "domains": [
-    "hs-neu-ulm.de"
-   ]
-  },
-  {
-   "id": "hochschule-rheinmain",
-   "name": "Hochschule RheinMain",
-   "city": null,
-   "state": null,
-   "type": "University of Applied Sciences",
-   "website": "https://www.hs-rm.de/",
-   "domains": [
-    "hs-rm.de"
-   ]
-  },
-  {
-   "id": "hochschule-ulm-hochschule-fur-angewandte-wissenschaft",
-   "name": "Hochschule Ulm, Hochschule für Angewandte Wissenschaft",
-   "city": "Ulm",
-   "state": "Baden-Württemberg",
-   "type": "University of Applied Sciences",
-   "website": "http://www.hs-ulm.de/",
-   "domains": [
-    "hs-ulm.de"
-   ]
-  },
-  {
-   "id": "hochschule-vechta",
-   "name": "Hochschule Vechta",
-   "city": "Vechta",
-   "state": "Lower Saxony",
-   "type": "University of Applied Sciences",
-   "website": "http://www.uni-vechta.de/",
-   "domains": [
-    "uni-vechta.de"
-   ]
-  },
-  {
-   "id": "hochschule-wismar-fachhochschule-fur-technik-wirtschaft-und-",
-   "name": "Hochschule Wismar, Fachhochschule für Technik, Wirtschaft und Gestaltung",
-   "city": "Wismar",
-   "state": "Mecklenburg-Western Pomerania",
-   "type": "University of Applied Sciences",
-   "website": "http://www.hs-wismar.de/",
-   "domains": [
-    "hs-wismar.de"
-   ]
-  },
-  {
-   "id": "hochschule-zittau-gorlitz-fh",
-   "name": "Hochschule Zittau/Görlitz (FH)",
-   "city": "Zittau",
-   "state": "Saxony",
-   "type": "University of Applied Sciences",
-   "website": "http://www.hs-zigr.de/",
-   "domains": [
-    "hs-zigr.de"
-   ]
-  },
-  {
-   "id": "humboldt-universitat-berlin",
-   "name": "Humboldt Universität Berlin",
-   "city": "Berlin",
-   "state": "Berlin",
-   "type": "University",
-   "website": "http://www.hu-berlin.de/",
-   "domains": [
-    "hu-berlin.de"
-   ]
-  },
-  {
-   "id": "hwp-hamburger-universitat-fur-wirtschaft-und-politik",
-   "name": "HWP - Hamburger Universität für Wirtschaft und Politik",
-   "city": null,
-   "state": null,
-   "type": "University",
-   "website": "http://www.hwp-hamburg.de/",
-   "domains": [
-    "hwp-hamburg.de"
-   ]
-  },
-  {
-   "id": "international-school-of-management-ism-dortmund",
-   "name": "International School of Management ISM Dortmund",
-   "city": "Dortmund",
-   "state": "North Rhine-Westphalia",
-   "type": "University",
-   "website": "http://www.ism-dortmund.de/",
-   "domains": [
-    "ism-dortmund.de"
-   ]
-  },
-  {
-   "id": "international-school-of-new-media-university-of-lubeck",
-   "name": "International School of New Media, University of Lübeck",
-   "city": "Lübeck",
-   "state": "Schleswig-Holstein",
-   "type": "University",
-   "website": "http://www.isnm.de/",
-   "domains": [
-    "isnm.de"
-   ]
-  },
-  {
-   "id": "international-university-in-germany",
-   "name": "International University in Germany",
-   "city": null,
-   "state": null,
-   "type": "University",
-   "website": "http://www.i-u.de/",
-   "domains": [
-    "i-u.de"
-   ]
-  },
-  {
-   "id": "internationale-fachhochschule-aalen",
-   "name": "Internationale Fachhochschule Aalen",
-   "city": "Aalen",
-   "state": "Baden-Württemberg",
-   "type": "University of Applied Sciences",
-   "website": "http://www.international.fh-aalen.de/",
-   "domains": [
-    "international.fh-aalen.de"
-   ]
-  },
-  {
-   "id": "internationale-fachhochschule-bad-honnef",
-   "name": "Internationale Fachhochschule Bad Honnef",
-   "city": "Bad Honnef",
-   "state": "North Rhine-Westphalia",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-bad-honnef.de/",
-   "domains": [
-    "fh-bad-honnef.de"
-   ]
-  },
-  {
-   "id": "internationales-hochschulinstitut-zittau",
-   "name": "Internationales Hochschulinstitut Zittau",
-   "city": "Zittau",
-   "state": "Saxony",
-   "type": "University",
-   "website": "http://www.ihi-zittau.de/",
-   "domains": [
-    "ihi-zittau.de"
-   ]
-  },
-  {
-   "id": "ist-hochschule-fur-management",
-   "name": "IST-Hochschule fur Management",
-   "city": null,
-   "state": null,
-   "type": "University of Applied Sciences",
-   "website": "https://www.ist-hochschule.de/",
-   "domains": [
-    "ist-hochschule.de"
-   ]
-  },
-  {
-   "id": "iu-internationale-hochschule-gmbh",
-   "name": "IU Internationale Hochschule GmbH",
-   "city": null,
-   "state": "Thuringia",
-   "type": "University of Applied Sciences",
-   "website": "https://www.iu-fernstudium.de/",
-   "domains": [
-    "iubh-fernstudium.de"
-   ]
-  },
-  {
-   "id": "jacobs-university-bremen",
-   "name": "Jacobs University Bremen",
-   "city": "Bremen",
-   "state": "Bremen",
-   "type": "University",
-   "website": "http://www.jacobs-university.de/",
-   "domains": [
-    "jacobs-university.de"
-   ]
-  },
-  {
-   "id": "johann-wolfgang-goethe-universitat-frankfurt-am-main",
-   "name": "Johann Wolfgang Goethe Universität Frankfurt am Main",
-   "city": "Frankfurt am Main",
-   "state": "Hesse",
-   "type": "University",
-   "website": "http://www.uni-frankfurt.de/",
-   "domains": [
-    "uni-frankfurt.de"
-   ]
-  },
-  {
-   "id": "johannes-gutenberg-universitat-mainz",
-   "name": "Johannes-Gutenberg Universität Mainz",
-   "city": "Mainz",
-   "state": "Rhineland-Palatinate",
-   "type": "University",
-   "website": "http://www.uni-mainz.de/",
-   "domains": [
-    "uni-mainz.de"
-   ]
-  },
-  {
-   "id": "justus-liebig-universitat-gieen",
-   "name": "Justus Liebig Universität Gießen",
-   "city": "Gießen",
-   "state": "Hesse",
-   "type": "University",
-   "website": "http://www.uni-giessen.de/",
-   "domains": [
-    "uni-giessen.de"
-   ]
-  },
-  {
-   "id": "karl-schiller-berufskolleg-ksbk",
-   "name": "Karl-Schiller-Berufskolleg (KSBK)",
-   "city": null,
-   "state": null,
-   "type": "University",
-   "website": "http://www.ksbk-do.de/",
-   "domains": [
-    "ksbk-do.de"
-   ]
-  },
-  {
-   "id": "karlshochschule-international-university",
-   "name": "Karlshochschule International University",
-   "city": null,
-   "state": null,
-   "type": "University",
-   "website": "http://www.karlshochschule.de/",
-   "domains": [
-    "karlshochschule.de"
-   ]
-  },
-  {
-   "id": "karlsruher-institut-fur-technologie",
-   "name": "Karlsruher Institut für Technologie",
-   "city": "Karlsruhe",
-   "state": "Baden-Württemberg",
-   "type": "University",
-   "website": "http://www.kit.edu/",
-   "domains": [
-    "kit.edu"
-   ]
-  },
-  {
-   "id": "katholische-fachhochschule-berlin-kfb",
-   "name": "Katholische Fachhochschule Berlin (KFB)",
-   "city": "Berlin",
-   "state": "Berlin",
-   "type": "University of Applied Sciences",
-   "website": "http://www.kfb-berlin.de/",
-   "domains": [
-    "kfb-berlin.de"
-   ]
-  },
-  {
-   "id": "katholische-fachhochschule-freiburg-hochschule-fur-sozialwes",
-   "name": "Katholische Fachhochschule Freiburg, Hochschule für Sozialwesen, Religionspädagogik und Pflege",
-   "city": "Freiburg",
-   "state": "Baden-Württemberg",
-   "type": "University of Applied Sciences",
-   "website": "http://www.kfh-Freiburg.de/",
-   "domains": [
-    "kfh-freiburg.de"
-   ]
-  },
-  {
-   "id": "katholische-fachhochschule-mainz",
-   "name": "Katholische Fachhochschule Mainz",
-   "city": "Mainz",
-   "state": "Rhineland-Palatinate",
-   "type": "University of Applied Sciences",
-   "website": "http://www.kfh-mainz.de/",
-   "domains": [
-    "kfh-mainz.de"
-   ]
-  },
-  {
-   "id": "katholische-fachhochschule-norddeutschland",
-   "name": "Katholische Fachhochschule Norddeutschland",
-   "city": null,
-   "state": null,
-   "type": "University of Applied Sciences",
-   "website": "http://www.kath-fh-nord.de/",
-   "domains": [
-    "kath-fh-nord.de"
-   ]
-  },
-  {
-   "id": "katholische-fachhochschule-nordrhein-westfalen",
-   "name": "Katholische Fachhochschule Nordrhein-Westfalen",
-   "city": null,
-   "state": null,
-   "type": "University of Applied Sciences",
-   "website": "http://www.kfhnw.de/",
-   "domains": [
-    "kfhnw.de"
-   ]
-  },
-  {
-   "id": "katholische-hochschule-fur-soziale-arbeit-saarbrucken",
-   "name": "Katholische Hochschule für Soziale Arbeit Saarbrücken",
-   "city": "Saarbrücken",
-   "state": "Saarland",
-   "type": "University of Applied Sciences",
-   "website": "http://www.khsa.de/",
-   "domains": [
-    "khsa.de"
-   ]
-  },
-  {
-   "id": "katholische-stiftungsfachhochschule-munchen",
-   "name": "Katholische Stiftungsfachhochschule München",
-   "city": "Munich",
-   "state": "Bavaria",
-   "type": "University of Applied Sciences",
-   "website": "http://www.ksfh.de/",
-   "domains": [
-    "ksfh.de"
-   ]
-  },
-  {
-   "id": "katholische-universitat-eichstatt",
-   "name": "Katholische Universität Eichstätt",
-   "city": null,
-   "state": null,
-   "type": "University",
-   "website": "http://www.ku-eichstaett.de/",
-   "domains": [
-    "ku-eichstaett.de"
-   ]
-  },
-  {
-   "id": "kirchliche-hochschule-bethel",
-   "name": "Kirchliche Hochschule Bethel",
-   "city": null,
-   "state": null,
-   "type": "Specialised University",
-   "website": "http://www.bethel.de/",
-   "domains": [
-    "bethel.de"
-   ]
-  },
-  {
-   "id": "kunstakademie-dusseldorf",
-   "name": "Kunstakademie Düsseldorf.",
-   "city": null,
-   "state": null,
-   "type": "Art, Music & Design",
-   "website": "http://www.kunstakademie-duesseldorf.de/",
-   "domains": [
-    "kunstakademie-duesseldorf.de"
-   ]
-  },
-  {
-   "id": "kunsthochschule-berlin-weissensee-hochschule-fur-gestaltung",
-   "name": "Kunsthochschule Berlin-Weissensee, Hochschule für Gestaltung",
-   "city": "Berlin",
-   "state": "Berlin",
-   "type": "Art, Music & Design",
-   "website": "http://www.kh-berlin.de/",
-   "domains": [
-    "kh-berlin.de"
-   ]
-  },
-  {
-   "id": "leuphana-universitat-luneburg",
-   "name": "Leuphana Universität Lüneburg",
-   "city": "Lüneburg",
-   "state": "Lower Saxony",
-   "type": "University",
-   "website": "https://www.leuphana.de/",
-   "domains": [
-    "leuphana.de"
-   ]
-  },
-  {
-   "id": "ludwig-maximilians-universitat-munchen",
-   "name": "Ludwig-Maximilians-Universität München",
-   "city": "Munich",
-   "state": "Bavaria",
-   "type": "University",
-   "website": "http://www.lmu.de/",
-   "domains": [
-    "lmu.de",
-    "uni-muenchen.de"
-   ]
-  },
-  {
-   "id": "lutherische-theologische-hochschule-oberursel",
-   "name": "Lutherische Theologische Hochschule Oberursel",
-   "city": "Oberursel",
-   "state": "Hesse",
-   "type": "Specialised University",
-   "website": "http://www.selk.de/",
-   "domains": [
-    "selk.de"
-   ]
-  },
-  {
-   "id": "martin-luther-universitat-halle-wittenberg",
-   "name": "Martin-Luther Universität Halle-Wittenberg",
-   "city": "Halle (Saale)",
-   "state": "Saxony-Anhalt",
-   "type": "University",
-   "website": "http://www.uni-halle.de/",
-   "domains": [
-    "uni-halle.de"
-   ]
-  },
-  {
-   "id": "medizinische-hochschule-hannover",
-   "name": "Medizinische Hochschule Hannover",
-   "city": "Hannover",
-   "state": "Lower Saxony",
-   "type": "University of Applied Sciences",
-   "website": "http://www.mh-hannover.de/",
-   "domains": [
-    "mh-hannover.de"
-   ]
-  },
-  {
-   "id": "medizinische-universitat-lubeck",
-   "name": "Medizinische Universität Lübeck",
-   "city": "Lübeck",
-   "state": "Schleswig-Holstein",
-   "type": "University",
-   "website": "http://www.mu-luebeck.de/",
-   "domains": [
-    "mu-luebeck.de"
-   ]
-  },
-  {
-   "id": "merkur-internationale-fh-karlsruhe",
-   "name": "Merkur Internationale FH Karlsruhe",
-   "city": "Karlsruhe",
-   "state": "Baden-Württemberg",
-   "type": "University of Applied Sciences",
-   "website": "http://www.merkur-fh.org/",
-   "domains": [
-    "merkur-fh.org"
-   ]
-  },
-  {
-   "id": "merz-akademie-hochschule-fur-gestaltung-stuttgart",
-   "name": "Merz Akademie, Hochschule für Gestaltung Stuttgart",
-   "city": "Stuttgart",
-   "state": "Baden-Württemberg",
-   "type": "University of Applied Sciences",
-   "website": "http://www.merz-akademie.de/",
-   "domains": [
-    "merz-akademie.de"
-   ]
-  },
-  {
-   "id": "musikhochschule-lubeck",
-   "name": "Musikhochschule Lübeck",
-   "city": "Lübeck",
-   "state": "Schleswig-Holstein",
-   "type": "Art, Music & Design",
-   "website": "https://www.mh-luebeck.de/",
-   "domains": [
-    "mh-luebeck.de"
-   ]
-  },
-  {
-   "id": "muthesius-hochschule-fachhochschule-fur-kunst-und-gestaltung",
-   "name": "Muthesius-Hochschule, Fachhochschule für Kunst und Gestaltung",
-   "city": null,
-   "state": null,
-   "type": "Art, Music & Design",
-   "website": "http://www.muthesius.de/",
-   "domains": [
-    "muthesius.de"
-   ]
-  },
-  {
-   "id": "markische-fachhochschule-iserlohn",
-   "name": "Märkische Fachhochschule Iserlohn",
-   "city": "Iserlohn",
-   "state": "North Rhine-Westphalia",
-   "type": "University of Applied Sciences",
-   "website": "http://www.mfh-iserlohn.de/",
-   "domains": [
-    "mfh-iserlohn.de"
-   ]
-  },
-  {
-   "id": "nordakademie-staatlich-anerkannte-private-fachhochschule-mit",
-   "name": "Nordakademie, Staatlich anerkannte private Fachhochschule mit dualen Studiengängen",
-   "city": null,
-   "state": null,
-   "type": "University of Applied Sciences",
-   "website": "http://www.nordakademie.de/",
-   "domains": [
-    "nordakademie.de"
-   ]
-  },
-  {
-   "id": "ostbayerische-technische-hochschule-amberg-weiden",
-   "name": "Ostbayerische Technische Hochschule Amberg-Weiden",
-   "city": "Amberg",
-   "state": "Bavaria",
-   "type": "University of Applied Sciences",
-   "website": "https://www.oth-aw.de/",
-   "domains": [
-    "oth-aw.de"
-   ]
-  },
-  {
-   "id": "ostfalia-hochschule-fur-angewandte-wissenschaften",
-   "name": "Ostfalia Hochschule für angewandte Wissenschaften",
-   "city": null,
-   "state": null,
-   "type": "University of Applied Sciences",
-   "website": "https://www.ostfalia.de/",
-   "domains": [
-    "ostfalia.de",
-    "fh-wolfenbuettel.de"
-   ]
-  },
-  {
-   "id": "otto-friedrich-universitat-bamberg",
-   "name": "Otto-Friedrich Universität Bamberg",
-   "city": "Bamberg",
-   "state": "Bavaria",
-   "type": "University",
-   "website": "http://www.uni-bamberg.de/",
-   "domains": [
-    "uni-bamberg.de"
-   ]
-  },
-  {
-   "id": "otto-von-guericke-universitat-magdeburg",
-   "name": "Otto-von-Guericke Universität Magdeburg",
-   "city": "Magdeburg",
-   "state": "Saxony-Anhalt",
-   "type": "University",
-   "website": "http://www.uni-magdeburg.de/",
-   "domains": [
-    "uni-magdeburg.de"
-   ]
-  },
-  {
-   "id": "phillips-universitat-marburg",
-   "name": "Phillips-Universität Marburg",
-   "city": "Marburg an der Lahn",
-   "state": "Hesse",
-   "type": "University",
-   "website": "http://www.uni-marburg.de/",
-   "domains": [
-    "uni-marburg.de"
-   ]
-  },
-  {
-   "id": "philosophisch-theologische-hochschule-der-salesianer-don-bos",
-   "name": "Philosophisch-Theologische Hochschule der Salesianer Don Boscos",
-   "city": null,
-   "state": null,
-   "type": "Specialised University",
-   "website": "http://www.pth-bb.de/",
-   "domains": [
-    "pth-bb.de"
-   ]
-  },
-  {
-   "id": "philosophisch-theologische-hochschule-munster",
-   "name": "Philosophisch-Theologische Hochschule Münster",
-   "city": "Münster",
-   "state": "North Rhine-Westphalia",
-   "type": "Specialised University",
-   "website": "http://www.pth-muenster.de/",
-   "domains": [
-    "pth-muenster.de"
-   ]
-  },
-  {
-   "id": "philosophisch-theologische-hochschule-sankt-georgen",
-   "name": "Philosophisch-Theologische Hochschule Sankt Georgen",
-   "city": null,
-   "state": null,
-   "type": "Specialised University",
-   "website": "http://www.st-georgen.uni-frankfurt.de/",
-   "domains": [
-    "st-georgen.uni-frankfurt.de"
-   ]
-  },
-  {
-   "id": "philosophisch-theologische-hochschule-svd-sankt-augustin",
-   "name": "Philosophisch-Theologische Hochschule SVD Sankt Augustin",
-   "city": "Sankt Augustin",
-   "state": "North Rhine-Westphalia",
-   "type": "Specialised University",
-   "website": "http://www.philtheol-augustin.de/",
-   "domains": [
-    "philtheol-augustin.de"
-   ]
-  },
-  {
-   "id": "philosophisch-theologische-hochschule-vallendar-der-gesellsc",
-   "name": "Philosophisch-Theologische Hochschule Vallendar der Gesellschaft des Katholischen Apostolates (Pallottiner)",
-   "city": null,
-   "state": null,
-   "type": "Specialised University",
-   "website": "http://www.pthv.de/",
-   "domains": [
-    "pthv.de"
-   ]
-  },
-  {
-   "id": "popakademie-baden-wurttemberg",
-   "name": "Popakademie Baden-Württemberg",
-   "city": null,
-   "state": null,
-   "type": "University",
-   "website": "http://www.popakademie.de/",
-   "domains": [
-    "popakademie.de"
-   ]
-  },
-  {
-   "id": "private-fachhochschule-fur-wirtschaft-und-technik-vechta-die",
-   "name": "Private Fachhochschule für Wirtschaft und Technik Vechta/Diepholz",
-   "city": "Vechta",
-   "state": "Lower Saxony",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fhwt.de/",
-   "domains": [
-    "fhwt.de"
-   ]
-  },
-  {
-   "id": "private-fachhochschule-gottingen",
-   "name": "Private Fachhochschule Göttingen",
-   "city": "Göttingen",
-   "state": "Lower Saxony",
-   "type": "University of Applied Sciences",
-   "website": "http://www.pfh-goettingen.de/",
-   "domains": [
-    "pfh-goettingen.de"
-   ]
-  },
-  {
-   "id": "private-fernfachhochschule-darmstadt",
-   "name": "Private FernFachhochschule Darmstadt",
-   "city": "Darmstadt",
-   "state": "Hesse",
-   "type": "University of Applied Sciences",
-   "website": "http://www.privatfh-da.de/",
-   "domains": [
-    "privatfh-da.de"
-   ]
-  },
-  {
-   "id": "private-hanseuniversitat",
-   "name": "Private Hanseuniversität",
-   "city": null,
-   "state": null,
-   "type": "University",
-   "website": "http://www.hanseuni.de/",
-   "domains": [
-    "hanseuni.de"
-   ]
-  },
-  {
-   "id": "private-universitat-witten-herdecke",
-   "name": "Private Universität Witten/Herdecke",
-   "city": "Witten",
-   "state": "North Rhine-Westphalia",
-   "type": "University",
-   "website": "http://www.uni-wh.de/",
-   "domains": [
-    "uni-wh.de"
-   ]
-  },
-  {
-   "id": "padagogische-hochschule-erfurt-muhlhausen",
-   "name": "Pädagogische Hochschule Erfurt/Mühlhausen",
-   "city": "Erfurt",
-   "state": "Thuringia",
-   "type": "Specialised University",
-   "website": "http://www.ph-erfurt.de/",
-   "domains": [
-    "ph-erfurt.de"
-   ]
-  },
-  {
-   "id": "padagogische-hochschule-freiburg",
-   "name": "Pädagogische Hochschule Freiburg",
-   "city": "Freiburg",
-   "state": "Baden-Württemberg",
-   "type": "Specialised University",
-   "website": "http://www.ph-freiburg.de/",
-   "domains": [
-    "ph-freiburg.de"
-   ]
-  },
-  {
-   "id": "padagogische-hochschule-heidelberg",
-   "name": "Pädagogische Hochschule Heidelberg",
-   "city": "Heidelberg",
-   "state": "Baden-Württemberg",
-   "type": "Specialised University",
-   "website": "http://www.ph-heidelberg.de/",
-   "domains": [
-    "ph-heidelberg.de"
-   ]
-  },
-  {
-   "id": "padagogische-hochschule-karlsruhe",
-   "name": "Pädagogische Hochschule Karlsruhe",
-   "city": "Karlsruhe",
-   "state": "Baden-Württemberg",
-   "type": "Specialised University",
-   "website": "http://www.ph-karlsruhe.de/",
-   "domains": [
-    "ph-karlsruhe.de"
-   ]
-  },
-  {
-   "id": "padagogische-hochschule-ludwigsburg",
-   "name": "Pädagogische Hochschule Ludwigsburg",
-   "city": "Ludwigsburg",
-   "state": "Baden-Württemberg",
-   "type": "Specialised University",
-   "website": "http://www.ph-ludwigsburg.de/",
-   "domains": [
-    "ph-ludwigsburg.de"
-   ]
-  },
-  {
-   "id": "padagogische-hochschule-schwabisch-gmund",
-   "name": "Pädagogische Hochschule Schwäbisch Gmünd",
-   "city": "Schwäbisch Gmünd",
-   "state": "Baden-Württemberg",
-   "type": "Specialised University",
-   "website": "http://www.ph-gmuend.de/",
-   "domains": [
-    "ph-gmuend.de"
-   ]
-  },
-  {
-   "id": "padagogische-hochschule-weingarten",
-   "name": "Pädagogische Hochschule Weingarten",
-   "city": "Weingarten",
-   "state": "Baden-Württemberg",
-   "type": "Specialised University",
-   "website": "http://www.ph-weingarten.de/",
-   "domains": [
-    "ph-weingarten.de"
-   ]
-  },
-  {
-   "id": "rheinisch-westfalische-technische-hochschule-aachen",
-   "name": "Rheinisch Westfälische Technische Hochschule Aachen",
-   "city": "Aachen",
-   "state": "North Rhine-Westphalia",
-   "type": "University of Applied Sciences",
-   "website": "http://www.rwth-aachen.de/",
-   "domains": [
-    "rwth-aachen.de"
-   ]
-  },
-  {
-   "id": "rheinische-fachhochschule-koln",
-   "name": "Rheinische Fachhochschule Köln",
-   "city": "Köln",
-   "state": "North Rhine-Westphalia",
-   "type": "University of Applied Sciences",
-   "website": "http://www.rfh-koeln.de/",
-   "domains": [
-    "rfh-koeln.de"
-   ]
-  },
-  {
-   "id": "rheinische-friedrich-wilhelms-universitat-bonn",
-   "name": "Rheinische Friedrich-Wilhelms Universität Bonn",
-   "city": "Bonn",
-   "state": "North Rhine-Westphalia",
-   "type": "University",
-   "website": "http://www.uni-bonn.de/",
-   "domains": [
-    "uni-bonn.de"
-   ]
-  },
-  {
-   "id": "rosenheim-university-of-applied-sciences",
-   "name": "Rosenheim University of Applied Sciences",
-   "city": "Rosenheim",
-   "state": "Bavaria",
-   "type": "University of Applied Sciences",
-   "website": "https://th-rosenheim.de/",
-   "domains": [
-    "th-rosenheim.de"
-   ]
-  },
-  {
-   "id": "ruhr-universitat-bochum",
-   "name": "Ruhr-Universität Bochum",
-   "city": "Bochum",
-   "state": "North Rhine-Westphalia",
-   "type": "University",
-   "website": "http://www.ruhr-uni-bochum.de/",
-   "domains": [
-    "ruhr-uni-bochum.de"
-   ]
-  },
-  {
-   "id": "ruprecht-karls-universitat-heidelberg",
-   "name": "Ruprecht-Karls-Universität Heidelberg",
-   "city": "Heidelberg",
-   "state": "Baden-Württemberg",
-   "type": "University",
-   "website": "http://www.uni-heidelberg.de/",
-   "domains": [
-    "uni-heidelberg.de"
-   ]
-  },
-  {
-   "id": "schiller-international-university-heidelberg",
-   "name": "Schiller International University, Heidelberg",
-   "city": "Heidelberg",
-   "state": "Baden-Württemberg",
-   "type": "University",
-   "website": "http://www.siu-heidelberg.de/",
-   "domains": [
-    "siu-heidelberg.de"
-   ]
-  },
-  {
-   "id": "srh-university-of-applied-sciences",
-   "name": "SRH University of Applied Sciences",
-   "city": null,
-   "state": null,
-   "type": "University of Applied Sciences",
-   "website": "http://www.srh-berlin.de/",
-   "domains": [
-    "srh-berlin.de"
-   ]
-  },
-  {
-   "id": "staatlich-anerkannte-fachhochschule-fur-kunsttherapie",
-   "name": "Staatlich anerkannte Fachhochschule für Kunsttherapie",
-   "city": null,
-   "state": null,
-   "type": "Art, Music & Design",
-   "website": "http://www.fhkt.de/",
-   "domains": [
-    "fhkt.de"
-   ]
-  },
-  {
-   "id": "staatliche-hochschule-fur-musik",
-   "name": "Staatliche Hochschule für Musik",
-   "city": null,
-   "state": null,
-   "type": "Art, Music & Design",
-   "website": "http://www.mh-trossingen.de/",
-   "domains": [
-    "mh-trossingen.de"
-   ]
-  },
-  {
-   "id": "staatliche-studienakademie-bautzen",
-   "name": "Staatliche Studienakademie Bautzen",
-   "city": "Bautzen",
-   "state": "Saxony",
-   "type": "University",
-   "website": "https://www.ba-bautzen.de/",
-   "domains": [
-    "ba-bautzen.de"
-   ]
-  },
-  {
-   "id": "steinbeis-hochschule-berlin",
-   "name": "Steinbeis-Hochschule-Berlin",
-   "city": "Berlin",
-   "state": "Berlin",
-   "type": "University of Applied Sciences",
-   "website": "http://www.stw.de/",
-   "domains": [
-    "stw.de"
-   ]
-  },
-  {
-   "id": "technical-university-of-applied-sciences-augsburg",
-   "name": "Technical University of Applied Sciences Augsburg",
-   "city": "Augsburg",
-   "state": "Bavaria",
-   "type": "University of Applied Sciences",
-   "website": "https://www.tha.de/",
-   "domains": [
-    "fh-augsburg.de",
-    "tha.de"
-   ]
-  },
-  {
-   "id": "technische-fachhochschule-berlin",
-   "name": "Technische Fachhochschule Berlin",
-   "city": "Berlin",
-   "state": "Berlin",
-   "type": "University of Applied Sciences",
-   "website": "http://www.tfh-berlin.de/",
-   "domains": [
-    "tfh-berlin.de"
-   ]
-  },
-  {
-   "id": "technische-fachhochschule-georg-agricola-fur-rohstoff-energi",
-   "name": "Technische Fachhochschule Georg Agricola für Rohstoff, Energie und, Umwelt zu Bochum",
-   "city": "Bochum",
-   "state": "North Rhine-Westphalia",
-   "type": "University of Applied Sciences",
-   "website": "http://www.tfh-bochum.de/",
-   "domains": [
-    "tfh-bochum.de"
-   ]
-  },
-  {
-   "id": "technische-fachhochschule-wildau",
-   "name": "Technische Fachhochschule Wildau",
-   "city": null,
-   "state": null,
-   "type": "University of Applied Sciences",
-   "website": "http://www.tfh-wildau.de/",
-   "domains": [
-    "tfh-wildau.de"
-   ]
-  },
-  {
-   "id": "technische-hochschule-brandenburg",
-   "name": "Technische Hochschule Brandenburg",
-   "city": "Brandenburg an der Havel",
-   "state": "Brandenburg",
-   "type": "University of Applied Sciences",
-   "website": "http://www.th-brandenburg.de/",
-   "domains": [
-    "th-brandenburg.de"
-   ]
-  },
-  {
-   "id": "technische-hochschule-deggendorf",
-   "name": "Technische Hochschule Deggendorf",
-   "city": "Deggendorf",
-   "state": "Bavaria",
-   "type": "University of Applied Sciences",
-   "website": "http://www.th-deg.de/",
-   "domains": [
-    "th-deg.de"
-   ]
-  },
-  {
-   "id": "technische-hochschule-ingolstadt",
-   "name": "Technische Hochschule Ingolstadt",
-   "city": "Ingolstadt",
-   "state": "Bavaria",
-   "type": "University of Applied Sciences",
-   "website": "https://www.thi.de/",
-   "domains": [
-    "thi.de"
-   ]
-  },
-  {
-   "id": "technische-hochschule-koln",
-   "name": "Technische Hochschule Köln",
-   "city": "Köln",
-   "state": "North Rhine-Westphalia",
-   "type": "University of Applied Sciences",
-   "website": "https://www.th-koeln.de/",
-   "domains": [
-    "th-koeln.de",
-    "fh-koeln.de"
-   ]
-  },
-  {
-   "id": "technische-hochschule-mittelhessen",
-   "name": "Technische Hochschule Mittelhessen",
-   "city": null,
-   "state": null,
-   "type": "University of Applied Sciences",
-   "website": "https://www.thm.de/",
-   "domains": [
-    "thm.de"
-   ]
-  },
-  {
-   "id": "technische-hochschule-ulm",
-   "name": "Technische Hochschule Ulm",
-   "city": "Ulm",
-   "state": "Baden-Württemberg",
-   "type": "University of Applied Sciences",
-   "website": "https://www.thu.de/",
-   "domains": [
-    "thu.de"
-   ]
-  },
-  {
-   "id": "technische-universitat-bergakademie-freiberg",
-   "name": "Technische Universität Bergakademie Freiberg",
-   "city": "Freiberg",
-   "state": "Saxony",
-   "type": "University",
-   "website": "http://www.tu-freiberg.de/",
-   "domains": [
-    "tu-freiberg.de"
-   ]
-  },
-  {
-   "id": "technische-universitat-berlin",
-   "name": "Technische Universität Berlin",
-   "city": "Berlin",
-   "state": "Berlin",
-   "type": "University",
-   "website": "http://www.tu-berlin.de/",
-   "domains": [
-    "tu-berlin.de"
-   ]
-  },
-  {
-   "id": "technische-universitat-carolo-wilhelmina-zu-braunschweig",
-   "name": "Technische Universität Carolo-Wilhelmina zu Braunschweig",
-   "city": "Braunschweig",
-   "state": "Lower Saxony",
-   "type": "University",
-   "website": "https://www.tu-braunschweig.de/",
-   "domains": [
-    "tu-braunschweig.de",
-    "tu-bs.de"
-   ]
-  },
-  {
-   "id": "technische-universitat-chemnitz",
-   "name": "Technische Universität Chemnitz",
-   "city": "Chemnitz",
-   "state": "Saxony",
-   "type": "University",
-   "website": "http://www.tu-chemnitz.de/",
-   "domains": [
-    "tu-chemnitz.de"
-   ]
-  },
-  {
-   "id": "technische-universitat-clausthal",
-   "name": "Technische Universität Clausthal",
-   "city": "Clausthal-Zellerfeld",
-   "state": "Lower Saxony",
-   "type": "University",
-   "website": "http://www.tu-clausthal.de/",
-   "domains": [
-    "tu-clausthal.de"
-   ]
-  },
-  {
-   "id": "technische-universitat-darmstadt",
-   "name": "Technische Universität Darmstadt",
-   "city": "Darmstadt",
-   "state": "Hesse",
-   "type": "University",
-   "website": "https://www.tu-darmstadt.de/",
-   "domains": [
-    "tu-darmstadt.de"
-   ]
-  },
-  {
-   "id": "technische-universitat-dortmund",
-   "name": "Technische Universität Dortmund",
-   "city": "Dortmund",
-   "state": "North Rhine-Westphalia",
-   "type": "University",
-   "website": "http://www.tu-dortmund.de/",
-   "domains": [
-    "tu-dortmund.de",
-    "udo.edu"
-   ]
-  },
-  {
-   "id": "technische-universitat-dresden",
-   "name": "Technische Universität Dresden",
-   "city": "Dresden",
-   "state": "Saxony",
-   "type": "University",
-   "website": "http://www.tu-dresden.de/",
-   "domains": [
-    "tu-dresden.de"
-   ]
-  },
-  {
-   "id": "technische-universitat-hamburg",
-   "name": "Technische Universität Hamburg",
-   "city": "Hamburg",
-   "state": "Hamburg",
-   "type": "University",
-   "website": "http://www.tuhh.de/",
-   "domains": [
-    "tuhh.de"
-   ]
-  },
-  {
-   "id": "technische-universitat-ilmenau",
-   "name": "Technische Universität Ilmenau",
-   "city": "Ilmenau",
-   "state": "Thuringia",
-   "type": "University",
-   "website": "http://www.tu-ilmenau.de/",
-   "domains": [
-    "tu-ilmenau.de"
-   ]
-  },
-  {
-   "id": "technische-universitat-munchen",
-   "name": "Technische Universität München",
-   "city": "Munich",
-   "state": "Bavaria",
-   "type": "University",
-   "website": "http://www.tum.de/",
-   "domains": [
-    "tum.de",
-    "tum.edu",
-    "mytum.de"
-   ]
-  },
-  {
-   "id": "theologische-fakultat-paderborn",
-   "name": "Theologische Fakultät Paderborn",
-   "city": "Paderborn",
-   "state": "North Rhine-Westphalia",
-   "type": "Specialised University",
-   "website": "http://www.paderborn.de/",
-   "domains": [
-    "paderborn.de"
-   ]
-  },
-  {
-   "id": "theologische-hochschule-friedensau",
-   "name": "Theologische Hochschule Friedensau",
-   "city": null,
-   "state": null,
-   "type": "Specialised University",
-   "website": "http://www.thh-friedensau.de/",
-   "domains": [
-    "thh-friedensau.de"
-   ]
-  },
-  {
-   "id": "tierarztliche-hochschule-hannover",
-   "name": "Tierärztliche Hochschule Hannover",
-   "city": "Hannover",
-   "state": "Lower Saxony",
-   "type": "University of Applied Sciences",
-   "website": "http://www.tiho-hannover.de/",
-   "domains": [
-    "tiho-hannover.de"
-   ]
-  },
-  {
-   "id": "universitat-augsburg",
-   "name": "Universität Augsburg",
-   "city": "Augsburg",
-   "state": "Bavaria",
-   "type": "University",
-   "website": "http://www.uni-augsburg.de/",
-   "domains": [
-    "uni-augsburg.de"
-   ]
-  },
-  {
-   "id": "universitat-bayreuth",
-   "name": "Universität Bayreuth",
-   "city": "Bayreuth",
-   "state": "Bavaria",
-   "type": "University",
-   "website": "http://www.uni-bayreuth.de/",
-   "domains": [
-    "uni-bayreuth.de"
-   ]
-  },
-  {
-   "id": "universitat-bielefeld",
-   "name": "Universität Bielefeld",
-   "city": "Bielefeld",
-   "state": "North Rhine-Westphalia",
-   "type": "University",
-   "website": "http://www.uni-bielefeld.de/",
-   "domains": [
-    "uni-bielefeld.de"
-   ]
-  },
-  {
-   "id": "universitat-bremen",
-   "name": "Universität Bremen",
-   "city": "Bremen",
-   "state": "Bremen",
-   "type": "University",
-   "website": "http://www.uni-bremen.de/",
-   "domains": [
-    "uni-bremen.de"
-   ]
-  },
-  {
-   "id": "universitat-der-bundeswehr-hamburg",
-   "name": "Universität der Bundeswehr Hamburg",
-   "city": "Hamburg",
-   "state": "Hamburg",
-   "type": "Specialised University",
-   "website": "http://www.unibw-hamburg.de/",
-   "domains": [
-    "unibw-hamburg.de"
-   ]
-  },
-  {
-   "id": "universitat-der-bundeswehr-munchen",
-   "name": "Universität der Bundeswehr München",
-   "city": "Munich",
-   "state": "Bavaria",
-   "type": "Specialised University",
-   "website": "http://www.unibw-muenchen.de/",
-   "domains": [
-    "unibw-muenchen.de"
-   ]
-  },
-  {
-   "id": "universitat-der-kunste-berlin",
-   "name": "Universität der Künste Berlin",
-   "city": "Berlin",
-   "state": "Berlin",
-   "type": "University",
-   "website": "https://www.udk-berlin.de/",
-   "domains": [
-    "udk-berlin.de"
-   ]
-  },
-  {
-   "id": "universitat-des-saarlandes",
-   "name": "Universität des Saarlandes",
-   "city": "Saarbrücken",
-   "state": "Saarland",
-   "type": "University",
-   "website": "http://www.uni-saarland.de/",
-   "domains": [
-    "uni-saarland.de"
-   ]
-  },
-  {
-   "id": "universitat-duisburg-essen",
-   "name": "Universität Duisburg-Essen",
-   "city": "Duisburg",
-   "state": "North Rhine-Westphalia",
-   "type": "University",
-   "website": "http://www.uni-duisburg-essen.de/",
-   "domains": [
-    "uni-duisburg-essen.de"
-   ]
-  },
-  {
-   "id": "universitat-erfurt",
-   "name": "Universität Erfurt",
-   "city": "Erfurt",
-   "state": "Thuringia",
-   "type": "University",
-   "website": "http://www.uni-erfurt.de/",
-   "domains": [
-    "uni-erfurt.de"
-   ]
-  },
-  {
-   "id": "universitat-flensburg",
-   "name": "Universität Flensburg",
-   "city": "Flensburg",
-   "state": "Schleswig-Holstein",
-   "type": "University",
-   "website": "http://www.uni-flensburg.de/",
-   "domains": [
-    "uni-flensburg.de"
-   ]
-  },
-  {
-   "id": "universitat-hamburg",
-   "name": "Universität Hamburg",
-   "city": "Hamburg",
-   "state": "Hamburg",
-   "type": "University",
-   "website": "http://www.uni-hamburg.de/",
-   "domains": [
-    "uni-hamburg.de"
-   ]
-  },
-  {
-   "id": "universitat-hannover",
-   "name": "Universität Hannover",
-   "city": "Hannover",
-   "state": "Lower Saxony",
-   "type": "University",
-   "website": "http://www.uni-hannover.de/",
-   "domains": [
-    "uni-hannover.de"
-   ]
-  },
-  {
-   "id": "universitat-hildesheim",
-   "name": "Universität Hildesheim",
-   "city": "Hildesheim",
-   "state": "Lower Saxony",
-   "type": "University",
-   "website": "http://www.uni-hildesheim.de/",
-   "domains": [
-    "uni-hildesheim.de"
-   ]
-  },
-  {
-   "id": "universitat-hohenheim",
-   "name": "Universität Hohenheim",
-   "city": "Stuttgart",
-   "state": "Baden-Württemberg",
-   "type": "University",
-   "website": "http://www.uni-hohenheim.de/",
-   "domains": [
-    "uni-hohenheim.de"
-   ]
-  },
-  {
-   "id": "universitat-kaiserslautern",
-   "name": "Universität Kaiserslautern",
-   "city": "Kaiserslautern",
-   "state": "Rhineland-Palatinate",
-   "type": "University",
-   "website": "http://www.uni-kl.de/",
-   "domains": [
-    "uni-kl.de"
-   ]
-  },
-  {
-   "id": "universitat-kassel",
-   "name": "Universität Kassel",
-   "city": "Kassel",
-   "state": "Hesse",
-   "type": "University",
-   "website": "http://www.uni-kassel.de/",
-   "domains": [
-    "uni-kassel.de"
-   ]
-  },
-  {
-   "id": "universitat-koblenz-landau",
-   "name": "Universität Koblenz-Landau",
-   "city": "Koblenz",
-   "state": "Rhineland-Palatinate",
-   "type": "University",
-   "website": "http://www.uni-koblenz-landau.de/",
-   "domains": [
-    "uni-koblenz-landau.de"
-   ]
-  },
-  {
-   "id": "universitat-konstanz",
-   "name": "Universität Konstanz",
-   "city": "Konstanz",
-   "state": "Baden-Württemberg",
-   "type": "University",
-   "website": "http://www.uni-konstanz.de/",
-   "domains": [
-    "uni-konstanz.de"
-   ]
-  },
-  {
-   "id": "universitat-koln",
-   "name": "Universität Köln",
-   "city": "Köln",
-   "state": "North Rhine-Westphalia",
-   "type": "University",
-   "website": "http://www.uni-koeln.de/",
-   "domains": [
-    "uni-koeln.de"
-   ]
-  },
-  {
-   "id": "universitat-leipzig",
-   "name": "Universität Leipzig",
-   "city": "Leipzig",
-   "state": "Saxony",
-   "type": "University",
-   "website": "http://www.uni-leipzig.de/",
-   "domains": [
-    "uni-leipzig.de"
-   ]
-  },
-  {
-   "id": "universitat-luneburg",
-   "name": "Universität Lüneburg",
-   "city": "Lüneburg",
-   "state": "Lower Saxony",
-   "type": "University",
-   "website": "http://www.uni-lueneburg.de/",
-   "domains": [
-    "uni-lueneburg.de"
-   ]
-  },
-  {
-   "id": "universitat-mannheim",
-   "name": "Universität Mannheim",
-   "city": "Mannheim",
-   "state": "Baden-Württemberg",
-   "type": "University",
-   "website": "http://www.uni-mannheim.de/",
-   "domains": [
-    "uni-mannheim.de"
-   ]
-  },
-  {
-   "id": "universitat-osnabruck",
-   "name": "Universität Osnabrück",
-   "city": "Osnabrück",
-   "state": "Lower Saxony",
-   "type": "University",
-   "website": "http://www.uni-osnabrueck.de/",
-   "domains": [
-    "uni-osnabrueck.de"
-   ]
-  },
-  {
-   "id": "universitat-paderborn",
-   "name": "Universität Paderborn",
-   "city": "Paderborn",
-   "state": "North Rhine-Westphalia",
-   "type": "University",
-   "website": "http://www.uni-paderborn.de/",
-   "domains": [
-    "uni-paderborn.de"
-   ]
-  },
-  {
-   "id": "universitat-passau",
-   "name": "Universität Passau",
-   "city": "Passau",
-   "state": "Bavaria",
-   "type": "University",
-   "website": "http://www.uni-passau.de/",
-   "domains": [
-    "uni-passau.de"
-   ]
-  },
-  {
-   "id": "universitat-potsdam",
-   "name": "Universität Potsdam",
-   "city": "Potsdam",
-   "state": "Brandenburg",
-   "type": "University",
-   "website": "http://www.uni-potsdam.de/",
-   "domains": [
-    "uni-potsdam.de"
-   ]
-  },
-  {
-   "id": "universitat-regensburg",
-   "name": "Universität Regensburg",
-   "city": "Regensburg",
-   "state": "Bavaria",
-   "type": "University",
-   "website": "http://www.uni-regensburg.de/",
-   "domains": [
-    "uni-regensburg.de"
-   ]
-  },
-  {
-   "id": "universitat-rostock",
-   "name": "Universität Rostock",
-   "city": "Rostock",
-   "state": "Mecklenburg-Western Pomerania",
-   "type": "University",
-   "website": "http://www.uni-rostock.de/",
-   "domains": [
-    "uni-rostock.de"
-   ]
-  },
-  {
-   "id": "universitat-siegen",
-   "name": "Universität Siegen",
-   "city": "Siegen",
-   "state": "North Rhine-Westphalia",
-   "type": "University",
-   "website": "http://www.uni-siegen.de/",
-   "domains": [
-    "uni-siegen.de"
-   ]
-  },
-  {
-   "id": "universitat-stuttgart",
-   "name": "Universität Stuttgart",
-   "city": "Stuttgart",
-   "state": "Baden-Württemberg",
-   "type": "University",
-   "website": "http://www.uni-stuttgart.de/",
-   "domains": [
-    "uni-stuttgart.de"
-   ]
-  },
-  {
-   "id": "universitat-trier",
-   "name": "Universität Trier",
-   "city": "Trier",
-   "state": "Rhineland-Palatinate",
-   "type": "University",
-   "website": "http://www.uni-trier.de/",
-   "domains": [
-    "uni-trier.de"
-   ]
-  },
-  {
-   "id": "universitat-ulm",
-   "name": "Universität Ulm",
-   "city": "Ulm",
-   "state": "Baden-Württemberg",
-   "type": "University",
-   "website": "http://www.uni-ulm.de/",
-   "domains": [
-    "uni-ulm.de"
-   ]
-  },
-  {
-   "id": "westfalische-wilhelms-universitat-munster",
-   "name": "Westfälische Wilhelms-Universität Münster",
-   "city": "Münster",
-   "state": "North Rhine-Westphalia",
-   "type": "University",
-   "website": "http://www.uni-muenster.de/",
-   "domains": [
-    "uni-muenster.de",
-    "wwu.de"
-   ]
-  },
-  {
-   "id": "westphalian-university-of-applied-sciences",
-   "name": "Westphalian University of Applied Sciences",
-   "city": null,
-   "state": "Nordrhein-Westfalen",
-   "type": "University of Applied Sciences",
-   "website": "https://www.w-hs.de/",
-   "domains": [
-    "w-hs.de"
-   ]
-  },
-  {
-   "id": "westsachsische-hochschule-zwickau-fh",
-   "name": "Westsächsische Hochschule Zwickau (FH)",
-   "city": "Zwickau",
-   "state": "Saxony",
-   "type": "University of Applied Sciences",
-   "website": "http://www.fh-zwickau.de/",
-   "domains": [
-    "fh-zwickau.de"
-   ]
-  },
-  {
-   "id": "whu-otto-beisheim-school-of-management",
-   "name": "WHU – Otto Beisheim School of Management",
-   "city": null,
-   "state": null,
-   "type": "University",
-   "website": "https://www.whu.edu/",
-   "domains": [
-    "whu-koblenz.de",
-    "whu.edu"
-   ]
-  }
- ]
+  "universities": [
+    {
+      "id": "aalen-university",
+      "name": "Aalen University",
+      "city": "Aalen",
+      "state": "Baden-Württemberg",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "accadis-hochschule-bad-homburg-university-of-applied-sciences",
+      "name": "accadis Hochschule Bad Homburg | University of Applied Sciences",
+      "city": "Bad Homburg vor der Höhe",
+      "state": "Hesse",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "albstadt-sigmaringen-university",
+      "name": "Albstadt-Sigmaringen University",
+      "city": "Albstadt",
+      "state": "Baden-Württemberg",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "anhalt-university-of-applied-sciences",
+      "name": "Anhalt University of Applied Sciences",
+      "city": "Köthen / Anhalt",
+      "state": "Saxony-Anhalt",
+      "type": "University of Applied Sciences",
+      "website": "https://www.hs-anhalt.de/",
+      "domains": [
+        "hs-anhalt.de"
+      ]
+    },
+    {
+      "id": "ansbach-university-of-applied-sciences",
+      "name": "Ansbach University of Applied Sciences",
+      "city": "Ansbach",
+      "state": "Bavaria",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "aschaffenburg-university-of-applied-sciences",
+      "name": "Aschaffenburg University of Applied Sciences",
+      "city": "Aschaffenburg",
+      "state": "Bavaria",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "ash-berlin",
+      "name": "ASH Berlin",
+      "city": "Berlin",
+      "state": "Berlin",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "baden-wuerttemberg-cooperative-state-university",
+      "name": "Baden-Wuerttemberg Cooperative State University",
+      "city": "Villingen-Schwenningen",
+      "state": "Baden-Württemberg",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "bard-college-berlin-a-liberal-arts-university",
+      "name": "Bard College Berlin, a Liberal Arts University",
+      "city": "Berlin",
+      "state": "Berlin",
+      "type": "Private University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "bauhaus-universitat-weimar",
+      "name": "Bauhaus-Universität Weimar",
+      "city": "Weimar",
+      "state": "Thuringia",
+      "type": "University",
+      "website": "https://www.uni-weimar.de/",
+      "domains": [
+        "uni-weimar.de"
+      ]
+    },
+    {
+      "id": "bavarian-university-of-business-and-technology-hdbw",
+      "name": "Bavarian University of Business and Technology (HDBW)",
+      "city": "München",
+      "state": "Bavaria",
+      "type": "Private University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "bbw-hochschule-university-of-applied-sciences",
+      "name": "bbw Hochschule - University of Applied Sciences",
+      "city": "Berlin",
+      "state": "Berlin",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "berliner-hochschule-fur-technik",
+      "name": "Berliner Hochschule für Technik",
+      "city": "Berlin",
+      "state": "Berlin",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "biberach-university-of-applied-sciences",
+      "name": "Biberach University of Applied Sciences",
+      "city": "Ho Chi Minh, Vietnam",
+      "state": "International",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "bielefeld-university",
+      "name": "Bielefeld University",
+      "city": "Bielefeld",
+      "state": "North Rhine-Westphalia",
+      "type": "University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "bingen-university-of-applied-sciences",
+      "name": "Bingen University of Applied Sciences",
+      "city": "Bingen am Rhein",
+      "state": "Rhineland-Palatinate",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "bochum-university-of-applied-sciences",
+      "name": "Bochum University of Applied Sciences",
+      "city": "Bochum",
+      "state": "North Rhine-Westphalia",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "bonn-rhein-sieg-university-of-applied-sciences",
+      "name": "Bonn-Rhein-Sieg University of Applied Sciences",
+      "city": "Sankt Augustin",
+      "state": "North Rhine-Westphalia",
+      "type": "University of Applied Sciences",
+      "website": "https://www.h-brs.de/",
+      "domains": [
+        "h-brs.de"
+      ]
+    },
+    {
+      "id": "brandenburg-university-of-technology-cottbus-senftenberg",
+      "name": "Brandenburg University of Technology Cottbus-Senftenberg",
+      "city": "Cottbus",
+      "state": "Brandenburg",
+      "type": "University",
+      "website": "https://www.b-tu.de/",
+      "domains": [
+        "b-tu.de"
+      ]
+    },
+    {
+      "id": "bremen-university-of-applied-sciences",
+      "name": "Bremen University of Applied Sciences",
+      "city": "Bremen",
+      "state": "Bremen",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "bremerhaven-university-of-applied-sciences",
+      "name": "Bremerhaven University of Applied Sciences",
+      "city": "Bremerhaven",
+      "state": "Bremen",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "bucerius-law-school",
+      "name": "Bucerius Law School",
+      "city": "Hamburg",
+      "state": "Hamburg",
+      "type": "Private University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "catholic-university-of-eichstatt-ingolstadt",
+      "name": "Catholic University of Eichstätt-Ingolstadt",
+      "city": "Ingolstadt",
+      "state": "Bavaria",
+      "type": "University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "charite-universitatsmedizin-berlin",
+      "name": "Charité - Universitätsmedizin Berlin",
+      "city": "Berlin",
+      "state": "Berlin",
+      "type": "University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "chemnitz-university-of-technology",
+      "name": "Chemnitz University of Technology",
+      "city": "Chemnitz",
+      "state": "Saxony",
+      "type": "University",
+      "website": "https://www.tu-chemnitz.de/",
+      "domains": [
+        "tu-chemnitz.de"
+      ]
+    },
+    {
+      "id": "clausthal-university-of-technology",
+      "name": "Clausthal University of Technology",
+      "city": "Clausthal-Zellerfeld",
+      "state": "Lower Saxony",
+      "type": "University",
+      "website": "https://www.tu-clausthal.de/",
+      "domains": [
+        "tu-clausthal.de"
+      ]
+    },
+    {
+      "id": "coburg-university-of-applied-sciences-and-arts",
+      "name": "Coburg University of Applied Sciences and Arts",
+      "city": "Coburg",
+      "state": "Bavaria",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "constructor-university",
+      "name": "Constructor University",
+      "city": "Bremen",
+      "state": "Bremen",
+      "type": "Private University",
+      "website": "https://constructor.university/",
+      "domains": [
+        "constructor.university"
+      ]
+    },
+    {
+      "id": "darmstadt-university-of-applied-sciences",
+      "name": "Darmstadt University of Applied Sciences",
+      "city": "Dieburg",
+      "state": "Hesse",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "deggendorf-institute-of-technology",
+      "name": "Deggendorf Institute of Technology",
+      "city": "Deggendorf",
+      "state": "Bavaria",
+      "type": "University of Applied Sciences",
+      "website": "https://th-deg.de/",
+      "domains": [
+        "th-deg.de"
+      ]
+    },
+    {
+      "id": "detmold-university-of-music",
+      "name": "Detmold University of Music",
+      "city": "Detmold",
+      "state": "North Rhine-Westphalia",
+      "type": "University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "dortmund-university-of-applied-sciences-and-arts",
+      "name": "Dortmund University of Applied Sciences and Arts",
+      "city": "Dortmund",
+      "state": "North Rhine-Westphalia",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "dresden-international-university",
+      "name": "Dresden International University",
+      "city": "Dresden",
+      "state": "Saxony",
+      "type": "Private University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "dresden-university-of-technology",
+      "name": "Dresden University of Technology",
+      "city": "Dresden",
+      "state": "Saxony",
+      "type": "University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "eberswalde-university-for-sustainable-development",
+      "name": "Eberswalde University for Sustainable Development",
+      "city": "Eberswalde",
+      "state": "Brandenburg",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "ebs-universitat-fur-wirtschaft-und-recht",
+      "name": "EBS Universität für Wirtschaft und Recht",
+      "city": "Oestrich-Winkel",
+      "state": "Hesse",
+      "type": "Private University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "escp-berlin-campus",
+      "name": "ESCP Berlin Campus",
+      "city": "Berlin",
+      "state": "Berlin",
+      "type": "Private University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "esslingen-university-of-applied-sciences",
+      "name": "Esslingen University of Applied Sciences",
+      "city": "Esslingen am Neckar",
+      "state": "Baden-Württemberg",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "europa-universitat-flensburg",
+      "name": "Europa-Universität Flensburg",
+      "city": "Flensburg",
+      "state": "Schleswig-Holstein",
+      "type": "University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "european-university-viadrina",
+      "name": "European University Viadrina",
+      "city": "Frankfurt (Oder)",
+      "state": "Brandenburg",
+      "type": "University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "fachhochschule-wedel-university-of-applied-sciences",
+      "name": "Fachhochschule Wedel University of Applied Sciences",
+      "city": "Wedel (Holstein)",
+      "state": "Schleswig-Holstein",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "fau-erlangen-nurnberg",
+      "name": "FAU Erlangen-Nürnberg",
+      "city": "Erlangen",
+      "state": "Bavaria",
+      "type": "University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "fh-aachen-university-of-applied-sciences",
+      "name": "FH Aachen University of Applied Sciences",
+      "city": "Jülich",
+      "state": "North Rhine-Westphalia",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "fh-munster-university-of-applied-sciences",
+      "name": "FH Münster University of Applied Sciences",
+      "city": "Münster",
+      "state": "North Rhine-Westphalia",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "fh-westkuste-university-of-applied-sciences",
+      "name": "FH Westküste University of Applied Sciences",
+      "city": "Heide",
+      "state": "Schleswig-Holstein",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "flensburg-university-of-applied-sciences",
+      "name": "Flensburg University of Applied Sciences",
+      "city": "Flensburg",
+      "state": "Schleswig-Holstein",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "folkwang-university-of-the-arts",
+      "name": "Folkwang University of the Arts",
+      "city": "Essen",
+      "state": "North Rhine-Westphalia",
+      "type": "University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "frankfurt-school-of-finance-management",
+      "name": "Frankfurt School of Finance & Management",
+      "city": "Frankfurt am Main",
+      "state": "Hesse",
+      "type": "Private University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "frankfurt-university-of-applied-sciences",
+      "name": "Frankfurt University of Applied Sciences",
+      "city": "Frankfurt am Main",
+      "state": "Hesse",
+      "type": "University of Applied Sciences",
+      "website": "https://www.frankfurt-university.de/",
+      "domains": [
+        "frankfurt-university.de"
+      ]
+    },
+    {
+      "id": "freie-universitat-berlin",
+      "name": "Freie Universität Berlin",
+      "city": "Berlin",
+      "state": "Berlin",
+      "type": "University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "friedensau-adventist-university",
+      "name": "Friedensau Adventist University",
+      "city": "Möckern",
+      "state": "Saxony-Anhalt",
+      "type": "Private University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "friedrich-schiller-university-jena",
+      "name": "Friedrich Schiller University Jena",
+      "city": "Jena",
+      "state": "Thuringia",
+      "type": "University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "friedrich-alexander-university-erlangen-nurnberg",
+      "name": "Friedrich-Alexander University Erlangen-Nürnberg",
+      "city": "Erlangen",
+      "state": "Bavaria",
+      "type": "University",
+      "website": "https://www.fau.eu/",
+      "domains": [
+        "fau.eu"
+      ]
+    },
+    {
+      "id": "fulda-university-of-applied-sciences",
+      "name": "Fulda University of Applied Sciences",
+      "city": "Fulda",
+      "state": "Hesse",
+      "type": "University of Applied Sciences",
+      "website": "https://www.hs-fulda.de/",
+      "domains": [
+        "hs-fulda.de"
+      ]
+    },
+    {
+      "id": "furtwangen-university",
+      "name": "Furtwangen University",
+      "city": "Villingen-Schwenningen",
+      "state": "Baden-Württemberg",
+      "type": "University of Applied Sciences",
+      "website": "https://www.hs-furtwangen.de/",
+      "domains": [
+        "hs-furtwangen.de"
+      ]
+    },
+    {
+      "id": "goethe-university-frankfurt",
+      "name": "Goethe University Frankfurt",
+      "city": "Frankfurt am Main",
+      "state": "Hesse",
+      "type": "University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "hafencity-university-hamburg",
+      "name": "HafenCity University Hamburg",
+      "city": "Hamburg",
+      "state": "Hamburg",
+      "type": "University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "hamburg-university-of-applied-sciences",
+      "name": "Hamburg University of Applied Sciences",
+      "city": "Hamburg",
+      "state": "Hamburg",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "hamburg-university-of-technology",
+      "name": "Hamburg University of Technology",
+      "city": "Hamburg",
+      "state": "Hamburg",
+      "type": "University",
+      "website": "https://www.tuhh.de/",
+      "domains": [
+        "tuhh.de"
+      ]
+    },
+    {
+      "id": "hamm-lippstadt-university-of-applied-sciences",
+      "name": "Hamm-Lippstadt University of Applied Sciences",
+      "city": "Lippstadt",
+      "state": "North Rhine-Westphalia",
+      "type": "University of Applied Sciences",
+      "website": "https://www.hshl.de/",
+      "domains": [
+        "hshl.de"
+      ]
+    },
+    {
+      "id": "harz-university-of-applied-sciences",
+      "name": "Harz University of Applied Sciences",
+      "city": "Wernigerode",
+      "state": "Saxony-Anhalt",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "heidelberg-university",
+      "name": "Heidelberg University",
+      "city": "Heidelberg",
+      "state": "Baden-Württemberg",
+      "type": "University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "heilbronn-university-of-applied-sciences",
+      "name": "Heilbronn University of Applied Sciences",
+      "city": "Heilbronn",
+      "state": "Baden-Württemberg",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "heinrich-heine-university-dusseldorf",
+      "name": "Heinrich Heine University Düsseldorf",
+      "city": "Düsseldorf",
+      "state": "North Rhine-Westphalia",
+      "type": "University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "hertie-school",
+      "name": "Hertie School",
+      "city": "Berlin",
+      "state": "Berlin",
+      "type": "Private University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "hhl-leipzig-graduate-school-of-management",
+      "name": "HHL Leipzig Graduate School of Management",
+      "city": "Leipzig",
+      "state": "Saxony",
+      "type": "Private University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "hochschule-bielefeld-university-of-applied-sciences-and-arts-hsbi",
+      "name": "Hochschule Bielefeld – University of Applied Sciences and Arts (HSBI)",
+      "city": "Gütersloh",
+      "state": "North Rhine-Westphalia",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "hochschule-bonn-rhein-sieg",
+      "name": "Hochschule Bonn-Rhein-Sieg",
+      "city": "Sankt Augustin",
+      "state": "North Rhine-Westphalia",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "hochschule-der-medien-stuttgart",
+      "name": "Hochschule der Medien Stuttgart",
+      "city": "Stuttgart",
+      "state": "Baden-Württemberg",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "hochschule-fresenius-university-of-applied-sciences",
+      "name": "Hochschule Fresenius - University of Applied Sciences",
+      "city": "Berlin",
+      "state": "Berlin",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "hochschule-fur-technik-und-wirtschaft-dresden-university-of-applied-sciences",
+      "name": "Hochschule für Technik und Wirtschaft Dresden – University of Applied Sciences",
+      "city": "Dresden",
+      "state": "Saxony",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "hochschule-geisenheim-university",
+      "name": "Hochschule Geisenheim University",
+      "city": "Geisenheim",
+      "state": "Hesse",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "hochschule-hannover-university-of-applied-sciences-and-arts",
+      "name": "Hochschule Hannover - University of Applied Sciences and Arts",
+      "city": "Hannover",
+      "state": "Lower Saxony",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "hochschule-munchen-university-of-applied-sciences",
+      "name": "Hochschule München University of Applied Sciences",
+      "city": "München",
+      "state": "Bavaria",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "hochschule-wismar-university-of-applied-sciences-technology-business-and-design",
+      "name": "Hochschule Wismar - University of Applied Sciences, Technology, Business and Design",
+      "city": "Rostock",
+      "state": "Mecklenburg-Vorpommern",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "hof-university-of-applied-sciences",
+      "name": "Hof University of Applied Sciences",
+      "city": "Hof",
+      "state": "Bavaria",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "htw-berlin-university-of-applied-sciences",
+      "name": "HTW Berlin University of Applied Sciences",
+      "city": "Berlin",
+      "state": "Berlin",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "htw-saar-university-of-applied-sciences",
+      "name": "htw saar - University of Applied Sciences",
+      "city": "Saarbrücken",
+      "state": "Saarland",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "htwg-konstanz-university-of-applied-sciences",
+      "name": "HTWG Konstanz - University of Applied Sciences",
+      "city": "Konstanz",
+      "state": "Baden-Württemberg",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "humboldt-universitat-zu-berlin",
+      "name": "Humboldt-Universität zu Berlin",
+      "city": "Berlin",
+      "state": "Berlin",
+      "type": "University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "hwr-berlin-berlin-school-of-economics-and-law",
+      "name": "HWR Berlin (Berlin School of Economics and Law)",
+      "city": "Berlin",
+      "state": "Berlin",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "ifs-internationale-filmschule-koln",
+      "name": "ifs Internationale Filmschule Köln",
+      "city": "Köln",
+      "state": "North Rhine-Westphalia",
+      "type": "Private University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "international-psychoanalytic-university-berlin",
+      "name": "International Psychoanalytic University Berlin",
+      "city": "Berlin",
+      "state": "Berlin",
+      "type": "Private University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "international-school-of-management-ism",
+      "name": "International School of Management (ISM)",
+      "city": "Dortmund",
+      "state": "North Rhine-Westphalia",
+      "type": "Private University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "international-university-sdi-munchen",
+      "name": "International University SDI München",
+      "city": "München",
+      "state": "Bavaria",
+      "type": "Private University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "internationale-hochschule-liebenzell",
+      "name": "Internationale Hochschule Liebenzell",
+      "city": "Bad Liebenzell",
+      "state": "Baden-Württemberg",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "jade-university-of-applied-sciences-wilhelmshaven-oldenburg-elsfleth",
+      "name": "Jade University of Applied Sciences Wilhelmshaven/Oldenburg/Elsfleth",
+      "city": "Wilhelmshaven",
+      "state": "Lower Saxony",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "johannes-gutenberg-university-mainz",
+      "name": "Johannes Gutenberg University Mainz",
+      "city": "Mainz",
+      "state": "Rhineland-Palatinate",
+      "type": "University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "julius-maximilians-universitat-wurzburg",
+      "name": "Julius-Maximilians-Universität Würzburg",
+      "city": "Würzburg",
+      "state": "Bavaria",
+      "type": "University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "justus-liebig-university-giessen",
+      "name": "Justus Liebig University Giessen",
+      "city": "Gießen",
+      "state": "Hesse",
+      "type": "University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "kaiserslautern-university-of-applied-sciences",
+      "name": "Kaiserslautern University of Applied Sciences",
+      "city": "Zweibrücken",
+      "state": "Rhineland-Palatinate",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "karlsruhe-institute-of-technology",
+      "name": "Karlsruhe Institute of Technology",
+      "city": "Karlsruhe",
+      "state": "Baden-Württemberg",
+      "type": "University",
+      "website": "https://www.kit.edu/",
+      "domains": [
+        "kit.edu"
+      ]
+    },
+    {
+      "id": "karlsruhe-university-of-applied-sciences",
+      "name": "Karlsruhe University of Applied Sciences",
+      "city": "Karlsruhe",
+      "state": "Baden-Württemberg",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "kempten-university-of-applied-sciences",
+      "name": "Kempten University of Applied Sciences",
+      "city": "Kempten (Allgäu)",
+      "state": "Bavaria",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "kiel-university",
+      "name": "Kiel University",
+      "city": "Kiel",
+      "state": "Schleswig-Holstein",
+      "type": "University",
+      "website": "https://www.uni-kiel.de/",
+      "domains": [
+        "uni-kiel.de"
+      ]
+    },
+    {
+      "id": "kiel-university-of-applied-sciences",
+      "name": "Kiel University of Applied Sciences",
+      "city": "Kiel",
+      "state": "Schleswig-Holstein",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "kuhne-logistics-university",
+      "name": "Kühne Logistics University",
+      "city": "Hamburg",
+      "state": "Hamburg",
+      "type": "Private University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "landshut-university-of-applied-sciences",
+      "name": "Landshut University of Applied Sciences",
+      "city": "Landshut",
+      "state": "Bavaria",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "leibniz-university-hannover",
+      "name": "Leibniz University Hannover",
+      "city": "Hannover",
+      "state": "Lower Saxony",
+      "type": "University",
+      "website": "https://www.uni-hannover.de/",
+      "domains": [
+        "uni-hannover.de"
+      ]
+    },
+    {
+      "id": "leipzig-university",
+      "name": "Leipzig University",
+      "city": "Leipzig",
+      "state": "Saxony",
+      "type": "University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "leuphana-university-luneburg",
+      "name": "Leuphana University Lüneburg",
+      "city": "Lüneburg",
+      "state": "Lower Saxony",
+      "type": "University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "ludwig-maximilian-university-of-munich",
+      "name": "Ludwig Maximilian University of Munich",
+      "city": "Munich",
+      "state": "Bavaria",
+      "type": "University",
+      "website": "https://www.lmu.de/",
+      "domains": [
+        "lmu.de"
+      ]
+    },
+    {
+      "id": "ludwig-maximilians-universitat-munchen",
+      "name": "Ludwig-Maximilians-Universität München",
+      "city": "München",
+      "state": "Bavaria",
+      "type": "University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "ludwigshafen-university-of-business-and-society",
+      "name": "Ludwigshafen University of Business and Society",
+      "city": "Ludwigshafen am Rhein",
+      "state": "Rhineland-Palatinate",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "magdeburg-stendal-university-of-applied-sciences",
+      "name": "Magdeburg-Stendal University of Applied Sciences",
+      "city": "Magdeburg",
+      "state": "Saxony-Anhalt",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "mainz-university-of-applied-sciences",
+      "name": "Mainz University of Applied Sciences",
+      "city": "Mainz",
+      "state": "Rhineland-Palatinate",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "marburg-university",
+      "name": "Marburg University",
+      "city": "Marburg",
+      "state": "Hesse",
+      "type": "University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "max-planck-institute-for-marine-microbiology",
+      "name": "Max Planck Institute for Marine Microbiology",
+      "city": "Bremen",
+      "state": "Bremen",
+      "type": "University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "max-planck-institute-for-the-science-of-light",
+      "name": "Max Planck Institute for the Science of Light",
+      "city": "Erlangen",
+      "state": "Bavaria",
+      "type": "University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "max-planck-zentrum-fur-physik-und-medizin",
+      "name": "Max-Planck-Zentrum für Physik und Medizin",
+      "city": "Erlangen",
+      "state": "Bavaria",
+      "type": "University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "merseburg-university-of-applied-sciences",
+      "name": "Merseburg University of Applied Sciences",
+      "city": "Merseburg / Saale",
+      "state": "Saxony-Anhalt",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "merz-akademie-university-of-applied-arts-design-and-media-stuttgart",
+      "name": "Merz Akademie, University of Applied Arts, Design and Media Stuttgart",
+      "city": "Stuttgart",
+      "state": "Baden-Württemberg",
+      "type": "Private University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "mittweida-university-of-applied-sciences",
+      "name": "Mittweida University of Applied Sciences",
+      "city": "Mittweida",
+      "state": "Saxony",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "neu-ulm-university-of-applied-sciences",
+      "name": "Neu-Ulm University of Applied Sciences",
+      "city": "Neu-Ulm",
+      "state": "Bavaria",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "neubrandenburg-university-of-applied-sciences",
+      "name": "Neubrandenburg University of Applied Sciences",
+      "city": "Neubrandenburg",
+      "state": "Mecklenburg-Vorpommern",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "niederrhein-university-of-applied-sciences",
+      "name": "Niederrhein University of Applied Sciences",
+      "city": "Mönchengladbach",
+      "state": "North Rhine-Westphalia",
+      "type": "University of Applied Sciences",
+      "website": "https://www.hs-niederrhein.de/",
+      "domains": [
+        "hs-niederrhein.de"
+      ]
+    },
+    {
+      "id": "nordhausen-university-of-applied-sciences",
+      "name": "Nordhausen University of Applied Sciences",
+      "city": "Nordhausen",
+      "state": "Thuringia",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "nurtingen-geislingen-university",
+      "name": "Nürtingen-Geislingen University",
+      "city": "Nürtingen",
+      "state": "Baden-Württemberg",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "offenburg-university-of-applied-sciences",
+      "name": "Offenburg University of Applied Sciences",
+      "city": "Offenburg",
+      "state": "Baden-Württemberg",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "osnabruck-university",
+      "name": "Osnabrück University",
+      "city": "Osnabrück",
+      "state": "Lower Saxony",
+      "type": "University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "osnabruck-university-of-applied-sciences",
+      "name": "Osnabrück University of Applied Sciences",
+      "city": "Osnabrück",
+      "state": "Lower Saxony",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "ostbayerische-technische-hochschule-amberg-weiden-oth",
+      "name": "Ostbayerische Technische Hochschule Amberg-Weiden (OTH)",
+      "city": "Weiden in der Oberpfalz",
+      "state": "Bavaria",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "ostfalia-university-of-applied-sciences-hochschule-braunschweig-wolfenbuttel",
+      "name": "Ostfalia University of Applied Sciences - Hochschule Braunschweig/Wolfenbüttel",
+      "city": "Wolfsburg",
+      "state": "Lower Saxony",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "oth-regensburg",
+      "name": "OTH Regensburg",
+      "city": "Regensburg",
+      "state": "Bavaria",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "otto-von-guericke-university-magdeburg",
+      "name": "Otto von Guericke University Magdeburg",
+      "city": "Magdeburg",
+      "state": "Saxony-Anhalt",
+      "type": "University",
+      "website": "https://www.ovgu.de/",
+      "domains": [
+        "ovgu.de"
+      ]
+    },
+    {
+      "id": "owl-university-of-applied-sciences-and-arts",
+      "name": "OWL University of Applied Sciences and Arts",
+      "city": "Detmold",
+      "state": "North Rhine-Westphalia",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "paderborn-university",
+      "name": "Paderborn University",
+      "city": "Paderborn",
+      "state": "North Rhine-Westphalia",
+      "type": "University",
+      "website": "https://www.uni-paderborn.de/",
+      "domains": [
+        "uni-paderborn.de"
+      ]
+    },
+    {
+      "id": "pforzheim-university",
+      "name": "Pforzheim University",
+      "city": "Pforzheim",
+      "state": "Baden-Württemberg",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "ravensburg-weingarten-university-of-applied-sciences",
+      "name": "Ravensburg-Weingarten University of Applied Sciences",
+      "city": "Weingarten",
+      "state": "Baden-Württemberg",
+      "type": "University of Applied Sciences",
+      "website": "https://www.rwu.de/",
+      "domains": [
+        "rwu.de"
+      ]
+    },
+    {
+      "id": "reutlingen-university",
+      "name": "Reutlingen University",
+      "city": "Reutlingen",
+      "state": "Baden-Württemberg",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "rheinmain-university-of-applied-sciences",
+      "name": "RheinMain University of Applied Sciences",
+      "city": "Rüsselsheim",
+      "state": "Hesse",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "rhine-waal-university-of-applied-sciences",
+      "name": "Rhine-Waal University of Applied Sciences",
+      "city": "Kleve",
+      "state": "North Rhine-Westphalia",
+      "type": "University of Applied Sciences",
+      "website": "https://www.hochschule-rhein-waal.de/",
+      "domains": [
+        "hochschule-rhein-waal.de"
+      ]
+    },
+    {
+      "id": "rosenheim-technical-university-of-applied-sciences",
+      "name": "Rosenheim Technical University of Applied Sciences",
+      "city": "Rosenheim",
+      "state": "Bavaria",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "rptu-kaiserslautern-landau",
+      "name": "RPTU Kaiserslautern-Landau",
+      "city": "Kaiserslautern",
+      "state": "Rhineland-Palatinate",
+      "type": "University",
+      "website": "https://rptu.de/",
+      "domains": [
+        "rptu.de"
+      ]
+    },
+    {
+      "id": "rptu-university-kaiserslautern-landau",
+      "name": "RPTU University Kaiserslautern-Landau",
+      "city": "Kaiserslautern",
+      "state": "Rhineland-Palatinate",
+      "type": "University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "ruhr-universitat-bochum",
+      "name": "Ruhr-Universität Bochum",
+      "city": "Bochum",
+      "state": "North Rhine-Westphalia",
+      "type": "University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "rwth-aachen-university",
+      "name": "RWTH Aachen University",
+      "city": "Aachen",
+      "state": "North Rhine-Westphalia",
+      "type": "University",
+      "website": "https://www.rwth-aachen.de/",
+      "domains": [
+        "rwth-aachen.de"
+      ]
+    },
+    {
+      "id": "saarland-university",
+      "name": "Saarland University",
+      "city": "Saarbrücken",
+      "state": "Saarland",
+      "type": "University",
+      "website": "https://www.uni-saarland.de/",
+      "domains": [
+        "uni-saarland.de"
+      ]
+    },
+    {
+      "id": "south-westphalia-university-of-applied-sciences",
+      "name": "South Westphalia University of Applied Sciences",
+      "city": "Soest",
+      "state": "North Rhine-Westphalia",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "srh-distance-learning-university",
+      "name": "SRH Distance Learning University",
+      "city": "Riedlingen",
+      "state": "Baden-Württemberg",
+      "type": "Private University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "srh-university",
+      "name": "SRH University",
+      "city": "Berlin",
+      "state": "Berlin",
+      "type": "Private University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "stralsund-university-of-applied-sciences",
+      "name": "Stralsund University of Applied Sciences",
+      "city": "Stralsund",
+      "state": "Mecklenburg-Vorpommern",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "stuttgart-technical-university-of-applied-sciences",
+      "name": "Stuttgart Technical University of Applied Sciences",
+      "city": "Stuttgart",
+      "state": "Baden-Württemberg",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "technical-university-of-applied-sciences-augsburg",
+      "name": "Technical University of Applied Sciences Augsburg",
+      "city": "Augsburg",
+      "state": "Bavaria",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "technical-university-of-applied-sciences-wildau",
+      "name": "Technical University of Applied Sciences Wildau",
+      "city": "Wildau",
+      "state": "Brandenburg",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "technical-university-of-applied-sciences-wurzburg-schweinfurt-thws",
+      "name": "Technical University of Applied Sciences Würzburg-Schweinfurt (THWS)",
+      "city": "Schweinfurt",
+      "state": "Bavaria",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "technical-university-of-darmstadt",
+      "name": "Technical University of Darmstadt",
+      "city": "Darmstadt",
+      "state": "Hesse",
+      "type": "University",
+      "website": "https://www.tu-darmstadt.de/",
+      "domains": [
+        "tu-darmstadt.de"
+      ]
+    },
+    {
+      "id": "technical-university-of-munich",
+      "name": "Technical University of Munich",
+      "city": "München",
+      "state": "Bavaria",
+      "type": "University",
+      "website": "https://www.tum.de/",
+      "domains": [
+        "tum.de"
+      ]
+    },
+    {
+      "id": "technische-hochschule-ingolstadt",
+      "name": "Technische Hochschule Ingolstadt",
+      "city": "Ingolstadt",
+      "state": "Bavaria",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "technische-hochschule-koln-university-of-applied-sciences",
+      "name": "Technische Hochschule Köln - University of Applied Sciences",
+      "city": "Köln",
+      "state": "North Rhine-Westphalia",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "technische-hochschule-lubeck",
+      "name": "Technische Hochschule Lübeck",
+      "city": "Lübeck",
+      "state": "Schleswig-Holstein",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "technische-hochschule-mannheim",
+      "name": "Technische Hochschule Mannheim",
+      "city": "Mannheim",
+      "state": "Baden-Württemberg",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "technische-hochschule-mittelhessen-university-of-applied-sciences",
+      "name": "Technische Hochschule Mittelhessen University of Applied Sciences",
+      "city": "Friedberg (Hessen)",
+      "state": "Hesse",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "technische-hochschule-nurnberg-georg-simon-ohm",
+      "name": "Technische Hochschule Nürnberg Georg Simon Ohm",
+      "city": "Nürnberg",
+      "state": "Bavaria",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "technische-universitat-berlin",
+      "name": "Technische Universität Berlin",
+      "city": "Berlin",
+      "state": "Berlin",
+      "type": "University",
+      "website": "https://www.tu.berlin/",
+      "domains": [
+        "tu.berlin"
+      ]
+    },
+    {
+      "id": "technische-universitat-braunschweig",
+      "name": "Technische Universität Braunschweig",
+      "city": "Braunschweig",
+      "state": "Lower Saxony",
+      "type": "University",
+      "website": "https://www.tu-braunschweig.de/",
+      "domains": [
+        "tu-braunschweig.de"
+      ]
+    },
+    {
+      "id": "technische-universitat-ilmenau",
+      "name": "Technische Universität Ilmenau",
+      "city": "Ilmenau",
+      "state": "Thuringia",
+      "type": "University",
+      "website": "https://www.tu-ilmenau.de/",
+      "domains": [
+        "tu-ilmenau.de"
+      ]
+    },
+    {
+      "id": "th-koln-university-of-applied-sciences",
+      "name": "TH Köln – University of Applied Sciences",
+      "city": "Cologne",
+      "state": "North Rhine-Westphalia",
+      "type": "University of Applied Sciences",
+      "website": "https://www.th-koeln.de/",
+      "domains": [
+        "th-koeln.de"
+      ]
+    },
+    {
+      "id": "trier-university",
+      "name": "Trier University",
+      "city": "Trier",
+      "state": "Rhineland-Palatinate",
+      "type": "University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "trier-university-of-applied-sciences",
+      "name": "Trier University of Applied Sciences",
+      "city": "Hoppstädten-Weiersbach",
+      "state": "Rhineland-Palatinate",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "tu-bergakademie-freiberg",
+      "name": "TU Bergakademie Freiberg",
+      "city": "Freiberg",
+      "state": "Saxony",
+      "type": "University",
+      "website": "https://tu-freiberg.de/",
+      "domains": [
+        "tu-freiberg.de"
+      ]
+    },
+    {
+      "id": "tu-dortmund-university",
+      "name": "TU Dortmund University",
+      "city": "Dortmund",
+      "state": "North Rhine-Westphalia",
+      "type": "University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "tu-dresden",
+      "name": "TU Dresden",
+      "city": "Dresden",
+      "state": "Saxony",
+      "type": "University",
+      "website": "https://tu-dresden.de/",
+      "domains": [
+        "tu-dresden.de"
+      ]
+    },
+    {
+      "id": "ulm-university",
+      "name": "Ulm University",
+      "city": "Ulm",
+      "state": "Baden-Württemberg",
+      "type": "University",
+      "website": "https://www.uni-ulm.de/",
+      "domains": [
+        "uni-ulm.de"
+      ]
+    },
+    {
+      "id": "ulm-university-of-applied-sciences",
+      "name": "Ulm University of Applied Sciences",
+      "city": "Ulm",
+      "state": "Baden-Württemberg",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "university-of-applied-sciences-emden-leer",
+      "name": "University of Applied Sciences Emden/Leer",
+      "city": "Emden",
+      "state": "Lower Saxony",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "university-of-applied-sciences-erfurt",
+      "name": "University of Applied Sciences Erfurt",
+      "city": "Erfurt",
+      "state": "Thuringia",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "university-of-applied-sciences-jena",
+      "name": "University of Applied Sciences Jena",
+      "city": "Jena",
+      "state": "Thuringia",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "university-of-applied-sciences-koblenz",
+      "name": "University of Applied Sciences Koblenz",
+      "city": "Remagen",
+      "state": "Rhineland-Palatinate",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "university-of-applied-sciences-potsdam",
+      "name": "University of Applied Sciences Potsdam",
+      "city": "Potsdam",
+      "state": "Brandenburg",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "university-of-applied-sciences-ravensburg-weingarten",
+      "name": "University of Applied Sciences Ravensburg-Weingarten",
+      "city": "Weingarten",
+      "state": "Baden-Württemberg",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "university-of-augsburg",
+      "name": "University of Augsburg",
+      "city": "Augsburg",
+      "state": "Bavaria",
+      "type": "University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "university-of-bamberg",
+      "name": "University of Bamberg",
+      "city": "Bamberg",
+      "state": "Bavaria",
+      "type": "University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "university-of-bayreuth",
+      "name": "University of Bayreuth",
+      "city": "Bayreuth",
+      "state": "Bavaria",
+      "type": "University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "university-of-bonn",
+      "name": "University of Bonn",
+      "city": "Bonn",
+      "state": "North Rhine-Westphalia",
+      "type": "University",
+      "website": "https://www.uni-bonn.de/",
+      "domains": [
+        "uni-bonn.de"
+      ]
+    },
+    {
+      "id": "university-of-bremen",
+      "name": "University of Bremen",
+      "city": "Bremen",
+      "state": "Bremen",
+      "type": "University",
+      "website": "https://www.uni-bremen.de/",
+      "domains": [
+        "uni-bremen.de"
+      ]
+    },
+    {
+      "id": "university-of-cologne",
+      "name": "University of Cologne",
+      "city": "Köln",
+      "state": "North Rhine-Westphalia",
+      "type": "University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "university-of-duisburg-essen",
+      "name": "University of Duisburg-Essen",
+      "city": "Duisburg",
+      "state": "North Rhine-Westphalia",
+      "type": "University",
+      "website": "https://www.uni-due.de/",
+      "domains": [
+        "uni-due.de"
+      ]
+    },
+    {
+      "id": "university-of-education-freiburg",
+      "name": "University of Education Freiburg",
+      "city": "Freiburg im Breisgau",
+      "state": "Baden-Württemberg",
+      "type": "University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "university-of-education-schwabisch-gmund",
+      "name": "University of Education Schwäbisch Gmünd",
+      "city": "Schwäbisch Gmünd",
+      "state": "Baden-Württemberg",
+      "type": "University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "university-of-erfurt",
+      "name": "University of Erfurt",
+      "city": "Erfurt",
+      "state": "Thuringia",
+      "type": "University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "university-of-fine-arts-hamburg",
+      "name": "University of Fine Arts Hamburg",
+      "city": "Hamburg",
+      "state": "Hamburg",
+      "type": "University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "university-of-freiburg",
+      "name": "University of Freiburg",
+      "city": "Freiburg im Breisgau",
+      "state": "Baden-Württemberg",
+      "type": "University",
+      "website": "https://www.uni-freiburg.de/",
+      "domains": [
+        "uni-freiburg.de"
+      ]
+    },
+    {
+      "id": "university-of-greifswald",
+      "name": "University of Greifswald",
+      "city": "Greifswald",
+      "state": "Mecklenburg-Vorpommern",
+      "type": "University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "university-of-gottingen",
+      "name": "University of Göttingen",
+      "city": "Göttingen",
+      "state": "Lower Saxony",
+      "type": "University",
+      "website": "https://www.uni-goettingen.de/",
+      "domains": [
+        "uni-goettingen.de"
+      ]
+    },
+    {
+      "id": "university-of-hamburg",
+      "name": "University of Hamburg",
+      "city": "Hamburg",
+      "state": "Hamburg",
+      "type": "University",
+      "website": "https://www.uni-hamburg.de/",
+      "domains": [
+        "uni-hamburg.de"
+      ]
+    },
+    {
+      "id": "university-of-hildesheim",
+      "name": "University of Hildesheim",
+      "city": "Hildesheim",
+      "state": "Lower Saxony",
+      "type": "University",
+      "website": "https://www.uni-hildesheim.de/",
+      "domains": [
+        "uni-hildesheim.de"
+      ]
+    },
+    {
+      "id": "university-of-hohenheim",
+      "name": "University of Hohenheim",
+      "city": "Stuttgart",
+      "state": "Baden-Württemberg",
+      "type": "University",
+      "website": "https://www.uni-hohenheim.de/",
+      "domains": [
+        "uni-hohenheim.de"
+      ]
+    },
+    {
+      "id": "university-of-jena",
+      "name": "University of Jena",
+      "city": "Jena",
+      "state": "Thuringia",
+      "type": "University",
+      "website": "https://www.uni-jena.de/",
+      "domains": [
+        "uni-jena.de"
+      ]
+    },
+    {
+      "id": "university-of-kassel",
+      "name": "University of Kassel",
+      "city": "Kassel",
+      "state": "Hesse",
+      "type": "University",
+      "website": "https://www.uni-kassel.de/",
+      "domains": [
+        "uni-kassel.de"
+      ]
+    },
+    {
+      "id": "university-of-koblenz",
+      "name": "University of Koblenz",
+      "city": "Koblenz",
+      "state": "Rhineland-Palatinate",
+      "type": "University",
+      "website": "https://www.uni-koblenz.de/",
+      "domains": [
+        "uni-koblenz.de"
+      ]
+    },
+    {
+      "id": "university-of-konstanz",
+      "name": "University of Konstanz",
+      "city": "Konstanz",
+      "state": "Baden-Württemberg",
+      "type": "University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "university-of-mannheim",
+      "name": "University of Mannheim",
+      "city": "Mannheim",
+      "state": "Baden-Württemberg",
+      "type": "University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "university-of-munster",
+      "name": "University of Münster",
+      "city": "Münster",
+      "state": "North Rhine-Westphalia",
+      "type": "University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "university-of-oldenburg",
+      "name": "University of Oldenburg",
+      "city": "Oldenburg",
+      "state": "Lower Saxony",
+      "type": "University",
+      "website": "https://uol.de/",
+      "domains": [
+        "uol.de"
+      ]
+    },
+    {
+      "id": "university-of-passau",
+      "name": "University of Passau",
+      "city": "Passau",
+      "state": "Bavaria",
+      "type": "University",
+      "website": "https://www.uni-passau.de/",
+      "domains": [
+        "uni-passau.de"
+      ]
+    },
+    {
+      "id": "university-of-potsdam",
+      "name": "University of Potsdam",
+      "city": "Potsdam",
+      "state": "Brandenburg",
+      "type": "University",
+      "website": "https://www.uni-potsdam.de/",
+      "domains": [
+        "uni-potsdam.de"
+      ]
+    },
+    {
+      "id": "university-of-regensburg",
+      "name": "University of Regensburg",
+      "city": "Regensburg",
+      "state": "Bavaria",
+      "type": "University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "university-of-rostock",
+      "name": "University of Rostock",
+      "city": "Rostock",
+      "state": "Mecklenburg-Vorpommern",
+      "type": "University",
+      "website": "https://www.uni-rostock.de/",
+      "domains": [
+        "uni-rostock.de"
+      ]
+    },
+    {
+      "id": "university-of-siegen",
+      "name": "University of Siegen",
+      "city": "Siegen",
+      "state": "North Rhine-Westphalia",
+      "type": "University",
+      "website": "https://www.uni-siegen.de/",
+      "domains": [
+        "uni-siegen.de"
+      ]
+    },
+    {
+      "id": "university-of-stuttgart",
+      "name": "University of Stuttgart",
+      "city": "Stuttgart",
+      "state": "Baden-Württemberg",
+      "type": "University",
+      "website": "https://www.uni-stuttgart.de/",
+      "domains": [
+        "uni-stuttgart.de"
+      ]
+    },
+    {
+      "id": "university-of-technology-nuremberg",
+      "name": "University of Technology Nuremberg",
+      "city": "Nürnberg",
+      "state": "Bavaria",
+      "type": "University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "university-of-tubingen",
+      "name": "University of Tübingen",
+      "city": "Tübingen",
+      "state": "Baden-Württemberg",
+      "type": "University",
+      "website": "https://uni-tuebingen.de/",
+      "domains": [
+        "uni-tuebingen.de"
+      ]
+    },
+    {
+      "id": "university-of-veterinary-medicine-hannover",
+      "name": "University of Veterinary Medicine Hannover",
+      "city": "Hannover",
+      "state": "Lower Saxony",
+      "type": "University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "university-of-witten-herdecke",
+      "name": "University of Witten/Herdecke",
+      "city": "Witten",
+      "state": "North Rhine-Westphalia",
+      "type": "Private University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "university-of-wuppertal",
+      "name": "University of Wuppertal",
+      "city": "Wuppertal",
+      "state": "North Rhine-Westphalia",
+      "type": "University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "universitat-zu-lubeck",
+      "name": "Universität zu Lübeck",
+      "city": "Lübeck",
+      "state": "Schleswig-Holstein",
+      "type": "University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "weihenstephan-triesdorf-university-of-applied-sciences",
+      "name": "Weihenstephan-Triesdorf University of Applied Sciences",
+      "city": "Freising",
+      "state": "Bavaria",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "westsachsische-hochschule-zwickau-university-of-applied-sciences-zwickau",
+      "name": "Westsächsische Hochschule Zwickau - University of Applied Sciences Zwickau",
+      "city": "Zwickau",
+      "state": "Saxony",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "whu-otto-beisheim-school-of-management",
+      "name": "WHU - Otto Beisheim School of Management",
+      "city": "Vallendar",
+      "state": "Rhineland-Palatinate",
+      "type": "Private University",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "worms-university-of-applied-sciences",
+      "name": "Worms University of Applied Sciences",
+      "city": "Worms",
+      "state": "Rhineland-Palatinate",
+      "type": "University of Applied Sciences",
+      "website": "",
+      "domains": []
+    },
+    {
+      "id": "zeppelin-university",
+      "name": "Zeppelin University",
+      "city": "Friedrichshafen",
+      "state": "Baden-Württemberg",
+      "type": "Private University",
+      "website": "",
+      "domains": []
+    }
+  ]
 }
