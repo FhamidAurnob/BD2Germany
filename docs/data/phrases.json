@@ -1,0 +1,1120 @@
+{
+ "note": "Everyday German for students. Pronunciation is a simple English-style guide; capital letters show the stressed syllable.",
+ "categories": [
+  {
+   "id": "basics",
+   "title": "Basics & greetings",
+   "icon": "waving",
+   "phrases": [
+    {
+     "de": "Hallo! / Guten Tag!",
+     "pron": "HAH-loh / GOO-ten tahk",
+     "en": "Hello! / Good day!",
+     "bn": "হ্যালো! / শুভ দিন!"
+    },
+    {
+     "de": "Guten Morgen.",
+     "pron": "GOO-ten MOR-gen",
+     "en": "Good morning.",
+     "bn": "শুভ সকাল।"
+    },
+    {
+     "de": "Guten Abend.",
+     "pron": "GOO-ten AH-bent",
+     "en": "Good evening.",
+     "bn": "শুভ সন্ধ্যা।"
+    },
+    {
+     "de": "Tschüss! / Auf Wiedersehen!",
+     "pron": "chüss / owf VEE-der-zayn",
+     "en": "Bye! / Goodbye!",
+     "bn": "বিদায়! / আবার দেখা হবে!"
+    },
+    {
+     "de": "Wie geht es Ihnen?",
+     "pron": "vee gayt es EE-nen",
+     "en": "How are you? (formal)",
+     "bn": "আপনি কেমন আছেন?"
+    },
+    {
+     "de": "Mir geht es gut, danke.",
+     "pron": "meer gayt es goot, DAHN-keh",
+     "en": "I'm fine, thank you.",
+     "bn": "আমি ভালো আছি, ধন্যবাদ।"
+    },
+    {
+     "de": "Ich heiße … / Mein Name ist …",
+     "pron": "ikh HY-seh … / myn NAH-meh ist …",
+     "en": "My name is …",
+     "bn": "আমার নাম …"
+    },
+    {
+     "de": "Ich komme aus Bangladesch.",
+     "pron": "ikh KOM-meh ows BAHNG-lah-desh",
+     "en": "I come from Bangladesh.",
+     "bn": "আমি বাংলাদেশ থেকে এসেছি।"
+    },
+    {
+     "de": "Bitte. / Danke schön.",
+     "pron": "BIT-teh / DAHN-keh shöhn",
+     "en": "Please. / Thank you very much.",
+     "bn": "অনুগ্রহ করে। / অনেক ধন্যবাদ।"
+    },
+    {
+     "de": "Entschuldigung!",
+     "pron": "ent-SHUL-di-gung",
+     "en": "Excuse me! / Sorry!",
+     "bn": "মাফ করবেন! / দুঃখিত!"
+    },
+    {
+     "de": "Ich spreche nur ein bisschen Deutsch.",
+     "pron": "ikh SHPREH-kheh noor ayn BIS-khen doytch",
+     "en": "I only speak a little German.",
+     "bn": "আমি অল্প একটু জার্মান বলতে পারি।"
+    },
+    {
+     "de": "Sprechen Sie Englisch?",
+     "pron": "SHPREH-khen zee ENG-lish",
+     "en": "Do you speak English?",
+     "bn": "আপনি কি ইংরেজি বলেন?"
+    },
+    {
+     "de": "Können Sie das bitte wiederholen?",
+     "pron": "KÖN-nen zee dahs BIT-teh vee-der-HOH-len",
+     "en": "Could you repeat that, please?",
+     "bn": "আপনি কি দয়া করে আবার বলবেন?"
+    },
+    {
+     "de": "Können Sie bitte langsamer sprechen?",
+     "pron": "KÖN-nen zee BIT-teh LAHNG-zah-mer SHPREH-khen",
+     "en": "Could you speak more slowly, please?",
+     "bn": "দয়া করে একটু ধীরে বলবেন?"
+    },
+    {
+     "de": "Ich verstehe das nicht.",
+     "pron": "ikh fer-SHTAY-eh dahs nikht",
+     "en": "I don't understand that.",
+     "bn": "আমি এটা বুঝতে পারছি না।"
+    }
+   ]
+  },
+  {
+   "id": "airport",
+   "title": "Airport & arrival",
+   "icon": "flight",
+   "phrases": [
+    {
+     "de": "Wo ist die Gepäckausgabe?",
+     "pron": "voh ist dee geh-PECK-ows-gah-beh",
+     "en": "Where is the baggage claim?",
+     "bn": "লাগেজ কোথায় পাওয়া যাবে?"
+    },
+    {
+     "de": "Mein Koffer ist nicht angekommen.",
+     "pron": "myn KOF-fer ist nikht AHN-geh-kom-men",
+     "en": "My suitcase has not arrived.",
+     "bn": "আমার স্যুটকেস আসেনি।"
+    },
+    {
+     "de": "Ich bin Student und komme zum Studieren.",
+     "pron": "ikh bin shtu-DENT unt KOM-meh tsum shtu-DEE-ren",
+     "en": "I am a student and have come to study.",
+     "bn": "আমি একজন ছাত্র, পড়াশোনা করতে এসেছি।"
+    },
+    {
+     "de": "Hier ist mein Reisepass und mein Visum.",
+     "pron": "heer ist myn RY-zeh-pahs unt myn VEE-zum",
+     "en": "Here is my passport and my visa.",
+     "bn": "এই যে আমার পাসপোর্ট আর ভিসা।"
+    },
+    {
+     "de": "Wo fährt der Zug in die Stadt ab?",
+     "pron": "voh fairt dair tsook in dee shtaht ahp",
+     "en": "Where does the train to the city leave from?",
+     "bn": "শহরে যাওয়ার ট্রেন কোথা থেকে ছাড়ে?"
+    },
+    {
+     "de": "Wo kann ich eine Fahrkarte kaufen?",
+     "pron": "voh kahn ikh AY-neh FAR-kar-teh KOW-fen",
+     "en": "Where can I buy a ticket?",
+     "bn": "আমি কোথায় টিকিট কিনতে পারি?"
+    },
+    {
+     "de": "Gibt es hier WLAN?",
+     "pron": "gipt es heer VAY-lahn",
+     "en": "Is there Wi-Fi here?",
+     "bn": "এখানে কি ওয়াই-ফাই আছে?"
+    },
+    {
+     "de": "Wo kann ich Geld wechseln?",
+     "pron": "voh kahn ikh gelt VEK-seln",
+     "en": "Where can I exchange money?",
+     "bn": "আমি কোথায় টাকা বদলাতে পারি?"
+    },
+    {
+     "de": "Ich brauche ein Taxi zu dieser Adresse.",
+     "pron": "ikh BROW-kheh ayn TAHK-see tsoo DEE-zer ah-DRES-seh",
+     "en": "I need a taxi to this address.",
+     "bn": "এই ঠিকানায় যাওয়ার জন্য একটা ট্যাক্সি দরকার।"
+    },
+    {
+     "de": "Wo ist der Ausgang?",
+     "pron": "voh ist dair OWS-gahng",
+     "en": "Where is the exit?",
+     "bn": "বের হওয়ার পথ কোথায়?"
+    }
+   ]
+  },
+  {
+   "id": "hotel",
+   "title": "Booking a hotel",
+   "icon": "hotel",
+   "phrases": [
+    {
+     "de": "Ich möchte ein Zimmer reservieren.",
+     "pron": "ikh MÖKH-teh ayn TSIM-mer reh-zer-VEE-ren",
+     "en": "I would like to book a room.",
+     "bn": "আমি একটা রুম বুক করতে চাই।"
+    },
+    {
+     "de": "Haben Sie ein Einzelzimmer frei?",
+     "pron": "HAH-ben zee ayn AYN-tsel-tsim-mer fry",
+     "en": "Do you have a single room available?",
+     "bn": "আপনাদের কি একটা সিঙ্গেল রুম খালি আছে?"
+    },
+    {
+     "de": "Für drei Nächte, bitte.",
+     "pron": "feer dry NEKH-teh, BIT-teh",
+     "en": "For three nights, please.",
+     "bn": "তিন রাতের জন্য, প্লিজ।"
+    },
+    {
+     "de": "Was kostet das Zimmer pro Nacht?",
+     "pron": "vahs KOS-tet dahs TSIM-mer proh nahkht",
+     "en": "How much is the room per night?",
+     "bn": "প্রতি রাতে রুমের ভাড়া কত?"
+    },
+    {
+     "de": "Ist das Frühstück inklusive?",
+     "pron": "ist dahs FRÜH-shtük in-kloo-ZEE-veh",
+     "en": "Is breakfast included?",
+     "bn": "নাস্তা কি এর মধ্যে ধরা আছে?"
+    },
+    {
+     "de": "Ich habe eine Reservierung auf den Namen …",
+     "pron": "ikh HAH-beh AY-neh reh-zer-VEE-rung owf dayn NAH-men …",
+     "en": "I have a reservation under the name …",
+     "bn": "… নামে আমার একটা বুকিং আছে।"
+    },
+    {
+     "de": "Wann ist der Check-out?",
+     "pron": "vahn ist dair chek-OWT",
+     "en": "When is check-out?",
+     "bn": "চেক-আউট কখন?"
+    },
+    {
+     "de": "Kann ich mein Gepäck hier lassen?",
+     "pron": "kahn ikh myn geh-PECK heer LAHS-sen",
+     "en": "Can I leave my luggage here?",
+     "bn": "আমি কি আমার লাগেজ এখানে রেখে যেতে পারি?"
+    },
+    {
+     "de": "Wie lautet das WLAN-Passwort?",
+     "pron": "vee LOW-tet dahs VAY-lahn PAHS-vort",
+     "en": "What is the Wi-Fi password?",
+     "bn": "ওয়াই-ফাইয়ের পাসওয়ার্ড কী?"
+    },
+    {
+     "de": "Die Heizung funktioniert nicht.",
+     "pron": "dee HY-tsung funk-tsyo-NEERT nikht",
+     "en": "The heating isn't working.",
+     "bn": "হিটার কাজ করছে না।"
+    }
+   ]
+  },
+  {
+   "id": "renting",
+   "title": "Renting a flat",
+   "icon": "home",
+   "phrases": [
+    {
+     "de": "Ist die Wohnung noch frei?",
+     "pron": "ist dee VOH-nung nokh fry",
+     "en": "Is the flat still available?",
+     "bn": "ফ্ল্যাটটা কি এখনও খালি আছে?"
+    },
+    {
+     "de": "Wie hoch ist die Warmmiete?",
+     "pron": "vee hohkh ist dee VARM-mee-teh",
+     "en": "How much is the rent including utilities?",
+     "bn": "বিল সহ মোট ভাড়া কত?"
+    },
+    {
+     "de": "Sind die Nebenkosten inklusive?",
+     "pron": "zint dee NAY-ben-kos-ten in-kloo-ZEE-veh",
+     "en": "Are the extra costs (utilities) included?",
+     "bn": "অন্যান্য খরচ (বিল) কি ভাড়ার মধ্যে ধরা আছে?"
+    },
+    {
+     "de": "Wie hoch ist die Kaution?",
+     "pron": "vee hohkh ist dee kow-TSYOHN",
+     "en": "How much is the deposit?",
+     "bn": "জামানত কত?"
+    },
+    {
+     "de": "Wann kann ich die Wohnung besichtigen?",
+     "pron": "vahn kahn ikh dee VOH-nung beh-ZIKH-ti-gen",
+     "en": "When can I view the flat?",
+     "bn": "আমি কখন ফ্ল্যাটটা দেখতে আসতে পারি?"
+    },
+    {
+     "de": "Ab wann ist die Wohnung verfügbar?",
+     "pron": "ahp vahn ist dee VOH-nung fer-FÜG-bar",
+     "en": "From when is the flat available?",
+     "bn": "ফ্ল্যাটটা কবে থেকে পাওয়া যাবে?"
+    },
+    {
+     "de": "Ist die Wohnung möbliert?",
+     "pron": "ist dee VOH-nung möb-LEERT",
+     "en": "Is the flat furnished?",
+     "bn": "ফ্ল্যাটটা কি আসবাবসহ?"
+    },
+    {
+     "de": "Ich bin Student und habe eine Zulassung von der Universität.",
+     "pron": "ikh bin shtu-DENT unt HAH-beh AY-neh TSOO-lahs-sung fon dair oo-nee-ver-zi-TAIT",
+     "en": "I am a student and have an admission from the university.",
+     "bn": "আমি একজন ছাত্র, বিশ্ববিদ্যালয় থেকে ভর্তির অনুমতি পেয়েছি।"
+    },
+    {
+     "de": "Brauche ich eine Wohnungsgeberbestätigung?",
+     "pron": "BROW-kheh ikh AY-neh VOH-nungs-gay-ber-beh-shtay-ti-gung",
+     "en": "Do I need the landlord's confirmation for registration?",
+     "bn": "রেজিস্ট্রেশনের জন্য কি বাড়িওয়ালার কনফার্মেশন লাগবে?"
+    },
+    {
+     "de": "Können Sie mir bitte die Wohnungsgeberbestätigung geben?",
+     "pron": "KÖN-nen zee meer BIT-teh dee VOH-nungs-gay-ber-beh-shtay-ti-gung GAY-ben",
+     "en": "Could you please give me the landlord's confirmation?",
+     "bn": "দয়া করে আমাকে বাড়িওয়ালার কনফার্মেশন দেবেন?"
+    },
+    {
+     "de": "Die Heizung / Das Wasser funktioniert nicht.",
+     "pron": "dee HY-tsung / dahs VAHS-ser funk-tsyo-NEERT nikht",
+     "en": "The heating / the water isn't working.",
+     "bn": "হিটার / পানি কাজ করছে না।"
+    },
+    {
+     "de": "Darf ich den Mietvertrag lesen, bevor ich unterschreibe?",
+     "pron": "darf ikh dayn MEET-fer-trahk LAY-zen, beh-FOHR ikh un-ter-SHRY-beh",
+     "en": "May I read the rental contract before I sign?",
+     "bn": "সই করার আগে কি ভাড়ার চুক্তিটা পড়তে পারি?"
+    },
+    {
+     "de": "Wann muss ich die Miete bezahlen?",
+     "pron": "vahn mus ikh dee MEE-teh beh-TSAH-len",
+     "en": "When do I have to pay the rent?",
+     "bn": "ভাড়া কবে দিতে হবে?"
+    }
+   ]
+  },
+  {
+   "id": "offices",
+   "title": "Registration & offices",
+   "icon": "badge",
+   "phrases": [
+    {
+     "de": "Ich möchte meinen Wohnsitz anmelden.",
+     "pron": "ikh MÖKH-teh MY-nen VOHN-zits AHN-mel-den",
+     "en": "I would like to register my address.",
+     "bn": "আমি আমার ঠিকানা রেজিস্টার করতে চাই।"
+    },
+    {
+     "de": "Ich habe einen Termin um zehn Uhr.",
+     "pron": "ikh HAH-beh AY-nen ter-MEEN um tsayn oor",
+     "en": "I have an appointment at ten o'clock.",
+     "bn": "দশটায় আমার একটা অ্যাপয়েন্টমেন্ট আছে।"
+    },
+    {
+     "de": "Welche Unterlagen brauche ich?",
+     "pron": "VEL-kheh UN-ter-lah-gen BROW-kheh ikh",
+     "en": "Which documents do I need?",
+     "bn": "আমার কোন কোন কাগজ লাগবে?"
+    },
+    {
+     "de": "Ich möchte meinen Aufenthaltstitel verlängern.",
+     "pron": "ikh MÖKH-teh MY-nen OWF-ent-hahlts-tee-tel fer-LENG-ern",
+     "en": "I would like to extend my residence permit.",
+     "bn": "আমি আমার রেসিডেন্স পারমিট বাড়াতে চাই।"
+    },
+    {
+     "de": "Wo muss ich eine Nummer ziehen?",
+     "pron": "voh mus ikh AY-neh NUM-mer TSEE-en",
+     "en": "Where do I have to take a number?",
+     "bn": "টোকেন নম্বর কোথা থেকে নিতে হবে?"
+    },
+    {
+     "de": "Ich brauche eine Meldebescheinigung.",
+     "pron": "ikh BROW-kheh AY-neh MEL-deh-beh-shy-ni-gung",
+     "en": "I need a registration certificate.",
+     "bn": "আমার একটা রেজিস্ট্রেশন সার্টিফিকেট দরকার।"
+    },
+    {
+     "de": "Muss ich dieses Formular ausfüllen?",
+     "pron": "mus ikh DEE-zes for-moo-LAHR OWS-fül-len",
+     "en": "Do I have to fill in this form?",
+     "bn": "আমাকে কি এই ফর্মটা পূরণ করতে হবে?"
+    },
+    {
+     "de": "Wie lange dauert die Bearbeitung?",
+     "pron": "vee LAHNG-eh DOW-ert dee beh-AR-by-tung",
+     "en": "How long does processing take?",
+     "bn": "প্রসেস হতে কত সময় লাগবে?"
+    },
+    {
+     "de": "Ich habe meine Steuer-ID noch nicht bekommen.",
+     "pron": "ikh HAH-beh MY-neh SHTOY-er-ee-day nokh nikht beh-KOM-men",
+     "en": "I haven't received my tax ID yet.",
+     "bn": "আমি এখনও আমার ট্যাক্স আইডি পাইনি।"
+    },
+    {
+     "de": "Können Sie mir das bitte schriftlich geben?",
+     "pron": "KÖN-nen zee meer dahs BIT-teh SHRIFT-likh GAY-ben",
+     "en": "Could you give me that in writing, please?",
+     "bn": "দয়া করে এটা লিখিতভাবে দেবেন?"
+    }
+   ]
+  },
+  {
+   "id": "bank",
+   "title": "Bank & money",
+   "icon": "bank",
+   "phrases": [
+    {
+     "de": "Ich möchte ein Girokonto eröffnen.",
+     "pron": "ikh MÖKH-teh ayn ZHEE-roh-kon-toh er-ÖF-nen",
+     "en": "I would like to open a current account.",
+     "bn": "আমি একটা কারেন্ট অ্যাকাউন্ট খুলতে চাই।"
+    },
+    {
+     "de": "Ich habe ein Sperrkonto.",
+     "pron": "ikh HAH-beh ayn SHPAIR-kon-toh",
+     "en": "I have a blocked account.",
+     "bn": "আমার একটা ব্লকড অ্যাকাউন্ট আছে।"
+    },
+    {
+     "de": "Wann bekomme ich meine Bankkarte?",
+     "pron": "vahn beh-KOM-meh ikh MY-neh BAHNK-kar-teh",
+     "en": "When will I get my bank card?",
+     "bn": "আমি কবে আমার ব্যাংক কার্ড পাব?"
+    },
+    {
+     "de": "Gibt es Kontoführungsgebühren?",
+     "pron": "gipt es KON-toh-füh-rungs-geh-büh-ren",
+     "en": "Are there account fees?",
+     "bn": "অ্যাকাউন্ট চালানোর কোনো ফি আছে?"
+    },
+    {
+     "de": "Wo ist der nächste Geldautomat?",
+     "pron": "voh ist dair NEKH-steh GELT-ow-toh-maht",
+     "en": "Where is the nearest ATM?",
+     "bn": "সবচেয়ে কাছের এটিএম কোথায়?"
+    },
+    {
+     "de": "Kann ich mit Karte bezahlen?",
+     "pron": "kahn ikh mit KAR-teh beh-TSAH-len",
+     "en": "Can I pay by card?",
+     "bn": "আমি কি কার্ডে পেমেন্ট করতে পারি?"
+    },
+    {
+     "de": "Ich möchte Geld überweisen.",
+     "pron": "ikh MÖKH-teh gelt ü-ber-VY-zen",
+     "en": "I would like to transfer money.",
+     "bn": "আমি টাকা ট্রান্সফার করতে চাই।"
+    },
+    {
+     "de": "Meine Karte wurde gesperrt.",
+     "pron": "MY-neh KAR-teh VUR-deh geh-SHPAIRT",
+     "en": "My card has been blocked.",
+     "bn": "আমার কার্ড ব্লক হয়ে গেছে।"
+    },
+    {
+     "de": "Wie lautet meine IBAN?",
+     "pron": "vee LOW-tet MY-neh EE-bahn",
+     "en": "What is my IBAN?",
+     "bn": "আমার আইবান (IBAN) নম্বর কী?"
+    }
+   ]
+  },
+  {
+   "id": "university",
+   "title": "At university",
+   "icon": "school",
+   "phrases": [
+    {
+     "de": "Wo ist das International Office?",
+     "pron": "voh ist dahs in-ter-NAH-tsyo-nahl OF-fis",
+     "en": "Where is the International Office?",
+     "bn": "ইন্টারন্যাশনাল অফিস কোথায়?"
+    },
+    {
+     "de": "Ich möchte mich immatrikulieren.",
+     "pron": "ikh MÖKH-teh mikh im-mah-tri-ku-LEE-ren",
+     "en": "I would like to enrol.",
+     "bn": "আমি ভর্তি (এনরোল) হতে চাই।"
+    },
+    {
+     "de": "Wann beginnt die Vorlesung?",
+     "pron": "vahn beh-GINT dee FOR-lay-zung",
+     "en": "When does the lecture start?",
+     "bn": "লেকচার কখন শুরু হবে?"
+    },
+    {
+     "de": "In welchem Raum findet das Seminar statt?",
+     "pron": "in VEL-khem rowm FIN-det dahs zeh-mee-NAR shtaht",
+     "en": "In which room is the seminar?",
+     "bn": "সেমিনারটা কোন রুমে হবে?"
+    },
+    {
+     "de": "Wie melde ich mich für die Prüfung an?",
+     "pron": "vee MEL-deh ikh mikh feer dee PRÜ-fung ahn",
+     "en": "How do I register for the exam?",
+     "bn": "পরীক্ষার জন্য কীভাবে রেজিস্টার করব?"
+    },
+    {
+     "de": "Haben Sie Sprechstunde?",
+     "pron": "HAH-ben zee SHPREKH-shtun-deh",
+     "en": "Do you have office hours?",
+     "bn": "আপনার কি অফিস আওয়ার আছে?"
+    },
+    {
+     "de": "Ich habe eine Frage zur Hausarbeit.",
+     "pron": "ikh HAH-beh AY-neh FRAH-geh tsoor HOWS-ar-byt",
+     "en": "I have a question about the term paper.",
+     "bn": "টার্ম পেপার নিয়ে আমার একটা প্রশ্ন আছে।"
+    },
+    {
+     "de": "Wo ist die Bibliothek?",
+     "pron": "voh ist dee bib-lee-oh-TAYK",
+     "en": "Where is the library?",
+     "bn": "লাইব্রেরি কোথায়?"
+    },
+    {
+     "de": "Kann ich die Frist verlängern?",
+     "pron": "kahn ikh dee frist fer-LENG-ern",
+     "en": "Can I extend the deadline?",
+     "bn": "আমি কি সময়সীমা বাড়াতে পারি?"
+    },
+    {
+     "de": "Wo bekomme ich meinen Studierendenausweis?",
+     "pron": "voh beh-KOM-meh ikh MY-nen shtu-DEE-ren-den-ows-vys",
+     "en": "Where do I get my student ID card?",
+     "bn": "আমার স্টুডেন্ট আইডি কার্ড কোথায় পাব?"
+    },
+    {
+     "de": "Gibt es eine Mensa in der Nähe?",
+     "pron": "gipt es AY-neh MEN-zah in dair NAY-eh",
+     "en": "Is there a canteen nearby?",
+     "bn": "কাছাকাছি কি কোনো ক্যান্টিন আছে?"
+    }
+   ]
+  },
+  {
+   "id": "job",
+   "title": "Job hunting & interviews",
+   "icon": "work",
+   "phrases": [
+    {
+     "de": "Ich suche einen Nebenjob / Werkstudentenjob.",
+     "pron": "ikh ZOO-kheh AY-nen NAY-ben-job / VERK-shtu-den-ten-job",
+     "en": "I'm looking for a part-time job / working-student job.",
+     "bn": "আমি একটা পার্ট-টাইম / ওয়ার্কিং স্টুডেন্ট চাকরি খুঁজছি।"
+    },
+    {
+     "de": "Ist die Stelle noch frei?",
+     "pron": "ist dee SHTEL-leh nokh fry",
+     "en": "Is the position still open?",
+     "bn": "পদটা কি এখনও খালি আছে?"
+    },
+    {
+     "de": "Ich möchte mich auf diese Stelle bewerben.",
+     "pron": "ikh MÖKH-teh mikh owf DEE-zeh SHTEL-leh beh-VER-ben",
+     "en": "I would like to apply for this position.",
+     "bn": "আমি এই পদের জন্য আবেদন করতে চাই।"
+    },
+    {
+     "de": "Hier sind mein Lebenslauf und mein Anschreiben.",
+     "pron": "heer zint myn LAY-bens-lowf unt myn AHN-shry-ben",
+     "en": "Here are my CV and my cover letter.",
+     "bn": "এই যে আমার সিভি আর কভার লেটার।"
+    },
+    {
+     "de": "Ich kann 20 Stunden pro Woche arbeiten.",
+     "pron": "ikh kahn TSVAHN-tsikh SHTUN-den proh VOKH-eh AR-by-ten",
+     "en": "I can work 20 hours a week.",
+     "bn": "আমি সপ্তাহে ২০ ঘণ্টা কাজ করতে পারি।"
+    },
+    {
+     "de": "Ich habe Erfahrung im Kundenservice.",
+     "pron": "ikh HAH-beh er-FAH-rung im KUN-den-ser-vis",
+     "en": "I have experience in customer service.",
+     "bn": "কাস্টমার সার্ভিসে আমার অভিজ্ঞতা আছে।"
+    },
+    {
+     "de": "Wie hoch ist der Stundenlohn?",
+     "pron": "vee hohkh ist dair SHTUN-den-lohn",
+     "en": "What is the hourly wage?",
+     "bn": "ঘণ্টায় বেতন কত?"
+    },
+    {
+     "de": "Wann kann ich anfangen?",
+     "pron": "vahn kahn ikh AHN-fahn-gen",
+     "en": "When can I start?",
+     "bn": "আমি কবে থেকে শুরু করতে পারি?"
+    },
+    {
+     "de": "Vielen Dank für das Gespräch.",
+     "pron": "FEE-len dahnk feer dahs geh-SHPREKH",
+     "en": "Thank you very much for the interview.",
+     "bn": "ইন্টারভিউয়ের জন্য অনেক ধন্যবাদ।"
+    },
+    {
+     "de": "Ich bin flexibel und lerne schnell.",
+     "pron": "ikh bin flek-SEE-bel unt LER-neh shnel",
+     "en": "I am flexible and learn quickly.",
+     "bn": "আমি ফ্লেক্সিবল এবং দ্রুত শিখি।"
+    }
+   ]
+  },
+  {
+   "id": "work",
+   "title": "At work",
+   "icon": "work",
+   "phrases": [
+    {
+     "de": "Wann ist meine nächste Schicht?",
+     "pron": "vahn ist MY-neh NEKH-steh shikht",
+     "en": "When is my next shift?",
+     "bn": "আমার পরের শিফট কখন?"
+    },
+    {
+     "de": "Kann ich die Schicht tauschen?",
+     "pron": "kahn ikh dee shikht TOW-shen",
+     "en": "Can I swap the shift?",
+     "bn": "আমি কি শিফট বদলাতে পারি?"
+    },
+    {
+     "de": "Ich bin krank und kann heute nicht kommen.",
+     "pron": "ikh bin krahnk unt kahn HOY-teh nikht KOM-men",
+     "en": "I'm sick and can't come in today.",
+     "bn": "আমি অসুস্থ, আজ আসতে পারব না।"
+    },
+    {
+     "de": "Können Sie mir das bitte zeigen?",
+     "pron": "KÖN-nen zee meer dahs BIT-teh TSY-gen",
+     "en": "Could you show me that, please?",
+     "bn": "দয়া করে আমাকে এটা দেখিয়ে দেবেন?"
+    },
+    {
+     "de": "Wann bekomme ich meine Lohnabrechnung?",
+     "pron": "vahn beh-KOM-meh ikh MY-neh LOHN-ahp-rekh-nung",
+     "en": "When will I get my pay slip?",
+     "bn": "আমি কবে আমার পে-স্লিপ পাব?"
+    },
+    {
+     "de": "Ich mache eine kurze Pause.",
+     "pron": "ikh MAH-kheh AY-neh KUR-tseh POW-zeh",
+     "en": "I'm taking a short break.",
+     "bn": "আমি একটু বিরতি নিচ্ছি।"
+    },
+    {
+     "de": "Ich bin fertig. Was soll ich als Nächstes machen?",
+     "pron": "ikh bin FER-tikh. vahs zol ikh ahls NEKH-stes MAH-khen",
+     "en": "I'm done. What should I do next?",
+     "bn": "আমার কাজ শেষ। এরপর কী করব?"
+    },
+    {
+     "de": "Ich brauche nächste Woche frei wegen meiner Prüfung.",
+     "pron": "ikh BROW-kheh NEKH-steh VOKH-eh fry VAY-gen MY-ner PRÜ-fung",
+     "en": "I need next week off because of my exam.",
+     "bn": "পরীক্ষার জন্য আমার আগামী সপ্তাহে ছুটি লাগবে।"
+    }
+   ]
+  },
+  {
+   "id": "food",
+   "title": "Restaurant & ordering food",
+   "icon": "restaurant",
+   "phrases": [
+    {
+     "de": "Einen Tisch für zwei, bitte.",
+     "pron": "AY-nen tish feer tsvy, BIT-teh",
+     "en": "A table for two, please.",
+     "bn": "দুজনের জন্য একটা টেবিল, প্লিজ।"
+    },
+    {
+     "de": "Die Speisekarte, bitte.",
+     "pron": "dee SHPY-zeh-kar-teh, BIT-teh",
+     "en": "The menu, please.",
+     "bn": "মেনুটা দিন, প্লিজ।"
+    },
+    {
+     "de": "Ich hätte gern …",
+     "pron": "ikh HET-teh gern …",
+     "en": "I would like …",
+     "bn": "আমি … নিতে চাই।"
+    },
+    {
+     "de": "Ist da Schweinefleisch drin?",
+     "pron": "ist dah SHVY-neh-flysh drin",
+     "en": "Is there pork in it?",
+     "bn": "এতে কি শূকরের মাংস আছে?"
+    },
+    {
+     "de": "Haben Sie etwas Halal / Vegetarisches?",
+     "pron": "HAH-ben zee ET-vahs hah-LAHL / veh-geh-TAH-ri-shes",
+     "en": "Do you have anything halal / vegetarian?",
+     "bn": "আপনাদের কি হালাল / নিরামিষ কিছু আছে?"
+    },
+    {
+     "de": "Ist das scharf?",
+     "pron": "ist dahs sharf",
+     "en": "Is it spicy?",
+     "bn": "এটা কি ঝাল?"
+    },
+    {
+     "de": "Ich bin allergisch gegen Nüsse.",
+     "pron": "ikh bin ah-LER-gish GAY-gen NÜS-seh",
+     "en": "I'm allergic to nuts.",
+     "bn": "আমার বাদামে অ্যালার্জি আছে।"
+    },
+    {
+     "de": "Zum Mitnehmen, bitte.",
+     "pron": "tsum MIT-nay-men, BIT-teh",
+     "en": "To take away, please.",
+     "bn": "পার্সেল করে দিন, প্লিজ।"
+    },
+    {
+     "de": "Ein Wasser ohne Kohlensäure, bitte.",
+     "pron": "ayn VAHS-ser OH-neh KOH-len-zoy-reh, BIT-teh",
+     "en": "A still water, please.",
+     "bn": "এক বোতল সাধারণ (গ্যাস ছাড়া) পানি, প্লিজ।"
+    },
+    {
+     "de": "Die Rechnung, bitte. / Zahlen, bitte.",
+     "pron": "dee REKH-nung, BIT-teh / TSAH-len, BIT-teh",
+     "en": "The bill, please.",
+     "bn": "বিলটা দিন, প্লিজ।"
+    },
+    {
+     "de": "Getrennt oder zusammen?",
+     "pron": "geh-TRENT OH-der tsu-ZAHM-men",
+     "en": "Separately or together? (paying)",
+     "bn": "আলাদা আলাদা নাকি একসাথে বিল দেবেন?"
+    },
+    {
+     "de": "Stimmt so.",
+     "pron": "shtimt zoh",
+     "en": "Keep the change.",
+     "bn": "বাকিটা রেখে দিন।"
+    }
+   ]
+  },
+  {
+   "id": "shopping",
+   "title": "Supermarket & shopping",
+   "icon": "cart",
+   "phrases": [
+    {
+     "de": "Wo finde ich Reis?",
+     "pron": "voh FIN-deh ikh rys",
+     "en": "Where can I find rice?",
+     "bn": "চাল কোথায় পাব?"
+    },
+    {
+     "de": "Was kostet das?",
+     "pron": "vahs KOS-tet dahs",
+     "en": "How much does this cost?",
+     "bn": "এটার দাম কত?"
+    },
+    {
+     "de": "Haben Sie eine Tüte?",
+     "pron": "HAH-ben zee AY-neh TÜ-teh",
+     "en": "Do you have a bag?",
+     "bn": "আপনার কাছে কি ব্যাগ আছে?"
+    },
+    {
+     "de": "Brauchen Sie den Kassenbon?",
+     "pron": "BROW-khen zee dayn KAHS-sen-bon",
+     "en": "Do you need the receipt?",
+     "bn": "আপনার কি রসিদ লাগবে?"
+    },
+    {
+     "de": "Wo kann ich die Pfandflaschen abgeben?",
+     "pron": "voh kahn ikh dee PFAHNT-flah-shen AHP-gay-ben",
+     "en": "Where can I return the deposit bottles?",
+     "bn": "ডিপোজিটের বোতলগুলো কোথায় ফেরত দেব?"
+    },
+    {
+     "de": "Haben Sie das in einer anderen Größe?",
+     "pron": "HAH-ben zee dahs in AY-ner AHN-deh-ren GRÖH-seh",
+     "en": "Do you have this in another size?",
+     "bn": "এটা কি অন্য সাইজে আছে?"
+    },
+    {
+     "de": "Kann ich das umtauschen?",
+     "pron": "kahn ikh dahs UM-tow-shen",
+     "en": "Can I exchange this?",
+     "bn": "আমি কি এটা বদলাতে পারি?"
+    },
+    {
+     "de": "Gibt es hier einen asiatischen Laden?",
+     "pron": "gipt es heer AY-nen ah-zee-AH-ti-shen LAH-den",
+     "en": "Is there an Asian shop here?",
+     "bn": "এখানে কি কোনো এশিয়ান দোকান আছে?"
+    },
+    {
+     "de": "Wann haben Sie geöffnet?",
+     "pron": "vahn HAH-ben zee geh-ÖF-net",
+     "en": "When are you open?",
+     "bn": "আপনাদের দোকান কখন খোলা থাকে?"
+    }
+   ]
+  },
+  {
+   "id": "transport",
+   "title": "Train, bus & tickets",
+   "icon": "train",
+   "phrases": [
+    {
+     "de": "Eine Fahrkarte nach Berlin, bitte.",
+     "pron": "AY-neh FAR-kar-teh nahkh ber-LEEN, BIT-teh",
+     "en": "A ticket to Berlin, please.",
+     "bn": "বার্লিনের একটা টিকিট, প্লিজ।"
+    },
+    {
+     "de": "Gilt mein Semesterticket hier?",
+     "pron": "gilt myn zeh-MES-ter-ti-ket heer",
+     "en": "Is my semester ticket valid here?",
+     "bn": "আমার সেমিস্টার টিকিট কি এখানে চলবে?"
+    },
+    {
+     "de": "Von welchem Gleis fährt der Zug?",
+     "pron": "fon VEL-khem glys fairt dair tsook",
+     "en": "Which platform does the train leave from?",
+     "bn": "ট্রেন কোন প্ল্যাটফর্ম থেকে ছাড়বে?"
+    },
+    {
+     "de": "Hält dieser Bus am Hauptbahnhof?",
+     "pron": "helt DEE-zer bus ahm HOWPT-bahn-hohf",
+     "en": "Does this bus stop at the main station?",
+     "bn": "এই বাস কি মেইন স্টেশনে থামে?"
+    },
+    {
+     "de": "Muss ich umsteigen?",
+     "pron": "mus ikh UM-shty-gen",
+     "en": "Do I have to change trains?",
+     "bn": "আমাকে কি ট্রেন বদলাতে হবে?"
+    },
+    {
+     "de": "Der Zug hat Verspätung.",
+     "pron": "dair tsook haht fer-SHPAY-tung",
+     "en": "The train is delayed.",
+     "bn": "ট্রেন দেরিতে আসছে।"
+    },
+    {
+     "de": "Wo ist die nächste Haltestelle?",
+     "pron": "voh ist dee NEKH-steh HAHL-teh-shtel-leh",
+     "en": "Where is the nearest stop?",
+     "bn": "সবচেয়ে কাছের স্টপেজ কোথায়?"
+    },
+    {
+     "de": "Ist dieser Platz frei?",
+     "pron": "ist DEE-zer plahts fry",
+     "en": "Is this seat free?",
+     "bn": "এই সিটটা কি খালি?"
+    },
+    {
+     "de": "Wie komme ich zur Universität?",
+     "pron": "vee KOM-meh ikh tsoor oo-nee-ver-zi-TAIT",
+     "en": "How do I get to the university?",
+     "bn": "আমি বিশ্ববিদ্যালয়ে কীভাবে যাব?"
+    },
+    {
+     "de": "Ich möchte ein Deutschlandticket kaufen.",
+     "pron": "ikh MÖKH-teh ayn DOYTCH-lahnt-ti-ket KOW-fen",
+     "en": "I would like to buy a Deutschlandticket.",
+     "bn": "আমি একটা ডয়চল্যান্ড টিকিট কিনতে চাই।"
+    }
+   ]
+  },
+  {
+   "id": "doctor",
+   "title": "Doctor & pharmacy",
+   "icon": "health",
+   "phrases": [
+    {
+     "de": "Ich möchte einen Termin beim Arzt.",
+     "pron": "ikh MÖKH-teh AY-nen ter-MEEN bym artst",
+     "en": "I would like a doctor's appointment.",
+     "bn": "আমি ডাক্তারের একটা অ্যাপয়েন্টমেন্ট চাই।"
+    },
+    {
+     "de": "Ich habe Fieber und Halsschmerzen.",
+     "pron": "ikh HAH-beh FEE-ber unt HAHLS-shmer-tsen",
+     "en": "I have a fever and a sore throat.",
+     "bn": "আমার জ্বর আর গলা ব্যথা।"
+    },
+    {
+     "de": "Ich habe Kopfschmerzen / Bauchschmerzen.",
+     "pron": "ikh HAH-beh KOPF-shmer-tsen / BOWKH-shmer-tsen",
+     "en": "I have a headache / stomach ache.",
+     "bn": "আমার মাথা ব্যথা / পেট ব্যথা।"
+    },
+    {
+     "de": "Hier ist meine Versichertenkarte.",
+     "pron": "heer ist MY-neh fer-ZIKH-er-ten-kar-teh",
+     "en": "Here is my health insurance card.",
+     "bn": "এই যে আমার হেলথ ইন্স্যুরেন্স কার্ড।"
+    },
+    {
+     "de": "Seit wann haben Sie die Beschwerden?",
+     "pron": "zyt vahn HAH-ben zee dee beh-SHVAIR-den",
+     "en": "Since when have you had the symptoms?",
+     "bn": "কবে থেকে এই সমস্যা হচ্ছে?"
+    },
+    {
+     "de": "Seit drei Tagen.",
+     "pron": "zyt dry TAH-gen",
+     "en": "For three days.",
+     "bn": "তিন দিন ধরে।"
+    },
+    {
+     "de": "Brauche ich ein Rezept dafür?",
+     "pron": "BROW-kheh ikh ayn reh-TSEPT dah-FEER",
+     "en": "Do I need a prescription for it?",
+     "bn": "এর জন্য কি প্রেসক্রিপশন লাগবে?"
+    },
+    {
+     "de": "Wie oft muss ich das nehmen?",
+     "pron": "vee oft mus ikh dahs NAY-men",
+     "en": "How often do I have to take this?",
+     "bn": "এটা দিনে কতবার খেতে হবে?"
+    },
+    {
+     "de": "Ich brauche eine Krankschreibung.",
+     "pron": "ikh BROW-kheh AY-neh KRAHNK-shry-bung",
+     "en": "I need a sick note.",
+     "bn": "আমার একটা অসুস্থতার সার্টিফিকেট (সিক নোট) লাগবে।"
+    },
+    {
+     "de": "Wo ist die nächste Apotheke?",
+     "pron": "voh ist dee NEKH-steh ah-poh-TAY-keh",
+     "en": "Where is the nearest pharmacy?",
+     "bn": "সবচেয়ে কাছের ফার্মেসি কোথায়?"
+    }
+   ]
+  },
+  {
+   "id": "emergency",
+   "title": "Emergencies",
+   "icon": "emergency",
+   "phrases": [
+    {
+     "de": "Hilfe!",
+     "pron": "HIL-feh",
+     "en": "Help!",
+     "bn": "সাহায্য করুন!"
+    },
+    {
+     "de": "Rufen Sie einen Krankenwagen! (112)",
+     "pron": "ROO-fen zee AY-nen KRAHN-ken-vah-gen",
+     "en": "Call an ambulance! (112)",
+     "bn": "অ্যাম্বুলেন্স ডাকুন! (১১২)"
+    },
+    {
+     "de": "Rufen Sie die Polizei! (110)",
+     "pron": "ROO-fen zee dee poh-li-TSY",
+     "en": "Call the police! (110)",
+     "bn": "পুলিশ ডাকুন! (১১০)"
+    },
+    {
+     "de": "Es brennt!",
+     "pron": "es brent",
+     "en": "There's a fire!",
+     "bn": "আগুন লেগেছে!"
+    },
+    {
+     "de": "Ich habe mich verlaufen.",
+     "pron": "ikh HAH-beh mikh fer-LOW-fen",
+     "en": "I'm lost.",
+     "bn": "আমি পথ হারিয়ে ফেলেছি।"
+    },
+    {
+     "de": "Mein Handy / Portemonnaie wurde gestohlen.",
+     "pron": "myn HEN-dee / port-mon-NAY VUR-deh geh-SHTOH-len",
+     "en": "My phone / wallet was stolen.",
+     "bn": "আমার ফোন / মানিব্যাগ চুরি হয়ে গেছে।"
+    },
+    {
+     "de": "Ich habe meinen Reisepass verloren.",
+     "pron": "ikh HAH-beh MY-nen RY-zeh-pahs fer-LOH-ren",
+     "en": "I have lost my passport.",
+     "bn": "আমি আমার পাসপোর্ট হারিয়ে ফেলেছি।"
+    },
+    {
+     "de": "Bitte bringen Sie mich ins Krankenhaus.",
+     "pron": "BIT-teh BRIN-gen zee mikh ins KRAHN-ken-hows",
+     "en": "Please take me to the hospital.",
+     "bn": "দয়া করে আমাকে হাসপাতালে নিয়ে যান।"
+    }
+   ]
+  },
+  {
+   "id": "phone",
+   "title": "Phone, SIM & internet",
+   "icon": "phone",
+   "phrases": [
+    {
+     "de": "Ich möchte eine Prepaid-SIM-Karte kaufen.",
+     "pron": "ikh MÖKH-teh AY-neh pree-PAYD-zim-kar-teh KOW-fen",
+     "en": "I would like to buy a prepaid SIM card.",
+     "bn": "আমি একটা প্রিপেইড সিম কার্ড কিনতে চাই।"
+    },
+    {
+     "de": "Wie viel Datenvolumen ist dabei?",
+     "pron": "vee feel DAH-ten-vo-loo-men ist dah-BY",
+     "en": "How much data is included?",
+     "bn": "এতে কত ডেটা আছে?"
+    },
+    {
+     "de": "Wie aktiviere ich die SIM-Karte?",
+     "pron": "vee ahk-ti-VEE-reh ikh dee ZIM-kar-teh",
+     "en": "How do I activate the SIM card?",
+     "bn": "সিম কার্ড কীভাবে চালু করব?"
+    },
+    {
+     "de": "Gibt es einen Vertrag ohne Mindestlaufzeit?",
+     "pron": "gipt es AY-nen fer-TRAHK OH-neh MIN-dest-lowf-tsyt",
+     "en": "Is there a contract without a minimum term?",
+     "bn": "ন্যূনতম মেয়াদ ছাড়া কোনো চুক্তি আছে কি?"
+    },
+    {
+     "de": "Ich möchte meinen Vertrag kündigen.",
+     "pron": "ikh MÖKH-teh MY-nen fer-TRAHK KÜN-di-gen",
+     "en": "I would like to cancel my contract.",
+     "bn": "আমি আমার চুক্তি বাতিল করতে চাই।"
+    },
+    {
+     "de": "Das Internet funktioniert nicht.",
+     "pron": "dahs IN-ter-net funk-tsyo-NEERT nikht",
+     "en": "The internet isn't working.",
+     "bn": "ইন্টারনেট কাজ করছে না।"
+    }
+   ]
+  },
+  {
+   "id": "social",
+   "title": "Small talk & friends",
+   "icon": "people",
+   "phrases": [
+    {
+     "de": "Woher kommst du?",
+     "pron": "voh-HAIR komst doo",
+     "en": "Where are you from?",
+     "bn": "তুমি কোথা থেকে এসেছ?"
+    },
+    {
+     "de": "Was studierst du?",
+     "pron": "vahs shtu-DEERST doo",
+     "en": "What are you studying?",
+     "bn": "তুমি কী নিয়ে পড়ছ?"
+    },
+    {
+     "de": "Ich studiere Informatik / BWL.",
+     "pron": "ikh shtu-DEE-reh in-for-MAH-tik / bay-vay-EL",
+     "en": "I study computer science / business administration.",
+     "bn": "আমি কম্পিউটার সায়েন্স / বিবিএ পড়ি।"
+    },
+    {
+     "de": "Wie lange bist du schon in Deutschland?",
+     "pron": "vee LAHNG-eh bist doo shohn in DOYTCH-lahnt",
+     "en": "How long have you been in Germany?",
+     "bn": "তুমি কত দিন ধরে জার্মানিতে আছ?"
+    },
+    {
+     "de": "Hast du Lust, einen Kaffee zu trinken?",
+     "pron": "hahst doo lust, AY-nen KAH-feh tsoo TRIN-ken",
+     "en": "Would you like to have a coffee?",
+     "bn": "চলো, এক কাপ কফি খাই?"
+    },
+    {
+     "de": "Kann ich deine Nummer haben?",
+     "pron": "kahn ikh DY-neh NUM-mer HAH-ben",
+     "en": "Can I have your number?",
+     "bn": "তোমার নম্বরটা দেবে?"
+    },
+    {
+     "de": "Das Wetter ist heute schön.",
+     "pron": "dahs VET-ter ist HOY-teh shöhn",
+     "en": "The weather is nice today.",
+     "bn": "আজকের আবহাওয়াটা সুন্দর।"
+    },
+    {
+     "de": "Bis später! / Bis morgen!",
+     "pron": "bis SHPAY-ter / bis MOR-gen",
+     "en": "See you later! / See you tomorrow!",
+     "bn": "পরে দেখা হবে! / কাল দেখা হবে!"
+    },
+    {
+     "de": "Herzlichen Glückwunsch!",
+     "pron": "HAIRTS-li-khen GLÜK-vunsh",
+     "en": "Congratulations!",
+     "bn": "অভিনন্দন!"
+    }
+   ]
+  },
+  {
+   "id": "post",
+   "title": "Post office & parcels",
+   "icon": "mail",
+   "phrases": [
+    {
+     "de": "Ich möchte dieses Paket nach Bangladesch schicken.",
+     "pron": "ikh MÖKH-teh DEE-zes pah-KAYT nahkh BAHNG-lah-desh SHIK-ken",
+     "en": "I would like to send this parcel to Bangladesh.",
+     "bn": "আমি এই পার্সেলটা বাংলাদেশে পাঠাতে চাই।"
+    },
+    {
+     "de": "Wie viel kostet das Porto?",
+     "pron": "vee feel KOS-tet dahs POR-toh",
+     "en": "How much is the postage?",
+     "bn": "পোস্টেজ খরচ কত?"
+    },
+    {
+     "de": "Eine Briefmarke, bitte.",
+     "pron": "AY-neh BREEF-mar-keh, BIT-teh",
+     "en": "A stamp, please.",
+     "bn": "একটা ডাকটিকিট, প্লিজ।"
+    },
+    {
+     "de": "Ich möchte ein Paket abholen.",
+     "pron": "ikh MÖKH-teh ayn pah-KAYT AHP-hoh-len",
+     "en": "I would like to pick up a parcel.",
+     "bn": "আমি একটা পার্সেল নিতে এসেছি।"
+    },
+    {
+     "de": "Hier ist meine Benachrichtigungskarte.",
+     "pron": "heer ist MY-neh beh-NAHKH-rikh-ti-gungs-kar-teh",
+     "en": "Here is my notification card.",
+     "bn": "এই যে আমার নোটিফিকেশন কার্ড।"
+    },
+    {
+     "de": "Wie lange dauert der Versand?",
+     "pron": "vee LAHNG-eh DOW-ert dair fer-ZAHNT",
+     "en": "How long does delivery take?",
+     "bn": "পৌঁছাতে কত দিন লাগবে?"
+    }
+   ]
+  }
+ ]
+}
