@@ -41,7 +41,7 @@ public health and the humanities.
 
 | | Feature | What it does |
 |---|---|---|
-| 🔎 | **Find programs** | 176 starter programs at 67 universities in 21 fields. Filter by degree, winter/summer intake, field and tuition-free; save favourites and open a detail page for each. |
+| 🔎 | **Find programs** | 2266 starter programs at 212 universities in 21 fields. Filter by degree, winter/summer intake, field and tuition-free; save favourites and open a detail page for each. |
 | 🏛️ | **Universities** | Directory of 321 German higher-education institutions with city, state, type and website, linked to their programs. |
 | 🧮 | **VPD calculator** | Converts your grade to the German scale with the modified Bavarian formula, shown on an animated gauge. |
 | 📐 | **ECTS matcher** | Converts Bangladeshi credits to ECTS and checks them against a program's subject requirements. |
