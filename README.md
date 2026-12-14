@@ -16,7 +16,7 @@ and translate German on the spot: all in one free Android app.
 
 *Made by Fhamid*
 
-[Features](#-features) · [Screenshots](#-screenshots) · [Getting started](#-getting-started) · [Data & sources](#-data--sources) · [Project structure](#-project-structure) · [Roadmap](#-roadmap)
+[Features](#-features) · [Website](#-website) · [Screenshots](#-screenshots) · [Getting started](#-getting-started) · [Data & sources](#-data--sources) · [Project structure](#-project-structure) · [Roadmap](#-roadmap)
 
 </div>
 
@@ -68,6 +68,25 @@ public health and the humanities.
 - ✈️ **Animated start screen**: a plane flies from Bangladesh to Germany across a twinkling night sky
 - 🔐 **Login / register** with salted and hashed passwords stored on the phone, or continue as a **guest**
 - ℹ️ **About** screen with credits, data sources, privacy notes and the disclaimer
+
+---
+
+## 🌐 Website
+
+BD2Germany also runs in the browser, with the same features: program search, universities, VPD and ECTS
+calculators, admission chances, guides and checklists, German phrases, the translator and My applications.
+
+- **Live site:** https://fhamidaurnob.github.io/BD2Germany/ (once GitHub Pages is switched on, see below)
+- **Code:** [`docs/`](docs/): plain HTML, CSS and JavaScript, no build step. Data is in `docs/data/`.
+- **Hosting:** free on GitHub Pages. In the repository's *Settings → Pages*, choose *Deploy from a branch*,
+  branch `main`, folder `/docs`.
+- **Try it locally:** run `python -m http.server` inside `docs/` and open http://localhost:8000.
+- **Translator on the web:** Chrome's on-device Translator where the browser supports it, otherwise the free
+  MyMemory service (limited per day). Voice input uses the browser's speech recognition (Chrome or Edge);
+  camera and photo text reading uses Tesseract.js in the browser.
+- **Your data:** saved programs, checklist ticks and applications are kept in the browser's local storage. There are no accounts.
+- The website uses only the starter program list (176 programs) and the Hipolabs/GeoNames university list; it links
+  to the DAAD database but contains no DAAD data. When you update program data, copy the new file to `docs/data/programs.json`.
 
 ---
 
