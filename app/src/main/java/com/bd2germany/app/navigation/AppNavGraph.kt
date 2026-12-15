@@ -24,6 +24,7 @@ import com.bd2germany.app.ui.ects.EctsScreen
 import com.bd2germany.app.ui.guides.GuideDetailScreen
 import com.bd2germany.app.ui.guides.GuidesScreen
 import com.bd2germany.app.ui.home.HomeScreen
+import com.bd2germany.app.ui.map.MapScreen
 import com.bd2germany.app.ui.phrases.PhrasesScreen
 import com.bd2germany.app.ui.programs.ProgramDetailScreen
 import com.bd2germany.app.ui.programs.ProgramsScreen
@@ -54,11 +55,13 @@ object Routes {
     const val ABOUT = "about"
     const val PHRASES = "phrases"
     const val APPLICATIONS = "applications"
+    const val MAP = "map?target={target}"
     const val WEB = "web?url={url}&title={title}"
 
     fun web(url: String, title: String) = "web?url=${Uri.encode(url)}&title=${Uri.encode(title)}"
 
     fun university(id: String) = "university/$id"
+    fun map(target: String? = null) = if (target == null) "map" else "map?target=${Uri.encode(target)}"
 
     fun program(id: String) = "program/$id"
     fun guide(id: String) = "guide/$id"
@@ -98,7 +101,15 @@ fun AppNavGraph(navController: NavHostController = rememberNavController()) {
             composable(Routes.HOME, enterTransition = { fadeIn(tween(500)) }) {
                 HomeScreen(
                     onLoggedOut = { navController.navigate(Routes.AUTH) { popUpTo(Routes.HOME) { inclusive = true } } },
-                    onOpen = { route -> navController.navigate(if (route == "chances") Routes.chances() else route) },
+                    onOpen = { route ->
+                        navController.navigate(
+                            when (route) {
+                                "chances" -> Routes.chances()
+                                "map" -> Routes.map()
+                                else -> route
+                            },
+                        )
+                    },
                 )
             }
             composable(Routes.PROGRAMS) {
@@ -133,6 +144,17 @@ fun AppNavGraph(navController: NavHostController = rememberNavController()) {
                     universityId = entry.arguments?.getString("id").orEmpty(),
                     onBack = back,
                     onOpenProgram = { navController.navigate(Routes.program(it)) },
+                    onShowOnMap = { navController.navigate(Routes.map("uni/$it")) },
+                )
+            }
+            composable(
+                Routes.MAP,
+                arguments = listOf(navArgument("target") { type = NavType.StringType; nullable = true; defaultValue = null }),
+            ) { entry ->
+                MapScreen(
+                    onBack = back,
+                    onOpenUniversity = { navController.navigate(Routes.university(it)) },
+                    target = entry.arguments?.getString("target"),
                 )
             }
             composable(Routes.ABOUT) { AboutScreen(onBack = back) }

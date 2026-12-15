@@ -43,6 +43,7 @@ public health and the humanities.
 |---|---|---|
 | 🔎 | **Find programs** | 2266 starter programs at 212 universities in 21 fields. Filter by degree, winter/summer intake, field and tuition-free; save favourites and open a detail page for each. |
 | 🏛️ | **Universities** | Directory of 321 German higher-education institutions with city, state, type and website, linked to their programs. |
+| 🗺️ | **Germany map** | Interactive OpenStreetMap of every university city, the Bangladesh embassy, uni-assist, immigration office, airports and main stations, with your GPS position, nearest universities, city rent estimates with a budget filter, and one-tap search for the Ausländerbehörde, Bürgeramt, halal food and more. |
 | 🧮 | **VPD calculator** | Converts your grade to the German scale with the modified Bavarian formula, shown on an animated gauge. |
 | 📐 | **ECTS matcher** | Converts Bangladeshi credits to ECTS and checks them against a program's subject requirements. |
 | 📊 | **Admission chances** | A transparent, rule-based estimate for each master's program, so you can see *why* a chance is high or low. |
@@ -165,6 +166,7 @@ Unit tests for the grade converter, ECTS calculator and chance estimator live in
 |---|---|---|
 | `app/src/main/assets/programs.json` | 176 programs, 67 universities, 21 fields | Starter estimates, **not verified** |
 | `app/src/main/assets/universities.json` | 321 institutions with city, state, type, website | [Hipolabs university-domains-list](https://github.com/Hipo/university-domains-list) (MIT) + [GeoNames](https://www.geonames.org/) (CC BY 4.0). Cities are matched from names automatically, so a few are missing. |
+| `app/src/main/assets/map.json` | City coordinates, student places, rent estimates (also `docs/data/map.json`) | City coordinates from [GeoNames](https://www.geonames.org/) (CC BY 4.0); places and rents curated, approximate. Rebuild with `python tools/build_map_data.py`. Map tiles © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors. |
 | `app/src/main/assets/phrases.json` | 166 phrases in 17 situations | Written for this app |
 
 **About DAAD:** BD2Germany does **not** use, store or copy any data from the DAAD database. The app only **links** to
@@ -210,6 +212,7 @@ tools/                         # programs_template.xlsx + xlsx_to_json.py
 | Architecture | ViewModels + repositories, data bundled as JSON assets |
 | Translation | Google ML Kit Translate + Text Recognition, Android speech recognition |
 | Speech | Android Text-to-Speech (German) |
+| Map | osmdroid (app) and Leaflet (website) with OpenStreetMap tiles; no API key |
 | Storage | On-device only; no backend, no tracking |
 
 ---
