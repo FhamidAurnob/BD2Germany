@@ -40,7 +40,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Directions
+import androidx.compose.material.icons.outlined.DirectionsBus
 import androidx.compose.material.icons.outlined.MyLocation
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.CircularProgressIndicator
@@ -104,6 +104,7 @@ import org.osmdroid.events.MapListener
 import org.osmdroid.events.ScrollEvent
 import org.osmdroid.events.ZoomEvent
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
+import org.osmdroid.tileprovider.tilesource.XYTileSource
 import org.osmdroid.util.BoundingBox
 import org.osmdroid.util.GeoPoint
 import org.osmdroid.views.CustomZoomButtonsController
@@ -149,8 +150,20 @@ private val GERMANY = BoundingBox(55.1, 15.1, 47.2, 5.8)
 private fun mapsSearch(query: String, lat: Double, lon: Double) =
     "https://www.google.com/maps/search/${Uri.encode(query)}/@$lat,$lon,13z"
 
-private fun mapsDirections(destination: String) =
-    "https://www.google.com/maps/dir/?api=1&destination=${Uri.encode(destination)}"
+/** Public transport route (bus, tram, U-Bahn, S-Bahn, train) from the student's position. */
+private fun transitDirections(destination: String, from: GeoPoint?) =
+    "https://www.google.com/maps/dir/?api=1" +
+        (from?.let { "&origin=${it.latitude},${it.longitude}" } ?: "") +
+        "&destination=${Uri.encode(destination)}&travelmode=transit"
+
+private const val DB_URL = "https://int.bahn.de/en"
+
+/** ÖPNVKarte: OpenStreetMap style that highlights bus, tram, U-Bahn, S-Bahn and train lines (CC BY-SA, memomaps.de). */
+private val TRANSIT_TILES = XYTileSource(
+    "OePNVKarte", 0, 18, 256, ".png",
+    arrayOf("https://tile.memomaps.de/tilegen/"),
+    "© memomaps.de (CC BY-SA), © OpenStreetMap contributors",
+)
 
 /**
  * Interactive map of Germany: cities with their universities, student places
@@ -159,7 +172,12 @@ private fun mapsDirections(destination: String) =
  * Tiles: © OpenStreetMap contributors, via osmdroid (free, no API key).
  */
 @Composable
-fun MapScreen(onBack: () -> Unit, onOpenUniversity: (String) -> Unit, target: String? = null) {
+fun MapScreen(
+    onBack: () -> Unit,
+    onOpenUniversity: (String) -> Unit,
+    target: String? = null,
+    onOpenGuide: (String) -> Unit = {},
+) {
     val context = LocalContext.current
     val app = context.applicationContext as BD2GermanyApplication
     val data by produceState<GermanyMap?>(initialValue = null) { value = app.mapRepository.load() }
@@ -167,6 +185,7 @@ fun MapScreen(onBack: () -> Unit, onOpenUniversity: (String) -> Unit, target: St
     var tab by rememberSaveable { mutableIntStateOf(0) }
     var selection by remember { mutableStateOf(Selection.parse(target)) }
     var budget by rememberSaveable { mutableIntStateOf(0) }
+    var transit by rememberSaveable { mutableStateOf(false) }
     var layers by remember { mutableStateOf(setOf(PlaceCategory.CITY, PlaceCategory.OFFICE, PlaceCategory.AIRPORT)) }
     var me by remember { mutableStateOf<GeoPoint?>(null) }
     var flyTo by remember { mutableStateOf<Pair<GeoPoint, Double>?>(null) }
@@ -199,6 +218,9 @@ fun MapScreen(onBack: () -> Unit, onOpenUniversity: (String) -> Unit, target: St
         when (tab) {
             0 -> MapTab(
                 data = d, selection = selection, budget = budget, layers = layers, me = me, flyTo = flyTo,
+                transit = transit,
+                onTransit = { transit = it },
+                onOpenGuide = onOpenGuide,
                 onFlown = { flyTo = null },
                 onSelect = { s, fly -> select(s, fly) },
                 onLayers = { layers = it },
@@ -222,6 +244,9 @@ private fun MapTab(
     layers: Set<PlaceCategory>,
     me: GeoPoint?,
     flyTo: Pair<GeoPoint, Double>?,
+    transit: Boolean,
+    onTransit: (Boolean) -> Unit,
+    onOpenGuide: (String) -> Unit,
     onFlown: () -> Unit,
     onSelect: (Selection?, Boolean) -> Unit,
     onLayers: (Set<PlaceCategory>) -> Unit,
@@ -307,6 +332,13 @@ private fun MapTab(
         mapView.invalidate()
     }
 
+    LaunchedEffect(transit) {
+        mapView.setTileSource(if (transit) TRANSIT_TILES else TileSourceFactory.MAPNIK)
+        if (transit && mapView.zoomLevelDouble < 11.0) {
+            Toast.makeText(context, "Zoom in on a city to see its bus, tram and U-Bahn lines", Toast.LENGTH_SHORT).show()
+        }
+    }
+
     LaunchedEffect(flyTo) {
         val (point, zoom) = flyTo ?: return@LaunchedEffect
         delay(300)
@@ -376,6 +408,18 @@ private fun MapTab(
                 }
             } else {
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(top = 8.dp)) {
+                    item {
+                        FilterChip(
+                            selected = transit,
+                            onClick = { onTransit(!transit) },
+                            label = { Text("🚌 Public transport lines") },
+                            colors = FilterChipDefaults.filterChipColors(
+                                containerColor = Color.White,
+                                selectedContainerColor = Color(0xFFB45309),
+                                selectedLabelColor = Color.White,
+                            ),
+                        )
+                    }
                     items(PlaceCategory.entries.toList()) { cat ->
                         val on = cat in layers
                         FilterChip(
@@ -423,7 +467,9 @@ private fun MapTab(
             ) {
                 Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp)) {
                     when (val s = selection) {
-                        is Selection.City -> data.cityByName[s.name]?.let { CityPanel(it, me, onSelect) } ?: NearestPanel(data, me, onSelect)
+                        is Selection.City -> data.cityByName[s.name]?.let {
+                            CityPanel(it, me, onSelect, transit = transit, onTransit = onTransit, onOpenGuide = onOpenGuide)
+                        } ?: NearestPanel(data, me, onSelect)
                         is Selection.Uni -> {
                             val city = data.universityCity[s.id]?.let { data.cityByName[it] }
                             val uni = city?.universities?.firstOrNull { it.id == s.id }
@@ -435,7 +481,7 @@ private fun MapTab(
                 }
             }
             Text(
-                "© OpenStreetMap contributors · cities: GeoNames",
+                if (transit) "© memomaps.de ÖPNVKarte (CC BY-SA) · © OpenStreetMap contributors · cities: GeoNames" else "© OpenStreetMap contributors · cities: GeoNames",
                 style = MaterialTheme.typography.labelSmall,
                 color = InkMuted,
                 modifier = Modifier
@@ -492,7 +538,14 @@ private fun NearestPanel(data: GermanyMap, me: GeoPoint?, onSelect: (Selection?,
 }
 
 @Composable
-private fun CityPanel(c: MapCity, me: GeoPoint?, onSelect: (Selection?, Boolean) -> Unit) {
+private fun CityPanel(
+    c: MapCity,
+    me: GeoPoint?,
+    onSelect: (Selection?, Boolean) -> Unit,
+    transit: Boolean,
+    onTransit: (Boolean) -> Unit,
+    onOpenGuide: (String) -> Unit,
+) {
     val uriHandler = LocalUriHandler.current
     BackRow { onSelect(null, false) }
     Text(c.state.uppercase(), style = MaterialTheme.typography.labelSmall, color = BdGreen, fontWeight = FontWeight.Bold)
@@ -517,6 +570,12 @@ private fun CityPanel(c: MapCity, me: GeoPoint?, onSelect: (Selection?, Boolean)
         ListRow("🎓", u.name, u.type + programs) { onSelect(Selection.Uni(u.id), false) }
     }
     Spacer(Modifier.height(6.dp))
+    Text("Getting around", style = MaterialTheme.typography.titleSmall)
+    Column(Modifier.padding(top = 6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        PillButton(if (transit) "🚌 Hide transport lines" else "🚌 Show transport lines") { onTransit(!transit) }
+        PillButton("🎫 Deutschlandticket guide") { onOpenGuide("transport") }
+    }
+    Spacer(Modifier.height(6.dp))
     Text("Find in ${c.name}", style = MaterialTheme.typography.titleSmall)
     ServiceChips(SERVICES) { s -> runCatching { uriHandler.openUri(mapsSearch("${s.query} ${c.name}", c.lat, c.lon)) } }
 }
@@ -536,14 +595,14 @@ private fun UniversityPanel(
     val dist = me?.let { " · ${Geo.formatKm(Geo.distanceKm(it.latitude, it.longitude, c.lat, c.lon))} from you" }.orEmpty()
     Text("📍 ${listOfNotNull(c.name, c.state.ifEmpty { null }).joinToString(", ")}$dist", style = MaterialTheme.typography.bodySmall, color = InkMuted)
     Row(Modifier.padding(vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        OutlinedButton(onClick = { runCatching { uriHandler.openUri(mapsDirections("${u.name}, ${c.name}, Germany")) } }) {
-            Icon(Icons.Outlined.Directions, contentDescription = null, modifier = Modifier.size(18.dp))
+        OutlinedButton(onClick = { runCatching { uriHandler.openUri(transitDirections("${u.name}, ${c.name}, Germany", me)) } }) {
+            Icon(Icons.Outlined.DirectionsBus, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(6.dp))
-            Text("Directions")
+            Text("How to get there")
         }
         OutlinedButton(onClick = { onOpenUniversity(u.id) }) { Text("Details & programs") }
     }
-    Text("The pin shows the city centre. Use Directions for the exact campus.", style = MaterialTheme.typography.bodySmall, color = InkMuted)
+    Text("The pin shows the city centre. How to get there finds the exact campus and the bus, tram or train route from where you are.", style = MaterialTheme.typography.bodySmall, color = InkMuted)
     Spacer(Modifier.height(6.dp))
     ListRow("🏙️", "About ${c.name}", listOfNotNull(c.rent?.let { "Rent ~€$it" }, plural(c.universities.size)).joinToString(" · ")) {
         onSelect(Selection.City(c.name), false)
@@ -560,12 +619,16 @@ private fun PlacePanel(p: MapPlace, data: GermanyMap, me: GeoPoint?, onSelect: (
     Text((p.address ?: p.city) + dist, style = MaterialTheme.typography.bodySmall, color = InkMuted)
     p.details?.let { Text(it, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 6.dp)) }
     Row(Modifier.padding(vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        OutlinedButton(onClick = { runCatching { uriHandler.openUri(mapsDirections(p.address ?: "${p.name}, ${p.city}")) } }) {
-            Icon(Icons.Outlined.Directions, contentDescription = null, modifier = Modifier.size(18.dp))
+        OutlinedButton(onClick = { runCatching { uriHandler.openUri(transitDirections(p.address ?: "${p.name}, ${p.city}", me)) } }) {
+            Icon(Icons.Outlined.DirectionsBus, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(6.dp))
-            Text("Directions")
+            Text("How to get there")
         }
         p.website?.let { site -> OutlinedButton(onClick = { runCatching { uriHandler.openUri(site) } }) { Text("Website") } }
+    }
+    if (p.category == PlaceCategory.STATION || p.category == PlaceCategory.AIRPORT) {
+        PillButton("🚆 Train times & tickets (DB)") { runCatching { uriHandler.openUri(DB_URL) } }
+        Spacer(Modifier.height(6.dp))
     }
     data.cityByName[p.city]?.let { c -> ListRow("🏙️", "About ${c.name}", "Universities, rent and services") { onSelect(Selection.City(c.name), false) } }
 }
@@ -673,6 +736,17 @@ private fun CostBox(label: String, value: String, modifier: Modifier = Modifier)
     ) {
         Text(label, style = MaterialTheme.typography.labelSmall, color = InkMuted)
         Text(value, style = MaterialTheme.typography.titleLarge)
+    }
+}
+
+@Composable
+private fun PillButton(text: String, onClick: () -> Unit) {
+    Surface(
+        shape = RoundedCornerShape(50),
+        color = DeGold.copy(alpha = 0.22f),
+        modifier = Modifier.clip(RoundedCornerShape(50)).clickable(onClick = onClick),
+    ) {
+        Text(text, style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp))
     }
 }
 

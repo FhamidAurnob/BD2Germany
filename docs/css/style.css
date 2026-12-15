@@ -308,3 +308,4 @@ table.list th { color: var(--muted); font-size: .78rem; text-transform: uppercas
   .map-panel { max-height: none; border-left: 0; border-top: 1px solid var(--outline); }
 }
 .zoom-low .place-pin { width: 26px; height: 26px; font-size: 13px; transform: translate(4px, 4px); }
+.chip.transit.on { background: #b45309; border-color: #b45309; }

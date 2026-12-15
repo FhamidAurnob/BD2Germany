@@ -155,6 +155,7 @@ fun AppNavGraph(navController: NavHostController = rememberNavController()) {
                     onBack = back,
                     onOpenUniversity = { navController.navigate(Routes.university(it)) },
                     target = entry.arguments?.getString("target"),
+                    onOpenGuide = { navController.navigate(Routes.guide(it)) },
                 )
             }
             composable(Routes.ABOUT) { AboutScreen(onBack = back) }

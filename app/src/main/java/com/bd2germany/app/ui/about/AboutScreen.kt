@@ -108,7 +108,7 @@ fun AboutScreen(onBack: () -> Unit) {
                 Section(Icons.Outlined.Source, Color(0xFF0EA5E9), "Data and credits") {
                     Bullet("University list: Hipolabs world universities list (MIT licence)")
                     Bullet("City data: GeoNames (CC BY 4.0)")
-                    Bullet("Map: © OpenStreetMap contributors (ODbL), shown with osmdroid (Apache 2.0)")
+                    Bullet("Map: © OpenStreetMap contributors (ODbL), shown with osmdroid (Apache 2.0); public transport map: ÖPNVKarte by memomaps.de (CC BY-SA)")
                     Bullet("Translation and text recognition: Google ML Kit, on the phone")
                     Bullet("Visa information: German Embassy Dhaka, plus tips shared by students in the SiGBa community")
                     Bullet("Program details were compiled for this pilot and must be checked on each university's website")

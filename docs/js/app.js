@@ -542,7 +542,7 @@ function chancesView() {
 }
 
 // ---------- Guides
-const GUIDE_EMOJI = { map: '🗺️', school: '🏫', graduation: '🎓', checklist: '✅', assignment: '📝', translate: '🔤', money: '💶', flight: '✈️', home: '🏠' };
+const GUIDE_EMOJI = { map: '🗺️', school: '🏫', graduation: '🎓', checklist: '✅', assignment: '📝', translate: '🔤', money: '💶', flight: '✈️', home: '🏠', transport: '🚌' };
 function guidesView() {
   return {
     html: hero({ eyebrow: 'Guides', title: 'Step-by-step guides', text: 'From your first shortlist to your first week in Germany. Rules and amounts change, so each guide links to the official source.' }) +
@@ -840,7 +840,7 @@ function aboutView() {
         <div class="card reveal"><h2><span class="icon-badge">✨</span>What's inside</h2><ul>${feats.map((f) => `<li>${f}</li>`).join('')}</ul><p class="muted small">BD2Germany website · version ${VERSION}. Also available as an Android app.</p></div>
         <div class="card reveal" style="--i:1"><h2><span class="icon-badge">📚</span>Data & credits</h2><ul>
           <li>University list: Hipolabs world universities list (MIT licence)</li><li>City data: GeoNames (CC BY 4.0)</li>
-          <li>Map: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> (ODbL), drawn with Leaflet (BSD-2-Clause)</li>
+          <li>Map: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> (ODbL), drawn with Leaflet (BSD-2-Clause); public transport map: ÖPNVKarte by memomaps.de (CC BY-SA)</li>
           <li>Translation: Chrome's on-device Translator where available, otherwise MyMemory (free online service)</li>
           <li>Text recognition: Tesseract.js, in your browser</li>
           <li>Visa information: <a href="${EMBASSY_URL}" target="_blank" rel="noopener">German Embassy Dhaka</a>, plus tips shared by students in the SiGBa community</li>

@@ -28,7 +28,16 @@ const km = (a, b) => {
 };
 const fmtKm = (d) => (d < 10 ? `${d.toFixed(1)} km` : `${Math.round(d).toLocaleString('en-US')} km`);
 const gmapsSearch = (q, near) => `https://www.google.com/maps/search/${encodeURIComponent(q)}/@${near.lat},${near.lon},13z`;
-const gmapsDir = (dest) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(dest)}`;
+// Public transport route from the student's position (or wherever Google Maps thinks they are).
+const transitDir = (dest, me) => `https://www.google.com/maps/dir/?api=1${me ? `&origin=${me.lat},${me.lon}` : ''}&destination=${encodeURIComponent(dest)}&travelmode=transit`;
+const DB_URL = 'https://int.bahn.de/en';
+const TILES = {
+  osm: { url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors' },
+  // ÖPNVKarte: OpenStreetMap style that highlights bus, tram, U-Bahn, S-Bahn and train lines and stops.
+  transit: { url: 'https://tile.memomaps.de/tilegen/{z}/{x}/{y}.png', maxZoom: 18,
+    attribution: 'Public transport map: <a href="https://www.öpnvkarte.de" target="_blank" rel="noopener">ÖPNVKarte</a> by memomaps.de (CC BY-SA) · data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors' },
+};
 const osmLink = (p) => `https://www.openstreetmap.org/?mlat=${p.lat}&mlon=${p.lon}#map=16/${p.lat}/${p.lon}`;
 
 let leafletReady = null;
@@ -62,7 +71,7 @@ async function loadMapData(universities) {
 }
 
 export function mapView({ data, esc, hero, store, toast, safeUrl }, target = '') {
-  const S = { layers: store.get('map.layers', { city: true, office: true, airport: true, station: false }), budget: store.get('map.budget', 0), me: null };
+  const S = { layers: store.get('map.layers', { city: true, office: true, airport: true, station: false }), transit: store.get('map.transit', false), budget: store.get('map.budget', 0), me: null };
   const [kind, ...rest] = target.split('/');
   const targetId = rest.join('/');
 
@@ -101,7 +110,8 @@ export function mapView({ data, esc, hero, store, toast, safeUrl }, target = '')
       panel.innerHTML = `
         <div class="search"><input class="input" id="mq" type="search" placeholder="Search a city, university or place…" autocomplete="off" value="${esc(q)}"></div>
         <div id="mres"></div>
-        <div class="chips" style="margin:12px 0">${Object.entries(CATEGORIES).map(([k, v]) => `<button type="button" class="chip ${S.layers[k] ? 'on' : ''}" data-layer="${k}">${v.emoji} ${v.label}</button>`).join('')}</div>
+        <div class="chips" style="margin:12px 0">${Object.entries(CATEGORIES).map(([k, v]) => `<button type="button" class="chip ${S.layers[k] ? 'on' : ''}" data-layer="${k}">${v.emoji} ${v.label}</button>`).join('')}
+          ${transitChip()}</div>
         <div id="nearest">${nearestHtml()}</div>`;
       const input = panel.querySelector('#mq');
       input.addEventListener('input', () => renderSearch(input.value));
@@ -135,6 +145,11 @@ export function mapView({ data, esc, hero, store, toast, safeUrl }, target = '')
         <p class="small" style="margin:4px 0 0"><b>Near me:</b> ${SERVICES.slice(0, 3).map((s) => `<a href="${gmapsSearch(s.q, S.me)}" target="_blank" rel="noopener">${s.label}</a>`).join(' · ')}</p>`;
     }
 
+    function transitChip() {
+      return `<button type="button" class="chip transit ${S.transit ? 'on' : ''}" data-transit title="Show bus, tram, U-Bahn, S-Bahn and train lines">🚌 Public transport lines</button>`;
+    }
+    const howToGet = (dest) => `<a class="btn small" href="${transitDir(dest, S.me)}" target="_blank" rel="noopener">🚌 How to get there</a>`;
+
     function back() { return '<button type="button" class="btn ghost small map-back" data-go="home">← All places</button>'; }
 
     function showCity(c) {
@@ -150,6 +165,8 @@ export function mapView({ data, esc, hero, store, toast, safeUrl }, target = '')
           <p class="muted small" style="margin:6px 0 12px">Rough estimate: rent plus about €${OTHER_COSTS} for food, insurance, phone and transport.</p>` : ''}
         <h3>${c.unis.length ? `Universities here (${c.unis.length})` : 'Universities'}</h3>
         ${c.unis.length ? `<div class="map-list">${c.unis.map((u) => `<button type="button" class="map-item" data-go="uni/${esc(u.id)}"><span>🎓</span><span class="grow"><b>${esc(u.name)}</b><small>${esc(u.type)}${u.programs.length ? ` · ${u.programs.length} program${u.programs.length > 1 ? 's' : ''} in this app` : ''}</small></span></button>`).join('')}</div>` : '<p class="muted small">No universities from our list are in this city.</p>'}
+        <h3 style="margin-top:14px">Getting around</h3>
+        <div class="chips">${transitChip()}<a class="chip" href="#/guide/transport">🎫 Deutschlandticket & semester ticket</a></div>
         <h3 style="margin-top:14px">Find in ${esc(c.name)}</h3>
         <div class="chips">${SERVICES.map((s) => `<a class="chip" href="${gmapsSearch(`${s.q} ${c.name}`, c)}" target="_blank" rel="noopener" title="${esc(s.hint)}">${esc(s.label)} ↗</a>`).join('')}</div>`;
     }
@@ -162,11 +179,11 @@ export function mapView({ data, esc, hero, store, toast, safeUrl }, target = '')
         <h2 style="margin:0 0 6px">${esc(u.name)}</h2>
         <p class="muted small" style="margin:0 0 12px">📍 ${esc([u.mapCity, u.state].filter(Boolean).join(', '))}${S.me ? ` · ${distTo(c)} from you` : ''}</p>
         <div class="row" style="gap:8px">
-          <a class="btn small" href="${gmapsDir(`${u.name}, ${u.mapCity}, Germany`)}" target="_blank" rel="noopener">🧭 Directions</a>
+          ${howToGet(`${u.name}, ${u.mapCity}, Germany`)}
           <a class="btn small secondary" href="#/university/${encodeURIComponent(u.id)}">Details & programs</a>
           ${site ? `<a class="btn small secondary" href="${esc(site)}" target="_blank" rel="noopener">Website ↗</a>` : ''}
         </div>
-        <p class="muted small" style="margin-top:10px">The pin shows the city centre. Use Directions for the exact campus.</p>
+        <p class="muted small" style="margin-top:10px">The pin shows the city centre. How to get there finds the exact campus and the bus, tram or train route from where you are.</p>
         <button type="button" class="map-item" data-go="city/${esc(c.name)}" style="margin-top:8px"><span>🏙️</span><span class="grow"><b>About ${esc(c.name)}</b><small>${c.rent ? `Rent ~€${c.rent} · ` : ''}${c.unis.length} universit${c.unis.length === 1 ? 'y' : 'ies'}</small></span><span>›</span></button>`;
     }
 
@@ -179,7 +196,8 @@ export function mapView({ data, esc, hero, store, toast, safeUrl }, target = '')
         <p class="muted small" style="margin:0 0 10px">${esc(p.address || p.city)}${S.me ? ` · ${distTo(p)} from you` : ''}</p>
         ${p.details ? `<p style="margin:0 0 12px">${esc(p.details)}</p>` : ''}
         <div class="row" style="gap:8px">
-          <a class="btn small" href="${gmapsDir(p.address || `${p.name}, ${p.city}`)}" target="_blank" rel="noopener">🧭 Directions</a>
+          ${howToGet(p.address || `${p.name}, ${p.city}`)}
+          ${p.category === 'station' || p.category === 'airport' ? `<a class="btn small secondary" href="${DB_URL}" target="_blank" rel="noopener">🚆 Train times (DB)</a>` : ''}
           <a class="btn small secondary" href="${osmLink(p)}" target="_blank" rel="noopener">OpenStreetMap ↗</a>
           ${site ? `<a class="btn small secondary" href="${esc(site)}" target="_blank" rel="noopener">Website ↗</a>` : ''}
         </div>
@@ -210,6 +228,7 @@ export function mapView({ data, esc, hero, store, toast, safeUrl }, target = '')
     panel.addEventListener('click', (e) => {
       const g = e.target.closest('[data-go]');
       if (g) { e.preventDefault(); go(g.dataset.go); if (innerWidth < 900) root.querySelector('.map-box').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+      if (e.target.closest('[data-transit]')) { S.transit = !S.transit; store.set('map.transit', S.transit); setBase(true); return; }
       const l = e.target.closest('[data-layer]');
       if (l) { S.layers[l.dataset.layer] = !S.layers[l.dataset.layer]; l.classList.toggle('on', S.layers[l.dataset.layer]); store.set('map.layers', S.layers); syncLayers(); }
     });
@@ -234,6 +253,14 @@ export function mapView({ data, esc, hero, store, toast, safeUrl }, target = '')
         placeMarkers.set(p.id, m); m.addTo(groups[p.category]);
       }
       syncLayers();
+    }
+    let base = null;
+    function setBase(toggled = false) {
+      const t = S.transit ? TILES.transit : TILES.osm;
+      base?.remove();
+      base = L.tileLayer(t.url, { maxZoom: t.maxZoom, attribution: `${t.attribution} · cities: <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a>` }).addTo(map);
+      panel.querySelectorAll('[data-transit]').forEach((b) => b.classList.toggle('on', S.transit));
+      if (toggled && S.transit && map.getZoom() < 11) toast('Zoom in on a city to see its bus, tram and U-Bahn lines');
     }
     function syncLayers() {
       for (const [k, g] of Object.entries(groups)) S.layers[k] ? g.addTo(map) : g.remove();
@@ -263,7 +290,8 @@ export function mapView({ data, esc, hero, store, toast, safeUrl }, target = '')
           first = false;
           const inDE = S.me.lat > 47 && S.me.lat < 55.5 && S.me.lon > 5.5 && S.me.lon < 15.5;
           inDE ? map.flyTo(ll, 11, { duration: 1 }) : toast('You are outside Germany, so distances are from where you are now.');
-          if (!panel.querySelector('#nearest')) showHome(); else panel.querySelector('#nearest').innerHTML = nearestHtml();
+          const near = panel.querySelector('#nearest');
+          if (near) near.innerHTML = nearestHtml();
           renderCards();
         }
       }, (err) => {
@@ -306,10 +334,7 @@ export function mapView({ data, esc, hero, store, toast, safeUrl }, target = '')
       if (!alive) return;
       L = leaflet; md = m;
       map = L.map(root.querySelector('#map'), { zoomControl: true, minZoom: 3, maxZoom: 18, worldCopyJump: true }).fitBounds(GERMANY);
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors · cities: <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a>',
-      }).addTo(map);
+      setBase();
       map.on('zoomend', zoomClass); zoomClass();
       buildMarkers();
       root.querySelector('#mapNote').textContent = md.note;
