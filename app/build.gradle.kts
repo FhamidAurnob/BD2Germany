@@ -65,6 +65,9 @@ dependencies {
     implementation(libs.androidx.camera.lifecycle)
     implementation(libs.androidx.camera.view)
 
+    // Map of Germany with OpenStreetMap tiles (free, no API key)
+    implementation(libs.osmdroid.android)
+
     testImplementation(libs.junit)
     debugImplementation(libs.androidx.ui.tooling)
 }

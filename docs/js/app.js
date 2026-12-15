@@ -1,6 +1,7 @@
 import { convertGrade, ectsFactor, ectsMatch, ectsOverall, estimateChance, LEVELS } from './logic.js';
 import { GUIDES } from './guides.js';
 import { translate, speechSupported, listen, speak, readText } from './translator.js';
+import { mapView } from './map.js';
 
 const VERSION = '0.3.0-web';
 const DAAD_URL = 'https://www.daad.de/international-programmes';
@@ -82,6 +83,7 @@ function toggleSaved(id) {
 const FEATURES = [
   { href: '#/programs', emoji: '🎓', title: 'Find programs', text: 'Search bachelor\'s and master\'s programs by field, intake and fees', tint: 'rgba(15,163,107,.14)' },
   { href: '#/universities', emoji: '🏛️', title: 'Universities', text: 'Directory of German universities by city and state', tint: 'rgba(27,47,99,.12)' },
+  { href: '#/map', emoji: '🗺️', title: 'Germany map', text: 'Cities, universities, embassy, airports and stations, with your location and city costs', tint: 'rgba(20,184,166,.14)' },
   { href: '#/vpd', emoji: '🧮', title: 'VPD calculator', text: 'Convert your CGPA to the German grade', tint: 'rgba(255,206,58,.25)' },
   { href: '#/ects', emoji: '📚', title: 'ECTS matcher', text: 'Turn your credits into ECTS and check subject fit', tint: 'rgba(20,184,166,.14)' },
   { href: '#/chances', emoji: '📈', title: 'Admission chances', text: 'A transparent estimate for each master\'s program', tint: 'rgba(244,42,65,.1)' },
@@ -302,7 +304,8 @@ function universityDetailView(id) {
       `<div class="wrap stack">
         <div class="card reveal row" style="justify-content:space-between">
           <div><b>Official website</b><div class="muted small">${esc(hostOf(u.website))}</div></div>
-          ${safeUrl(u.website) ? `<a class="btn" href="${esc(safeUrl(u.website))}" target="_blank" rel="noopener">Visit website ↗</a>` : ''}
+          <div class="row" style="gap:8px"><a class="btn secondary" href="#/map/uni/${encodeURIComponent(u.id)}">🗺️ On the map</a>
+          ${safeUrl(u.website) ? `<a class="btn" href="${esc(safeUrl(u.website))}" target="_blank" rel="noopener">Visit website ↗</a>` : ''}</div>
         </div>
         ${u.programs.length ? `<h2 class="reveal">Programs in this app</h2><div class="grid cols-2">${u.programs.map((p, i) => programCard(p, i, s.has(p.id))).join('')}</div>`
           : daadCard('This app has no detailed programs for this university yet. Search its English-taught programs in the official DAAD database.')}
@@ -539,7 +542,7 @@ function chancesView() {
 }
 
 // ---------- Guides
-const GUIDE_EMOJI = { map: '🗺️', school: '🏫', graduation: '🎓', checklist: '✅', assignment: '📝', translate: '🔤', money: '💶', flight: '✈️', home: '🏠' };
+const GUIDE_EMOJI = { map: '🗺️', school: '🏫', graduation: '🎓', checklist: '✅', assignment: '📝', translate: '🔤', money: '💶', flight: '✈️', home: '🏠', transport: '🚌' };
 function guidesView() {
   return {
     html: hero({ eyebrow: 'Guides', title: 'Step-by-step guides', text: 'From your first shortlist to your first week in Germany. Rules and amounts change, so each guide links to the official source.' }) +
@@ -830,19 +833,20 @@ function confirmDelete(btn) {
 
 // ---------- About
 function aboutView() {
-  const feats = ['Program and university search with winter/summer intakes', 'VPD grade calculator and ECTS matcher', 'Admission chance estimate', 'Step-by-step guides, including the visa portal (CSP)', 'German for daily life with pronunciation, English and Bangla', 'My applications: your list of favourites and progress', 'Live translator by typing, voice and camera'];
+  const feats = ['Program and university search with winter/summer intakes', 'Interactive Germany map with your location, nearest universities and city costs', 'VPD grade calculator and ECTS matcher', 'Admission chance estimate', 'Step-by-step guides, including the visa portal (CSP)', 'German for daily life with pronunciation, English and Bangla', 'My applications: your list of favourites and progress', 'Live translator by typing, voice and camera'];
   return {
     html: hero({ eyebrow: 'About', title: 'Made by Fhamid', text: 'Applying to Germany from Bangladesh means juggling uni-assist, VPD, ECTS, blocked accounts, the visa portal and a new language. BD2Germany puts the tools and steps in one place, for every subject: engineering, business, environmental science, languages, social sciences and more.' }) +
       `<div class="wrap grid cols-2">
         <div class="card reveal"><h2><span class="icon-badge">✨</span>What's inside</h2><ul>${feats.map((f) => `<li>${f}</li>`).join('')}</ul><p class="muted small">BD2Germany website · version ${VERSION}. Also available as an Android app.</p></div>
         <div class="card reveal" style="--i:1"><h2><span class="icon-badge">📚</span>Data & credits</h2><ul>
           <li>University list: Hipolabs world universities list (MIT licence)</li><li>City data: GeoNames (CC BY 4.0)</li>
+          <li>Map: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> (ODbL), drawn with Leaflet (BSD-2-Clause); public transport map: ÖPNVKarte by memomaps.de (CC BY-SA)</li>
           <li>Translation: Chrome's on-device Translator where available, otherwise MyMemory (free online service)</li>
           <li>Text recognition: Tesseract.js, in your browser</li>
           <li>Visa information: <a href="${EMBASSY_URL}" target="_blank" rel="noopener">German Embassy Dhaka</a>, plus tips shared by students in the SiGBa community</li>
           <li>Program details were compiled for this pilot and must be checked on each university's website</li>
           <li><a href="${DAAD_URL}" target="_blank" rel="noopener">DAAD International Programmes database</a> (linked only; no DAAD data is used)</li></ul></div>
-        <div class="card reveal" style="--i:2"><h2><span class="icon-badge">🔒</span>Privacy</h2><p style="margin:0">There are no accounts. Your saved programs, checklist ticks, calculator inputs and application list stay in this browser's storage and are never uploaded. Clearing your browser data removes them. Text you translate outside Chrome's on-device translator is sent to MyMemory.</p></div>
+        <div class="card reveal" style="--i:2"><h2><span class="icon-badge">🔒</span>Privacy</h2><p style="margin:0">There are no accounts. Your saved programs, checklist ticks, calculator inputs and application list stay in this browser's storage and are never uploaded. Clearing your browser data removes them. If you use My location on the map, your position is used only on your device to measure distances. Text you translate outside Chrome's on-device translator is sent to MyMemory.</p></div>
         <div class="card reveal" style="--i:3"><h2><span class="icon-badge">⚖️</span>Disclaimer</h2><p style="margin:0">BD2Germany is an independent student project. It is not affiliated with DAAD, uni-assist, the German Embassy or any university. Rules, fees and deadlines change often: always confirm on the official websites before you act. Admission chance estimates are a rough guide, not a prediction.</p></div>
       </div>`,
   };
@@ -859,6 +863,7 @@ const routes = [
   [/^\/vpd$/, vpdView], [/^\/ects$/, ectsView], [/^\/chances$/, chancesView], [/^\/guides$/, guidesView],
   [/^\/guide\/(.+)$/, guideDetailView], [/^\/phrases$/, phrasesView], [/^\/translator$/, translatorView],
   [/^\/applications$/, applicationsView], [/^\/about$/, aboutView],
+  [/^\/map(?:\/(.+))?$/, (target) => mapView({ data, esc, hero, store, toast, safeUrl }, target || '')],
 ];
 const NAV_SECTION = { program: 'programs', university: 'universities', vpd: 'tools', ects: 'tools', chances: 'tools', guide: 'guides' };
 let cleanup = null;

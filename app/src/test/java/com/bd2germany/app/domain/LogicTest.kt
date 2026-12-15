@@ -37,4 +37,12 @@ class LogicTest {
         assertTrue(weak.level <= ChanceEstimator.Level.Ambitious)
     }
     @Test fun guides() { assertTrue(com.bd2germany.app.data.guides.GuideContent.guides.size >= 9) }
+    @Test fun distance() {
+        // Berlin Hbf to München Hbf is about 504 km in a straight line
+        val d = Geo.distanceKm(52.5251, 13.3694, 48.1402, 11.5586)
+        assertTrue(d in 495.0..512.0)
+        assertEquals(0.0, Geo.distanceKm(50.0, 8.0, 50.0, 8.0), 1e-9)
+        assertEquals("2.5 km", Geo.formatKm(2.5))
+        assertEquals("1,234 km", Geo.formatKm(1234.4))
+    }
 }
