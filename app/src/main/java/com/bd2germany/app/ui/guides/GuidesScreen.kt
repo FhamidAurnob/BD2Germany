@@ -35,6 +35,7 @@ import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.ChecklistRtl
 import androidx.compose.material.icons.outlined.ChevronRight
+import androidx.compose.material.icons.outlined.DirectionsBus
 import androidx.compose.material.icons.outlined.Flight
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Map
@@ -89,6 +90,7 @@ private fun iconFor(key: String): ImageVector = when (key) {
     "money" -> Icons.Outlined.Payments
     "flight" -> Icons.Outlined.Flight
     "voice" -> Icons.Outlined.RecordVoiceOver
+    "transport" -> Icons.Outlined.DirectionsBus
     else -> Icons.Outlined.Home
 }
 

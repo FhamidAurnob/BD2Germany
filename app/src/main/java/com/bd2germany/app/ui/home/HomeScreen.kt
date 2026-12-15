@@ -32,6 +32,7 @@ import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.outlined.FactCheck
 import androidx.compose.material.icons.outlined.Forum
 import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Map
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.material.icons.automirrored.outlined.TrendingUp
@@ -68,6 +69,7 @@ private data class Feature(val title: String, val subtitle: String, val icon: Im
 private val features = listOf(
     Feature("Find programs", "Every subject, both intakes", Icons.Outlined.Search, BdGreen, "programs"),
     Feature("Universities", "All 300+ German universities", Icons.Outlined.AccountBalance, Color(0xFF8B5CF6), "universities"),
+    Feature("Germany map", "Cities, unis & places near you", Icons.Outlined.Map, Color(0xFF0D9488), "map"),
     Feature("My applications", "Favourites & your progress", Icons.Outlined.FactCheck, Color(0xFFEC4899), "applications"),
     Feature("VPD calculator", "Convert your CGPA to the German grade", Icons.Outlined.Calculate, Color(0xFF6366F1), "vpd"),
     Feature("ECTS matcher", "Check your credits", Icons.AutoMirrored.Outlined.CompareArrows, Color(0xFF0EA5E9), "ects"),

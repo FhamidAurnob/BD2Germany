@@ -198,6 +198,22 @@ object GuideContent {
                 GuideStep("Test it", "In Settings tap Play to hear a sample, then come back to German for daily life and tap 🔊. Still wrong? Lower the speech rate in the same settings page, or restart the phone once."),
             ),
         ),
+        Guide(
+            id = "transport",
+            title = "Getting around: Deutschlandticket & semester ticket",
+            subtitle = "Buses, trams, U-Bahn, S-Bahn and trains",
+            iconKey = "transport",
+            steps = listOf(
+                GuideStep("The Deutschlandticket", "One monthly ticket for all local and regional public transport in Germany: buses, trams, U-Bahn (subway), S-Bahn (suburban trains) and regional trains (RE, RB). It costs €63 a month in 2026 and €66.80 from January 2027. It is a monthly subscription you can cancel, it is personal (carry your ID or passport) and it is 2nd class only."),
+                GuideStep("What it does not cover", "Long-distance trains (ICE, IC, EC), FlixBus and FlixTrain, and 1st class. For those, buy a separate ticket in the DB Navigator app or on bahn.de. Book early and look for Sparpreis (saver) fares."),
+                GuideStep("Your semester ticket", "Most universities include a semester ticket in the semester fee you pay at enrolment. At many universities it is the Deutschlandsemesterticket: the full Deutschlandticket at 60% of the price (about €38 a month in 2026), valid all over Germany. Some universities only offer a local ticket, so check your university's student union (AStA) page."),
+                GuideStep("Don't pay twice", "If your semester ticket is already a Deutschlandsemesterticket, do not buy a Deutschlandticket. If your first semester has not started yet, a monthly Deutschlandticket is the easiest way to travel in your first weeks; cancel it before the semester ticket starts."),
+                GuideStep("Using buses, trams and the U-Bahn", "Stops are marked H (Haltestelle) for bus and tram, U for subway and S for suburban trains. Doors often open only when you press the button. There are no barriers, but inspectors check tickets: riding without a valid ticket costs a €60 fine."),
+                GuideStep("Plan your trips", "Use the map's Public transport layer to see the lines in your city and the How to get there button for routes. The DB Navigator app shows trains and most local buses and trams; your city's own transport app (for example BVG in Berlin or MVV in Munich) is often best for local trips."),
+                GuideStep("From the airport", "Frankfurt, Munich, Berlin, Düsseldorf, Hamburg and other airports have S-Bahn or regional train links, all covered by the Deutschlandticket. For an ICE from Frankfurt Airport you need an extra ticket."),
+            ),
+            source = "https://www.bundesregierung.de/breg-de/aktuelles/deutschlandticket-2134074",
+        ),
     )
 
     fun byId(id: String): Guide? = guides.firstOrNull { it.id == id }

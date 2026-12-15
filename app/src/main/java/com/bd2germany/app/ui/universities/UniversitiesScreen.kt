@@ -26,12 +26,14 @@ import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.LocationOn
+import androidx.compose.material.icons.outlined.Map
 import androidx.compose.material.icons.outlined.School
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
@@ -186,7 +188,12 @@ private fun UniversityRow(u: University, modifier: Modifier = Modifier, onClick:
 }
 
 @Composable
-fun UniversityDetailScreen(universityId: String, onBack: () -> Unit, onOpenProgram: (String) -> Unit) {
+fun UniversityDetailScreen(
+    universityId: String,
+    onBack: () -> Unit,
+    onOpenProgram: (String) -> Unit,
+    onShowOnMap: (String) -> Unit = {},
+) {
     val context = LocalContext.current
     val repo = (context.applicationContext as BD2GermanyApplication).universityRepository
     val uni by produceState<University?>(initialValue = null, universityId) { value = repo.byId(universityId) }
@@ -217,6 +224,13 @@ fun UniversityDetailScreen(universityId: String, onBack: () -> Unit, onOpenProgr
                     text = "Visit university website",
                     onClick = { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(u.website))) },
                 )
+            }
+            item {
+                OutlinedButton(onClick = { onShowOnMap(u.id) }, modifier = Modifier.fillMaxWidth()) {
+                    Icon(Icons.Outlined.Map, contentDescription = null)
+                    Spacer(Modifier.width(8.dp))
+                    Text("Show on the Germany map")
+                }
             }
             item {
                 Text(
