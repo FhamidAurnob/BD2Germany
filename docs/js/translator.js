@@ -100,6 +100,18 @@ export function speak(text, lang = 'de-DE') {
   return true;
 }
 
+// Resolves true when the browser/device has a voice for this language (voices load late in some browsers).
+export function hasVoice(lang = 'de-DE') {
+  if (!('speechSynthesis' in self)) return Promise.resolve(false);
+  const check = () => speechSynthesis.getVoices().some((v) => v.lang.toLowerCase().startsWith(lang.slice(0, 2).toLowerCase()));
+  if (speechSynthesis.getVoices().length) return Promise.resolve(check());
+  return new Promise((resolve) => {
+    const done = () => { speechSynthesis.removeEventListener('voiceschanged', done); resolve(check()); };
+    speechSynthesis.addEventListener('voiceschanged', done);
+    setTimeout(done, 1500);
+  });
+}
+
 // ---------- Text recognition (camera / photo) ----------
 let tesseractLoading;
 function loadTesseract() {

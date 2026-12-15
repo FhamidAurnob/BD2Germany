@@ -403,5 +403,34 @@ export const GUIDES = [
    }
   ],
   "checklist": []
+ },
+ {
+  "id": "pronunciation",
+  "title": "Fix German pronunciation",
+  "subtitle": "If 🔊 sounds wrong or stays silent",
+  "iconKey": "voice",
+  "steps": [
+   {
+    "title": "Why it happens",
+    "body": "The 🔊 buttons use your phone's or computer's own text-to-speech voice. Many phones come with an engine (for example \"AIService TTS\") that has no German voice, so it reads German like English or says nothing."
+   },
+   {
+    "title": "Android: install Google's free engine",
+    "body": "Install \"Speech Recognition & Synthesis\" by Google from the Play Store (play.google.com/store/apps/details?id=com.google.android.tts). It is free and often already installed."
+   },
+   {
+    "title": "Android: make it the preferred engine",
+    "body": "Open Settings › Text-to-speech output and set Preferred engine to \"Speech Recognition & Synthesis\". On Samsung or Xiaomi look under General management or Additional settings › Languages & input › Text-to-speech."
+   },
+   {
+    "title": "Android: download the German voice",
+    "body": "Tap the gear icon next to the engine › Install voice data › Deutsch (German) and download it. Add বাংলা (Bangla) too if you want Bangla read aloud. Wi-Fi is best."
+   },
+   {
+    "title": "Windows, iPhone or Mac",
+    "body": "Windows: Settings › Time & language › Speech › Add voices › German (Germany). iPhone, iPad or Mac: Settings › Accessibility › Spoken Content › Voices › German. Then reload this website and tap 🔊 again."
+   }
+  ],
+  "checklist": []
  }
 ];

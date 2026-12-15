@@ -38,6 +38,7 @@ import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material.icons.outlined.Flight
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Map
+import androidx.compose.material.icons.outlined.RecordVoiceOver
 import androidx.compose.material.icons.outlined.Payments
 import androidx.compose.material.icons.outlined.School
 import androidx.compose.material.icons.outlined.Translate
@@ -65,7 +66,9 @@ import androidx.compose.ui.unit.dp
 import com.bd2germany.app.BD2GermanyApplication
 import com.bd2germany.app.data.guides.Guide
 import com.bd2germany.app.data.guides.GuideContent
+import com.bd2germany.app.data.guides.PRONUNCIATION_GUIDE_ID
 import com.bd2germany.app.ui.components.ScreenScaffold
+import com.bd2germany.app.ui.components.TtsFixButtons
 import com.bd2germany.app.ui.theme.BdGreen
 import com.bd2germany.app.ui.theme.BdRed
 import com.bd2germany.app.ui.theme.DeGold
@@ -85,6 +88,7 @@ private fun iconFor(key: String): ImageVector = when (key) {
     "translate" -> Icons.Outlined.Translate
     "money" -> Icons.Outlined.Payments
     "flight" -> Icons.Outlined.Flight
+    "voice" -> Icons.Outlined.RecordVoiceOver
     else -> Icons.Outlined.Home
 }
 
@@ -195,6 +199,12 @@ fun GuideDetailScreen(guideId: String, onBack: () -> Unit) {
             }
             itemsIndexed(guide.steps) { i, step ->
                 TimelineStep(number = i + 1, title = step.title, body = step.body, isLast = i == guide.steps.lastIndex)
+            }
+            if (guide.id == PRONUNCIATION_GUIDE_ID) {
+                item {
+                    Spacer(Modifier.height(4.dp))
+                    TtsFixButtons()
+                }
             }
             guide.source?.let { url ->
                 item {
