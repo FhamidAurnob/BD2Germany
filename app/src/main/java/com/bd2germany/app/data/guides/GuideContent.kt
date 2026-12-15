@@ -17,6 +17,8 @@ data class Guide(
     val source: String? = null,
 )
 
+const val PRONUNCIATION_GUIDE_ID = "pronunciation"
+
 object GuideContent {
     val guides = listOf(
         Guide(
@@ -181,6 +183,19 @@ object GuideContent {
                 GuideStep("Residence permit", "Apply at the local foreigners' office (Ausländerbehörde) before your visa expires."),
                 GuideStep("Bank, SIM and travel", "Open a German bank account and get a SIM card. Your semester ticket or the Deutschlandticket covers local transport."),
                 GuideStep("Working while studying", "Students from outside the EU may work 140 full days or 280 half days per year. University student-assistant jobs (HiWi) are a good option."),
+            ),
+        ),
+        Guide(
+            id = PRONUNCIATION_GUIDE_ID,
+            title = "Fix German pronunciation",
+            subtitle = "If 🔊 sounds wrong or stays silent",
+            iconKey = "voice",
+            steps = listOf(
+                GuideStep("Why it happens", "BD2Germany reads phrases with your phone's own text-to-speech engine. Many phones come with an engine (for example \"AIService TTS\") that has no German voice, so it reads German like English or says nothing."),
+                GuideStep("Install Google's free engine", "Open the Play Store and install \"Speech Recognition & Synthesis\" by Google. It is free and often already installed. Use the Get engine button below."),
+                GuideStep("Make it the preferred engine", "Open Settings › Text-to-speech output (button below) and set Preferred engine to \"Speech Recognition & Synthesis\". On Samsung or Xiaomi look under General management or Additional settings › Languages & input › Text-to-speech."),
+                GuideStep("Download the German voice", "Tap the gear icon next to the engine › Install voice data › Deutsch (German) and download it. Add বাংলা (Bangla) too if you want Bangla translations read aloud. Wi-Fi is best: each voice is a few dozen MB."),
+                GuideStep("Test it", "In Settings tap Play to hear a sample, then come back to German for daily life and tap 🔊. Still wrong? Lower the speech rate in the same settings page, or restart the phone once."),
             ),
         ),
         Guide(

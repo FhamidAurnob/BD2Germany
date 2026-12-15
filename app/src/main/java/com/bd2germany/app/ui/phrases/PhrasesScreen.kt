@@ -39,7 +39,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -61,6 +60,9 @@ import com.bd2germany.app.BD2GermanyApplication
 import com.bd2germany.app.data.phrases.Phrase
 import com.bd2germany.app.data.phrases.PhraseCategory
 import com.bd2germany.app.ui.components.ScreenScaffold
+import com.bd2germany.app.ui.components.TtsHelpCard
+import com.bd2germany.app.ui.components.rememberTextToSpeech
+import com.bd2germany.app.ui.components.rememberVoiceMissing
 import com.bd2germany.app.ui.programs.BrandChip
 import com.bd2germany.app.ui.theme.BdGreen
 import com.bd2germany.app.ui.theme.InkMuted
@@ -78,24 +80,23 @@ fun PhrasesScreen(onBack: () -> Unit) {
     var query by rememberSaveable { mutableStateOf("") }
 
     // German text-to-speech for the speaker buttons
-    var tts by remember { mutableStateOf<TextToSpeech?>(null) }
-    DisposableEffect(Unit) {
-        var engine: TextToSpeech? = null
-        engine = TextToSpeech(context) { status ->
-            if (status == TextToSpeech.SUCCESS) {
-                engine?.setLanguage(Locale.GERMANY)
-                engine?.setSpeechRate(0.85f)
-                tts = engine
-            }
-        }
-        onDispose { engine?.shutdown() }
+    val ttsHandle = rememberTextToSpeech { engine ->
+        engine.setLanguage(Locale.GERMANY)
+        engine.setSpeechRate(0.85f)
     }
+    val germanMissing = rememberVoiceMissing(ttsHandle, Locale.GERMANY)
     val speak: (String) -> Unit = { text ->
-        val engine = tts
-        if (engine == null) {
-            Toast.makeText(context, "Speech isn't ready yet", Toast.LENGTH_SHORT).show()
-        } else {
-            engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, "bd2g-phrase")
+        val engine = ttsHandle.engine
+        when {
+            ttsHandle.failed ->
+                Toast.makeText(context, "This phone has no text-to-speech engine. See the tip at the top.", Toast.LENGTH_LONG).show()
+            engine == null -> Toast.makeText(context, "Speech isn't ready yet", Toast.LENGTH_SHORT).show()
+            else -> {
+                if (germanMissing) {
+                    Toast.makeText(context, "No German voice installed, so this may sound wrong. See the tip at the top.", Toast.LENGTH_LONG).show()
+                }
+                engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, "bd2g-phrase")
+            }
         }
     }
 
@@ -176,6 +177,9 @@ fun PhrasesScreen(onBack: () -> Unit) {
                 .fillMaxSize()
                 .navigationBarsPadding(),
         ) {
+            item(key = "tts-help") {
+                TtsHelpCard(handle = ttsHandle, languageName = "German", voiceMissing = germanMissing)
+            }
             items(shown, key = { it.category.id + "|" + it.phrase.german }) { s ->
                 PhraseCard(
                     phrase = s.phrase,

@@ -1,6 +1,6 @@
 import { convertGrade, ectsFactor, ectsMatch, ectsOverall, estimateChance, LEVELS } from './logic.js';
 import { GUIDES } from './guides.js';
-import { translate, speechSupported, listen, speak, readText } from './translator.js';
+import { translate, speechSupported, listen, speak, readText, hasVoice } from './translator.js';
 import { mapView } from './map.js';
 
 const VERSION = '0.3.0-web';
@@ -542,7 +542,7 @@ function chancesView() {
 }
 
 // ---------- Guides
-const GUIDE_EMOJI = { map: '🗺️', school: '🏫', graduation: '🎓', checklist: '✅', assignment: '📝', translate: '🔤', money: '💶', flight: '✈️', home: '🏠', transport: '🚌' };
+const GUIDE_EMOJI = { map: '🗺️', school: '🏫', graduation: '🎓', checklist: '✅', assignment: '📝', translate: '🔤', money: '💶', flight: '✈️', home: '🏠', voice: '🗣️', transport: '🚌' };
 function guidesView() {
   return {
     html: hero({ eyebrow: 'Guides', title: 'Step-by-step guides', text: 'From your first shortlist to your first week in Germany. Rules and amounts change, so each guide links to the official source.' }) +
@@ -587,6 +587,24 @@ function guideDetailView(id) {
   };
 }
 
+// Help for students whose device reads German badly. Shown near every 🔊 button.
+const voiceHelp = () => `<details class="notice info reveal voice-help"><summary>🔊 Pronunciation sounds wrong or silent? Fix your device's voice</summary>
+  <div class="stack" style="margin-top:8px">
+    <p class="voice-warn hidden"><b>Your browser has no German voice yet</b>, so 🔊 may read German like English or stay silent.</p>
+    <p>The 🔊 buttons use your device's own text-to-speech voice. Add a German voice once and it sounds right everywhere:</p>
+    <ul>
+      <li><b>Android:</b> install <a href="https://play.google.com/store/apps/details?id=com.google.android.tts" target="_blank" rel="noopener">Speech Recognition &amp; Synthesis by Google</a>, then Settings › Text-to-speech output › Preferred engine › choose it. Tap its gear icon › Install voice data › Deutsch (and বাংলা) and download. Restart Chrome.</li>
+      <li><b>Windows:</b> Settings › Time &amp; language › Speech › Add voices › German (Germany). Microsoft Edge also has natural online voices.</li>
+      <li><b>iPhone, iPad, Mac:</b> Settings › Accessibility › Spoken Content › Voices › German, and download one.</li>
+    </ul>
+    <p class="muted small">After adding a voice, reload this page.</p>
+  </div></details>`;
+const mountVoiceHelp = (root) => hasVoice('de-DE').then((ok) => {
+  if (ok) return;
+  const d = $('.voice-help', root); if (!d) return;
+  d.classList.remove('info'); d.open = true; $('.voice-warn', d).classList.remove('hidden');
+});
+
 // ---------- Phrases
 const CAT_EMOJI = { waving: '👋', flight: '✈️', hotel: '🏨', home: '🏠', badge: '🪪', bank: '🏦', school: '🎓', work: '💼', restaurant: '🍽️', cart: '🛒', train: '🚆', health: '🩺', emergency: '🚨', phone: '📱', people: '🧑‍🤝‍🧑', mail: '📮' };
 function phrasesView() {
@@ -597,6 +615,7 @@ function phrasesView() {
       `<div class="wrap stack">
         <div class="search reveal"><input class="input" id="q" type="search" placeholder="Search German, English or Bangla…" autocomplete="off"></div>
         <div class="cat-tabs" id="tabs">${data.phrases.map((c) => `<button class="chip" data-id="${c.id}">${CAT_EMOJI[c.icon] || '💬'} ${esc(c.title)}</button>`).join('')}</div>
+        ${voiceHelp()}
         <div class="card reveal" id="list"></div>
         <p class="muted small">${esc(data.notes.phrases)}</p>
       </div>`,
@@ -615,6 +634,7 @@ function phrasesView() {
       $('#q', root).addEventListener('input', (e) => { q = e.target.value; render(); });
       $('#list', root).addEventListener('click', (e) => { const b = e.target.closest('[data-say]'); if (!b) return; if (!speak(b.dataset.say.split('/')[0])) toast('Your browser cannot speak German text'); });
       render();
+      mountVoiceHelp(root);
     },
   };
 }
@@ -642,6 +662,7 @@ function translatorView() {
           <div class="card reveal" style="--i:2"><div class="row" style="justify-content:space-between"><h3 style="margin:0" id="tgtLabel"></h3><button class="icon-btn" id="copy" aria-label="Copy">📋</button></div>
             <div class="out" id="out" style="margin-top:10px"></div><p class="muted small" id="engine" style="margin:8px 0 0"></p></div>
         </div>
+        ${voiceHelp()}
         <div class="notice info reveal"><span>🔒</span><div>Chrome on desktop can translate on your device. Other browsers use the free MyMemory service, which receives the text you translate and allows a limited amount per day. Don't translate passwords or personal documents there. Camera text reading runs in your browser.</div></div>
       </div>`,
     mount(root) {
@@ -739,6 +760,7 @@ function translatorView() {
       $('#copy', root).addEventListener('click', async () => { if (!out.textContent) return; try { await navigator.clipboard.writeText(out.textContent); toast('Copied'); } catch { toast('Copy failed'); } });
       setTarget(target);
       showPane();
+      mountVoiceHelp(root);
       return stopAll;
     },
   };

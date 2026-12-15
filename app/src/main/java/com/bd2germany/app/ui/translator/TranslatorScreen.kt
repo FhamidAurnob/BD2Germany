@@ -102,6 +102,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.bd2germany.app.data.translate.TargetLanguage
 import com.bd2germany.app.ui.components.ScreenScaffold
+import com.bd2germany.app.ui.components.TtsHelpCard
+import com.bd2germany.app.ui.components.rememberTextToSpeech
+import com.bd2germany.app.ui.components.rememberVoiceMissing
 import com.bd2germany.app.ui.theme.BdGreen
 import com.bd2germany.app.ui.theme.BdRed
 import com.bd2germany.app.ui.theme.DeGold
@@ -117,12 +120,9 @@ fun TranslatorScreen(onBack: () -> Unit, vm: TranslatorViewModel = viewModel()) 
     val clipboard = LocalClipboardManager.current
 
     // Text-to-speech for reading translations aloud
-    var tts by remember { mutableStateOf<TextToSpeech?>(null) }
-    DisposableEffect(Unit) {
-        var engine: TextToSpeech? = null
-        engine = TextToSpeech(context) { status -> if (status == TextToSpeech.SUCCESS) tts = engine }
-        onDispose { engine?.shutdown() }
-    }
+    val ttsHandle = rememberTextToSpeech()
+    val targetLocale = remember(s.target) { Locale.forLanguageTag(s.target.localeTag) }
+    val targetVoiceMissing = rememberVoiceMissing(ttsHandle, targetLocale)
 
     val speechLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         val text = result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()
@@ -187,19 +187,23 @@ fun TranslatorScreen(onBack: () -> Unit, vm: TranslatorViewModel = viewModel()) 
                 loading = s.translating,
                 onCopy = { clipboard.setText(AnnotatedString(s.output)) },
                 onSpeak = {
-                    val engine = tts
+                    val engine = ttsHandle.engine
                     if (engine == null) {
-                        vm.showMessage("Text-to-speech isn't ready on this phone.")
+                        vm.showMessage("Text-to-speech isn't ready on this phone. See the voice tip below.")
                     } else {
-                        val result = engine.setLanguage(Locale.forLanguageTag(s.target.localeTag))
+                        val result = engine.setLanguage(targetLocale)
                         if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) {
-                            vm.showMessage("Your phone has no ${s.target.name} voice installed. Add one in Settings › Text-to-speech.")
+                            vm.showMessage("Your phone has no ${s.target.name} voice installed. Follow the voice tip below.")
                         } else {
                             engine.speak(s.output, TextToSpeech.QUEUE_FLUSH, null, "bd2g-output")
                         }
                     }
                 },
             )
+
+            if (s.output.isNotBlank() || targetVoiceMissing) {
+                TtsHelpCard(handle = ttsHandle, languageName = s.target.name, voiceMissing = targetVoiceMissing)
+            }
         }
     }
 }
