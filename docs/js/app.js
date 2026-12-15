@@ -5,6 +5,8 @@ import { mapView } from './map.js';
 
 const VERSION = '0.3.0-web';
 const DAAD_URL = 'https://www.daad.de/international-programmes';
+// Android app download (Google Drive). Update this link when a new APK is shared.
+const APK_URL = 'https://drive.google.com/file/d/1T9CvGvL6zkzb32EjyTQh8nXlLxjeCrOt/view?usp=sharing';
 const EMBASSY_URL = 'https://dhaka.diplo.de/bd-en/service/2685884-2685884';
 
 // ---------------------------------------------------------------- helpers
@@ -44,6 +46,17 @@ const daadCard = (text = 'Looking for more programs? Search the official DAAD In
     <div class="icon-badge" style="background:rgba(255,255,255,.12)">🌐</div>
     <div class="grow"><b>DAAD International Programmes</b><p>${text}</p></div>
     <a class="btn gold" href="${DAAD_URL}" target="_blank" rel="noopener">Open DAAD search ↗</a>
+  </div>`;
+
+const apkButton = (cls = 'gold') => `<a class="btn ${cls}" href="${APK_URL}" target="_blank" rel="noopener">📱 Download the Android app</a>`;
+
+const apkCard = () => `
+  <div class="card apk reveal">
+    <div class="icon-badge" style="background:rgba(255,255,255,.12)">📱</div>
+    <div class="grow"><b>Get BD2Germany on Android</b>
+      <p>Free APK with the same tools, offline guides and camera translation. It opens on Google Drive: tap the download icon, then open the file to install.</p>
+      <p class="small apk-note">First time? Android may ask you to allow installs from this source: tap <b>Settings</b> → turn on <b>Allow from this source</b> for your browser or Files app, then go back and tap <b>Install</b>. The app checks for updates by itself.</p></div>
+    ${apkButton()}
   </div>`;
 
 const dataWarning = (note) => `<div class="notice reveal"><span>⚠️</span><div><b>Check before you apply.</b> ${esc(note || 'Program details are starter estimates compiled for this pilot, not verified data. Deadlines, fees and requirements change every year, so always confirm on the university\'s official page.')}</div></div>`;
@@ -110,8 +123,10 @@ function homeView() {
         <div class="stat"><b data-count="${data.universities.length}">0</b><span>universities</span></div>
         <div class="stat"><b data-count="${data.fields.length}">0</b><span>fields of study</span></div>
         <div class="stat"><b data-count="${data.phrases.reduce((s, c) => s + c.phrases.length, 0)}">0</b><span>German phrases</span></div>
-      </div>`,
+      </div>
+      <div class="hero-cta">${apkButton()}<a class="btn secondary" href="#/programs">Find programs</a></div>`,
     }) + `<div class="wrap stack">
+      ${apkCard()}
       <div class="grid cols-3">
         ${FEATURES.map((f, i) => `<a class="card tile lift reveal" style="--i:${i};--tint:${f.tint}" href="${f.href}" ${f.external ? 'target="_blank" rel="noopener"' : ''}>
           <span class="emoji">${f.emoji}</span><h3>${f.title}</h3><p>${f.text}</p></a>`).join('')}
@@ -860,6 +875,7 @@ function aboutView() {
     html: hero({ eyebrow: 'About', title: 'Made by Fhamid', text: 'Applying to Germany from Bangladesh means juggling uni-assist, VPD, ECTS, blocked accounts, the visa portal and a new language. BD2Germany puts the tools and steps in one place, for every subject: engineering, business, environmental science, languages, social sciences and more.' }) +
       `<div class="wrap grid cols-2">
         <div class="card reveal"><h2><span class="icon-badge">✨</span>What's inside</h2><ul>${feats.map((f) => `<li>${f}</li>`).join('')}</ul><p class="muted small">BD2Germany website · version ${VERSION}. Also available as an Android app.</p></div>
+        <div class="span-all">${apkCard()}</div>
         <div class="card reveal" style="--i:1"><h2><span class="icon-badge">📚</span>Data & credits</h2><ul>
           <li>University list: Hipolabs world universities list (MIT licence)</li><li>City data: GeoNames (CC BY 4.0)</li>
           <li>Map: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> (ODbL), drawn with Leaflet (BSD-2-Clause); public transport map: ÖPNVKarte by memomaps.de (CC BY-SA)</li>

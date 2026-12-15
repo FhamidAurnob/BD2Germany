@@ -316,3 +316,13 @@ table.list th { color: var(--muted); font-size: .78rem; text-transform: uppercas
 }
 .zoom-low .place-pin { width: 26px; height: 26px; font-size: 13px; transform: translate(4px, 4px); }
 .chip.transit.on { background: #b45309; border-color: #b45309; }
+
+/* Android app download */
+.hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+.hero-cta .btn.secondary { background: rgba(255,255,255,.1); color: #fff; border-color: rgba(255,255,255,.3); }
+.apk { display: flex; align-items: center; gap: 16px; background: var(--header); color: #fff; border: 0; }
+.apk .grow { flex: 1; }
+.apk p { color: rgba(255,255,255,.8); margin: 4px 0 0; }
+.apk .apk-note { color: rgba(255,255,255,.62); }
+.span-all { grid-column: 1 / -1; }
+@media (max-width: 640px) { .apk { flex-direction: column; align-items: flex-start; } }
