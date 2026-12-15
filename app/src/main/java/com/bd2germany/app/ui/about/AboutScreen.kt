@@ -33,6 +33,7 @@ import androidx.compose.material.icons.outlined.Favorite
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Source
+import androidx.compose.material.icons.outlined.SystemUpdate
 import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -41,6 +42,17 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.material3.OutlinedButton
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.bd2germany.app.BD2GermanyApplication
+import com.bd2germany.app.data.remote.DataUpdater
+import com.bd2germany.app.update.UpdateState
+import kotlinx.coroutines.launch
+import java.text.DateFormat
+import java.util.Date
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -126,7 +138,8 @@ fun AboutScreen(onBack: () -> Unit) {
                     Body("Your account, saved programs, checklist and application list stay on this phone. Nothing is uploaded to a server.")
                 }
             }
-            Appear(5) {
+            Appear(5) { UpdatesSection() }
+            Appear(6) {
                 Section(Icons.Outlined.WarningAmber, Color(0xFFB7791F), "Please note") {
                     Body(
                         "BD2Germany is an independent student project. It is not affiliated with DAAD, uni-assist, the German Embassy or any university. " +
@@ -150,6 +163,51 @@ fun AboutScreen(onBack: () -> Unit) {
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center,
             )
         }
+    }
+}
+
+/** Version, data freshness and a button that checks for both kinds of updates. */
+@Composable
+private fun UpdatesSection() {
+    val app = LocalContext.current.applicationContext as BD2GermanyApplication
+    val scope = rememberCoroutineScope()
+    val appState by app.appUpdater.state.collectAsStateWithLifecycle()
+    var dataUpdatedAt by remember { mutableStateOf(app.dataFiles.lastUpdatedAt) }
+    var dataMessage by remember { mutableStateOf<String?>(null) }
+    var checkingData by remember { mutableStateOf(false) }
+
+    Section(Icons.Outlined.SystemUpdate, BdGreen, "Updates") {
+        Body(
+            "New programs, universities, guides, phrases and map places download by themselves when you're online. " +
+                "New app versions are offered here and when you open the app.",
+        )
+        Spacer(Modifier.height(8.dp))
+        val dataLine = if (dataUpdatedAt > 0) {
+            "Data last updated: " + DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(dataUpdatedAt))
+        } else {
+            "Data: the version that came with the app"
+        }
+        Text(dataLine, style = MaterialTheme.typography.bodySmall, color = InkMuted)
+        dataMessage?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = InkMuted) }
+        Spacer(Modifier.height(10.dp))
+        val busy = checkingData || appState == UpdateState.Checking || appState is UpdateState.Downloading
+        OutlinedButton(
+            enabled = !busy,
+            onClick = {
+                checkingData = true
+                dataMessage = null
+                app.appUpdater.check(manual = true)
+                scope.launch {
+                    dataMessage = when (val r = app.dataUpdater.check(force = true)) {
+                        is DataUpdater.Result.Updated -> "Downloaded new data (${r.files.size} file${if (r.files.size == 1) "" else "s"})."
+                        DataUpdater.Result.UpToDate, DataUpdater.Result.Skipped -> "Your data is up to date."
+                        is DataUpdater.Result.Failed -> "Couldn't check data now. Are you online?"
+                    }
+                    dataUpdatedAt = app.dataFiles.lastUpdatedAt
+                    checkingData = false
+                }
+            },
+        ) { Text(if (busy) "Checking…" else "Check for updates") }
     }
 }
 

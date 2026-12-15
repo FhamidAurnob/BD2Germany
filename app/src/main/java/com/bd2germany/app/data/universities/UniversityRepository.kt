@@ -2,6 +2,7 @@ package com.bd2germany.app.data.universities
 
 import android.content.Context
 import android.net.Uri
+import com.bd2germany.app.data.remote.DataFiles
 import com.bd2germany.app.data.programs.Program
 import com.bd2germany.app.data.programs.ProgramRepository
 import kotlinx.coroutines.Dispatchers
@@ -29,8 +30,7 @@ data class University(
  * (Hipolabs list, MIT License; cities from GeoNames, CC BY 4.0).
  * Programs are linked to a university when their website shares its domain.
  */
-class UniversityRepository(context: Context, private val programs: ProgramRepository) {
-    private val appContext = context.applicationContext
+class UniversityRepository(private val programs: ProgramRepository, private val dataFiles: DataFiles) {
     private val mutex = Mutex()
     private var cache: List<University>? = null
 
@@ -40,12 +40,20 @@ class UniversityRepository(context: Context, private val programs: ProgramReposi
 
     suspend fun byId(id: String): University? = all().firstOrNull { it.id == id }
 
+    suspend fun invalidate() = mutex.withLock { cache = null }
+
     private suspend fun load(): List<University> {
         val allPrograms = programs.all()
-        return withContext(Dispatchers.IO) {
-            val text = appContext.assets.open("universities.json").bufferedReader().use { it.readText() }
+        return withContext(Dispatchers.IO) { dataFiles.load(FILE) { parse(it, allPrograms) } }
+    }
+
+    companion object {
+        const val FILE = "universities.json"
+
+        /** Parses universities.json; throws if the file is broken. */
+        fun parse(text: String, allPrograms: List<Program>): List<University> {
             val arr = JSONObject(text).getJSONArray("universities")
-            List(arr.length()) { i ->
+            return List(arr.length()) { i ->
                 val o = arr.getJSONObject(i)
                 val website = o.getString("website")
                 val domains = o.getJSONArray("domains").let { d -> List(d.length()) { d.getString(it) } }
@@ -62,9 +70,7 @@ class UniversityRepository(context: Context, private val programs: ProgramReposi
                 )
             }
         }
-    }
 
-    companion object {
         fun host(url: String): String {
             val h = Uri.parse(if ("//" in url) url else "https://$url").host?.lowercase() ?: return ""
             return h.removePrefix("www.")

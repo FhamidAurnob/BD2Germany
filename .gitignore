@@ -10,3 +10,11 @@
 .cxx/
 *.apk
 *.aab
+
+# In-app update signing secrets and keys
+keystore.properties
+*.jks
+*.keystore
+
+# Built on Netlify by tools/build_app_data.mjs
+/docs/app-data/

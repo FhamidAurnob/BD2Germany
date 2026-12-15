@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -12,13 +14,30 @@ android {
         applicationId = "com.bd2germany.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 3
-        versionName = "0.3.0"
+        // Bump both for every release. The GitHub release tag must be "v" + versionName (e.g. v0.4.0).
+        versionCode = 4
+        versionName = "0.4.0"
         vectorDrawables { useSupportLibrary = true }
+    }
+
+    // In-app updates only install over the old app if every APK is signed with the same key.
+    // Put your keystore details in keystore.properties (never commit it); see README.
+    val keystoreFile = rootProject.file("keystore.properties")
+    val releaseSigning = if (keystoreFile.exists()) {
+        val p = Properties().apply { keystoreFile.inputStream().use { load(it) } }
+        signingConfigs.create("release") {
+            storeFile = rootProject.file(p.getProperty("storeFile"))
+            storePassword = p.getProperty("storePassword")
+            keyAlias = p.getProperty("keyAlias")
+            keyPassword = p.getProperty("keyPassword")
+        }
+    } else {
+        null
     }
 
     buildTypes {
         release {
+            if (releaseSigning != null) signingConfig = releaseSigning
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -69,5 +88,7 @@ dependencies {
     implementation(libs.osmdroid.android)
 
     testImplementation(libs.junit)
+    // Real org.json for unit tests (Android's copy only exists on a phone)
+    testImplementation(libs.json)
     debugImplementation(libs.androidx.ui.tooling)
 }
