@@ -1,6 +1,7 @@
 package com.bd2germany.app.data.programs
 
 import android.content.Context
+import com.bd2germany.app.data.remote.DataFiles
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
@@ -17,8 +18,8 @@ import org.json.JSONObject
 
 private val Context.userPrefs: DataStore<Preferences> by preferencesDataStore(name = "user_prefs")
 
-/** Reads the bundled programs.json and keeps the student's saved programs. */
-class ProgramRepository(context: Context) {
+/** Reads programs.json (bundled, or the newer downloaded copy) and keeps the student's saved programs. */
+class ProgramRepository(context: Context, private val dataFiles: DataFiles) {
 
     private val appContext = context.applicationContext
     private val prefs = appContext.userPrefs
@@ -27,10 +28,12 @@ class ProgramRepository(context: Context) {
 
     suspend fun all(): List<Program> = mutex.withLock {
         cache ?: withContext(Dispatchers.IO) {
-            val text = appContext.assets.open("programs.json").bufferedReader().use { it.readText() }
-            parse(text)
+            dataFiles.load(FILE) { parse(it) }
         }.also { cache = it }
     }
+
+    /** Forgets the loaded list, so the next screen reads the updated file. */
+    suspend fun invalidate() = mutex.withLock { cache = null }
 
     suspend fun byId(id: String): Program? = all().firstOrNull { it.id == id }
 
@@ -43,7 +46,7 @@ class ProgramRepository(context: Context) {
         }
     }
 
-    private fun parse(text: String): List<Program> {
+    fun parse(text: String): List<Program> {
         val arr = JSONObject(text).getJSONArray("programs")
         return List(arr.length()) { i -> arr.getJSONObject(i).toProgram() }
     }
@@ -77,7 +80,8 @@ class ProgramRepository(context: Context) {
     private fun JSONObject.optStringOrNull(key: String) = if (isNull(key)) null else optString(key)
     private fun JSONObject.optDoubleOrNull(key: String) = if (isNull(key)) null else optDouble(key)
 
-    private companion object {
-        val SAVED = stringSetPreferencesKey("saved_programs")
+    companion object {
+        const val FILE = "programs.json"
+        private val SAVED = stringSetPreferencesKey("saved_programs")
     }
 }

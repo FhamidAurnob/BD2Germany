@@ -1,6 +1,6 @@
 package com.bd2germany.app.data.phrases
 
-import android.content.Context
+import com.bd2germany.app.data.remote.DataFiles
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -11,17 +11,24 @@ data class Phrase(val german: String, val pronunciation: String, val english: St
 
 data class PhraseCategory(val id: String, val title: String, val icon: String, val phrases: List<Phrase>)
 
-/** Everyday German sentences for students, bundled in assets/phrases.json. */
-class PhraseRepository(context: Context) {
-    private val appContext = context.applicationContext
+/** Everyday German sentences for students, from phrases.json (bundled or downloaded). */
+class PhraseRepository(private val dataFiles: DataFiles) {
     private val mutex = Mutex()
     private var cache: List<PhraseCategory>? = null
 
     suspend fun categories(): List<PhraseCategory> = mutex.withLock {
-        cache ?: withContext(Dispatchers.IO) {
-            val text = appContext.assets.open("phrases.json").bufferedReader().use { it.readText() }
+        cache ?: withContext(Dispatchers.IO) { dataFiles.load(FILE) { parse(it) } }.also { cache = it }
+    }
+
+    suspend fun invalidate() = mutex.withLock { cache = null }
+
+    companion object {
+        const val FILE = "phrases.json"
+
+        /** Parses phrases.json; throws if the file is broken. */
+        fun parse(text: String): List<PhraseCategory> {
             val arr = JSONObject(text).getJSONArray("categories")
-            List(arr.length()) { i ->
+            return List(arr.length()) { i ->
                 val c = arr.getJSONObject(i)
                 val ps = c.getJSONArray("phrases")
                 PhraseCategory(
@@ -34,6 +41,6 @@ class PhraseRepository(context: Context) {
                     },
                 )
             }
-        }.also { cache = it }
+        }
     }
 }

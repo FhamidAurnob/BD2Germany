@@ -36,7 +36,18 @@ class LogicTest {
         val weak = ChanceEstimator.estimate(p.copy(germanGrade = 3.2, ectsMatchPercent = 60), 2.3, 6.5)
         assertTrue(weak.level <= ChanceEstimator.Level.Ambitious)
     }
-    @Test fun guides() { assertTrue(com.bd2germany.app.data.guides.GuideContent.guides.size >= 9) }
+    @Test fun guides() {
+        // Unit tests run from the app module folder, so the bundled asset can be read directly.
+        val json = java.io.File("src/main/assets/guides.json").readText()
+        assertTrue(com.bd2germany.app.data.guides.GuideContent.parse(json).size >= 9)
+    }
+
+    @Test fun versions() {
+        assertTrue(com.bd2germany.app.update.Versions.isNewer("v0.4.0", "0.3.0"))
+        assertTrue(com.bd2germany.app.update.Versions.isNewer("0.10.0", "0.9.9"))
+        assertTrue(!com.bd2germany.app.update.Versions.isNewer("v0.3.0", "0.3.0"))
+        assertTrue(!com.bd2germany.app.update.Versions.isNewer("0.2.9", "0.3.0"))
+    }
     @Test fun distance() {
         // Berlin Hbf to München Hbf is about 504 km in a straight line
         val d = Geo.distanceKm(52.5251, 13.3694, 48.1402, 11.5586)

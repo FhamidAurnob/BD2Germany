@@ -1,12 +1,20 @@
-# Netlify settings for the BD2Germany website (static files in docs/, no build step).
+# Netlify settings for the BD2Germany website (static files in docs/).
+# The build step only copies the app's data files into docs/app-data/ (with a manifest),
+# so installed apps can download new data without a new APK. See tools/build_app_data.mjs.
 [build]
   publish = "docs"
-  command = ""
+  command = "node tools/build_app_data.mjs"
 
 [[headers]]
   for = "/data/*"
   [headers.values]
     Cache-Control = "public, max-age=3600"
+
+# The app checks these itself; always serve the newest copy.
+[[headers]]
+  for = "/app-data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
 
 [[headers]]
   for = "/*"

@@ -1,0 +1,14 @@
+package com.bd2germany.app.update
+
+/** Where the app looks for updates. Change these if the website or GitHub repository moves. */
+object UpdateConfig {
+    /** Folder on the website with the latest data files and manifest.json (built by tools/build_app_data.mjs). */
+    const val DATA_BASE_URL = "https://bd2germany.netlify.app/app-data/"
+
+    /** GitHub repository whose Releases hold new APKs. */
+    const val GITHUB_REPO = "FhamidAurnob/BD2Germany"
+
+    /** How often the app checks by itself; the About screen's button checks right away. */
+    const val DATA_CHECK_INTERVAL_MS = 3L * 60 * 60 * 1000
+    const val APP_CHECK_INTERVAL_MS = 12L * 60 * 60 * 1000
+}

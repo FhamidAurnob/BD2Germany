@@ -168,6 +168,7 @@ Unit tests for the grade converter, ECTS calculator and chance estimator live in
 | `app/src/main/assets/universities.json` | 321 institutions with city, state, type, website | [Hipolabs university-domains-list](https://github.com/Hipo/university-domains-list) (MIT) + [GeoNames](https://www.geonames.org/) (CC BY 4.0). Cities are matched from names automatically, so a few are missing. |
 | `app/src/main/assets/map.json` | City coordinates, student places, rent estimates (also `docs/data/map.json`) | City coordinates from [GeoNames](https://www.geonames.org/) (CC BY 4.0); places and rents curated, approximate. Rebuild with `python tools/build_map_data.py`. Map tiles © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors; public transport tiles by [ÖPNVKarte](https://www.öpnvkarte.de) / memomaps.de (CC BY-SA). |
 | `app/src/main/assets/phrases.json` | 166 phrases in 17 situations | Written for this app |
+| `app/src/main/assets/guides.json` | The step-by-step guides (visa, CSP, money, transport, ...) | Written for this app; each guide links its official source |
 
 **About DAAD:** BD2Germany does **not** use, store or copy any data from the DAAD database. The app only **links** to
 the official [DAAD International Programmes](https://www.daad.de/international-programmes) search, which opens in an
@@ -184,6 +185,67 @@ You can maintain programs in a spreadsheet instead of editing JSON by hand:
    python tools/xlsx_to_json.py
    ```
 3. The script checks required fields and duplicate IDs, then writes `app/src/main/assets/programs.json`.
+
+---
+
+## 🔄 Updates without a new APK
+
+The app updates itself in two ways.
+
+### 1. Data updates (automatic)
+
+Programs, universities, phrases, map places and guides live in `app/src/main/assets/*.json`. When you push a change
+to `main`, Netlify runs `tools/build_app_data.mjs`, which copies those files to
+`https://bd2germany.netlify.app/app-data/` with a `manifest.json` of their SHA-256 hashes. When students open the app
+(at most every 3 hours, or with **About → Check for updates**), it downloads only the files that changed, checks each
+download against its hash, makes sure it parses, and then uses it. Offline, it keeps the last good copy or the one
+inside the APK. If a JSON file is broken, the Netlify deploy fails instead of sending it to students.
+
+So to fix a deadline or add a program or guide: **edit the JSON in `app/src/main/assets/`, commit, push to `main`.**
+That's it. (The website's own copies in `docs/data/` and `docs/js/guides.js` are separate; update them too if the
+website should change.)
+
+New screens, features or code changes still need a new APK (below). The website address and GitHub repository the app
+uses are in `app/src/main/java/com/bd2germany/app/update/UpdateConfig.kt`.
+
+### 2. App updates (GitHub Releases)
+
+The app checks the repository's latest GitHub release (at most every 12 hours, or from About). If its version is
+newer, students see **Update available**, tap **Update now**, and the APK downloads and opens Android's installer.
+The first time, Android asks them to allow BD2Germany to install apps. Their account and saved data stay.
+
+**Publishing an update**
+
+1. In `app/build.gradle.kts` raise `versionCode` (e.g. 4 → 5) and `versionName` (e.g. `0.4.0` → `0.5.0`).
+2. Build the APK the same way as before, on the same PC (see *Signing* below):
+   `gradlew.bat assembleDebug` → `app/build/outputs/apk/debug/app-debug.apk`
+   (or `gradlew.bat assembleRelease` if you set up a release key).
+3. Rename it, e.g. `BD2Germany-0.5.0.apk`.
+4. On GitHub: **Releases → Draft a new release → Choose a tag → type `v0.5.0` → Create new tag**. The tag must be
+   `v` + `versionName`. Add a title and a few lines of "what's new" (students see them), attach the `.apk`, and
+   press **Publish release** (not pre-release, not draft).
+
+Within 12 hours every student who opens the app is offered the update.
+
+**Signing (important)**
+
+Android only installs an update over the existing app when both APKs are signed with the **same key**.
+
+- *Debug builds* are signed with the debug key on your PC (`C:\Users\<you>\.android\debug.keystore`). As long as you
+  build on the same PC, updates work. **Back that file up**: if it's lost, students must uninstall and reinstall once.
+- *Release key (recommended before a wider launch)*: create one in Android Studio (**Build → Generate Signed
+  Bundle / APK → Create new**), then create `keystore.properties` next to `settings.gradle.kts`:
+  ```properties
+  storeFile=bd2germany-release.jks
+  storePassword=...
+  keyAlias=bd2germany
+  keyPassword=...
+  ```
+  `gradlew.bat assembleRelease` then signs with it. Both files are in `.gitignore`; never commit them, and keep a
+  backup. Students who have a debug-signed version must uninstall it once when you switch to the release key.
+
+> The "install unknown apps" permission is only for sideloaded APKs. If BD2Germany moves to the Play Store, remove
+> `REQUEST_INSTALL_PACKAGES` from the manifest and use Play's in-app updates instead.
 
 ---
 

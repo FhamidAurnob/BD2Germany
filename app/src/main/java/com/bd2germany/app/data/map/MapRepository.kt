@@ -1,6 +1,6 @@
 package com.bd2germany.app.data.map
 
-import android.content.Context
+import com.bd2germany.app.data.remote.DataFiles
 import com.bd2germany.app.data.universities.University
 import com.bd2germany.app.data.universities.UniversityRepository
 import kotlinx.coroutines.Dispatchers
@@ -60,17 +60,25 @@ const val OTHER_MONTHLY_COSTS = 550
  * coordinates from GeoNames (CC BY 4.0) and curated student places.
  * University pins sit on the city centre, not on the exact campus.
  */
-class MapRepository(context: Context, private val universities: UniversityRepository) {
-    private val appContext = context.applicationContext
+class MapRepository(private val universities: UniversityRepository, private val dataFiles: DataFiles) {
     private val mutex = Mutex()
     private var cache: GermanyMap? = null
 
     suspend fun load(): GermanyMap = mutex.withLock { cache ?: read().also { cache = it } }
 
+    suspend fun invalidate() = mutex.withLock { cache = null }
+
     private suspend fun read(): GermanyMap {
         val unis = universities.all()
-        return withContext(Dispatchers.IO) {
-            val root = JSONObject(appContext.assets.open("map.json").bufferedReader().use { it.readText() })
+        return withContext(Dispatchers.IO) { dataFiles.load(FILE) { parse(it, unis) } }
+    }
+
+    companion object {
+        const val FILE = "map.json"
+
+        /** Parses map.json; throws if the file is broken. */
+        fun parse(text: String, unis: List<University>): GermanyMap {
+            val root = JSONObject(text)
             val uniCityJson = root.getJSONObject("universityCity")
             val uniCity = uniCityJson.keys().asSequence().associateWith { uniCityJson.getString(it) }
             val unisByCity = unis.filter { it.id in uniCity }.groupBy { uniCity.getValue(it.id) }
@@ -106,7 +114,7 @@ class MapRepository(context: Context, private val universities: UniversityReposi
                     details = o.optString("details").ifEmpty { null },
                 )
             }
-            GermanyMap(cities, places, uniCity, root.optString("note"), root.optString("attribution"))
+            return GermanyMap(cities, places, uniCity, root.optString("note"), root.optString("attribution"))
         }
     }
 }
