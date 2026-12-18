@@ -2,6 +2,27 @@
  "note": "Guides shown in the BD2Germany app and website. Rules and amounts change: each guide points students to the official source to confirm before they act. Edit this file, push to main, and the app downloads the change.",
  "guides": [
   {
+   "id": "update-app",
+   "title": "Get the newest app version",
+   "subtitle": "New features and fixes, free on GitHub",
+   "iconKey": "checklist",
+   "steps": [
+    {
+     "title": "Check your version",
+     "body": "On the home screen, open About. Your version is shown there. If it is older than the one on the releases page, update."
+    },
+    {
+     "title": "Download the new APK",
+     "body": "Tap \"Official source\" below to open the BD2Germany releases page on GitHub (github.com/FhamidAurnob/BD2Germany/releases/latest). Under Assets, tap the file ending in .apk. You don't need a GitHub account."
+    },
+    {
+     "title": "Install it over the old app",
+     "body": "Open the downloaded file. If Android asks, allow your browser to install apps. The new version replaces the old one and keeps your account and saved data. Don't uninstall first, or your saved data is lost."
+    }
+   ],
+   "source": "https://github.com/FhamidAurnob/BD2Germany/releases/latest"
+  },
+  {
    "id": "roadmap",
    "title": "Your 12–18 month roadmap",
    "subtitle": "What to do and when",
