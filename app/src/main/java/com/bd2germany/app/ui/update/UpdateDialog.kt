@@ -19,11 +19,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.bd2germany.app.BD2GermanyApplication
 import com.bd2germany.app.ui.theme.BdGreen
 import com.bd2germany.app.update.ReleaseInfo
+import com.bd2germany.app.update.UpdateConfig
 import com.bd2germany.app.update.UpdateState
 
 /** Shows the app-update flow on top of any screen: new version, download progress, install. */
@@ -90,7 +92,19 @@ fun UpdateDialog() {
                 dismissButton = { TextButton(onClick = { updater.dismiss() }) { Text("Cancel") } },
             )
         } else {
-            InfoDialog("Update didn't work", s.message) { updater.dismiss() }
+            val uriHandler = LocalUriHandler.current
+            AlertDialog(
+                onDismissRequest = { updater.dismiss() },
+                title = { Text("Update didn't work") },
+                text = { Text(s.message) },
+                confirmButton = { TextButton(onClick = { updater.dismiss() }) { Text("OK") } },
+                dismissButton = {
+                    TextButton(onClick = {
+                        updater.dismiss()
+                        runCatching { uriHandler.openUri(UpdateConfig.RELEASES_PAGE_URL) }
+                    }) { Text("Open download page") }
+                },
+            )
         }
     }
 }
