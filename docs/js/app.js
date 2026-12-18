@@ -682,24 +682,34 @@ function translatorView() {
       </div>`,
     mount(root) {
       const src = $('#src', root), out = $('#out', root);
+      // Bumped on Clear, so a translation, voice result or scan that finishes later can't bring old text back.
+      let session = 0;
+      // Phone keyboards keep their own copy of the word being typed. Blurring first makes them
+      // let go of it, otherwise the old text reappears on the next key press.
+      const setSrc = (text) => { if (document.activeElement === src) src.blur(); src.value = text; };
       const setTarget = (t) => {
         target = t; store.set('target', t);
         $$('#target .chip', root).forEach((c) => c.classList.toggle('on', c.dataset.t === t));
         $('#tgtLabel', root).innerHTML = t === 'bn' ? '🇧🇩 <span class="bn">বাংলা</span>' : '🇬🇧 English';
         out.classList.toggle('bn', t === 'bn');
       };
+      let runId = 0;
       const run = async () => {
+        const id = ++runId;
         const text = src.value.trim();
-        if (!text) { out.textContent = ''; $('#engine', root).textContent = ''; return; }
+        if (!text) { out.classList.remove('loading'); out.textContent = ''; $('#engine', root).textContent = ''; return; }
         out.classList.add('loading'); out.textContent = 'Translating…';
+        let msg, engine = '';
         try {
           const r = await translate(text, target);
-          out.textContent = r.text; $('#engine', root).textContent = `Translated by ${r.engine}`;
-        } catch (e) { out.textContent = e.message; }
+          msg = r.text; engine = `Translated by ${r.engine}`;
+        } catch (e) { msg = e.message; }
+        if (id !== runId) return; // a newer translation or Clear happened meanwhile
+        out.textContent = msg; $('#engine', root).textContent = engine;
         out.classList.remove('loading');
       };
       const stopAll = () => {
-        if (rec) { rec.stop(); rec = null; }
+        if (rec) { rec.abort(); rec = null; }
         if (stream) { stream.getTracks().forEach((t) => t.stop()); stream = null; }
       };
       const panes = {
@@ -723,11 +733,17 @@ function translatorView() {
           mic.addEventListener('click', () => {
             if (rec) { rec.stop(); return; }
             mic.classList.add('live'); $('#micHint', root).textContent = 'Listening… speak German now.';
-            rec = listen({
-              onText: (t) => { src.value = t; },
-              onError: (msg) => toast(msg),
-              onEnd: () => { rec = null; mic.classList.remove('live'); $('#micHint', root).textContent = 'Tap and speak German. Tap again to stop.'; run(); },
+            const s = session;
+            const me = listen({
+              onText: (t) => { if (s === session) setSrc(t); },
+              onError: (msg) => { if (msg) toast(msg); },
+              onEnd: () => {
+                if (rec === me) rec = null;
+                mic.classList.remove('live'); $('#micHint', root).textContent = 'Tap and speak German. Tap again to stop.';
+                if (s === session) run();
+              },
             });
+            rec = me;
           });
         }
         if (mode === 'camera') {
@@ -736,9 +752,11 @@ function translatorView() {
             const line = document.createElement('div'); line.className = 'scanline'; cam.appendChild(line);
             const hint = $('#ocrHint', root);
             hint.textContent = 'Reading text…';
+            const s = session;
             try {
               const text = await readText(img, (p) => { hint.textContent = `Reading text… ${Math.round(p * 100)}%`; });
-              src.value = text;
+              if (s !== session) { line.remove(); hint.textContent = 'Scan cancelled.'; return; }
+              setSrc(text);
               hint.textContent = text ? 'Done. Edit the text below if needed.' : 'No text found. Try a sharper, closer photo.';
               if (text) run();
             } catch (e) { hint.textContent = e.message; }
@@ -758,6 +776,7 @@ function translatorView() {
           });
           $('#file', root).addEventListener('change', (e) => {
             const file = e.target.files[0]; if (!file) return;
+            e.target.value = ''; // lets the same photo be picked again
             stopAll();
             const url = URL.createObjectURL(file);
             cam.innerHTML = `<img src="${url}" alt="Your photo">`;
@@ -770,7 +789,14 @@ function translatorView() {
       $('#target', root).addEventListener('click', (e) => { const c = e.target.closest('.chip'); if (!c) return; setTarget(c.dataset.t); if (src.value.trim()) run(); });
       $('#go', root).addEventListener('click', run);
       src.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) run(); });
-      $('#clear', root).addEventListener('click', () => { src.value = ''; out.textContent = ''; $('#engine', root).textContent = ''; });
+      $('#clear', root).addEventListener('click', () => {
+        session++; runId++;
+        if (rec) { rec.abort(); rec = null; }
+        const mic = $('#mic', root);
+        if (mic) { mic.classList.remove('live'); $('#micHint', root).textContent = 'Tap and speak German. Tap again to stop.'; }
+        setSrc('');
+        out.classList.remove('loading'); out.textContent = ''; $('#engine', root).textContent = '';
+      });
       $('#sayDe', root).addEventListener('click', () => src.value.trim() && speak(src.value));
       $('#copy', root).addEventListener('click', async () => { if (!out.textContent) return; try { await navigator.clipboard.writeText(out.textContent); toast('Copied'); } catch { toast('Copy failed'); } });
       setTarget(target);
