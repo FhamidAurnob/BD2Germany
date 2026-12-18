@@ -46,6 +46,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.TextButton
+import androidx.compose.ui.platform.LocalUriHandler
+import com.bd2germany.app.update.UpdateConfig
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.bd2germany.app.BD2GermanyApplication
 import com.bd2germany.app.data.remote.DataUpdater
@@ -208,6 +211,17 @@ private fun UpdatesSection() {
                 }
             },
         ) { Text(if (busy) "Checking…" else "Check for updates") }
+        Spacer(Modifier.height(6.dp))
+        val uriHandler = LocalUriHandler.current
+        TextButton(onClick = { runCatching { uriHandler.openUri(UpdateConfig.RELEASES_PAGE_URL) } }) {
+            Text("Download latest version (GitHub)")
+        }
+        Text(
+            "If the update check doesn't work, download the newest APK from this page and open it. " +
+                "It installs over this app and keeps your account and saved data.",
+            style = MaterialTheme.typography.bodySmall,
+            color = InkMuted,
+        )
     }
 }
 
