@@ -15,4 +15,15 @@ object Versions {
         }
         return false
     }
+
+    /**
+     * The version in a GitHub release page address, such as
+     * https://github.com/owner/repo/releases/tag/v0.5.0 → "0.5.0"; null if it isn't one.
+     */
+    fun fromReleaseUrl(url: String): String? {
+        val tag = url.substringBefore('?').substringBefore('#').trimEnd('/')
+            .substringAfter("/releases/tag/", missingDelimiterValue = "")
+        if (tag.isBlank()) return null
+        return java.net.URLDecoder.decode(tag, "UTF-8").trim().removePrefix("v").removePrefix("V").ifBlank { null }
+    }
 }

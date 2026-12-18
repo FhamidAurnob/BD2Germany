@@ -19,6 +19,9 @@ import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.io.File
 import java.io.IOException
+import java.net.ConnectException
+import java.net.SocketTimeoutException
+import java.net.UnknownHostException
 
 /** A newer APK published on GitHub Releases. */
 data class ReleaseInfo(
@@ -70,7 +73,7 @@ class AppUpdater(context: Context, private val scope: CoroutineScope) {
             _state.value = when {
                 result.isFailure -> {
                     Log.w(TAG, "Update check failed", result.exceptionOrNull())
-                    if (manual) UpdateState.Failed("Couldn't reach GitHub. Check your internet connection and try again.", null) else UpdateState.Idle
+                    if (manual) UpdateState.Failed(checkFailedMessage(result.exceptionOrNull()), null) else UpdateState.Idle
                 }
                 release == null || !Versions.isNewer(release.version, currentVersion) -> if (manual) UpdateState.UpToDate else UpdateState.Idle
                 !manual && prefs.getString(KEY_SKIPPED, null) == release.version -> UpdateState.Idle
@@ -135,7 +138,32 @@ class AppUpdater(context: Context, private val scope: CoroutineScope) {
         if (s !is UpdateState.Downloading) _state.value = UpdateState.Idle
     }
 
+    /**
+     * The newest release, or null if the repository has none yet. GitHub's API allows only 60
+     * checks an hour per IP address, and mobile networks in Bangladesh put many phones behind one
+     * address, so when the API refuses we read the release from github.com itself instead.
+     */
     private fun latestRelease(): ReleaseInfo? {
+        val apiError = try {
+            return latestReleaseFromApi()
+        } catch (e: HttpStatusException) {
+            if (e.code == 404) return null // no release published yet
+            e
+        } catch (e: IOException) {
+            e
+        } catch (e: org.json.JSONException) {
+            IOException("GitHub sent an unexpected answer", e)
+        }
+        Log.w(TAG, "GitHub API check failed, trying the releases page", apiError)
+        return try {
+            latestReleaseFromWebsite()
+        } catch (e: IOException) {
+            e.addSuppressed(apiError)
+            throw e
+        }
+    }
+
+    private fun latestReleaseFromApi(): ReleaseInfo? {
         val json = JSONObject(
             Http.getText("https://api.github.com/repos/${UpdateConfig.GITHUB_REPO}/releases/latest", accept = "application/vnd.github+json", noCache = true),
         )
@@ -149,6 +177,33 @@ class AppUpdater(context: Context, private val scope: CoroutineScope) {
             apkSize = apk.optLong("size", -1L),
             pageUrl = json.optString("html_url"),
         )
+    }
+
+    /**
+     * github.com/<repo>/releases/latest redirects to …/releases/tag/v0.5.0. The APK must then be
+     * attached as BD2Germany-0.5.0.apk (see README, "Publishing an update"). No release notes here.
+     */
+    private fun latestReleaseFromWebsite(): ReleaseInfo? {
+        val latest = "https://github.com/${UpdateConfig.GITHUB_REPO}/releases/latest"
+        val page = Http.redirectTarget(latest) ?: return null // no redirect: no release yet
+        val version = Versions.fromReleaseUrl(page) ?: return null
+        val tag = page.substringAfter("/releases/tag/").substringBefore('?').substringBefore('#').trimEnd('/')
+        val apkUrl = "https://github.com/${UpdateConfig.GITHUB_REPO}/releases/download/$tag/BD2Germany-$version.apk"
+        val size = Http.contentLength(apkUrl)
+        return ReleaseInfo(version = version, notes = "", apkUrl = apkUrl, apkSize = size, pageUrl = page)
+    }
+
+    private fun checkFailedMessage(error: Throwable?): String = when {
+        error is UnknownHostException || error is ConnectException || error is SocketTimeoutException ->
+            "Couldn't reach GitHub. Check your internet connection and try again."
+        error is HttpStatusException && (error.code == 403 || error.code == 429) ->
+            "GitHub is limiting update checks from your network right now. Try again in an hour, or open the download page."
+        error is HttpStatusException && error.code == 404 ->
+            "The newest release has no BD2Germany APK attached yet. Open the download page to check."
+        error is HttpStatusException ->
+            "GitHub answered with error ${error.code}. Try again later, or open the download page."
+        else ->
+            "Couldn't check for updates (${error?.javaClass?.simpleName ?: "unknown error"}). Try again, or open the download page."
     }
 
     private fun downloadApk(release: ReleaseInfo, onProgress: (Float) -> Unit): File {

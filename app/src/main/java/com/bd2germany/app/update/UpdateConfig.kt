@@ -8,6 +8,9 @@ object UpdateConfig {
     /** GitHub repository whose Releases hold new APKs. */
     const val GITHUB_REPO = "FhamidAurnob/BD2Germany"
 
+    /** Page students can open to download the newest APK by hand if the in-app check fails. */
+    const val RELEASES_PAGE_URL = "https://github.com/$GITHUB_REPO/releases/latest"
+
     /** How often the app checks by itself; the About screen's button checks right away. */
     const val DATA_CHECK_INTERVAL_MS = 3L * 60 * 60 * 1000
     const val APP_CHECK_INTERVAL_MS = 12L * 60 * 60 * 1000

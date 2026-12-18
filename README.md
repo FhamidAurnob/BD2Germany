@@ -220,7 +220,8 @@ The first time, Android asks them to allow BD2Germany to install apps. Their acc
 2. Build the APK the same way as before, on the same PC (see *Signing* below):
    `gradlew.bat assembleDebug` → `app/build/outputs/apk/debug/app-debug.apk`
    (or `gradlew.bat assembleRelease` if you set up a release key).
-3. Rename it, e.g. `BD2Germany-0.5.0.apk`.
+3. Rename it to exactly `BD2Germany-<versionName>.apk`, e.g. `BD2Germany-0.5.0.apk`. When GitHub's API limits a
+   student's network (60 checks an hour per IP, common on mobile data), the app finds the APK by this name.
 4. On GitHub: **Releases → Draft a new release → Choose a tag → type `v0.5.0` → Create new tag**. The tag must be
    `v` + `versionName`. Add a title and a few lines of "what's new" (students see them), attach the `.apk`, and
    press **Publish release** (not pre-release, not draft).
