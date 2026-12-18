@@ -69,7 +69,10 @@ class TranslatorViewModel : ViewModel() {
         translate(immediate = false)
     }
 
-    fun clear() = _state.update { it.copy(input = "", output = "") }
+    fun clear() {
+        translateJob?.cancel()
+        _state.update { it.copy(input = "", output = "", translating = false) }
+    }
 
     fun onSpeechResult(text: String?) {
         if (text.isNullOrBlank()) {

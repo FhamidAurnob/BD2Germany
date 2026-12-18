@@ -71,19 +71,20 @@ export function listen({ onText, onEnd, onError }) {
   const rec = new SR();
   rec.lang = 'de-DE';
   rec.interimResults = true;
-  rec.continuous = true;
-  let finalText = '';
+  // Chrome on Android repeats earlier sentences in continuous mode, so phones get one phrase per tap.
+  rec.continuous = !/Android|iPhone|iPad/i.test(navigator.userAgent);
+  let text = '';
   rec.onresult = (e) => {
-    let interim = '';
-    for (let i = e.resultIndex; i < e.results.length; i++) {
-      const r = e.results[i];
-      if (r.isFinal) finalText += r[0].transcript + ' ';
-      else interim += r[0].transcript;
-    }
-    onText((finalText + interim).trim(), interim === '');
+    // Rebuild from this session's results every time instead of appending, so nothing is counted twice.
+    text = Array.from(e.results, (r) => r[0].transcript.trim()).filter(Boolean).join(' ');
+    onText(text);
   };
-  rec.onerror = (e) => onError(e.error === 'not-allowed' ? 'Microphone permission was denied.' : `Speech recognition error: ${e.error}`);
-  rec.onend = () => onEnd(finalText.trim());
+  rec.onerror = (e) => {
+    if (e.error === 'aborted') return;
+    if (e.error === 'no-speech') { onError("Didn't catch that. Tap the mic and speak German clearly."); return; }
+    onError(e.error === 'not-allowed' ? 'Microphone permission was denied.' : `Speech recognition error: ${e.error}`);
+  };
+  rec.onend = () => onEnd(text);
   rec.start();
   return rec;
 }
