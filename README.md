@@ -214,19 +214,39 @@ The app checks the repository's latest GitHub release (at most every 12 hours, o
 newer, students see **Update available**, tap **Update now**, and the APK downloads and opens Android's installer.
 The first time, Android asks them to allow BD2Germany to install apps. Their account and saved data stay.
 
-**Publishing an update**
+**Automatic releases (the normal way)**
+
+Every change to the app's code that lands on `main` (a merged pull request or a push) is released by itself:
+the **Release APK** workflow (`.github/workflows/release-apk.yml`) raises `versionCode` and the last number of
+`versionName` (0.5.3 → 0.5.4), commits that to `main`, builds the APK, and publishes release `v0.5.4` with
+`BD2Germany-0.5.4.apk` attached and the commit titles as "what's new". Within 12 hours every student who opens the
+app is offered the update. Watch it under the repository's **Actions** tab.
+
+- Changes only to data files in `app/src/main/assets/` don't build an APK: students get those as data updates
+  (section 1). Website, docs and README changes don't either.
+- For a bigger jump, set `versionName` yourself (e.g. `0.6.0`) in the same change; the workflow keeps it.
+- To release without a code change, open **Actions → Release APK → Run workflow**.
+- After a release, run `git pull` on your PC so it has the new version number.
+
+**One-time setup: give GitHub your signing key.** The workflow signs the APK with the same key as the APKs students
+already have (your PC's debug key, see *Signing* below). Without it, nothing is released.
+
+1. On your PC, in PowerShell, copy the key as text:
+   `[Convert]::ToBase64String([IO.File]::ReadAllBytes("$env:USERPROFILE\.android\debug.keystore")) | Set-Clipboard`
+2. On GitHub: **Settings → Secrets and variables → Actions → New repository secret**. Name it
+   `SIGNING_KEYSTORE_BASE64`, paste, and press **Add secret**.
+
+**Publishing an update by hand (only if the workflow can't be used)**
 
 1. In `app/build.gradle.kts` raise `versionCode` (e.g. 4 → 5) and `versionName` (e.g. `0.4.0` → `0.5.0`).
 2. Build the APK the same way as before, on the same PC (see *Signing* below):
-   `gradlew.bat assembleDebug` → `app/build/outputs/apk/debug/app-debug.apk`
-   (or `gradlew.bat assembleRelease` if you set up a release key).
+   `gradlew.bat assembleDebug` → `app/build/outputs/apk/debug/app-debug.apk`.
 3. Rename it to exactly `BD2Germany-<versionName>.apk`, e.g. `BD2Germany-0.5.0.apk`. When GitHub's API limits a
    student's network (60 checks an hour per IP, common on mobile data), the app finds the APK by this name.
 4. On GitHub: **Releases → Draft a new release → Choose a tag → type `v0.5.0` → Create new tag**. The tag must be
    `v` + `versionName`. Add a title and a few lines of "what's new" (students see them), attach the `.apk`, and
    press **Publish release** (not pre-release, not draft).
-
-Within 12 hours every student who opens the app is offered the update.
+5. Commit and push the raised version numbers, so the next automatic release continues from them.
 
 **Signing (important)**
 
@@ -244,6 +264,7 @@ Android only installs an update over the existing app when both APKs are signed 
   ```
   `gradlew.bat assembleRelease` then signs with it. Both files are in `.gitignore`; never commit them, and keep a
   backup. Students who have a debug-signed version must uninstall it once when you switch to the release key.
+  (The automatic workflow builds debug APKs with the `SIGNING_KEYSTORE_BASE64` key; it would need changing too.)
 
 > The "install unknown apps" permission is only for sideloaded APKs. If BD2Germany moves to the Play Store, remove
 > `REQUEST_INSTALL_PACKAGES` from the manifest and use Play's in-app updates instead.
