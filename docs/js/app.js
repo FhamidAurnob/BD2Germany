@@ -1,4 +1,4 @@
-import { convertGrade, ectsFactor, ectsMatch, ectsOverall, estimateChance, LEVELS } from './logic.js';
+import { BACHELOR_ECTS, convertGrade, ectsFactor, ectsMatch, ectsOverall, estimateChance, LEVELS } from './logic.js';
 import { GUIDES } from './guides.js';
 import { translate, speechSupported, listen, speak, readText, hasVoice } from './translator.js';
 import { mapView } from './map.js';
@@ -414,15 +414,14 @@ const ECTS_TEMPLATES = [
   { name: 'Data Science', cats: [['Mathematics & Statistics', 40], ['Programming', 20], ['Databases & Data', 10]] },
 ];
 function ectsView() {
-  const st = store.get('ects', { total: '160', years: '4', categories: [], courses: [], nextId: 1 });
+  const st = store.get('ects', { total: '160', categories: [], courses: [], nextId: 1 });
   return {
-    html: hero({ back: '#/tools', eyebrow: 'ECTS matcher', title: 'Do your credits match the program?', text: 'German universities count 60 ECTS per year. Add the program\'s required subject areas, then your courses, and see how much is covered.' }) +
+    html: hero({ back: '#/tools', eyebrow: 'ECTS matcher', title: 'Do your credits match the program?', text: 'German universities count your bachelor\'s as 180 ECTS, whether it took 3 or 4 years. Add the program\'s required subject areas, then your courses, and see how much is covered.' }) +
       `<div class="wrap stack">
         <div class="grid cols-2">
           <div class="card reveal stack">
             <h2><span class="icon-badge">🎓</span>Your degree</h2>
-            <div class="row"><div class="field grow"><label for="tc">Total credits</label><input class="input" id="tc" inputmode="decimal" value="${esc(st.total)}"></div>
-              <div class="field grow"><label for="yr">Years</label><input class="input" id="yr" inputmode="decimal" value="${esc(st.years)}"></div></div>
+            <div class="row"><div class="field grow"><label for="tc">Total credits of your bachelor's</label><input class="input" id="tc" inputmode="decimal" value="${esc(st.total)}"></div></div>
             <div class="notice info" id="factor"></div>
           </div>
           <div class="card reveal" style="--i:1;text-align:center">
@@ -450,8 +449,8 @@ function ectsView() {
       const save = () => store.set('ects', st);
       const render = () => {
         save();
-        const factor = ectsFactor(num(st.total), num(st.years));
-        $('#factor', root).innerHTML = factor ? `<span>ℹ️</span><div>1 of your credits = <b>${factor.toFixed(2)} ECTS</b> · your degree ≈ <b>${Math.round(num(st.years) * 60)} ECTS</b></div>` : '<span>⚠️</span><div>Enter total credits and years.</div>';
+        const factor = ectsFactor(num(st.total));
+        $('#factor', root).innerHTML = factor ? `<span>ℹ️</span><div>1 of your credits = <b>${factor.toFixed(3)} ECTS</b> · your bachelor's = <b>${BACHELOR_ECTS} ECTS</b> (Germany counts it as 180, whether it took 3 or 4 years)</div>` : '<span>⚠️</span><div>Enter your bachelor\'s total credits.</div>';
         const matches = factor ? ectsMatch(st.categories, st.courses, factor) : [];
         const pct = ectsOverall(matches);
         $('#overall', root).textContent = `${pct}%`;
@@ -468,7 +467,6 @@ function ectsView() {
         save();
       };
       $('#tc', root).addEventListener('input', (e) => { st.total = e.target.value; render(); });
-      $('#yr', root).addEventListener('input', (e) => { st.years = e.target.value; render(); });
       $('#tpl', root).addEventListener('click', (e) => {
         const c = e.target.closest('.chip'); if (!c) return;
         st.categories = ECTS_TEMPLATES[c.dataset.i].cats.map(([name, required]) => ({ id: st.nextId++, name, required }));

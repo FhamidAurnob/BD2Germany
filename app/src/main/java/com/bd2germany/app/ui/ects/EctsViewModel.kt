@@ -20,11 +20,10 @@ val ectsTemplates = listOf(
 
 data class EctsUiState(
     val totalCredits: String = "160",
-    val years: String = "4",
     val categories: List<Category> = emptyList(),
     val courses: List<Course> = emptyList(),
 ) {
-    val factor: Double? get() = EctsCalculator.factor(totalCredits.toDoubleOrNull(), years.toDoubleOrNull())
+    val factor: Double? get() = EctsCalculator.factor(totalCredits.toDoubleOrNull())
     val matches: List<EctsCalculator.CategoryMatch> get() = factor?.let { EctsCalculator.match(categories, courses, it) } ?: emptyList()
     val overallPercent: Int get() = EctsCalculator.overallPercent(matches)
 }
@@ -35,7 +34,6 @@ class EctsViewModel : ViewModel() {
     val state: StateFlow<EctsUiState> = _state.asStateFlow()
 
     fun setTotalCredits(v: String) = _state.update { it.copy(totalCredits = v) }
-    fun setYears(v: String) = _state.update { it.copy(years = v) }
 
     fun applyTemplate(t: EctsTemplate) = _state.update { s ->
         s.copy(
