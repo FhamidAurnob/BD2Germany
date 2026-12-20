@@ -25,6 +25,7 @@ on:
       - "gradle/**"
       - "*.gradle.kts"
       - "gradle.properties"
+      - ".github/workflows/release-apk.yml"
   workflow_dispatch: # "Run workflow" button on the Actions tab, to release by hand
 
 # One release at a time, in push order; a newer push never cancels a release halfway.
@@ -43,7 +44,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - name: Check out main
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: main # the newest main, also when an earlier run in the queue already bumped it
           fetch-depth: 0
@@ -85,13 +86,13 @@ jobs:
           echo "Releasing $name (versionCode $code, bumped automatically: $bumped)"
 
       - name: Set up Java 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v5
 
       - name: Put the signing key in place
         env:
@@ -104,8 +105,7 @@ jobs:
 
       - name: Build the APK
         run: |
-          chmod +x gradlew
-          ./gradlew --no-daemon assembleDebug
+          bash ./gradlew --no-daemon assembleDebug
           mkdir -p dist
           cp app/build/outputs/apk/debug/app-debug.apk "dist/BD2Germany-${{ steps.version.outputs.name }}.apk"
           ls -lh dist
@@ -119,9 +119,12 @@ jobs:
           git commit -m "Release ${{ steps.version.outputs.name }} [skip ci]"
           # If someone pushed meanwhile, put the bump on top of their work.
           for attempt in 1 2 3; do
-            git pull --rebase origin main && git push origin HEAD:main && break
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              exit 0
+            fi
             sleep 5
           done
+          echo "::error::Couldn't push the version bump to main"; exit 1
 
       - name: Publish the GitHub release
         run: |
