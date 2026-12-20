@@ -16,8 +16,8 @@ android {
         targetSdk = 35
         // GitHub raises both automatically for every release (.github/workflows/release-apk.yml).
         // Change versionName yourself only for a bigger jump, e.g. 0.6.0; never lower either one.
-        versionCode = 7
-        versionName = "0.5.2"
+        versionCode = 8
+        versionName = "0.5.3"
         vectorDrawables { useSupportLibrary = true }
     }
 
