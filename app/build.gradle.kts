@@ -14,7 +14,8 @@ android {
         applicationId = "com.bd2germany.app"
         minSdk = 26
         targetSdk = 35
-        // Bump both for every release. The GitHub release tag must be "v" + versionName (e.g. v0.4.0).
+        // GitHub raises both automatically for every release (.github/workflows/release-apk.yml).
+        // Change versionName yourself only for a bigger jump, e.g. 0.6.0; never lower either one.
         versionCode = 7
         versionName = "0.5.2"
         vectorDrawables { useSupportLibrary = true }
