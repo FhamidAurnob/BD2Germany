@@ -91,15 +91,12 @@ fun EctsScreen(onBack: () -> Unit, vm: EctsViewModel = viewModel()) {
             MatchSummary(s.overallPercent, hasRequirements = s.categories.isNotEmpty())
 
             InfoCard(Icons.Outlined.SwapHoriz, "1. Convert your credits") {
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    SmallNumberField("Total credits of degree", s.totalCredits, Modifier.weight(1f), vm::setTotalCredits)
-                    SmallNumberField("Years", s.years, Modifier.weight(0.6f), vm::setYears)
-                }
+                SmallNumberField("Total credits of your bachelor's", s.totalCredits, Modifier.fillMaxWidth(), vm::setTotalCredits)
                 Spacer(Modifier.height(10.dp))
                 Surface(shape = RoundedCornerShape(14.dp), color = BdGreen.copy(alpha = 0.10f), modifier = Modifier.fillMaxWidth()) {
                     Text(
-                        if (factor != null) "1 credit = ${String.format(java.util.Locale.US, "%.2f", factor)} ECTS  ·  whole degree ≈ ${fmt((s.years.toDoubleOrNull() ?: 0.0) * 60)} ECTS"
-                        else "Enter your degree's total credits and length",
+                        if (factor != null) "1 credit = ${String.format(java.util.Locale.US, "%.3f", factor)} ECTS  ·  whole bachelor's = ${fmt(EctsCalculator.BACHELOR_ECTS)} ECTS (Germany counts it as 180, whether it took 3 or 4 years)"
+                        else "Enter your bachelor's total credits",
                         style = MaterialTheme.typography.labelLarge,
                         color = BdGreen,
                         modifier = Modifier.padding(12.dp),

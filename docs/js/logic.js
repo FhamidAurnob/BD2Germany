@@ -19,10 +19,13 @@ export function gradeBand(g) {
   return { german: 'ausreichend', english: 'Sufficient' };
 }
 
-/** 60 ECTS per full-time year: 160 credits over 4 years -> 1 credit = 1.5 ECTS. */
-export function ectsFactor(totalCredits, years) {
-  if (!(totalCredits > 0) || !(years > 0)) return null;
-  return (years * 60) / totalCredits;
+/** Germany counts a Bangladeshi bachelor's as 180 ECTS however many years it took (4 years is still 180, not 240). */
+export const BACHELOR_ECTS = 180;
+
+/** 160 credits -> 180 ECTS, so 1 credit = 1.125 ECTS. */
+export function ectsFactor(totalCredits) {
+  if (!(totalCredits > 0)) return null;
+  return BACHELOR_ECTS / totalCredits;
 }
 
 export function ectsMatch(categories, courses, factor) {

@@ -1,11 +1,14 @@
 package com.bd2germany.app.domain
 
 /**
- * German universities count 60 ECTS per year of full-time study. A Bangladeshi
- * degree is converted by spreading its total credits over the same years:
- * 160 credits over 4 years -> 240 ECTS, so 1 credit = 1.5 ECTS.
+ * German universities count a Bangladeshi bachelor's as 180 ECTS, however many
+ * years it took (a 4-year degree is still 180, not 240). Credits are converted by
+ * spreading the degree's total credits over those 180 ECTS:
+ * 160 credits -> 180 ECTS, so 1 credit = 1.125 ECTS.
  */
 object EctsCalculator {
+
+    const val BACHELOR_ECTS = 180.0
 
     data class Category(val id: Long, val name: String, val requiredEcts: Double)
     data class Course(val id: Long, val name: String, val credits: Double, val categoryId: Long?)
@@ -14,9 +17,9 @@ object EctsCalculator {
         val progress: Float get() = if (category.requiredEcts <= 0) 1f else (matchedEcts / category.requiredEcts).toFloat().coerceIn(0f, 1f)
     }
 
-    fun factor(totalCredits: Double?, years: Double?): Double? {
-        if (totalCredits == null || years == null || totalCredits <= 0 || years <= 0) return null
-        return years * 60.0 / totalCredits
+    fun factor(totalCredits: Double?): Double? {
+        if (totalCredits == null || totalCredits <= 0) return null
+        return BACHELOR_ECTS / totalCredits
     }
 
     fun match(categories: List<Category>, courses: List<Course>, factor: Double): List<CategoryMatch> =

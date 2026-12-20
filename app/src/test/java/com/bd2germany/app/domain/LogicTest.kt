@@ -20,13 +20,15 @@ class LogicTest {
         assertEquals(2.5, p.truncated, 1e-9)
     }
     @Test fun ects() {
-        val f = EctsCalculator.factor(160.0, 4.0)!!
-        assertEquals(1.5, f, 1e-9)
+        val f = EctsCalculator.factor(160.0)!!
+        assertEquals(1.125, f, 1e-9)
+        assertEquals(180.0, 160.0 * f, 1e-9) // 4-year, 160-credit bachelor's = 180 ECTS
+        assertEquals(180.0, 148.0 * EctsCalculator.factor(148.0)!!, 1e-9)
         val cats = listOf(EctsCalculator.Category(1, "Math", 30.0), EctsCalculator.Category(2, "Prog", 30.0))
         val courses = listOf(EctsCalculator.Course(3, "Calc", 12.0, 1), EctsCalculator.Course(4, "Java", 30.0, 2))
         val m = EctsCalculator.match(cats, courses, f)
-        assertEquals(18.0, m[0].matchedEcts, 1e-9); assertTrue(m[1].isMet)
-        assertEquals(80, EctsCalculator.overallPercent(m))
+        assertEquals(13.5, m[0].matchedEcts, 1e-9); assertTrue(m[1].isMet)
+        assertEquals(72, EctsCalculator.overallPercent(m))
     }
     @Test fun chances() {
         val p = ChanceEstimator.Profile(2.0, 7.0, 90, 1, false, false)
