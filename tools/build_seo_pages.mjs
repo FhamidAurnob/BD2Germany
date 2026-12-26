@@ -59,7 +59,10 @@ const shell = [
   // The menu works as on the main site. Its links and search open the main site's own pages.
   [/<script type="module" src="js\/app\.js"><\/script>/, `<script type="module">
     import { initNav } from '/js/nav.js';
+    import { countPage, watchErrors } from '/js/usage.js';
     initNav()('/program/'); // highlights Programmes
+    watchErrors();
+    countPage(location.pathname);
     addEventListener('hashchange', () => { location.href = '/' + location.hash; });
   </script>`, 'the app.js script'],
 ].reduce((html, [pattern, replacement, what]) => swap(html, pattern, replacement, what), readFileSync(join(docs, 'index.html'), 'utf8'));

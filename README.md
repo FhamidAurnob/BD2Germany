@@ -239,6 +239,13 @@ The programme finder and the deadline tracker read `program-details.json`. Anyth
 
 ---
 
+### 📈 Usage and errors
+
+`docs/js/usage.js` counts page views and errors on the live website with [GoatCounter](https://www.goatcounter.com): free, no cookies.
+To turn it on, sign up there and put the code you chose in `SITE_CODE`. Errors appear in the page list as
+`error: <what happened> (<file>:<line>)`. The admin page, search words and anything students type are never sent.
+Build errors are in Netlify's deploy log, and the assistant's errors under *Logs > Functions*.
+
 ### ✉️ Reminder emails
 
 Signed-in students can get an email 30, 14, 7 and 1 days before their deadlines. `.github/workflows/reminder-emails.yml` runs
