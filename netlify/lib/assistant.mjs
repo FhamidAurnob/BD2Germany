@@ -177,9 +177,11 @@ export async function handle(req, { env, data, fetchFn }) {
   const reply = await askAi(prompt.messages, services, { fetchFn });
   if (reply.error) return json(503, { error: reply.error });
   const parsed = parseReply(reply.text, prompt.facts, prompt.programs, prompt.known);
+  // Next steps after a rejection matter too much to depend on the AI remembering to name its facts.
+  const shown = parsed.facts.length || input.mode !== 'rejection' ? parsed.facts : prompt.facts.slice(0, 2);
   return json(200, {
     advice: parsed.advice,
-    facts: parsed.facts.map((f) => f.id),
+    facts: shown.map((f) => f.id),
     programs: parsed.programs.map((p) => p.id),
     unmatched: parsed.unmatched,
     service: reply.service,

@@ -53,7 +53,7 @@ test('DAAD programmes can reach the AI, mygermanuniversity.com ones cannot', asy
 test('a university rejection gets no visa facts, a visa refusal does', () => {
   const ids = (text) => findFacts(facts, 'rejection', text).map((f) => f.id);
   assert.ok(!ids('Ihre Bewerbung wurde abgelehnt. Klage beim Verwaltungsgericht innerhalb eines Monats').some((id) => id.startsWith('visa-')));
-  assert.ok(ids('Your application for a national visa has been refused').includes('visa-refused-deadline'));
+  assert.deepEqual(ids('Your application for a national visa has been refused').slice(0, 2), ['visa-refused-options', 'visa-refused-deadline']);
 });
 
 test('programme lines say what is checked and never turn unknown into 0', () => {
