@@ -93,7 +93,11 @@ export function assistantView(data) {
     mount(root) {
       const $ = (id) => root.querySelector(`#${id}`);
       const log = $('asLog'), q = $('asQ'), doc = $('asDoc'), send = $('asSend');
-      let service = null;
+      let service = null, checked = false;
+
+      // A question asked before this answers waits for it.
+      const status = fetch(API).then((r) => (r.ok ? r.json() : null)).catch(() => null)
+        .then((s) => { service = s?.ready ? s.service : null; checked = true; renderStatus(); });
 
       const renderLog = () => { log.innerHTML = chat.turns.map(turn).join(''); $('asClear').hidden = !chat.turns.length; };
       const renderForm = () => {
@@ -109,7 +113,7 @@ export function assistantView(data) {
       };
       const renderStatus = () => {
         $('asLeft').textContent = service ? `${Math.max(0, DAILY - usedToday())} of ${DAILY} AI answers left today on this device` : '';
-        $('asPrivacy').textContent = service
+        $('asPrivacy').textContent = !checked ? '' : service
           ? `Your text goes to ${service}, which writes the answer. BD2Germany does not store it. This chat disappears when you reload the page.`
           : 'The AI is not available right now. You still get matching facts from official sources and our guides, and nothing you type leaves your device.';
       };
@@ -130,6 +134,7 @@ export function assistantView(data) {
 
       async function reply(body) {
         const query = `${body.question} ${body.mode === 'rejection' ? body.doc.slice(0, 1500) : ''}`;
+        await status;
         if (!service) return fallback(body.mode, query, NOTICE.off);
         if (usedToday() >= DAILY) return fallback(body.mode, query, NOTICE.fair);
         let res, out;
@@ -180,7 +185,7 @@ export function assistantView(data) {
       $('asExamples').addEventListener('click', (e) => { const b = e.target.closest('.as-example'); if (b) { q.value = b.textContent; submit(); } });
       $('asClear').addEventListener('click', () => { if (!chat.busy) { chat.turns = []; doc.value = ''; refresh(); } });
       refresh();
-      fetch(API).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((s) => { service = s?.ready ? s.service : null; renderStatus(); });
+
       return () => document.removeEventListener('bd2g-assistant', refresh);
     },
   };
