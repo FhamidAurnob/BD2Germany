@@ -3,6 +3,7 @@
 import { $, emptyState, esc, hero, icon, plural, store, toast } from './ui.js';
 import { bindSaves, programCard, saved } from './cards.js';
 import { daysLabel, daysUntil, formatDate, parseDeadline, programDeadlines, urgency } from './dates.js';
+import { keptWhere } from './account.js';
 import { journey } from './journey.js';
 
 const STAGES = ['Shortlisted', 'Preparing', 'Applied', 'Admitted', 'Rejected'];
@@ -24,7 +25,7 @@ function agenda(data) {
 
 export function dashboardView({ data, guides, appSteps }) {
   return {
-    html: hero({ title: 'Your dashboard', text: 'Your saved programmes, applications and dates. Kept in this browser only.' }) + '<div class="wrap dash" id="dash"></div>',
+    html: hero({ title: 'Your dashboard', text: `Your saved programmes, applications and dates. ${keptWhere()}` }) + '<div class="wrap dash" id="dash"></div>',
     mount(root) {
       const box = $('#dash', root);
       const render = () => {

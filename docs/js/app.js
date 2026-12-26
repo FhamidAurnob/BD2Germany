@@ -8,6 +8,7 @@ import { daysLabel, daysUntil, parseDeadline, formatDate, programDeadlines, urge
 import { initNav } from './nav.js';
 import { homeView } from './home.js';
 import { dashboardView } from './dashboard.js';
+import { accountsOn, accountView, initAccount, keptWhere } from './account.js';
 
 const VERSION = '0.6.0-web';
 // Android app download (Google Drive). Update this link when a new APK is shared.
@@ -714,7 +715,7 @@ const deadlineTag = (text) => {
 };
 function applicationsView() {
   return {
-    html: hero({ title: 'Your application tracker', text: 'Keep your shortlist in one place: favourite the ones you love, move each through its status and tick off the steps. Saved in this browser only.' }) +
+    html: hero({ title: 'Your application tracker', text: `Keep your shortlist in one place: favourite the ones you love, move each through its status and tick off the steps. ${keptWhere()}` }) +
       `<div class="wrap stack">
         <div class="row"><button class="btn" id="add">${icon('plus')} Add application</button><a class="btn secondary" href="#/programs">Add from Find programmes</a><span class="grow"></span><span class="muted" id="summary"></span></div>
         <div class="grid cols-2" id="list"></div>
@@ -810,7 +811,7 @@ function aboutView() {
           <li>Visa information: <a href="${EMBASSY_URL}" target="_blank" rel="noopener">German Embassy Dhaka</a>, plus tips shared by students in the SiGBa community</li>
           <li>Programme details were compiled for this pilot and must be checked on each university's website</li>
           <li><a href="${DAAD_URL}" target="_blank" rel="noopener">DAAD International Programmes database</a>: source of ${data.programs.filter(fromDaad).length.toLocaleString('en-US')} programme entries, used with DAAD's permission</li></ul></div>
-        <div class="card"><h2>${icon('lock')}Privacy</h2><p style="margin:0">There are no accounts. Your saved programmes, reminders, checklist ticks, calculator inputs and application list stay in this browser's storage and are never uploaded. Clearing your browser data removes them. If you use My location on the map, your position is used only on your device to measure distances. Text you translate outside Chrome's on-device translator is sent to MyMemory.</p></div>
+        <div class="card"><h2>${icon('lock')}Privacy</h2><p style="margin:0">${accountsOn ? 'Without an account, your' : 'There are no accounts. Your'} saved programmes, reminders, checklist ticks, calculator inputs and application list stay in this browser's storage and are never uploaded. Clearing your browser data removes them.${accountsOn ? ' If you sign in, most of them are also stored in your account: the <a href="#/account">account page</a> lists what is kept, where, and how to delete it.' : ''} If you use My location on the map, your position is used only on your device to measure distances. Text you translate outside Chrome's on-device translator is sent to MyMemory.</p></div>
         <div class="card"><h2>${icon('scale')}Disclaimer</h2><p style="margin:0">BD2Germany is an independent student project. It is not affiliated with DAAD, uni-assist, the German Embassy or any university. Rules, fees and deadlines change often: always confirm on the official websites before you act. Admission chance estimates are a rough guide, not a prediction.</p></div>
       </div>`,
   };
@@ -827,6 +828,7 @@ const routes = [
   [/^\/vpd$/, vpdView], [/^\/ects$/, ectsView], [/^\/chances$/, chancesView], [/^\/guides$/, guidesView],
   [/^\/guide\/(.+)$/, guideDetailView], [/^\/phrases$/, phrasesView], [/^\/translator$/, translatorView],
   [/^\/applications$/, applicationsView], [/^\/about$/, aboutView],
+  ...(accountsOn ? [[/^\/account$/, accountView]] : []),
   [/^\/map(?:\/(.+))?$/, (target) => mapView({ data, esc, hero, store, toast, safeUrl }, target || '')],
 ];
 const markActive = initNav();
@@ -879,6 +881,7 @@ splash();
 loadData().then(() => {
   addEventListener('hashchange', router);
   router();
+  initAccount({ refresh: router });
 }).catch(() => {
   $('#app').innerHTML = hero({ title: 'The data did not load', text: 'Check your connection, then reload the page.', extra: '<button class="btn" onclick="location.reload()">Reload</button>' });
 });

@@ -416,3 +416,6 @@ table.list { width: 100%; border-collapse: collapse; } table.list td, table.list
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* ---------- Account ---------- */
+.form-error { color: var(--danger); margin: 0; } .form-error:empty { display: none; }
