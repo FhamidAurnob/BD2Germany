@@ -275,7 +275,7 @@ export async function mountAdmin(box, { fb, user }) {
         <p class="form-error" role="alert"></p>
         <div class="row"><button type="button" class="btn" id="publish" ${hook && ids.length ? '' : 'disabled'}>Publish now</button>${hook && !ids.length ? '<button type="button" class="btn secondary" id="rebuild">Start the build again</button>' : ''}</div></div>
       <details class="card" ${hook ? '' : 'open'}><summary>${hook ? 'Change the Netlify build address' : 'One-time setup: connect the Publish button'}</summary>
-        <form class="stack" id="hookForm" style="margin-top:12px"><ol><li>In Netlify, open the bd2germany project, then Project configuration, Build &amp; deploy, Build hooks.</li><li>Add a build hook named Admin for the branch main.</li><li>Paste its address here. Keep it private: anyone who has it can start builds.</li></ol>
+        <form class="stack" id="hookForm" style="margin-top:12px"><ol><li>In Netlify, open the bd2germany project, then Project configuration, Developer settings, Continuous deployment, Build hooks.</li><li>Add a build hook named Admin for the branch main.</li><li>Paste its address here. Keep it private: anyone who has it can start builds.</li></ol>
           <div class="field"><label for="hook">Build hook address</label><input class="input" id="hook" type="url" autocomplete="off" placeholder="https://api.netlify.com/build_hooks/…" required></div>
           <p class="form-error" role="alert"></p><button class="btn secondary">Save address</button></form></details>`;
     const err = $('.form-error', pane);
