@@ -1,7 +1,6 @@
 // Counts page views and errors with GoatCounter (free, no cookies, nothing stored in the browser).
-// SITE_CODE is the name chosen at goatcounter.com/signup: "example" for example.goatcounter.com.
-// While it is null nothing is sent. Setup: README, "Usage and errors".
-export const SITE_CODE = null;
+// The numbers are at https://bd2germany.goatcounter.com. Set SITE_CODE to null to send nothing.
+export const SITE_CODE = 'bd2germany';
 const LIVE_HOST = 'bd2germany.netlify.app'; // previews and local copies are not counted
 const MAX_ERRORS = 5; // per page load, so a loop can't flood the counter
 

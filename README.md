@@ -242,7 +242,7 @@ The programme finder and the deadline tracker read `program-details.json`. Anyth
 ### 📈 Usage and errors
 
 `docs/js/usage.js` counts page views and errors on the live website with [GoatCounter](https://www.goatcounter.com): free, no cookies.
-To turn it on, sign up there and put the code you chose in `SITE_CODE`. Errors appear in the page list as
+The numbers are at [bd2germany.goatcounter.com](https://bd2germany.goatcounter.com); set `SITE_CODE` to `null` to stop counting. Errors appear in the page list as
 `error: <what happened> (<file>:<line>)`. The admin page, search words and anything students type are never sent.
 Build errors are in Netlify's deploy log, and the assistant's errors under *Logs > Functions*.
 
