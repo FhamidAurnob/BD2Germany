@@ -18,6 +18,7 @@ export const NAV = [
     { href: '#/tools', icon: 'calculator', label: 'Calculators' },
     { href: '#/costs', icon: 'wallet', label: 'Cost calculator' },
     { href: '#/guides', icon: 'book-open', label: 'Guides' },
+    { href: '#/assistant', icon: 'bot', label: 'Study assistant' },
   ] },
   { title: 'German', links: [
     { href: '#/phrases', icon: 'messages-square', label: 'Phrases' },
