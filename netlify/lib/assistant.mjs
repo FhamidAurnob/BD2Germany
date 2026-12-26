@@ -153,7 +153,11 @@ const json = (status, body) => Response.json(body, { status, headers: { 'Cache-C
 
 export async function handle(req, { env, data, fetchFn }) {
   const services = providers(env);
-  if (req.method === 'GET') return json(200, { ready: services.length > 0, service: services[0]?.name || null });
+  if (req.method === 'GET') {
+    // Names only, never values: tells the owner which setting Netlify did not pass on.
+    const missing = services.length ? [] : ['CLOUDFLARE_ACCOUNT_ID', 'CLOUDFLARE_AI_TOKEN'].filter((k) => !env[k]);
+    return json(200, { ready: services.length > 0, service: services[0]?.name || null, missing });
+  }
   if (req.method !== 'POST') return json(405, { error: 'method' });
   // Only our own pages may use the shared daily allowance.
   const origin = req.headers.get('origin');
