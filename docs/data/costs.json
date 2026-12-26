@@ -67,7 +67,7 @@
   {
    "id": "blocked_fee", "group": "funds", "title": "Blocked account provider", "kind": "official", "on": true,
    "currency": "EUR", "amount": 9, "base": 119, "count": 12, "countLabel": "months",
-   "note": "Expatrio: €119 set-up plus €9 a month. Fintiba: €159 plus €9.90 a month. Your bank's transfer charge comes on top.",
+   "note": "Expatrio: €119 set-up plus €9 a month, so you transfer €12,131 in total for a year (€11,904 + €227). Fintiba: €159 plus €9.90 a month. Your bank's transfer charge comes on top.",
    "source": "Expatrio", "url": "https://www.expatrio.com/value-package", "checked": "2026-12-26"
   },
   {
