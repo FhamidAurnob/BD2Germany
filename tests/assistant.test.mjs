@@ -34,14 +34,18 @@ test('common questions find the right fact first or second', () => {
   for (const [q, id] of Object.entries(cases)) assert.ok(findFacts(facts, 'ask', q).slice(0, 2).some((f) => f.id === id), `${q} -> ${findFacts(facts, 'ask', q).map((f) => f.id)}`);
 });
 
-test('DAAD-linked programmes are searchable on the page but never sent to the AI', async () => {
+test('DAAD programmes can reach the AI, mygermanuniversity.com ones cannot', async () => {
   const query = 'BSc in Computer Science, CGPA 3.4, master in data science';
-  assert.ok(findPrograms(programs, query, 50).some((p) => /daad\.de/.test(p.website)));
-  const only = { ...data, programs: programs.filter((p) => /daad\.de/.test(p.website)) };
-  assert.ok(only.programs.length && !aiPrograms(only.programs).length);
-  const calls = [];
-  await handle(post({ mode: 'programs', question: query }), { env, data: only, fetchFn: aiSays('ANSWER: ok', calls) });
-  assert.match(calls[0].body.messages[0].content, /PROGRAMMES\nnone found/);
+  const daad = programs.filter((p) => /daad\.de/.test(p.website));
+  const sent = async (list) => {
+    const calls = [];
+    await handle(post({ mode: 'programs', question: query }), { env, data: { ...data, programs: list }, fetchFn: aiSays('ANSWER: ok', calls) });
+    return calls[0].body.messages[0].content;
+  };
+  assert.match(await sent(daad), /PROGRAMMES\nP1\. /);
+  const banned = daad.map((p) => ({ ...p, website: 'https://www.mygermanuniversity.com/x' }));
+  assert.equal(aiPrograms(banned).length, 0);
+  assert.match(await sent(banned), /PROGRAMMES\nnone found/);
 });
 
 test('contact details are removed, study details are kept', () => {

@@ -52,7 +52,7 @@ export function buildPrompt({ mode, question, doc, history }, { facts, guides, p
   const useFacts = findFacts(facts, mode, query);
   const useGuides = findGuideSteps(guides, query);
   const wantsPrograms = mode === 'programs' || (mode === 'ask' && /program|course|universit|subject|কোর্স|বিশ্ববিদ্যালয়|সাবজেক্ট/i.test(query));
-  const usePrograms = wantsPrograms ? findPrograms(aiPrograms(programs), query) : [];
+  const usePrograms = wantsPrograms ? findPrograms(aiPrograms(programs), query, 12) : [];
 
   const list = (rows, empty) => rows.join('\n') || empty;
   const material = [

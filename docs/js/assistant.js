@@ -51,6 +51,9 @@ export function assistantView({ data, esc, hero, store, toast }) {
     return p ? `<li><a href="#/program/${encodeURIComponent(p.id)}">${esc(p.name)}</a><span class="muted small"> · ${esc(p.university)}, ${esc(p.city)}${fromDaad(p) ? ' · Source: DAAD' : ''}</span></li>` : '';
   };
 
+  const daadCredit = (ids) => (ids.some((id) => fromDaad(data.programs.find((p) => p.id === id)))
+    ? ' Programmes marked DAAD: information from the <a href="https://www.daad.de/international-programmes" target="_blank" rel="noopener">DAAD International Programmes Database ↗</a>.' : '');
+
   const answer = (t) => {
     if (t.pending) return '<div class="as-answer card" role="status"><p class="muted as-wait">Checking the sources and writing an answer…</p></div>';
     const r = t.reply;
@@ -62,8 +65,8 @@ export function assistantView({ data, esc, hero, store, toast }) {
       ${r.advice ? `<section class="as-guidance"><h3>Guidance from the AI</h3>${rich(r.advice)}
         ${r.unmatched.length ? `<p class="as-notice">Not found in our sources: ${r.unmatched.map(esc).join(', ')}. Check ${r.unmatched.length > 1 ? 'these figures' : 'this figure'} before you rely on ${r.unmatched.length > 1 ? 'them' : 'it'}.</p>` : ''}
         <p class="as-source">Written by AI (${esc(r.service)}). It can be wrong, so check before you act.</p></section>` : ''}
-      ${programs ? `<section class="as-guidance"><h3>Programmes to look at</h3><ul>${programs}</ul><p class="as-source">Starter list, not verified. Check deadlines, fees and requirements on the university's page.</p></section>` : ''}
-      ${r.more?.length ? `<section class="as-guidance"><h3>${programs ? 'More matches' : 'Matches'} from programme search</h3><ul>${r.more.map(programRow).join('')}</ul><p class="as-source">Found by searching our list for your words, not chosen by AI. Check the details on the university's page.${r.more.some((id) => fromDaad(data.programs.find((p) => p.id === id))) ? ' Programmes marked DAAD: information from the <a href="https://www.daad.de/international-programmes" target="_blank" rel="noopener">DAAD International Programmes Database ↗</a>.' : ''}</p></section>` : ''}
+      ${programs ? `<section class="as-guidance"><h3>Programmes to look at</h3><ul>${programs}</ul><p class="as-source">Not verified by us. Check deadlines, fees and requirements on the university's page.${daadCredit(r.programs)}</p></section>` : ''}
+      ${r.more?.length ? `<section class="as-guidance"><h3>${programs ? 'More matches' : 'Matches'} from programme search</h3><ul>${r.more.map(programRow).join('')}</ul><p class="as-source">Found by searching our list for your words, not chosen by AI. Check the details on the university's page.${daadCredit(r.more)}</p></section>` : ''}
       ${r.guides.length ? `<section class="as-guidance"><h3>From our guides</h3><ul>${r.guides.map((g) => `<li><a href="#/guide/${esc(g.guideId)}">${esc(g.guide)}: ${esc(g.title)}</a></li>`).join('')}</ul></section>` : ''}
     </div>`;
   };
@@ -161,7 +164,7 @@ export function assistantView({ data, esc, hero, store, toast }) {
         log.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'start' });
         // Redaction can lengthen the text a little, so trim to what the server accepts.
         t.reply = await reply({ mode, question: cleanQ.text.slice(0, LIMITS.question), doc: cleanDoc.text.slice(0, LIMITS.doc), history });
-        // Reversed so that equally good matches favour the DAAD programmes: the starter list comes first in the file and the AI already picks from it.
+        // Reversed so that equally good matches favour the DAAD programmes: the starter list comes first in the file.
         if (mode === 'programs') t.reply.more = findPrograms([...data.programs].reverse(), cleanQ.text, 12).map((p) => p.id).filter((id) => !t.reply.programs.includes(id)).slice(0, 8);
         t.pending = false;
         chat.busy = false;

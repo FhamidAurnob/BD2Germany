@@ -55,9 +55,9 @@ export function findGuideSteps(guides, query, limit = 4) {
   return search(steps, query, (s) => [[s.title, 2], [s.guide, 2], [s.body, 1]], limit);
 }
 
-// Entries that link to these databases are shown on the site and found by its normal search, but they are
-// not sent to the AI service unless the database's owner has agreed to AI use.
-const NO_AI = /(^|\.)(daad\.de|mygermanuniversity\.com)$/i;
+// mygermanuniversity.com forbids reuse of its data without written consent, so entries from it never go to the AI.
+// DAAD entries may: DAAD agreed to their use here (owner confirmed on 26 Dec 2026 that this covers the assistant).
+const NO_AI = /(^|\.)mygermanuniversity\.com$/i;
 export function aiPrograms(programs) {
   return programs.filter((p) => {
     try { return !NO_AI.test(new URL(p.website).hostname); } catch { return false; }
