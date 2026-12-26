@@ -82,6 +82,9 @@ calculators, admission chances, guides and checklists, German phrases, the trans
   folder with no build step. Connect the repository once (*Add new site → Import an existing project → GitHub →
   BD2Germany*), keep the detected settings and deploy; every push to `main` then updates the site.
   GitHub Pages works too (*Settings → Pages → branch `main`, folder `/docs`*).
+- **Pages for Google:** Netlify also runs `tools/build_seo_pages.mjs`, which writes `/programs/<id>/` for each programme
+  and `sitemap.xml`. Programmes without a checked official source are labelled "Not verified yet", and DAAD listings show their source and leave unknown details blank.
+- **Database (not live yet):** Firebase. `firebase/firestore.rules` says who may read and write what; `firebase/tests/` checks it.
 - **Look:** colours, light and dark mode are variables at the top of `docs/css/style.css`; the menu is `docs/js/nav.js`; shared
   parts (icons, page header, long lists) are in `docs/js/ui.js`. When you replace a data file, set its date in
   `docs/data/updated.json`, which the homepage shows as "Updated".

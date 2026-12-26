@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /app-data/
+
+Sitemap: https://bd2germany.netlify.app/sitemap.xml
