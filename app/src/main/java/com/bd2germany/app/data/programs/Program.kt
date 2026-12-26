@@ -28,5 +28,7 @@ data class Program(
     val requirements: String,
     val website: String,
 ) {
+    /** DAAD allows this data if every use names it as the source and links to its database. */
+    val fromDaad: Boolean get() = Regex("""^https?://([^/]+\.)?daad\.de(/|$)""").containsMatchIn(website)
     val isPrivate: Boolean get() = uniType.contains("private", ignoreCase = true)
 }

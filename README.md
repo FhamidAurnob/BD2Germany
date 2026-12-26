@@ -82,13 +82,16 @@ calculators, admission chances, guides and checklists, German phrases, the trans
   folder with no build step. Connect the repository once (*Add new site → Import an existing project → GitHub →
   BD2Germany*), keep the detected settings and deploy; every push to `main` then updates the site.
   GitHub Pages works too (*Settings → Pages → branch `main`, folder `/docs`*).
+- **Look:** colours, light and dark mode are variables at the top of `docs/css/style.css`; the menu is `docs/js/nav.js`; shared
+  parts (icons, page header, long lists) are in `docs/js/ui.js`. When you replace a data file, set its date in
+  `docs/data/updated.json`, which the homepage shows as "Updated".
 - **Try it locally:** run `python -m http.server` inside `docs/` and open http://localhost:8000.
 - **Translator on the web:** Chrome's on-device Translator where the browser supports it, otherwise the free
   MyMemory service (limited per day). Voice input uses the browser's speech recognition (Chrome or Edge);
   camera and photo text reading uses Tesseract.js in the browser.
 - **Your data:** saved programs, checklist ticks and applications are kept in the browser's local storage. There are no accounts.
-- The website uses only the starter program list (176 programs) and the Hipolabs/GeoNames university list; it links
-  to the DAAD database but contains no DAAD data. When you update program data, copy the new file to `docs/data/programs.json`.
+- The website lists 126 starter programs with estimated details, plus 2,140 program names and links from the DAAD
+  International Programmes database, and the Hipolabs/GeoNames university list. It is free for everyone. When you update program data, copy the new file to `docs/data/programs.json`.
 
 ---
 
@@ -165,14 +168,15 @@ Unit tests for the grade converter, ECTS calculator and chance estimator live in
 | File | Contents | Source |
 |---|---|---|
 | `app/src/main/assets/programs.json` | 176 programs, 67 universities, 21 fields | Starter estimates, **not verified** |
+| `app/src/main/assets/program-details.json` | Checked deadlines, fees and requirements, each with a source link and the date it was read (identical copy in `docs/data/`) | University pages, read by hand; entries with `"origin": "daad"` come from DAAD via `tools/collect_daad.mjs` |
 | `app/src/main/assets/universities.json` | 321 institutions with city, state, type, website | [Hipolabs university-domains-list](https://github.com/Hipo/university-domains-list) (MIT) + [GeoNames](https://www.geonames.org/) (CC BY 4.0). Cities are matched from names automatically, so a few are missing. |
 | `app/src/main/assets/map.json` | City coordinates, student places, rent estimates (also `docs/data/map.json`) | City coordinates from [GeoNames](https://www.geonames.org/) (CC BY 4.0); places and rents curated, approximate. Rebuild with `python tools/build_map_data.py`. Map tiles © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors; public transport tiles by [ÖPNVKarte](https://www.öpnvkarte.de) / memomaps.de (CC BY-SA). |
 | `app/src/main/assets/phrases.json` | 166 phrases in 17 situations | Written for this app |
 | `app/src/main/assets/guides.json` | The step-by-step guides (visa, CSP, money, transport, ...) | Written for this app; each guide links its official source |
 
-**About DAAD:** BD2Germany does **not** use, store or copy any data from the DAAD database. The app only **links** to
-the official [DAAD International Programmes](https://www.daad.de/international-programmes) search, which opens in an
-in-app browser.
+**About DAAD:** 2,140 of the listed programs carry names and links from the official
+[DAAD International Programmes](https://www.daad.de/international-programmes) database, used with DAAD's permission. Keep the DAAD
+credit and link wherever these programs are shown. BD2Germany is free for everyone and is not affiliated with DAAD. The app and website also link to the DAAD search itself.
 
 ### ✏️ Updating the program list
 
@@ -185,6 +189,16 @@ You can maintain programs in a spreadsheet instead of editing JSON by hand:
    python tools/xlsx_to_json.py
    ```
 3. The script checks required fields and duplicate IDs, then writes `app/src/main/assets/programs.json`.
+
+### ✏️ Updating deadlines, fees and requirements
+
+The programme finder and the deadline tracker read `program-details.json`. Anything missing there is shown as unknown.
+
+- **By hand:** edit `docs/data/program-details.json`, set `source` and `lastChecked`, and copy the file to `app/src/main/assets/`.
+  Dates are `MM-DD`; `year` is the year the semester starts and is only set when the university's page names that intake.
+- **From DAAD:** `node tools/collect_daad.mjs` reads the pages of all DAAD programs (about an hour) and updates both copies. It never
+  changes entries checked by hand, and writes nothing if DAAD is offline or its pages have changed. Try `--limit 20 --dry-run` first.
+- **Check:** `node --test tools/*.test.mjs`
 
 ---
 
@@ -284,7 +298,7 @@ app/src/main/
     └── ui/                    # one package per screen (splash, auth, home, programs,
                                #   universities, vpd, ects, chances, guides, applications,
                                #   translator, phrases, web, about) + components & theme
-tools/                         # programs_template.xlsx + xlsx_to_json.py
+tools/                         # programs_template.xlsx + xlsx_to_json.py, collect_daad.mjs, tests
 ```
 
 ### Tech stack

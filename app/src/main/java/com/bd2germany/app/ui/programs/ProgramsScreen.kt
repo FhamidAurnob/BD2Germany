@@ -64,6 +64,7 @@ import com.bd2germany.app.data.programs.Degree
 import com.bd2germany.app.data.programs.Intake
 import com.bd2germany.app.data.programs.Program
 import com.bd2germany.app.data.programs.ProgramFacts
+import com.bd2germany.app.ui.components.DaadCredit
 import com.bd2germany.app.ui.components.DaadLinkCard
 import com.bd2germany.app.ui.components.ScreenScaffold
 import com.bd2germany.app.ui.theme.BdGreen
@@ -250,6 +251,7 @@ private fun ProgramCard(
                 // Most programmes have no checked fee yet, and then nothing is claimed about it.
                 if (facts?.tuitionFloor != null) Tag(facts.tuitionText, if (facts.tuitionPerSemester == 0) Color(0xFF0EA5E9) else Color(0xFFF59E0B))
             }
+            if (program.fromDaad) DaadCredit()
         }
     }
 }

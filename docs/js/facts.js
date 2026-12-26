@@ -2,6 +2,7 @@
 // Same rules as the Android app (data/programs/ProgramFacts.kt and domain/Deadlines.kt).
 //
 // status  "verified"  read from the university's own page (program-details.json), with source and date
+//         "daad"      read from the programme's page in DAAD's database (tools/collect_daad.mjs), with source and date
 //         "estimate"  starter value that nobody has checked yet
 //         "listing"   only the name and a link are known; the zeros in programs.json are placeholders
 // Anything unknown is null. Show it as unknown, never as 0 or "none".
@@ -13,7 +14,7 @@ export let DETAILS_INFO = { updated: '', note: '', count: 0 };
 export function setDetails(json) {
   details = new Map((json?.details || []).map((d) => [d.id, d]));
   SUBJECTS = json?.subjects || [];
-  DETAILS_INFO = { updated: json?.updated || '', note: json?.note || '', count: details.size };
+  DETAILS_INFO = { updated: json?.updated || '', note: json?.note || '', count: [...details.values()].filter((d) => d.origin !== 'daad').length };
 }
 
 const UNKNOWN = {
@@ -24,7 +25,7 @@ const UNKNOWN = {
 
 export function factsFor(p) {
   const d = details.get(p.id);
-  if (d) return { ...UNKNOWN, ...d, status: 'verified', intakes: d.intakes || p.intakes || [] };
+  if (d) return { ...UNKNOWN, ...d, status: d.origin === 'daad' ? 'daad' : 'verified', intakes: d.intakes || p.intakes || [] };
   if (!p.ects && !p.requirements) return { ...UNKNOWN, status: 'listing', intakes: p.intakes || [] };
   const via = p.uniAssist ? 'uni-assist' : 'direct';
   return {
@@ -36,6 +37,13 @@ export function factsFor(p) {
     }).filter(Boolean),
   };
 }
+
+/** True when the facts were read from a page we can link to, not estimated or missing. */
+export const isSourced = (f) => f.status === 'verified' || f.status === 'daad';
+
+/** The next main deadline; optional early rounds don't count. */
+export const nextMain = (f, today, semester = '') => f.deadlines.filter((d) => !d.label && (!semester || d.semester === semester))
+  .map((d) => nextDates(d, today)).sort((a, b) => a.closes.localeCompare(b.closes))[0];
 
 export const isPrivate = (p) => /private/i.test(p.uniType || '');
 

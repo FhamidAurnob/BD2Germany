@@ -9,6 +9,9 @@ enum class FactStatus {
     /** Read from the university's own page, with a source link and a date. */
     Verified,
 
+    /** Read from the programme's page in DAAD's database, with a source link and a date. */
+    Daad,
+
     /** A starter value that nobody has checked yet. */
     Estimate,
 
@@ -68,6 +71,9 @@ data class ProgramFacts(
             else -> "Not known"
         }
 
+    /** True when the facts were read from a page we can link to, not estimated or missing. */
+    val isSourced: Boolean get() = status == FactStatus.Verified || status == FactStatus.Daad
+
     val viaText: String get() = viaLabel(applyVia) ?: "Not known"
 
     companion object {
@@ -121,7 +127,7 @@ class ProgramDetails(
         }
 
         private fun JSONObject.toFacts() = ProgramFacts(
-            status = FactStatus.Verified,
+            status = if (text("origin") == "daad") FactStatus.Daad else FactStatus.Verified,
             intakes = optJSONArray("intakes")?.let { a -> List(a.length()) { Intake.valueOf(a.getString(it)) } } ?: emptyList(),
             currentName = text("currentName"),
             applyVia = text("applyVia"),

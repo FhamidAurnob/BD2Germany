@@ -1,7 +1,7 @@
 // Compares a student with a programme's stated requirements. Pure functions, no page code.
 // Same rules as the Android app (domain/ProgramMatcher.kt).
 import { ectsFactor } from './logic.js';
-import { isPrivate, tuitionFloor } from './facts.js';
+import { isPrivate, isSourced, tuitionFloor } from './facts.js';
 
 /** Subject areas a student can enter credits for. Other areas are shown for the student to check. */
 export const AREAS = [
@@ -65,7 +65,7 @@ export function checkRequirements(student, f) {
 
 /** "fits": nothing stated is missing. "gap": something is. "unknown": no checked requirement to compare. */
 export function verdict(f, checks) {
-  if (f.status !== 'verified') return 'unknown';
+  if (!isSourced(f)) return 'unknown';
   if (checks.some((c) => c.state === 'no')) return 'gap';
   // Every bachelor's meets a 180 ECTS total, so that alone says nothing about the fit.
   return checks.some((c) => c.state === 'ok' && !c.total) ? 'fits' : 'unknown';
@@ -84,7 +84,7 @@ export function passesFilters(p, f, filters) {
 }
 
 const ORDER = { fits: 0, unknown: 1, gap: 2 };
-const STATUS = { verified: 0, estimate: 1, listing: 2 };
+const STATUS = { verified: 0, daad: 1, estimate: 2, listing: 3 };
 
 export function findPrograms(programs, factsFor, student, filters) {
   return programs.map((p) => ({ p, f: factsFor(p) }))

@@ -6,7 +6,6 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
-import com.bd2germany.app.data.programs.FactStatus
 import com.bd2germany.app.data.programs.Intake
 import com.bd2germany.app.data.programs.Program
 import com.bd2germany.app.data.programs.ProgramFacts
@@ -85,11 +84,11 @@ class ApplicationRepository(context: Context) {
         )
     }
 
-    /** Plans for the next deadline. Only checked dates are filled in; the student can add others. */
+    /** Plans for the next deadline. Estimated dates are left out; the student can add others. */
     suspend fun addProgram(p: Program, facts: ProgramFacts) {
         val next = Deadlines.nextMain(facts.deadlines, LocalDate.now())
         val intake = next?.deadline?.semester ?: facts.intakes.firstOrNull() ?: Intake.Winter
-        val deadline = next?.takeIf { facts.status == FactStatus.Verified }?.let { Deadlines.format(it.closes) }
+        val deadline = next?.takeIf { facts.isSourced }?.let { Deadlines.format(it.closes) }
         add(p.university, p.name, intake.name, deadline.orEmpty(), p.id)
     }
 

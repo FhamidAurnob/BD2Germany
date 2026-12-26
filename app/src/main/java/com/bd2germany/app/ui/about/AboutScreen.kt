@@ -126,6 +126,7 @@ fun AboutScreen(onBack: () -> Unit) {
                     Bullet("Map: © OpenStreetMap contributors (ODbL), shown with osmdroid (Apache 2.0); public transport map: ÖPNVKarte by memomaps.de (CC BY-SA)")
                     Bullet("Translation and text recognition: Google ML Kit, on the phone")
                     Bullet("Visa information: German Embassy Dhaka, plus tips shared by students in the SiGBa community")
+                    Bullet("Most programmes: DAAD International Programmes database, used with DAAD's permission")
                     Bullet("Program details were compiled for this pilot and must be checked on each university's website")
                     Spacer(Modifier.height(6.dp))
                     LinkRow("DAAD International Programmes database") {

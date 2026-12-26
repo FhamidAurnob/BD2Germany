@@ -1,7 +1,9 @@
 // #/finder: students enter their background and see which programmes' stated requirements they meet.
-import { factsFor, SUBJECTS, DETAILS_INFO, isPrivate, viaLabel, nextDates, daysBetween, iso, upcomingIntakes } from './facts.js';
+import { factsFor, SUBJECTS, DETAILS_INFO, isPrivate, isSourced, viaLabel, nextMain, daysBetween, iso, upcomingIntakes } from './facts.js';
 import { AREAS, findPrograms } from './finder-logic.js';
 import { convertGrade } from './logic.js';
+import { emptyState, esc, euro, hero, icon, num as number, renderPaged, safeUrl, store } from './ui.js';
+import { daadCredit, fromDaad, statusTag, tuitionText } from './cards.js';
 
 const SCALES = {
   cgpa4: { label: 'CGPA out of 4.00', max: 4, min: 2 },
@@ -9,42 +11,26 @@ const SCALES = {
   percent: { label: 'Percentage', max: 100, min: 40 },
   german: { label: 'German grade (1.0 to 4.0)' },
 };
-const PAGE = 24;
-const number = (v) => { const n = parseFloat(String(v ?? '').replace(',', '.')); return Number.isFinite(n) ? n : null; };
 
 export const longDate = (s) => new Date(`${s}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 export const inDays = (n) => (n === 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${n} days`);
 
-/** Where a fact comes from, in the same words everywhere. */
-export function statusTag(f, esc) {
-  if (f.status === 'verified') return `<span class="tag green">✓ Checked ${esc(longDate(f.lastChecked))}</span>`;
-  if (f.status === 'estimate') return '<span class="tag gold">Unchecked estimate</span>';
-  return '<span class="tag">Details not checked</span>';
-}
-
-export function tuitionText(f, euro) {
-  if (f.tuitionPerSemester === 0) return 'No tuition';
-  if (f.tuitionPerSemester != null) return `${euro(f.tuitionPerSemester)} per semester`;
-  if (f.tuitionMin != null) return `From ${euro(f.tuitionMin)} per semester`;
-  return 'Not known';
-}
-
-export function finderView({ data, esc, hero, store, euro, safeUrl }) {
+export function finderView({ data }) {
   const saved = store.get('finder', {});
   const vpd = store.get('vpd', {});
   const scaleFromVpd = +vpd.max === 100 ? 'percent' : +vpd.max === 5 ? 'cgpa5' : 'cgpa4';
   const st = {
     scale: scaleFromVpd, grade: vpd.grade || '', pass: vpd.min || '', degree: 'Master', subject: '', test: 'ielts', score: '',
-    credits: store.get('ects', {}).total || '160', areas: {}, intake: '', uniType: '', maxTuition: '', checkedOnly: true, ...saved,
+    credits: store.get('ects', {}).total || '160', areas: {}, intake: '', uniType: '', maxTuition: '', withDetails: false, ...saved,
   };
   const today = iso(new Date());
   const intakes = [...new Set(upcomingIntakes(today, 2).map((x) => x.semester))];
   const opt = (value, label, current) => `<option value="${esc(value)}" ${value === current ? 'selected' : ''}>${esc(label)}</option>`;
 
   return {
-    html: hero({ eyebrow: 'Programme finder', title: 'Which programmes fit you?', text: 'Enter your background once. We compare it with the requirements each university states on its own page, and tell you what is missing or still unknown.' }) +
+    html: hero({ title: 'Which programmes fit you?', text: 'Enter your background once. We compare it with the requirements we have checked, and tell you what is missing or still unknown.' }) +
       `<div class="wrap stack planner">
-        <form class="card reveal stack" id="finder">
+        <form class="card stack" id="finder">
           <h2>Your background</h2>
           <div class="pl-form">
             <div class="field"><label for="f-degree">I want to study a</label><select class="input" id="f-degree" name="degree">${opt('Master', "Master's", st.degree)}${opt('Bachelor', "Bachelor's", st.degree)}</select></div>
@@ -66,18 +52,17 @@ export function finderView({ data, esc, hero, store, euro, safeUrl }) {
             <div class="field"><label for="f-intake">Semester</label><select class="input" id="f-intake" name="intake"><option value="">Winter or summer</option>${intakes.map((s) => opt(s, `${s} semester`, st.intake)).join('')}</select></div>
             <div class="field"><label for="f-type">University</label><select class="input" id="f-type" name="uniType"><option value="">Public or private</option>${opt('public', 'Public', st.uniType)}${opt('private', 'Private', st.uniType)}</select></div>
             <div class="field"><label for="f-tuition">Tuition per semester</label><select class="input" id="f-tuition" name="maxTuition"><option value="">Any amount</option>${opt('0', 'No tuition', st.maxTuition)}${opt('500', 'Up to €500', st.maxTuition)}${opt('1500', 'Up to €1,500', st.maxTuition)}${opt('5000', 'Up to €5,000', st.maxTuition)}</select></div>
-            <label class="toggle">Only checked programmes <input type="checkbox" name="checkedOnly" ${st.checkedOnly ? 'checked' : ''}></label>
+            <label class="toggle">Only programmes with details <input type="checkbox" name="withDetails" ${st.withDetails ? 'checked' : ''}></label>
           </div>
         </form>
         <div class="pl-summary" id="summary" aria-live="polite"></div>
         <div class="grid cols-2" id="results"></div>
-        <div style="text-align:center"><button class="btn secondary" id="more" hidden>Show more</button></div>
-        <div class="notice reveal"><div><b>A match is not an offer.</b> ${esc(DETAILS_INFO.note)} We have checked ${DETAILS_INFO.count} programmes so far.</div></div>
+        <div class="notice"><div><b>A match is not an offer.</b> ${esc(DETAILS_INFO.note)} We have checked ${DETAILS_INFO.count} programmes on university pages so far.</div></div>
+        <p class="source">Most programmes on this list come from ${daadCredit}.</p>
       </div>`,
     mount(root) {
       const $ = (s) => root.querySelector(s);
       const form = $('#finder');
-      let shown = PAGE;
       let results = [];
 
       const germanGrade = () => {
@@ -90,9 +75,9 @@ export function finderView({ data, esc, hero, store, euro, safeUrl }) {
       };
 
       const card = ({ p, f, checks, verdict }) => {
-        const next = f.deadlines.filter((d) => !d.label && (!st.intake || d.semester === st.intake)).map((d) => nextDates(d, today)).sort((a, b) => a.closes.localeCompare(b.closes))[0];
-        const label = { fits: 'Meets what we could compare', gap: 'Something is missing', unknown: f.status === 'verified' ? 'Check the points below' : 'Not enough checked data' }[verdict];
-        const icon = { ok: '✓', no: '✕', ask: '?' };
+        const next = nextMain(f, today, st.intake);
+        const label = { fits: 'Meets what we could compare', gap: 'Something is missing', unknown: isSourced(f) ? 'Check the points below' : 'Not enough checked data' }[verdict];
+        const mark = { ok: icon('check'), no: icon('x'), ask: '?' };
         const word = { ok: 'Met', no: 'Missing', ask: 'Check yourself' };
         return `<article class="card pl-card">
           <div class="pl-verdict ${verdict}">${label}</div>
@@ -100,23 +85,22 @@ export function finderView({ data, esc, hero, store, euro, safeUrl }) {
           <div class="muted small">${esc(p.university)}, ${esc(p.city)}</div>
           <dl class="pl-facts">
             <div><dt>Apply by</dt><dd>${next ? `${longDate(next.closes)} <span class="muted small">${inDays(daysBetween(today, next.closes))}, for ${next.semester.toLowerCase()} ${next.startYear}${next.confirmed ? '' : ', expected'}</span>` : 'Not known'}</dd></div>
-            <div><dt>Tuition</dt><dd>${tuitionText(f, euro)}</dd></div>
+            <div><dt>Tuition</dt><dd>${tuitionText(p) ?? 'Not known'}</dd></div>
             <div><dt>Semester fee</dt><dd>${f.semesterContribution != null ? `About ${euro(f.semesterContribution)}` : 'Not known'}</dd></div>
             <div><dt>Apply through</dt><dd>${viaLabel(f.applyVia) || 'Not known'}</dd></div>
           </dl>
-          ${checks.length ? `<ul class="pl-checks">${checks.map((c) => `<li class="${c.state}"><span aria-hidden="true">${icon[c.state]}</span><span><span class="sr-only">${word[c.state]}: </span><b>${c.label}.</b> ${esc(c.text)}</span></li>`).join('')}</ul>` : ''}
-          ${f.background && f.status === 'verified' ? `<p class="small"><b>Background.</b> ${esc(f.background)}</p>` : ''}
+          ${checks.length ? `<ul class="pl-checks">${checks.map((c) => `<li class="${c.state}"><span aria-hidden="true">${mark[c.state]}</span><span><span class="sr">${word[c.state]}: </span><b>${c.label}.</b> ${esc(c.text)}</span></li>`).join('')}</ul>` : ''}
+          ${f.background && isSourced(f) ? `<p class="small"><b>Background.</b> ${esc(f.background)}</p>` : ''}
           ${f.note ? `<p class="small muted">${esc(f.note)}</p>` : ''}
-          <div class="row pl-foot">${statusTag(f, esc)}${isPrivate(p) ? '<span class="tag">Private</span>' : ''}<span class="grow"></span>
-            ${safeUrl(f.source || p.website) ? `<a class="small" href="${esc(safeUrl(f.source || p.website))}" target="_blank" rel="noopener">${f.source ? 'Official source' : 'Programme link'} ↗</a>` : ''}</div>
+          <div class="row pl-foot">${statusTag(f)}${isPrivate(p) ? '<span class="tag">Private</span>' : ''}<span class="grow"></span>
+            ${safeUrl(f.source || p.website) ? `<a class="small" href="${esc(safeUrl(f.source || p.website))}" target="_blank" rel="noopener">${fromDaad(p) ? 'Programme page on DAAD' : 'Official page'} ${icon('external-link')}</a>` : ''}</div>
+          ${fromDaad(p) ? `<p class="source">Source: ${daadCredit}</p>` : ''}
         </article>`;
       };
 
-      const draw = () => {
-        $('#results').innerHTML = results.slice(0, shown).map(card).join('') ||
-          `<div class="card empty" style="grid-column:1/-1">No programme matches these filters. ${st.checkedOnly ? 'Turn off "Only checked programmes" to see the rest of the list.' : 'Try another subject or remove a filter.'}</div>`;
-        $('#more').hidden = results.length <= shown;
-      };
+      const draw = () => renderPaged($('#results'), results, card, {
+        empty: emptyState('search', `No programme matches these filters. ${st.withDetails ? 'Turn off "Only programmes with details" to see the rest of the list.' : 'Try another subject or remove a filter.'}`),
+      });
 
       const run = () => {
         store.set('finder', st);
@@ -131,11 +115,10 @@ export function finderView({ data, esc, hero, store, euro, safeUrl }) {
           degree: st.degree, subject: SUBJECTS.find((s) => s.id === st.subject)?.match, intake: st.intake, uniType: st.uniType,
           maxTuition: st.maxTuition === '' ? null : +st.maxTuition,
         });
-        const checked = all.filter((r) => r.f.status === 'verified');
-        results = st.checkedOnly ? checked : all;
-        shown = PAGE;
+        const checked = all.filter((r) => isSourced(r.f));
+        results = st.withDetails ? checked : all;
         const count = (v) => checked.filter((r) => r.verdict === v).length;
-        $('#summary').innerHTML = `<div><b>${count('fits')}</b><span>meet what we could compare</span></div><div><b>${count('gap')}</b><span>have something missing</span></div><div><b>${count('unknown')}</b><span>you need to check</span></div><div><b>${all.length - checked.length}</b><span>more without checked details</span></div>`;
+        $('#summary').innerHTML = `<div><b>${count('fits')}</b><span>meet what we could compare</span></div><div><b>${count('gap')}</b><span>have something missing</span></div><div><b>${count('unknown')}</b><span>you need to check</span></div><div><b>${all.length - checked.length}</b><span>more without details yet</span></div>`;
         draw();
       };
 
@@ -149,7 +132,6 @@ export function finderView({ data, esc, hero, store, euro, safeUrl }) {
       };
       form.addEventListener('input', read);
       form.addEventListener('submit', (e) => { e.preventDefault(); run(); });
-      $('#more').addEventListener('click', () => { shown += PAGE; draw(); });
       run();
       return () => clearTimeout(timer);
     },

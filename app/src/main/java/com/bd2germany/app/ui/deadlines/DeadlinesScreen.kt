@@ -57,12 +57,12 @@ import androidx.compose.ui.unit.dp
 import com.bd2germany.app.BD2GermanyApplication
 import com.bd2germany.app.data.applications.AppStatus
 import com.bd2germany.app.data.applications.TrackedApplication
-import com.bd2germany.app.data.programs.FactStatus
 import com.bd2germany.app.data.programs.Program
 import com.bd2germany.app.data.programs.ProgramDetails
 import com.bd2germany.app.data.programs.ProgramFacts
 import com.bd2germany.app.data.reminders.ReminderAlarm
 import com.bd2germany.app.domain.Deadlines
+import com.bd2germany.app.ui.components.DaadCredit
 import com.bd2germany.app.ui.components.Picker
 import com.bd2germany.app.ui.components.ScreenScaffold
 import com.bd2germany.app.ui.components.SwitchRow
@@ -94,6 +94,7 @@ private data class Item(
     /** Null for a date the student typed in My applications. */
     val dated: Deadlines.Dated?,
     val facts: ProgramFacts?,
+    val fromDaad: Boolean = false,
 )
 
 private fun buildItems(
@@ -105,14 +106,14 @@ private fun buildItems(
     val out = mutableListOf<Item>()
     for (p in programs) {
         val f = details.factsFor(p)
-        if (f.deadlines.isEmpty() || f.discontinued || (f.status != FactStatus.Verified && !estimates) || (mine && p.id !in own)) continue
+        if (f.deadlines.isEmpty() || f.discontinued || (!f.isSourced && !estimates) || (mine && p.id !in own)) continue
         val name = f.currentName ?: p.name
         if (match != null && !match.containsMatchIn("${p.field} $name".lowercase(Locale.ENGLISH))) continue
         for (d in f.deadlines) {
             if ((via != null && d.via != via) || (intake != null && d.semester != intake.semester)) continue
             val dated = if (intake != null) Deadlines.datesFor(d, intake.year) else Deadlines.next(d, today)
             if (dated.closes < today) continue
-            out += Item("${p.id}|${dated.intake}|${dated.closes}", p.id, name, "${p.university}, ${p.city}", dated.intake, dated.closes, dated, f)
+            out += Item("${p.id}|${dated.intake}|${dated.closes}", p.id, name, "${p.university}, ${p.city}", dated.intake, dated.closes, dated, f, p.fromDaad)
         }
     }
     // Dates the student typed in My applications.
@@ -208,7 +209,7 @@ fun DeadlinesScreen(onBack: () -> Unit, onOpenProgram: (String) -> Unit) {
             item(key = "note") {
                 Text(
                     "Dates are for non-EU applicants. \"Expected\" means the university publishes this date every year but has not named your intake. Confirm every date on the official page. " +
-                        "For uni-assist, send your documents about 8 weeks before the deadline, because checking usually takes 4 to 6 weeks.",
+                        "For uni-assist, send your documents about 8 weeks before the deadline, because checking usually takes 4 to 6 weeks. Programmes whose dates we don't know yet are not listed here; the programme finder shows them all.",
                     style = MaterialTheme.typography.labelMedium, color = InkMuted,
                 )
             }
@@ -301,11 +302,11 @@ private fun DeadlineCard(item: Item, today: LocalDate, reminderOn: Boolean, onTo
                     if (d == null) {
                         Tag("Your own date", InkMuted)
                     } else {
-                        if (item.facts?.status == FactStatus.Verified) Tag(if (d.confirmed) "Named for this intake" else "Expected", if (d.confirmed) BdGreen else Amber)
+                        if (item.facts?.isSourced == true) Tag(if (d.confirmed) "Named for this intake" else "Expected", if (d.confirmed) BdGreen else Amber)
                         else item.facts?.let { StatusTag(it) }
                     }
                 }
-                if (item.facts?.status == FactStatus.Verified) Row(Modifier.padding(top = 6.dp)) { StatusTag(item.facts) }
+                if (item.facts?.isSourced == true) Row(Modifier.padding(top = 6.dp)) { StatusTag(item.facts) }
                 if (d?.deadline?.via == "uni-assist" && left <= 120) {
                     val send = item.closes.minusDays(UNI_ASSIST_LEAD_DAYS)
                     Text(
@@ -316,6 +317,7 @@ private fun DeadlineCard(item: Item, today: LocalDate, reminderOn: Boolean, onTo
                 if (item.facts?.applyVia == "vpd") {
                     Text("Request your VPD from uni-assist about 8 weeks earlier", style = MaterialTheme.typography.labelMedium, color = InkMuted, modifier = Modifier.padding(top = 6.dp))
                 }
+                if (item.fromDaad) DaadCredit()
             }
             IconButton(onClick = onToggle) {
                 Icon(

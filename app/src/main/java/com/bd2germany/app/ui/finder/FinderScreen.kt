@@ -49,6 +49,7 @@ import com.bd2germany.app.domain.GradeConverter
 import com.bd2germany.app.domain.ProgramMatcher
 import com.bd2germany.app.domain.ProgramMatcher.State
 import com.bd2germany.app.domain.ProgramMatcher.Verdict
+import com.bd2germany.app.ui.components.DaadCredit
 import com.bd2germany.app.ui.components.DecimalField
 import com.bd2germany.app.ui.components.Picker
 import com.bd2germany.app.ui.components.ScreenScaffold
@@ -75,8 +76,9 @@ private val Amber = Color(0xFF9A5B00)
 @Composable
 fun StatusTag(f: ProgramFacts) = when (f.status) {
     FactStatus.Verified -> Tag("Checked ${f.lastChecked?.let { Deadlines.format(LocalDate.parse(it)) }.orEmpty()}", BdGreen)
+    FactStatus.Daad -> Tag("From DAAD ${f.lastChecked?.let { Deadlines.format(LocalDate.parse(it)) }.orEmpty()}", BdGreen)
     FactStatus.Estimate -> Tag("Unchecked estimate", Amber)
-    FactStatus.Listing -> Tag("Details not checked", InkMuted)
+    FactStatus.Listing -> Tag("Details not known yet", InkMuted)
 }
 
 /** Students enter their background and see which programmes' stated requirements they meet. */
@@ -101,7 +103,7 @@ fun FinderScreen(onBack: () -> Unit, onOpenProgram: (String) -> Unit) {
     var intake by rememberSaveable { mutableStateOf<Intake?>(null) }
     var privateOnly by rememberSaveable { mutableStateOf<Boolean?>(null) }
     var maxTuition by rememberSaveable { mutableStateOf<Int?>(null) }
-    var checkedOnly by rememberSaveable { mutableStateOf(true) }
+    var withDetails by rememberSaveable { mutableStateOf(false) }
 
     val own = result.toDecimal()
     val converted = if (own == null || scale == Scale.German) null else GradeConverter.convert(own, scale.max, pass.toDecimal() ?: scale.min)
@@ -125,8 +127,8 @@ fun FinderScreen(onBack: () -> Unit, onOpenProgram: (String) -> Unit) {
             ProgramMatcher.Filters(degree, details.subjects.firstOrNull { it.id == subject }?.match, intake, privateOnly, maxTuition),
         )
     }
-    val checked = all.filter { it.facts.status == FactStatus.Verified }
-    val results = if (checkedOnly) checked else all
+    val checked = all.filter { it.facts.isSourced }
+    val results = if (withDetails) checked else all
 
     ScreenScaffold(title = "Programme finder", subtitle = "Which programmes fit your background?", onBack = onBack) {
         LazyColumn(
@@ -177,7 +179,7 @@ fun FinderScreen(onBack: () -> Unit, onOpenProgram: (String) -> Unit) {
                             { Picker("University", privateOnly, listOf(null to "Public or private", false to "Public", true to "Private"), { privateOnly = it }, it) },
                         )
                         Picker("Tuition per semester", maxTuition, listOf(null to "Any amount", 0 to "No tuition", 500 to "Up to €500", 1500 to "Up to €1,500", 5000 to "Up to €5,000"), { maxTuition = it })
-                        SwitchRow("Only checked programmes", checkedOnly) { checkedOnly = it }
+                        SwitchRow("Only programmes with details", withDetails) { withDetails = it }
                     }
                 }
             }
@@ -185,14 +187,14 @@ fun FinderScreen(onBack: () -> Unit, onOpenProgram: (String) -> Unit) {
                 Text(
                     if (loaded == null) "Loading…"
                     else "${checked.count { it.verdict == Verdict.Fits }} meet what we could compare, ${checked.count { it.verdict == Verdict.Gap }} have something missing, " +
-                        "${checked.count { it.verdict == Verdict.Unknown }} you need to check. ${all.size - checked.size} more have no checked details.",
+                        "${checked.count { it.verdict == Verdict.Unknown }} you need to check. ${all.size - checked.size} more have no details yet.",
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }
             if (loaded != null && results.isEmpty()) {
                 item(key = "empty") {
                     Text(
-                        if (checkedOnly) "No checked programme matches. Turn off \"Only checked programmes\" to see the rest of the list." else "No programme matches. Try another subject or remove a filter.",
+                        if (withDetails) "No programme with details matches. Turn off \"Only programmes with details\" to see the rest of the list." else "No programme matches. Try another subject or remove a filter.",
                         style = MaterialTheme.typography.bodyMedium, color = InkMuted,
                     )
                 }
@@ -222,7 +224,7 @@ private fun MatchCard(m: ProgramMatcher.Match, today: LocalDate, intake: Intake?
     val (label, color) = when (m.verdict) {
         Verdict.Fits -> "Meets what we could compare" to BdGreen
         Verdict.Gap -> "Something is missing" to DeRed
-        Verdict.Unknown -> (if (f.status == FactStatus.Verified) "Check the points below" else "Not enough checked data") to InkMuted
+        Verdict.Unknown -> (if (f.isSourced) "Check the points below" else "Not enough checked data") to InkMuted
     }
     Surface(
         shape = RoundedCornerShape(22.dp), color = MaterialTheme.colorScheme.surface, shadowElevation = 2.dp,
@@ -255,7 +257,7 @@ private fun MatchCard(m: ProgramMatcher.Match, today: LocalDate, intake: Intake?
                     Text("${c.label}: ${c.text}", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
                 }
             }
-            if (f.status == FactStatus.Verified) f.background?.let { Text("Background: $it", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 8.dp)) }
+            if (f.isSourced) f.background?.let { Text("Background: $it", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 8.dp)) }
             f.note?.let { Text(it, style = MaterialTheme.typography.labelMedium, color = InkMuted, modifier = Modifier.padding(top = 6.dp)) }
             Spacer(Modifier.height(10.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -263,8 +265,9 @@ private fun MatchCard(m: ProgramMatcher.Match, today: LocalDate, intake: Intake?
                 if (m.program.isPrivate) Tag("Private", InkMuted)
             }
             TextButton(onClick = { onSource(f.source ?: m.program.website) }, contentPadding = PaddingValues(0.dp)) {
-                Text(if (f.source != null) "Open official source" else "Open programme link", color = BdGreen)
+                Text(if (m.program.fromDaad) "Programme page on DAAD" else "Open official page", color = BdGreen)
             }
+            if (m.program.fromDaad) DaadCredit()
         }
     }
 }

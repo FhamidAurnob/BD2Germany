@@ -4,11 +4,11 @@ import { addDays, daysBetween } from './facts.js';
 export const REMIND_DAYS = [30, 14, 7, 1];
 
 /** item: { key, title, date, via, url } */
-export const listReminders = (store) => store.get('reminders', []);
+export const listReminders = (store) => store.get('deadlineReminders', []);
 export function toggleReminder(store, item) {
   const list = listReminders(store);
   const on = !list.some((r) => r.key === item.key);
-  store.set('reminders', on ? [...list, item] : list.filter((r) => r.key !== item.key));
+  store.set('deadlineReminders', on ? [...list, item] : list.filter((r) => r.key !== item.key));
   return on;
 }
 /** Reminders that are close enough to mention when the student opens the site. */

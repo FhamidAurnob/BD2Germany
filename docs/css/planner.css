@@ -1,11 +1,10 @@
-/* Programme finder and deadline tracker. Colours fall back to the older variable names. */
-.planner { --pl-line: var(--line, var(--outline)); --pl-accent: var(--accent, var(--green)); --pl-ok: var(--ok, #0b7a50); --pl-warn: var(--warn, #9a5b00); --pl-danger: var(--danger, #c81e34); }
+/* Programme finder and deadline tracker. */
+.planner { --pl-line: var(--line); --pl-accent: var(--primary); --pl-ok: var(--ok); --pl-warn: var(--warn); --pl-danger: var(--danger); }
 .planner [hidden] { display: none !important; }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .pl-form { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); align-items: end; }
 .planner details > summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
 .pl-summary { display: grid; gap: 1px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border: 1px solid var(--pl-line); border-radius: 14px; overflow: hidden; background: var(--pl-line); }
-.pl-summary > div { background: var(--card, var(--surface)); padding: 14px 16px; }
+.pl-summary > div { background: var(--surface); padding: 14px 16px; }
 .pl-summary b { display: block; font-size: 1.5rem; font-variant-numeric: tabular-nums; }
 .pl-summary span { font-size: .85rem; color: var(--muted); }
 .pl-card { display: flex; flex-direction: column; gap: 10px; }

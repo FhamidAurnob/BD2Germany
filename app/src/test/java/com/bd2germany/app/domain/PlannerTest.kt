@@ -54,6 +54,17 @@ class PlannerTest {
         assertEquals(FactStatus.Estimate, details.factsFor(program("not-checked")).status)
     }
 
+    @Test fun daadFactsAreCreditedAndUsed() {
+        val json = """{"note":"","subjects":[],"details":[{"id":"d","origin":"daad","source":"https://www2.daad.de/x","lastChecked":"2027-01-02","ieltsMin":6.5,"deadlines":[]}]}"""
+        val f = ProgramDetails.parse(json).factsFor(program("d", ects = 0, requirements = ""))
+        assertEquals(FactStatus.Daad, f.status)
+        assertTrue(f.isSourced)
+        assertEquals(listOf(Intake.Winter), f.intakes)
+        assertNull(f.tuitionPerSemester)
+        assertTrue(program("d").copy(website = "https://www2.daad.de/x").fromDaad)
+        assertFalse(program("d").copy(website = "https://notdaad.de/x").fromDaad)
+    }
+
     @Test fun matchesRequirements() {
         val f = details.factsFor(program("ubonn-cs"))
         val s = ProgramMatcher.Student(1.8, ProgramMatcher.Test.Ielts, 6.5, 160.0, mapOf("math" to 16.0, "cs" to 10.0))

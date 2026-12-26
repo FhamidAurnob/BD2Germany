@@ -50,12 +50,12 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.bd2germany.app.BD2GermanyApplication
-import com.bd2germany.app.data.programs.FactStatus
 import com.bd2germany.app.data.programs.Program
 import com.bd2germany.app.data.programs.ProgramDetails
 import com.bd2germany.app.domain.Deadlines
 import com.bd2germany.app.ui.components.GradientButton
 import com.bd2germany.app.ui.components.ScreenScaffold
+import com.bd2germany.app.ui.components.DaadCredit
 import com.bd2germany.app.ui.finder.StatusTag
 import com.bd2germany.app.ui.theme.BdGreen
 import com.bd2germany.app.ui.theme.DeGold
@@ -115,6 +115,7 @@ fun ProgramDetailScreen(programId: String, onBack: () -> Unit, onCheckChances: (
                     Text("${p.uniType} · ${p.field}", style = MaterialTheme.typography.bodyMedium, color = InkMuted)
                     Spacer(Modifier.height(6.dp))
                     StatusTag(f)
+                    if (p.fromDaad) DaadCredit()
                 }
             }
 
@@ -135,7 +136,7 @@ fun ProgramDetailScreen(programId: String, onBack: () -> Unit, onCheckChances: (
                     if (dates.isEmpty()) KeyValue("${semester.name} semester", "Not known")
                     dates.forEach { d ->
                         KeyValue("${d.deadline.label ?: "Closes"}, for ${d.intake}", Deadlines.format(d.closes))
-                        val how = if (f.status != FactStatus.Verified) "Unchecked estimate" else if (d.confirmed) "Named for this intake" else "Expected from the yearly date"
+                        val how = if (!f.isSourced) "Unchecked estimate" else if (d.confirmed) "Named for this intake" else "Expected from the yearly date"
                         Text(d.opens?.let { "Opens ${Deadlines.format(it)}. $how" } ?: how, style = MaterialTheme.typography.labelMedium, color = InkMuted)
                     }
                 }
@@ -186,7 +187,7 @@ fun ProgramDetailScreen(programId: String, onBack: () -> Unit, onCheckChances: (
                 brush = androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(Color(0xFFEC4899), Color(0xFF8B5CF6))),
             )
             GradientButton(
-                text = "Open official website",
+                text = if (p.fromDaad) "Open programme page on DAAD" else "Open official website",
                 onClick = { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(f.source ?: p.website))) },
             )
             GradientButton(

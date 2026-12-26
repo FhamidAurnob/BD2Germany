@@ -1,6 +1,8 @@
 // #/deadlines: upcoming application deadlines with countdown, month calendar and reminders.
-import { factsFor, nextDates, datesFor, daysBetween, addDays, iso, upcomingIntakes, parseDate, viaLabel, SUBJECTS } from './facts.js';
-import { longDate, inDays, statusTag } from './finder.js';
+import { factsFor, nextDates, datesFor, daysBetween, addDays, iso, isSourced, upcomingIntakes, parseDate, viaLabel, SUBJECTS } from './facts.js';
+import { longDate, inDays } from './finder.js';
+import { emptyState, esc, hero, icon, store, toast } from './ui.js';
+import { daadCredit, fromDaad, statusTag } from './cards.js';
 import { calendarFile, dueReminders, listReminders, toggleReminder } from './reminders.js';
 
 const PAGE = 30;
@@ -9,7 +11,7 @@ const intakeName = (semester, year) => `${semester} ${year}`;
 // uni-assist asks for documents early: checking takes 4 to 6 weeks and it advises 8 weeks before the deadline.
 const UNI_ASSIST_LEAD = 56;
 
-export function deadlinesView({ data, esc, hero, store, toast }) {
+export function deadlinesView({ data }) {
   const today = iso(new Date());
   const intakes = upcomingIntakes(today, 3);
   const f = { intake: '', via: '', degree: '', subject: '', mine: false, estimates: false, ...store.get('deadlineFilters', {}) };
@@ -17,9 +19,9 @@ export function deadlinesView({ data, esc, hero, store, toast }) {
   const opt = (value, label, current) => `<option value="${esc(value)}" ${value === current ? 'selected' : ''}>${esc(label)}</option>`;
 
   return {
-    html: hero({ eyebrow: 'Deadline tracker', title: 'Never miss an application deadline', text: 'Opening dates, closing dates and countdowns for non-EU applicants, read from the universities\' own pages.' }) +
+    html: hero({ title: 'Never miss an application deadline', text: 'Opening dates, closing dates and countdowns for non-EU applicants, read from official pages.' }) +
       `<div class="wrap stack planner">
-        <div class="card reveal"><div class="pl-form">
+        <div class="card"><div class="pl-form">
           <div class="field"><label for="d-intake">Start semester</label><select class="input" id="d-intake" data-f="intake"><option value="">All upcoming</option>${intakes.map((i) => opt(intakeId(i), intakeName(i.semester, i.year), f.intake)).join('')}</select></div>
           <div class="field"><label for="d-via">Deadline type</label><select class="input" id="d-via" data-f="via"><option value="">All types</option>${opt('uni-assist', 'uni-assist deadline', f.via)}${opt('direct', 'Direct application deadline', f.via)}</select></div>
           <div class="field"><label for="d-degree">Degree</label><select class="input" id="d-degree" data-f="degree"><option value="">All degrees</option>${opt('Master', "Master's", f.degree)}${opt('Bachelor', "Bachelor's", f.degree)}</select></div>
@@ -29,16 +31,16 @@ export function deadlinesView({ data, esc, hero, store, toast }) {
         </div></div>
         <div id="due"></div>
         <div class="pl-split">
-          <div class="card reveal pl-cal"><div class="row pl-calhead"><button class="btn ghost small" id="prev" aria-label="Previous month">‹</button><b id="month" class="grow" aria-live="polite"></b><button class="btn ghost small" id="next" aria-label="Next month">›</button></div>
+          <div class="card pl-cal"><div class="row pl-calhead"><button class="btn ghost small" id="prev" aria-label="Previous month">${icon('arrow-left')}</button><b id="month" class="grow" aria-live="polite"></b><button class="btn ghost small" id="next" aria-label="Next month">${icon('arrow-right')}</button></div>
             <div id="cal"></div><p class="muted small" id="calNote"></p></div>
-          <div class="card reveal stack"><h2>Reminders</h2><p id="remCount" class="small"></p>
+          <div class="card stack"><h2>Reminders</h2><p id="remCount" class="small"></p>
             <button class="btn" id="ics">Add my reminders to a calendar</button>
             <p class="muted small">The calendar file works with Google Calendar, Apple Calendar and Outlook, and alerts you 30, 14, 7 and 1 days before each date. This website can only remind you while you have it open.</p></div>
         </div>
         <div class="row"><div class="result-count grow" id="count" aria-live="polite"></div><button class="btn ghost small" id="clearDay" hidden>Show all dates</button></div>
         <div class="stack" id="list"></div>
         <div style="text-align:center"><button class="btn secondary" id="more" hidden>Show more</button></div>
-        <div class="notice reveal"><div><b>Confirm every date before you rely on it.</b> "Expected" means the university publishes this date every year but has not named your intake. For uni-assist, send your documents about 8 weeks before the deadline, because checking usually takes 4 to 6 weeks.</div></div>
+        <div class="notice"><div><b>Confirm every date before you rely on it.</b> "Expected" means the university publishes this date every year but has not named your intake. For uni-assist, send your documents about 8 weeks before the deadline, because checking usually takes 4 to 6 weeks. Programmes whose dates we don't know yet are not listed here; the <a href="#/finder">programme finder</a> shows them all.</div></div>
       </div>`,
     mount(root) {
       const $ = (s) => root.querySelector(s);
@@ -54,7 +56,7 @@ export function deadlinesView({ data, esc, hero, store, toast }) {
         for (const p of data.programs) {
           const x = factsFor(p);
           if (!x.deadlines.length || x.discontinued) continue;
-          if (x.status !== 'verified' && !f.estimates) continue;
+          if (!isSourced(x) && !f.estimates) continue;
           if (f.degree && p.degree !== f.degree) continue;
           if (f.mine && !mine.has(p.id)) continue;
           const name = x.currentName || p.name;
@@ -68,7 +70,7 @@ export function deadlinesView({ data, esc, hero, store, toast }) {
               r = datesFor(d, +year);
               if (r.closes < today) continue;
             } else r = nextDates(d, today);
-            out.push({ ...r, key: `${p.id}|${r.semester}${r.startYear}|${r.closes}`, id: p.id, name, university: p.university, city: p.city, f: x, url: x.source || p.website });
+            out.push({ ...r, key: `${p.id}|${r.semester}${r.startYear}|${r.closes}`, id: p.id, name, university: p.university, city: p.city, f: x, url: x.source || p.website, daad: fromDaad(p) });
           }
         }
         // Dates the student typed in My applications.
@@ -98,10 +100,11 @@ export function deadlinesView({ data, esc, hero, store, toast }) {
               <span><small>For</small><b>${r.startYear ? intakeName(r.semester, r.startYear) : esc(r.semester || '')}</b></span>
             </div>
             <div class="row pl-tags">
-              ${r.own ? '<span class="tag">Your own date</span>' : `<span class="tag ${wait != null ? '' : 'green'}">${wait != null ? `Opens ${inDays(wait)}` : r.opens ? 'Open now' : 'Opening date not stated'}</span>${r.f.status === 'verified' ? `<span class="tag ${r.confirmed ? 'green' : 'gold'}">${r.confirmed ? 'Named for this intake' : 'Expected'}</span>` : ''}${statusTag(r.f, esc)}`}
+              ${r.own ? '<span class="tag">Your own date</span>' : `<span class="tag ${wait != null ? '' : 'green'}">${wait != null ? `Opens ${inDays(wait)}` : r.opens ? 'Open now' : 'Opening date not stated'}</span>${isSourced(r.f) ? `<span class="tag ${r.confirmed ? 'green' : 'gold'}">${r.confirmed ? 'Named for this intake' : 'Expected'}</span>` : ''}${statusTag(r.f)}`}
               ${lead && left <= 120 ? `<span class="small muted">${lead >= today ? `Send documents to uni-assist by about ${longDate(lead)}` : 'Send documents to uni-assist now'}</span>` : ''}
               ${r.f?.applyVia === 'vpd' ? '<span class="small muted">Request your VPD from uni-assist about 8 weeks earlier</span>' : ''}
             </div>
+            ${r.daad ? `<p class="source">Source: ${daadCredit}</p>` : ''}
           </div>
           <button class="btn ${on ? '' : 'secondary'} small" data-remind="${esc(r.key)}" aria-pressed="${on}">${on ? 'Reminder on' : 'Remind me'}</button>
         </article>`;
@@ -145,7 +148,7 @@ export function deadlinesView({ data, esc, hero, store, toast }) {
           const title = h === head ? '' : `<h2 class="pl-month">${h}</h2>`;
           head = h;
           return title + row(r);
-        }).join('') || `<div class="card empty">No upcoming deadlines match.${f.estimates ? '' : ' Unchecked estimates are hidden.'}</div>`;
+        }).join('') || emptyState('calendar', `No upcoming deadlines match.${f.estimates ? '' : ' Unchecked estimates are hidden.'}`);
         $('#more').hidden = list.length <= shown;
       };
       const refresh = () => {

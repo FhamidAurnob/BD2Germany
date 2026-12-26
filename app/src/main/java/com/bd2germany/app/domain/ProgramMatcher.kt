@@ -97,7 +97,7 @@ object ProgramMatcher {
     }
 
     fun verdict(f: ProgramFacts, checks: List<Check>): Verdict = when {
-        f.status != FactStatus.Verified -> Verdict.Unknown
+        !f.isSourced -> Verdict.Unknown
         checks.any { it.state == State.No } -> Verdict.Gap
         checks.any { it.state == State.Ok && it.countsForFit } -> Verdict.Fits
         else -> Verdict.Unknown
