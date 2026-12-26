@@ -72,7 +72,7 @@ export function findPrograms(programs, query, limit = 8) {
   const pool = programs.filter((p) => !degree || p.degree === degree);
   // Words about the student's level say nothing about the subject, but appear in many programme names.
   const topic = q.replace(/\b(bachelor|master|degree|graduated|graduate|programme|program|course|cgpa|gpa|ielts|toefl|intake|winter|summer|fit|suit|best)('?s)?\b|\b[bm]\.?\s?(sc|a|eng)\b\.?|[\d.]+/g, ' ');
-  return search(pool, topic, (p) => [[p.name, 3], [p.field, 3], [`${p.city} ${p.state} ${p.university}`, 2], [p.requirements, 1]], limit);
+  return search(pool, topic, (p) => [[p.name, 3], [p.field, 2], [`${p.city} ${p.state} ${p.university}`, 1], [p.requirements, 1]], limit);
 }
 
 // ---------------------------------------------------------------- privacy

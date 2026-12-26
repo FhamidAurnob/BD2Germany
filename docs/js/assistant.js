@@ -161,7 +161,8 @@ export function assistantView({ data, esc, hero, store, toast }) {
         log.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'start' });
         // Redaction can lengthen the text a little, so trim to what the server accepts.
         t.reply = await reply({ mode, question: cleanQ.text.slice(0, LIMITS.question), doc: cleanDoc.text.slice(0, LIMITS.doc), history });
-        if (mode === 'programs') t.reply.more = findPrograms(data.programs, cleanQ.text, 12).map((p) => p.id).filter((id) => !t.reply.programs.includes(id)).slice(0, 8);
+        // Reversed so that equally good matches favour the DAAD programmes: the starter list comes first in the file and the AI already picks from it.
+        if (mode === 'programs') t.reply.more = findPrograms([...data.programs].reverse(), cleanQ.text, 12).map((p) => p.id).filter((id) => !t.reply.programs.includes(id)).slice(0, 8);
         t.pending = false;
         chat.busy = false;
         // The student may have opened another page and come back, which builds a new form.
