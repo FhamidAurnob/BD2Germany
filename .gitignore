@@ -18,3 +18,7 @@ keystore.properties
 
 # Built on Netlify by tools/build_app_data.mjs
 /docs/app-data/
+
+# Built on Netlify by tools/build_seo_pages.mjs
+/docs/programs/
+/docs/sitemap.xml

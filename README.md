@@ -82,6 +82,9 @@ calculators, admission chances, guides and checklists, German phrases, the trans
   folder with no build step. Connect the repository once (*Add new site → Import an existing project → GitHub →
   BD2Germany*), keep the detected settings and deploy; every push to `main` then updates the site.
   GitHub Pages works too (*Settings → Pages → branch `main`, folder `/docs`*).
+- **Pages for Google:** Netlify also runs `tools/build_seo_pages.mjs`, which writes `/programs/<id>/` for each programme
+  and `sitemap.xml`. Programmes without a checked official source are labelled "Not verified yet"; DAAD-linked rows are left out.
+- **Database (not live yet):** `supabase/migrations/` holds the tables and access rules, `tools/build_db_seed.mjs` the import.
 - **Try it locally:** run `python -m http.server` inside `docs/` and open http://localhost:8000.
 - **Translator on the web:** Chrome's on-device Translator where the browser supports it, otherwise the free
   MyMemory service (limited per day). Voice input uses the browser's speech recognition (Chrome or Edge);

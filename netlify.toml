@@ -1,9 +1,14 @@
 # Netlify settings for the BD2Germany website (static files in docs/).
 # The build step only copies the app's data files into docs/app-data/ (with a manifest),
 # so installed apps can download new data without a new APK. See tools/build_app_data.mjs.
+# The second step writes one page per programme for search engines (tools/build_seo_pages.mjs).
 [build]
   publish = "docs"
-  command = "node tools/build_app_data.mjs"
+  command = "node tools/build_app_data.mjs && node tools/build_seo_pages.mjs"
+  # Skip the deploy when a push only touches app code, docs for developers or the database files:
+  # production deploys use up the free plan's monthly credits. New top-level files still deploy.
+  # The first test forces a build when there is no earlier build to compare with.
+  ignore = "[ \"$CACHED_COMMIT_REF\" != \"$COMMIT_REF\" ] && git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':!app/src/main/java' ':!app/src/main/res' ':!app/src/main/AndroidManifest.xml' ':!app/src/test' ':!app/build.gradle.kts' ':!app/proguard-rules.pro' ':!gradle' ':!.github' ':!supabase' ':!README.md'"
 
 [[headers]]
   for = "/data/*"
