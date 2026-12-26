@@ -102,7 +102,7 @@
     "https://www.informatik.uni-bonn.de/en/studies/master-programs/master-program-application",
     "https://www.informatik.uni-bonn.de/en/studies/examination-office/deadlines-at-a-glance"
    ],
-   "lastChecked": "2026-12-25",
+   "lastChecked": "2026-12-26",
    "currentName": null,
    "intakes": [
     "Winter",
@@ -158,7 +158,7 @@
    "semesterContribution": null,
    "applicationFee": null,
    "discontinued": false,
-   "note": "Very selective: the university says about the top 1% of non-EEA applicants were admitted. The later deadlines on its site are for EEA students only. English-medium certificates are not accepted."
+   "note": "Very hard to enter from Bangladesh: the university says more than 99% of applicants with a bachelor's from Bangladesh, India, Nepal, Pakistan or Afghanistan are rejected, because the curriculum or thesis doesn't meet its requirements. You need a scientific bachelor's thesis, not just project documentation. The later deadlines on its site are for EEA students only. English-medium certificates are not accepted."
   },
   {
    "id": "univer-agricultural-science-and-resource-managem",
@@ -237,7 +237,7 @@
     "https://www.cit.tum.de/en/cit/studies/degree-programs/master-informatics/",
     "https://www.tum.de/en/studies/fees/tuition"
    ],
-   "lastChecked": "2026-10-27",
+   "lastChecked": "2026-12-26",
    "currentName": null,
    "intakes": [
     "Winter",
@@ -272,7 +272,7 @@
    "semesterContribution": null,
    "applicationFee": null,
    "discontinued": false,
-   "note": "Selection by aptitude assessment. A VPD from uni-assist does not replace the application on the TUM portal."
+   "note": "Applicants from Bangladesh must submit a GRE. TUM recommends that visa applicants apply by 31 March for the winter semester. Selection by aptitude assessment. A VPD from uni-assist does not replace the application on the TUM portal."
   },
   {
    "id": "techni-data-engineering-and-analytics",
@@ -281,7 +281,7 @@
     "https://www.cit.tum.de/en/cit/studies/degree-programs/master-data-engineering-and-analytics/",
     "https://www.tum.de/en/studies/fees/tuition"
    ],
-   "lastChecked": "2026-10-27",
+   "lastChecked": "2026-12-26",
    "currentName": null,
    "intakes": [
     "Winter",
@@ -325,12 +325,12 @@
     "https://www.cit.tum.de/en/cit/studies/degree-programs/master-communications-electronics-engineering/",
     "https://www.tum.de/en/studies/fees/tuition"
    ],
-   "lastChecked": "2026-10-26",
+   "lastChecked": "2026-12-26",
    "currentName": "M.Sc. Communications and Electronics Engineering",
    "intakes": [
     "Winter"
    ],
-   "applyVia": "direct",
+   "applyVia": "vpd",
    "deadlines": [
     {
      "semester": "Winter",
@@ -352,7 +352,7 @@
    "semesterContribution": null,
    "applicationFee": null,
    "discontinued": false,
-   "note": "Two-stage aptitude assessment, with interviews from March to July."
+   "note": "You also need a VPD from uni-assist. TUM recommends applying by 15 March because of the visa. Two-stage aptitude assessment, with interviews from March to July."
   },
   {
    "id": "ufr-ese",
@@ -360,7 +360,7 @@
    "sources": [
     "https://www.tf.uni-freiburg.de/en/study-programs/embedded-systems-engineering/m-sc-embedded-systems-engineering"
    ],
-   "lastChecked": "2026-12-25",
+   "lastChecked": "2026-12-26",
    "currentName": null,
    "intakes": [
     "Winter",
@@ -395,7 +395,7 @@
    "semesterContribution": 190,
    "applicationFee": null,
    "discontinued": false,
-   "note": null
+   "note": "A GRE score and your class rank are optional, but the page lists them as useful to submit."
   },
   {
    "id": "univer-computer-science",
@@ -438,7 +438,7 @@
    "semesterContribution": 190,
    "applicationFee": null,
    "discontinued": false,
-   "note": null
+   "note": "A GRE score and your class rank are optional, but the page lists them as useful to submit."
   },
   {
    "id": "univer-environmental-governance",
@@ -663,11 +663,12 @@
   },
   {
    "id": "paderb-electrical-systems-engineering",
-   "source": "https://www.uni-paderborn.de/en/studies/international-office/degree-students/application-for-admission-terms/application-deadlines",
+   "source": "https://www.uni-paderborn.de/en/studyoffer/course_of_study/electrical-systems-engineering-english-taught-program-master",
    "sources": [
-    "https://www.uni-paderborn.de/en/studies/international-office/degree-students/application-for-admission-terms/application-deadlines"
+    "https://www.uni-paderborn.de/en/studies/international-office/degree-students/application-for-admission-terms/application-deadlines",
+    "https://www.uni-paderborn.de/en/studyoffer/course_of_study/electrical-systems-engineering-english-taught-program-master"
    ],
-   "lastChecked": "2026-12-25",
+   "lastChecked": "2026-12-26",
    "currentName": null,
    "intakes": [
     "Winter",
@@ -690,19 +691,35 @@
      "year": null
     }
    ],
-   "ieltsMin": null,
-   "toeflMin": null,
+   "ieltsMin": 6.0,
+   "toeflMin": 87,
    "englishLevel": null,
    "minGermanGrade": null,
-   "ectsRequired": [],
-   "background": null,
-   "tuitionPerSemester": null,
+   "ectsRequired": [
+    {
+     "area": "Higher mathematics",
+     "group": "math",
+     "ects": 24
+    },
+    {
+     "area": "Electromagnetic field theory",
+     "group": "ee",
+     "ects": 5
+    },
+    {
+     "area": "Signal theory",
+     "group": "ee-signal",
+     "ects": 4
+    }
+   ],
+   "background": "B.Sc. in electrical engineering or a related field.",
+   "tuitionPerSemester": 0,
    "tuitionMin": null,
    "tuitionNote": null,
    "semesterContribution": null,
    "applicationFee": null,
    "discontinued": false,
-   "note": "This is the university-wide date for English-taught master's programmes applied for through uni-assist."
+   "note": "Non-EU applicants need a GRE: at least 157 in quantitative reasoning and 4.0 in analytical writing is desirable. Applicants with a very good final grade may apply without it."
   },
   {
    "id": "paderb-computer-engineering",
@@ -711,7 +728,7 @@
     "https://www.uni-paderborn.de/en/studies/international-office/degree-students/application-for-admission-terms/application-deadlines",
     "https://ei.uni-paderborn.de/en/studies/getting-started/how-to-apply/admission-requirements-for-electrical-engineering-masters-programmes"
    ],
-   "lastChecked": "2026-12-25",
+   "lastChecked": "2026-12-26",
    "currentName": null,
    "intakes": [
     "Winter",
@@ -740,7 +757,7 @@
    "minGermanGrade": null,
    "ectsRequired": [],
    "background": null,
-   "tuitionPerSemester": null,
+   "tuitionPerSemester": 0,
    "tuitionMin": null,
    "tuitionNote": null,
    "semesterContribution": null,
@@ -754,7 +771,7 @@
    "sources": [
     "https://www.tu-chemnitz.de/etit/studium/stugang/index.php.en?page=m_es"
    ],
-   "lastChecked": "2026-12-25",
+   "lastChecked": "2026-12-26",
    "currentName": null,
    "intakes": [
     "Winter"
@@ -781,7 +798,7 @@
    "semesterContribution": null,
    "applicationFee": null,
    "discontinued": false,
-   "note": "German A1 is required for regular admission, and A2 by the end of the third semester."
+   "note": "German A1 is required for regular admission, and A2 by the end of the third semester. A summer start is possible only with approval from the examination board."
   },
   {
    "id": "chemni-web-engineering",
@@ -804,9 +821,9 @@
      "year": null
     }
    ],
-   "ieltsMin": null,
-   "toeflMin": null,
-   "englishLevel": null,
+   "ieltsMin": 5.5,
+   "toeflMin": 72,
+   "englishLevel": "B2",
    "minGermanGrade": null,
    "ectsRequired": [],
    "background": null,
@@ -816,7 +833,7 @@
    "semesterContribution": null,
    "applicationFee": null,
    "discontinued": false,
-   "note": "Applications go directly through the EduApplication portal, not uni-assist. The date is the general one for the winter semester."
+   "note": "Applications go directly through the EduApplication portal, not uni-assist. The date is the general one for the winter semester. You need German A1 when you apply and A2 by the end of the third semester."
   },
   {
    "id": "tuc-ase",
@@ -839,9 +856,9 @@
      "year": null
     }
    ],
-   "ieltsMin": null,
-   "toeflMin": null,
-   "englishLevel": null,
+   "ieltsMin": 5.5,
+   "toeflMin": 72,
+   "englishLevel": "B2",
    "minGermanGrade": null,
    "ectsRequired": [],
    "background": null,
@@ -851,7 +868,7 @@
    "semesterContribution": null,
    "applicationFee": null,
    "discontinued": false,
-   "note": "Applications go directly through the EduApplication portal, not uni-assist. The date is the general one for the winter semester."
+   "note": "Applications go directly through the EduApplication portal, not uni-assist. The date is the general one for the winter semester. You need German A1 when you apply and A2 by the end of the third semester."
   },
   {
    "id": "univer-artificial-intelligence-engineering",
@@ -859,7 +876,7 @@
    "sources": [
     "https://www.uni-passau.de/en/msc-ai-eng"
    ],
-   "lastChecked": "2026-12-25",
+   "lastChecked": "2026-12-26",
    "currentName": null,
    "intakes": [
     "Winter",
@@ -913,7 +930,7 @@
    "sources": [
     "https://www.uni-passau.de/fileadmin/dokumente/studium/infoschriften/Development_Studies_MA_EN.pdf"
    ],
-   "lastChecked": "2026-12-25",
+   "lastChecked": "2026-12-26",
    "currentName": null,
    "intakes": [
     "Winter"
@@ -1001,7 +1018,7 @@
    "sources": [
     "https://www.uni-goettingen.de/en/122863.html"
    ],
-   "lastChecked": "2026-12-23",
+   "lastChecked": "2026-12-26",
    "currentName": null,
    "intakes": [
     "Winter"
@@ -1218,7 +1235,8 @@
    "semesterContribution": null,
    "applicationFee": 60,
    "discontinued": false,
-   "note": "You must pass an aptitude test, usually held in May and June."
+   "note": "You must pass an aptitude test, usually held in May and June. We read a saved copy of this page, not the live one, so confirm the details there.",
+   "savedCopy": true
   },
   {
    "id": "thd-aids",
@@ -1260,7 +1278,8 @@
    "semesterContribution": null,
    "applicationFee": 60,
    "discontinued": false,
-   "note": "Winter intake is at the partner University of South Bohemia, with its own deadline in mid-January. A paid admission test takes place in November; there are only 20 places."
+   "note": "Winter intake is at the partner University of South Bohemia, with its own deadline in mid-January. A paid admission test takes place in November; there are only 20 places. We read a saved copy of this page, not the live one, so confirm the details there.",
+   "savedCopy": true
   },
   {
    "id": "ustutt-infotech",
@@ -1269,7 +1288,7 @@
     "https://www.infotech.uni-stuttgart.de/application/",
     "https://www.infotech.uni-stuttgart.de/support/faq/"
    ],
-   "lastChecked": "2026-12-25",
+   "lastChecked": "2026-12-26",
    "currentName": null,
    "intakes": [
     "Winter",
@@ -1498,7 +1517,7 @@
    "sources": [
     "https://sc.informatik.rwth-aachen.de/en/studium/master/master-data-science/application-for-admission/"
    ],
-   "lastChecked": "2026-12-21",
+   "lastChecked": "2026-12-26",
    "currentName": null,
    "intakes": [
     "Winter",
@@ -1533,7 +1552,8 @@
    "semesterContribution": null,
    "applicationFee": null,
    "discontinued": false,
-   "note": "Non-EU applicants need a GRE: quantitative above the 75th percentile, verbal above the 15th and writing 3.5 or more."
+   "note": "Non-EU applicants need a GRE: quantitative above the 75th percentile, verbal above the 15th and writing 3.5 or more. We read a saved copy of this page, not the live one, so confirm the details there.",
+   "savedCopy": true
   },
   {
    "id": "ovgu-dke",
@@ -1768,7 +1788,7 @@
    "sources": [
     "https://www.b-tu.de/en/environment-ms/prospective-students/how-to-apply"
    ],
-   "lastChecked": "2026-12-25",
+   "lastChecked": "2026-12-26",
    "currentName": null,
    "intakes": [
     "Winter"
@@ -1982,13 +2002,25 @@
    "id": "univer-cognitive-systems",
    "source": "https://www.uni-potsdam.de/en/studium/what-to-study/master/cognitive-systems",
    "sources": [
-    "https://www.uni-potsdam.de/en/studium/what-to-study/master/cognitive-systems"
+    "https://www.uni-potsdam.de/en/studium/what-to-study/master/cognitive-systems",
+    "https://www.uni-potsdam.de/en/studium/application-enrollment/application-master",
+    "https://www.uni-potsdam.de/en/studium/dates-and-deadlines/application-and-enrollment-deadlines"
    ],
-   "lastChecked": "2026-12-25",
+   "lastChecked": "2026-12-26",
    "currentName": null,
-   "intakes": null,
+   "intakes": [
+    "Winter"
+   ],
    "applyVia": null,
-   "deadlines": [],
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": null,
+     "closes": "06-01",
+     "via": null,
+     "year": null
+    }
+   ],
    "ieltsMin": null,
    "toeflMin": null,
    "englishLevel": "C1",
@@ -2007,7 +2039,7 @@
    "semesterContribution": null,
    "applicationFee": null,
    "discontinued": false,
-   "note": "The page does not state the deadline."
+   "note": "The deadline is from the winter 2026/27 round (1 June 2026). Applications for winter 2027/28 open on 1 April 2027."
   },
   {
    "id": "univer-machine-learning",
@@ -2144,7 +2176,7 @@
    "semesterContribution": null,
    "applicationFee": null,
    "discontinued": false,
-   "note": null
+   "note": "A letter saying your previous studies were in English is accepted instead of IELTS or TOEFL."
   },
   {
    "id": "ulm-communications-technology",
@@ -2152,7 +2184,7 @@
    "sources": [
     "https://www.uni-ulm.de/en/study/application-and-enrolment/masters-programmes/master-communication-and-information-technology/"
    ],
-   "lastChecked": "2026-12-25",
+   "lastChecked": "2026-12-26",
    "currentName": "M.Sc. Communication and Information Technology",
    "intakes": [
     "Summer"
@@ -2183,40 +2215,32 @@
   },
   {
    "id": "frankf-high-integrity-systems",
-   "source": "https://www.frankfurt-university.de/en/studies/master-programs/high-integrity-systems-msc/for-prospective-students/",
+   "source": "https://www.frankfurt-university.de/en/start/high-integrity-systems-msc",
    "sources": [
-    "https://www.frankfurt-university.de/en/studies/master-programs/high-integrity-systems-msc/for-prospective-students/"
+    "https://www.frankfurt-university.de/en/start/high-integrity-systems-msc"
    ],
    "lastChecked": "2026-12-26",
    "currentName": null,
    "intakes": [
-    "Winter",
-    "Summer"
+    "Winter"
    ],
    "applyVia": "uni-assist",
    "deadlines": [
     {
      "semester": "Winter",
-     "opens": null,
+     "opens": "01-15",
      "closes": "04-15",
      "via": "uni-assist",
-     "year": null
-    },
-    {
-     "semester": "Summer",
-     "opens": null,
-     "closes": "10-15",
-     "via": "uni-assist",
-     "year": null
+     "year": 2027
     }
    ],
    "ieltsMin": null,
    "toeflMin": null,
    "englishLevel": "B2",
-   "minGermanGrade": 2.0,
+   "minGermanGrade": 1.8,
    "ectsRequired": [
     {
-     "area": "Degree in total, at least 60% computer science",
+     "area": "Degree in total, at least 70% computer science",
      "group": "total",
      "ects": 180
     }
@@ -2228,7 +2252,7 @@
    "semesterContribution": null,
    "applicationFee": null,
    "discontinued": false,
-   "note": "Grades from 2.0 to 3.1 can be admitted with special qualifications such as relevant work experience."
+   "note": "Winter start only. Grades from 1.9 to 2.5 can be admitted with exceptional qualifications such as relevant work experience."
   },
   {
    "id": "bonn-r-autonomous-systems",
@@ -2369,7 +2393,7 @@
    "sources": [
     "https://tu-dresden.de/studium/vor-dem-studium/studienangebot/sins/sins_studiengang?autoid=1858&set_language=en"
    ],
-   "lastChecked": "2026-12-24",
+   "lastChecked": "2026-12-26",
    "currentName": null,
    "intakes": [
     "Winter"
@@ -2404,7 +2428,7 @@
    "sources": [
     "https://tu-dresden.de/studium/vor-dem-studium/studienangebot/sins/sins_studiengang?set_language=en&autoid=71"
    ],
-   "lastChecked": "2026-11-19",
+   "lastChecked": "2026-12-26",
    "currentName": null,
    "intakes": [
     "Winter"
@@ -2439,7 +2463,7 @@
    "sources": [
     "https://iccl.inf.tu-dresden.de/web/MCL/For_Prospective_Students/How_Apply/en"
    ],
-   "lastChecked": "2026-10-03",
+   "lastChecked": "2026-12-26",
    "currentName": null,
    "intakes": [
     "Winter"
@@ -2499,7 +2523,7 @@
    "sources": [
     "https://www.uni-weimar.de/en/studies/degree-programmes/natural-hazards-and-risks-in-structural-engineering/"
    ],
-   "lastChecked": "2026-12-25",
+   "lastChecked": "2026-12-26",
    "currentName": null,
    "intakes": [
     "Winter"
@@ -2551,7 +2575,7 @@
    "semesterContribution": null,
    "applicationFee": null,
    "discontinued": false,
-   "note": "IELTS needs at least 6.0 in every section. The page does not state the deadline."
+   "note": "IELTS needs at least 6.0 in every section. A medium-of-instruction letter may be accepted instead of a test. The page does not state the deadline."
   },
   {
    "id": "univer-electrical-communication-engineering",
@@ -2559,7 +2583,7 @@
    "sources": [
     "https://www.uni-kassel.de/eecs/en/ece/application.html"
    ],
-   "lastChecked": "2026-10-26",
+   "lastChecked": "2026-12-26",
    "currentName": null,
    "intakes": [
     "Winter"
@@ -2666,8 +2690,11 @@
    ],
    "lastChecked": "2026-12-26",
    "currentName": null,
-   "intakes": null,
-   "applyVia": null,
+   "intakes": [
+    "Winter",
+    "Summer"
+   ],
+   "applyVia": "direct",
    "deadlines": [],
    "ieltsMin": 6.0,
    "toeflMin": null,
@@ -2681,7 +2708,7 @@
    "semesterContribution": null,
    "applicationFee": null,
    "discontinued": false,
-   "note": "The page does not state the deadline."
+   "note": "Applications go only through the Faculty 4 portal, not uni-assist. The page does not state the deadline. If your bachelor's was taught in English, a stamped letter from your university can replace the test."
   },
   {
    "id": "anhalt-biomedical-engineering",
@@ -2765,7 +2792,7 @@
    "semesterContribution": null,
    "applicationFee": null,
    "discontinued": false,
-   "note": "Medium-of-instruction certificates are not accepted. Signed documents must also arrive by post."
+   "note": "Medium-of-instruction certificates are not accepted. Signed documents must also arrive by post. A GRE is optional: 161 or more in the quantitative part improves your ranking."
   },
   {
    "id": "univer-computer-engineering-ise",
@@ -2774,10 +2801,11 @@
     "https://www.uni-due.de/iw/en/study/m-ce.php",
     "https://www.uni-due.de/international/international-admissions-en.php"
    ],
-   "lastChecked": "2026-10-26",
+   "lastChecked": "2026-12-26",
    "currentName": null,
    "intakes": [
-    "Winter"
+    "Winter",
+    "Summer"
    ],
    "applyVia": "uni-assist",
    "deadlines": [
@@ -2801,7 +2829,7 @@
    "semesterContribution": 320,
    "applicationFee": null,
    "discontinued": false,
-   "note": "German at B2 level is required as well as English. Two pages of the university give different dates (15 July and 31 July); the earlier one is shown."
+   "note": "German at B2 level is required as well as English. Two pages of the university give different winter dates (15 July and 31 July); the earlier one is shown. They also disagree on the summer date, so ask the International Office."
   }
  ]
 }

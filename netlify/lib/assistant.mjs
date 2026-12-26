@@ -54,7 +54,7 @@ const day = (md) => new Date(`2024-${md}T00:00Z`).toLocaleDateString('en-GB', { 
 /** One programme for the prompt, from the same facts as the programme finder. Unknown values are left out, never sent as 0. */
 export function describeProgram(p) {
   const f = factsFor(p);
-  const checked = { verified: `read from the university's page on ${f.lastChecked}`, daad: `read from the DAAD database on ${f.lastChecked}`, estimate: 'unchecked estimates' }[f.status];
+  const checked = { verified: `read from ${f.savedCopy ? 'a saved copy of ' : ''}the university's page on ${f.lastChecked}`, daad: `read from the DAAD database on ${f.lastChecked}`, estimate: 'unchecked estimates' }[f.status];
   const known = [
     f.intakes.length && `Intake: ${f.intakes.join(' and ')}`,
     ...f.deadlines.map((d) => `${d.semester} deadline${d.label ? ` (${d.label})` : ''}: ${day(d.closes)}`),

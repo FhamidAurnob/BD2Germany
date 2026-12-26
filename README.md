@@ -232,6 +232,8 @@ You can maintain programs in a spreadsheet instead of editing JSON by hand:
 The programme finder and the deadline tracker read `program-details.json`. Anything missing there is shown as unknown.
 
 - **By hand:** edit `docs/data/program-details.json`, set `source` and `lastChecked`, and copy the file to `app/src/main/assets/`.
+  `lastChecked` is the day someone read the live page, and students see it as "Checked", so change it only after opening the page.
+  If you could only read a saved copy (a search or archive copy), add `"savedCopy": true`; the site then says so instead of "Checked".
   Dates are `MM-DD`; `year` is the year the semester starts and is only set when the university's page names that intake.
 - **From DAAD:** `node tools/collect_daad.mjs` reads the pages of all DAAD programs (about an hour) and updates both copies. It never
   changes entries checked by hand, and writes nothing if DAAD is offline or its pages have changed. Try `--limit 20 --dry-run` first.

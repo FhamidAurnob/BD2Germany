@@ -204,6 +204,7 @@ export async function mountAdmin(box, { fb, user }) {
       if (factsChanged && !v.checkedToday) wrong.push('You changed facts: tick the box to confirm that you checked them on the official page today');
       if (v.checkedToday && anyFacts) {
         facts.lastChecked = new Date().toISOString().slice(0, 10);
+        delete facts.savedCopy;
         // Facts read on the university's page no longer come from DAAD; facts read on DAAD's page still do.
         if (!/^https?:\/\/([^/]+\.)?daad\.de(\/|$)/i.test(facts.source)) delete facts.origin;
         if (!facts.sources?.includes(facts.source)) facts.sources = [facts.source];
