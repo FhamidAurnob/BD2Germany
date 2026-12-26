@@ -44,9 +44,11 @@ export function assistantView({ data, esc, hero, store, toast }) {
   const factCard = (f) => `<li class="as-fact"><p><b>${esc(f.title)}.</b> ${esc(f.text)}</p>
     <p class="as-source"><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.publisher)} ↗</a> · read on ${niceDate(f.checked)}${monthsOld(f.checked) > 4 ? ' · <b>may be out of date, check the page</b>' : ''}</p></li>`;
 
+  // DAAD allows its programme information here if it is named as the source, with a link to its database.
+  const fromDaad = (p) => /^https?:\/\/([\w-]+\.)*daad\.de\//i.test(p?.website || '');
   const programRow = (id) => {
     const p = data.programs.find((x) => x.id === id);
-    return p ? `<li><a href="#/program/${encodeURIComponent(p.id)}">${esc(p.name)}</a><span class="muted small"> · ${esc(p.university)}, ${esc(p.city)}</span></li>` : '';
+    return p ? `<li><a href="#/program/${encodeURIComponent(p.id)}">${esc(p.name)}</a><span class="muted small"> · ${esc(p.university)}, ${esc(p.city)}${fromDaad(p) ? ' · Source: DAAD' : ''}</span></li>` : '';
   };
 
   const answer = (t) => {
@@ -61,7 +63,7 @@ export function assistantView({ data, esc, hero, store, toast }) {
         ${r.unmatched.length ? `<p class="as-notice">Not found in our sources: ${r.unmatched.map(esc).join(', ')}. Check ${r.unmatched.length > 1 ? 'these figures' : 'this figure'} before you rely on ${r.unmatched.length > 1 ? 'them' : 'it'}.</p>` : ''}
         <p class="as-source">Written by AI (${esc(r.service)}). It can be wrong, so check before you act.</p></section>` : ''}
       ${programs ? `<section class="as-guidance"><h3>Programmes to look at</h3><ul>${programs}</ul><p class="as-source">Starter list, not verified. Check deadlines, fees and requirements on the university's page.</p></section>` : ''}
-      ${r.more?.length ? `<section class="as-guidance"><h3>${programs ? 'More matches' : 'Matches'} from programme search</h3><ul>${r.more.map(programRow).join('')}</ul><p class="as-source">Found by searching our list for your words, not chosen by AI. Check the details on the university's page.</p></section>` : ''}
+      ${r.more?.length ? `<section class="as-guidance"><h3>${programs ? 'More matches' : 'Matches'} from programme search</h3><ul>${r.more.map(programRow).join('')}</ul><p class="as-source">Found by searching our list for your words, not chosen by AI. Check the details on the university's page.${r.more.some((id) => fromDaad(data.programs.find((p) => p.id === id))) ? ' Programmes marked DAAD: information from the <a href="https://www.daad.de/international-programmes" target="_blank" rel="noopener">DAAD International Programmes Database ↗</a>.' : ''}</p></section>` : ''}
       ${r.guides.length ? `<section class="as-guidance"><h3>From our guides</h3><ul>${r.guides.map((g) => `<li><a href="#/guide/${esc(g.guideId)}">${esc(g.guide)}: ${esc(g.title)}</a></li>`).join('')}</ul></section>` : ''}
     </div>`;
   };
