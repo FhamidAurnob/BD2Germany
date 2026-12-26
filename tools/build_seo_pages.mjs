@@ -48,49 +48,39 @@ for (const f of fields) {
 }
 const fieldPath = (f) => `/programs/subjects/${slugs.get(f)}/`;
 
-// Reuse the site's own <head> links, top bar and footer, so a redesign carries over.
-const shell = readFileSync(join(docs, 'index.html'), 'utf8');
-const grab = (re, fallback = '') => shell.match(re)?.[0] ?? fallback;
-const links = (shell.match(/<link\b[^>]*>/g) || []).join('\n  ');
-const topbar = grab(/<header class="topbar"[\s\S]*?<\/header>/, '<header class="topbar"><a class="brand" href="/">BD2Germany</a></header>');
-const footer = grab(/<footer class="footer"[\s\S]*?<\/footer>/);
+// Every page is docs/index.html with its own <head> text and content, so a redesign carries over.
+// If a marker below disappears from index.html the build stops, instead of publishing broken pages.
+function swap(html, pattern, replacement, what) {
+  if (!pattern.test(html)) throw new Error(`docs/index.html no longer has ${what}; update tools/build_seo_pages.mjs`);
+  return html.replace(pattern, () => replacement);
+}
+const shell = [
+  [/<div id="splash"[\s\S]*?<\/button>\s*<\/div>/, '', 'the splash screen'],
+  // The menu works as on the main site. Its links and search open the main site's own pages.
+  [/<script type="module" src="js\/app\.js"><\/script>/, `<script type="module">
+    import { initNav } from '/js/nav.js';
+    initNav()('/program/'); // highlights Programmes
+    addEventListener('hashchange', () => { location.href = '/' + location.hash; });
+  </script>`, 'the app.js script'],
+].reduce((html, [pattern, replacement, what]) => swap(html, pattern, replacement, what), readFileSync(join(docs, 'index.html'), 'utf8'));
 
 // <base href="/"> makes the shared links ("css/style.css", "#/programs") work from any folder.
 function page({ path, title, description, ld, body }) {
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
+  const head = `<title>${esc(title)}</title>
   <base href="/">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>${esc(title)}</title>
-  <meta name="description" content="${esc(description)}">
   <link rel="canonical" href="${SITE}${path}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BD2Germany">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${SITE}${path}">
-  ${links}
-  ${jsonLd(ld)}
-</head>
-<body>
-  ${topbar}
-  <main>${body}</main>
-  ${footer}
-  <script>
-    document.getElementById('menuBtn')?.addEventListener('click', (e) => {
-      const open = document.getElementById('nav').classList.toggle('open');
-      e.currentTarget.setAttribute('aria-expanded', String(open));
-    });
-  </script>
-</body>
-</html>
-`;
+  ${jsonLd(ld)}`;
+  let html = swap(shell, /<title>[^<]*<\/title>/, head, 'a title');
+  html = swap(html, /<meta name="description"[^>]*>/, `<meta name="description" content="${esc(description)}">`, 'a description');
+  return swap(html, /<main id="app"[^>]*><\/main>/, `<main id="app" tabindex="-1">${body}</main>`, 'an empty <main id="app">');
 }
 
-const hero = (eyebrow, title, text, back) => `<section class="hero"><div class="hero-inner">
-    ${back}<div class="eyebrow">${eyebrow}</div><h1>${title}</h1><p>${text}</p></div></section>`;
+const hero = (title, text, back) => `<header class="page-head">${back}<h1>${title}</h1><p>${text}</p></header>`;
 const breadcrumbs = (items) => ({
   '@type': 'BreadcrumbList',
   itemListElement: items.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + path })),
@@ -136,14 +126,14 @@ function programPage(p) {
   // No fees or deadlines here: a search result has no room for the "not verified" warning.
   const description = `${p.name} at ${p.university} in ${p.city}, Germany: ${p.degree.toLowerCase()}'s in ${p.field}, taught in ${p.language}${intakes ? `, ${intakes.toLowerCase()} intake` : ''}. For students from Bangladesh.`;
   const status = d
-    ? `<div class="notice info"><span>✅</span><div><b>Checked on ${esc(d.lastChecked)}</b> against <a href="${esc(source)}" rel="noopener">the official page</a>. Details can still change, so confirm there before you apply.</div></div>`
+    ? `<div class="notice info"><div><b>Checked on ${esc(d.lastChecked)}</b> against <a href="${esc(source)}" rel="noopener">the official page</a>. Details can still change, so confirm there before you apply.</div></div>`
     : isDaad(p)
-    ? `<div class="notice info"><span>ℹ️</span><div><b>Basic listing.</b> We don't have the deadlines, tuition fees, IELTS score or entry requirements yet, so check them with the university before you apply.</div></div>`
-    : `<div class="notice"><span>⚠️</span><div><b>Not verified yet.</b> The figures below are estimates, not confirmed requirements. Deadlines, fees and requirements change every year, so rely only on ${source ? `<a href="${esc(source)}" rel="noopener">the university's official page</a>` : "the university's official page"}.</div></div>`;
+    ? `<div class="notice info"><div><b>Basic listing.</b> We don't have the deadlines, tuition fees, IELTS score or entry requirements yet, so check them with the university before you apply.</div></div>`
+    : `<div class="notice"><div><b>Not verified yet.</b> The figures below are estimates, not confirmed requirements. Deadlines, fees and requirements change every year, so rely only on ${source ? `<a href="${esc(source)}" rel="noopener">the university's official page</a>` : "the university's official page"}.</div></div>`;
   const related = programs.filter((x) => x !== p && x.field === p.field && x.degree === p.degree).slice(0, 6);
-  const body = `${hero(`${esc(p.degree)} · ${esc(p.field)}`, esc(p.name), `${esc(p.university)} · ${esc([p.city, p.state].filter(Boolean).join(', '))}`, `<a class="back" href="${fieldPath(p.field).slice(1)}">← ${esc(p.field)}</a>`)}
+  const body = `${hero(esc(p.name), `${esc(p.degree)} in ${esc(p.field)}. ${esc([p.university, p.city, p.state].filter(Boolean).join(', '))}`, `<a class="back" href="${fieldPath(p.field).slice(1)}">${esc(p.field)}</a>`)}
     <div class="wrap stack">
-      <div class="card">${status}</div>
+      ${status}
       ${d ? `<div class="card"><h2>Checked facts</h2><div class="kv">
         ${checkedFacts(d)}
       </div>${d.note ? `<p class="muted small">${esc(d.note)}</p>` : ''}</div>` : ''}
@@ -154,11 +144,11 @@ function programPage(p) {
       </div></div>
       <div class="card"><h2>Requirements</h2><p>${esc(d ? d.background : p.requirements) || 'Not available yet. See the official page.'}</p>
         <div class="row">
-          ${source ? `<a class="btn" href="${esc(source)}" rel="noopener">${!d && isDaad(p) ? 'DAAD page' : 'Official page'} ↗</a>` : ''}
+          ${source ? `<a class="btn" href="${esc(source)}" rel="noopener">${!d && isDaad(p) ? 'DAAD page' : 'Official page'}</a>` : ''}
           <a class="btn secondary" href="#/program/${encodeURIComponent(p.id)}">Save or track this programme</a>
           <a class="btn secondary" href="#/vpd">Convert my CGPA</a>
         </div></div>
-      ${isDaad(p) ? `<div class="card"><p class="small">Original source of ${d ? 'the unchecked details' : 'this listing'}: ${DAAD_SOURCE} (<a href="${esc(p.website)}" rel="noopener">this programme's entry</a>)${p.lastChecked ? `, as of ${esc(p.lastChecked)}` : ''}. The programme may have changed since then.</p></div>` : ''}
+      ${isDaad(p) ? `<p class="source">Original source of ${d ? 'the unchecked details' : 'this listing'}: ${DAAD_SOURCE} (<a href="${esc(p.website)}" rel="noopener">this programme's entry</a>)${p.lastChecked ? `, as of ${esc(p.lastChecked)}` : ''}. The programme may have changed since then.</p>` : ''}
       ${related.length ? `<div class="card"><h2>More in ${esc(p.field)}</h2><ul>${related.map((x) => `<li><a href="programs/${x.id}/">${esc(x.name)}, ${esc(x.university)}</a></li>`).join('')}</ul></div>` : ''}
     </div>`;
   const ld = {
@@ -183,11 +173,11 @@ const uniCount = (list) => new Set(list.map((p) => p.university)).size;
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 function indexPage() {
-  const body = `${hero('Programmes', 'Study programmes in Germany', `${programs.length} programmes at ${uniCount(programs)} German universities, for students from Bangladesh. Choose your subject.`, '<a class="back" href="/">← Home</a>')}
+  const body = `${hero('Study programmes in Germany', `${programs.length} programmes at ${uniCount(programs)} German universities, for students from Bangladesh. Choose your subject.`, '<a class="back" href="/">Home</a>')}
     <div class="wrap stack">
-      <div class="card"><div class="notice"><span>ℹ️</span><div><b>${programs.filter(isVerified).length} of ${programs.length} programmes are fully checked</b> against an official page. Confirm deadlines, fees and requirements with the university before you apply.</div></div></div>
+      <div class="notice"><div><b>${programs.filter(isVerified).length} of ${programs.length} programmes are fully checked</b> against an official page. Confirm deadlines, fees and requirements with the university before you apply.</div></div>
       <div class="card"><h2>Subjects</h2><ul>${fields.map((f) => `<li><a href="${fieldPath(f).slice(1)}">${esc(f)}</a> (${programs.filter((p) => p.field === f).length})</li>`).join('')}</ul></div>
-      <div class="card"><p class="small">Original source of ${programs.filter(isDaad).length} listings: ${DAAD_SOURCE}.</p></div>
+      <p class="source">Original source of ${programs.filter(isDaad).length} listings: ${DAAD_SOURCE}.</p>
     </div>`;
   return page({
     path: '/programs/',
@@ -204,15 +194,15 @@ function fieldPage(f) {
   const summary = `${plural(list.length, 'programme')} at ${plural(uniCount(list), 'German universit').replace(/universits$/, 'universities').replace(/universit$/, 'university')}`;
   const group = (degree) => {
     const items = list.filter((p) => p.degree === degree);
-    return items.length ? `<div class="card"><h2>${degree}'s</h2><ul>${items.map((p) => `<li><a href="programs/${p.id}/">${esc(p.name)}</a> · ${esc(p.university)}, ${esc(p.city)}</li>`).join('')}</ul></div>` : '';
+    return items.length ? `<div class="card"><h2>${degree}'s</h2><ul>${items.map((p) => `<li><a href="programs/${p.id}/">${esc(p.name)}</a>, ${esc(p.university)}, ${esc(p.city)}</li>`).join('')}</ul></div>` : '';
   };
   return page({
     path,
     title: `${f}: study in Germany | BD2Germany`,
     description: `${f}: ${summary}, for students from Bangladesh.`,
     ld: { '@context': 'https://schema.org', '@graph': [breadcrumbs([['Home', '/'], ['Programmes', '/programs/'], [f, path]])] },
-    body: `${hero('Study in Germany', esc(f), `${summary}.`, '<a class="back" href="programs/">← All subjects</a>')}
-    <div class="wrap stack">${['Master', 'Bachelor'].map(group).join('')}${list.some(isDaad) ? `<div class="card"><p class="small">Original source of ${list.every(isDaad) ? 'these' : `${list.filter(isDaad).length} of these`} listings: ${DAAD_SOURCE}.</p></div>` : ''}</div>`,
+    body: `${hero(`${esc(f)} in Germany`, `${summary}.`, '<a class="back" href="programs/">All subjects</a>')}
+    <div class="wrap stack">${['Master', 'Bachelor'].map(group).join('')}${list.some(isDaad) ? `<p class="source">Original source of ${list.every(isDaad) ? 'these' : `${list.filter(isDaad).length} of these`} listings: ${DAAD_SOURCE}.</p>` : ''}</div>`,
   });
 }
 
