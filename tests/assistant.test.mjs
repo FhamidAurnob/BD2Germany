@@ -1,0 +1,102 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import { figures, findFacts, findPrograms, parseReply, redact, usablePrograms } from '../docs/js/assistant-core.js';
+import { GUIDES } from '../docs/js/guides.js';
+import { handle, providers } from '../netlify/lib/assistant.mjs';
+
+const load = (f) => JSON.parse(readFileSync(new URL(`../docs/data/${f}.json`, import.meta.url)));
+const { facts } = load('official-facts');
+const { programs } = load('programs');
+const data = { facts, programs, guides: GUIDES };
+const env = { CLOUDFLARE_ACCOUNT_ID: 'acc', CLOUDFLARE_AI_TOKEN: 'tok' };
+const post = (body, origin = 'https://site.test') => new Request('https://site.test/api/assistant', { method: 'POST', headers: origin ? { origin } : {}, body: JSON.stringify(body) });
+const aiSays = (content, calls = []) => async (url, init) => { calls.push({ url, body: JSON.parse(init.body) }); return Response.json({ choices: [{ message: { content } }] }); };
+
+test('every official fact has a source, a date and a unique id', () => {
+  assert.equal(new Set(facts.map((f) => f.id)).size, facts.length);
+  for (const f of facts) { assert.match(f.url, /^https:\/\//); assert.match(f.checked, /^\d{4}-\d\d-\d\d$/); assert.ok(f.text && f.publisher && f.title); }
+});
+
+test('common questions find the right fact first or second', () => {
+  const cases = {
+    'How much money do I need in the blocked account?': 'visa-money',
+    'What is a VPD and how long does it take?': 'vpd-what',
+    'What documents do I need for the student visa?': 'visa-documents',
+    'My visa was refused. What can I do?': 'visa-refused-options',
+    'Can I work part time during my studies?': 'work',
+    'uni-assist fee koto?': 'ua-fee',
+    'Do I need an APS certificate?': 'aps-bd',
+    'ব্লক অ্যাকাউন্টে কত টাকা লাগবে?': 'visa-money',
+    'আমি কি পড়াশোনার পাশাপাশি কাজ করতে পারব?': 'work',
+    'How much is tuition at TUM?': 'tuition-tum',
+  };
+  for (const [q, id] of Object.entries(cases)) assert.ok(findFacts(facts, 'ask', q).slice(0, 2).some((f) => f.id === id), `${q} -> ${findFacts(facts, 'ask', q).map((f) => f.id)}`);
+});
+
+test('programmes from sources that forbid reuse are never offered', () => {
+  const ok = usablePrograms(programs);
+  assert.ok(ok.length > 50);
+  assert.ok(ok.every((p) => !/daad\.de|mygermanuniversity/.test(p.website)));
+  const found = findPrograms(programs, 'BSc in Computer Science, CGPA 3.4, master in data science');
+  assert.ok(found.length && found.every((p) => p.degree === 'Master' && !/daad/.test(p.website)));
+});
+
+test('contact details are removed, study details are kept', () => {
+  const cv = 'Name: Rahim Uddin\nEmail rahim.u@gmail.com, +880 1712-345678\nPassport no: BX0123456\nBUET, 2018 - 2022, CGPA 3.45 of 4.00, 160 credits\nJob 01.10.2022 - 30.09.2024, EUR 11,904';
+  const { text, removed } = redact(cv);
+  for (const s of ['Rahim', 'gmail', '1712', 'BX0123456']) assert.ok(!text.includes(s), s);
+  for (const s of ['2018 - 2022', '3.45', '160 credits', '01.10.2022 - 30.09.2024', '11,904']) assert.ok(text.includes(s), s);
+  assert.equal(removed['email address'], 1);
+});
+
+test('figures ignore separators and read Bangla digits', () => {
+  assert.deepEqual([...figures('€11,904 or 11.904 or ১১,৯০৪, 2.3 and 5')], ['11904', '2.3']);
+});
+
+test('invented facts are dropped and unknown figures are flagged', () => {
+  const r = parseReply('**FACTS:** F1, F9\nPROGRAMS: none\nANSWER: You need €11,904 [F1]. The fee is €555.', [facts[0]], [], 'You need €11,904');
+  assert.deepEqual(r.facts, [facts[0]]);
+  assert.equal(r.advice, 'You need €11,904. The fee is €555.');
+  assert.deepEqual(r.unmatched, ['555']);
+});
+
+test('leftover programme labels become names', () => {
+  const p = { name: 'M.Sc. X', university: 'Uni Y' };
+  assert.equal(parseReply('PROGRAMS: P1\nANSWER: P1 fits.', [], [p], '').advice, 'M.Sc. X (Uni Y) fits.');
+});
+
+test('the function answers with labelled parts', async () => {
+  const calls = [];
+  const res = await handle(post({ mode: 'ask', question: 'How much money do I need in the blocked account?' }), { env, data, fetchFn: aiSays('FACTS: F1\nPROGRAMS: none\nANSWER: Open the account early.', calls) });
+  const out = await res.json();
+  assert.equal(res.status, 200);
+  assert.deepEqual(out.facts, ['visa-money']);
+  assert.equal(out.advice, 'Open the account early.');
+  assert.match(calls[0].url, /accounts\/acc\/ai\/v1\/chat\/completions$/);
+  assert.match(calls[0].body.messages[0].content, /11,904/);
+});
+
+test('the function refuses other sites, bad input and a missing key', async () => {
+  const q = { mode: 'ask', question: 'visa?' };
+  const status = async (req, e = env) => (await handle(req, { env: e, data, fetchFn: aiSays('x') })).status;
+  assert.equal(await status(post(q, 'https://evil.test')), 403);
+  assert.equal(await status(post(q, null)), 403);
+  assert.equal(await status(post(q), {}), 503);
+  assert.equal(await status(post({ mode: 'cv', question: 'look' })), 400);
+  assert.equal(await status(post({ mode: 'ask', question: 'x'.repeat(1001) })), 400);
+});
+
+test('a used-up allowance is reported, and a backup service is tried', async () => {
+  const q = post({ mode: 'ask', question: 'visa fee?' });
+  const full = async () => new Response('you have used up your daily free allocation of 10,000 neurons', { status: 429 });
+  assert.deepEqual(await (await handle(q, { env, data, fetchFn: full })).json(), { error: 'limit' });
+  const both = { ...env, BD2G_GROQ_KEY: 'g' };
+  const mixed = async (url, init) => (url.includes('cloudflare') ? full() : aiSays('FACTS: none\nPROGRAMS: none\nANSWER: ok')(url, init));
+  const out = await (await handle(post({ mode: 'ask', question: 'visa fee?' }), { env: both, data, fetchFn: mixed })).json();
+  assert.equal(out.service, 'Groq');
+});
+
+test('keys that Netlify fills in by itself are not used', () => {
+  assert.equal(providers({ GEMINI_API_KEY: 'x', OPENAI_API_KEY: 'x', GROQ_API_KEY: 'x' }).length, 0);
+});

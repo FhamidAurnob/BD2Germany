@@ -1,0 +1,320 @@
+{
+ "note": "Facts paraphrased from official pages, each with its source and the date it was read. Shown to students word for word as \"confirmed\" by the study assistant, so change a fact only after reading its source page, and update \"checked\".",
+ "facts": [
+  {
+   "id": "visa-csp",
+   "title": "Visa: where to start",
+   "text": "Student visa applications from Bangladesh start on the Consular Services Portal (digital.diplo.de). You can register only with a valid admission letter, and every document must be uploaded online before you hand in the application.",
+   "publisher": "German Embassy Dhaka",
+   "url": "https://dhaka.diplo.de/bd-en/service/2685884-2685884",
+   "checked": "2026-12-26",
+   "keywords": "visa apply application csp portal register digital.diplo start embassy dhaka ভিসা আবেদন visar abedon"
+  },
+  {
+   "id": "visa-vfs",
+   "title": "Visa: VFS appointment",
+   "text": "After the portal's preliminary review you book an appointment with VFS, where you hand in your documents and give biometrics. The embassy may invite you to an interview.",
+   "publisher": "German Embassy Dhaka",
+   "url": "https://dhaka.diplo.de/bd-en/service/2685884-2685884",
+   "checked": "2026-12-26",
+   "keywords": "visa vfs appointment biometrics fingerprint interview embassy ভিসা সাক্ষাৎকার"
+  },
+  {
+   "id": "visa-documents",
+   "title": "Visa: document list",
+   "text": "The embassy's student list includes: passport, biometric photo, signed application form and declaration, admission letter, language proof, HSC certificate and mark sheets, transcripts of previous studies, motivation letter, CV, travel health insurance, proof of finances and the visa fee.",
+   "publisher": "German Embassy Dhaka",
+   "url": "https://dhaka.diplo.de/bd-en/service/2685884-2685884",
+   "checked": "2026-12-26",
+   "keywords": "visa documents document checklist papers list needed required requirements ভিসা কাগজপত্র ডকুমেন্ট kagoj"
+  },
+  {
+   "id": "visa-passport",
+   "title": "Visa: passport",
+   "text": "Your passport must have been issued within the last 10 years and have at least two empty pages.",
+   "publisher": "German Embassy Dhaka",
+   "url": "https://dhaka.diplo.de/bd-en/service/2685884-2685884",
+   "checked": "2026-12-26",
+   "keywords": "passport visa validity pages পাসপোর্ট"
+  },
+  {
+   "id": "visa-money",
+   "title": "Visa: proof of finances",
+   "text": "You can prove your finances with a scholarship confirmation, a declaration of commitment from a sponsor in Germany (Verpflichtungserklärung), or a blocked account with at least €11,904 that lets you withdraw €992 a month for 12 months.",
+   "publisher": "German Embassy Dhaka",
+   "url": "https://dhaka.diplo.de/bd-en/service/2685884-2685884",
+   "checked": "2026-12-26",
+   "keywords": "blocked account sperrkonto money finance financial proof bank amount euro sponsor scholarship verpflichtungserklärung cost ব্লক অ্যাকাউন্ট টাকা taka"
+  },
+  {
+   "id": "visa-language",
+   "title": "Visa: language proof",
+   "text": "For an English-taught program the embassy asks for proof of English such as TOEFL or IELTS. For a German-taught program it asks for proof of German, and recommends at least Zertifikat B1 with a \"good\" result.",
+   "publisher": "German Embassy Dhaka",
+   "url": "https://dhaka.diplo.de/bd-en/service/2685884-2685884",
+   "checked": "2026-12-26",
+   "keywords": "language ielts toefl english german b1 certificate visa proof moi medium instruction আইইএলটিএস ভাষা"
+  },
+  {
+   "id": "visa-motivation",
+   "title": "Visa: motivation letter",
+   "text": "The embassy's motivation letter must say what and why you studied before, what and why you want to study now, why you chose Germany and not another country, and what you plan after graduating.",
+   "publisher": "German Embassy Dhaka",
+   "url": "https://dhaka.diplo.de/bd-en/service/2685884-2685884",
+   "checked": "2026-12-26",
+   "keywords": "motivation letter sop statement purpose write visa questions মোটিভেশন লেটার"
+  },
+  {
+   "id": "visa-cv",
+   "title": "Visa: CV",
+   "text": "The visa CV must include your employment history, with references if possible.",
+   "publisher": "German Embassy Dhaka",
+   "url": "https://dhaka.diplo.de/bd-en/service/2685884-2685884",
+   "checked": "2026-12-26",
+   "keywords": "cv resume curriculum vitae lebenslauf employment job references সিভি"
+  },
+  {
+   "id": "visa-translations",
+   "title": "Visa: translations",
+   "text": "Documents in Bengali or another language need an English or German translation. Do not submit both an English and a German version; the embassy prefers the German one.",
+   "publisher": "German Embassy Dhaka",
+   "url": "https://dhaka.diplo.de/bd-en/service/2685884-2685884",
+   "checked": "2026-12-26",
+   "keywords": "translation translate bengali bangla german english documents version অনুবাদ"
+  },
+  {
+   "id": "visa-originals",
+   "title": "Visa: originals",
+   "text": "School and university certificates and civil status documents such as birth certificates must be shown as originals. The embassy does not accept certified copies.",
+   "publisher": "German Embassy Dhaka",
+   "url": "https://dhaka.diplo.de/bd-en/service/2685884-2685884",
+   "checked": "2026-12-26",
+   "keywords": "original originals certified copy copies attested notary birth certificate সত্যায়িত"
+  },
+  {
+   "id": "visa-insurance",
+   "title": "Visa: travel health insurance",
+   "text": "You need travel health insurance that is valid from your arrival in Germany until you enrol, for at least 3 months.",
+   "publisher": "German Embassy Dhaka",
+   "url": "https://dhaka.diplo.de/bd-en/service/2685884-2685884",
+   "checked": "2026-12-26",
+   "keywords": "health travel insurance visa months স্বাস্থ্য বীমা"
+  },
+  {
+   "id": "visa-time",
+   "title": "Visa: processing time",
+   "text": "Processing takes at least about 4 weeks. The visa can be issued only within 3 months of your arrival date in Germany.",
+   "publisher": "German Embassy Dhaka",
+   "url": "https://dhaka.diplo.de/bd-en/service/2685884-2685884",
+   "checked": "2026-12-26",
+   "keywords": "visa processing time long weeks wait duration when apply কতদিন সময়"
+  },
+  {
+   "id": "visa-fee",
+   "title": "Visa: fee",
+   "text": "A national visa costs €75, paid in BDT at the embassy's exchange rate. The fee is not refunded if the visa is refused. If your documents have to be verified, that costs a further 28,000 BDT.",
+   "publisher": "German Embassy Dhaka",
+   "url": "https://dhaka.diplo.de/bd-en/service/2668284-2668284",
+   "checked": "2026-12-26",
+   "keywords": "visa fee cost price pay bdt euro verification refund ভিসা ফি খরচ"
+  },
+  {
+   "id": "aps-bd",
+   "title": "APS certificate",
+   "text": "There is no APS office for Bangladesh, and applicants in Bangladesh do not apply through another country's APS office.",
+   "publisher": "German Embassy Dhaka",
+   "url": "https://dhaka.diplo.de/bd-en/service/2689586-2689586",
+   "checked": "2026-12-26",
+   "keywords": "aps certificate akademische prüfstelle bangladesh india এপিএস"
+  },
+  {
+   "id": "visa-refused-options",
+   "title": "Visa refused: your options",
+   "text": "Since 1 July 2025 you can no longer file a remonstration (objection) with the embassy. You can submit a new application at any time, or appeal to the Administrative Court in Berlin.",
+   "publisher": "German Embassy Dhaka",
+   "url": "https://dhaka.diplo.de/bd-en/service/2682922-2682922",
+   "checked": "2026-12-26",
+   "keywords": "visa refused rejected rejection refusal remonstration objection appeal reapply again court ভিসা রিজেক্ট প্রত্যাখ্যান"
+  },
+  {
+   "id": "visa-refused-deadline",
+   "title": "Visa refused: court deadline",
+   "text": "An appeal to the Berlin Administrative Court must be filed within one month of receiving the refusal. The court works in German and charges its fees in advance.",
+   "publisher": "German Embassy Dhaka",
+   "url": "https://dhaka.diplo.de/resource/blob/2752022/9f6a6097f1636a852a99910299f57581/p-2026-07-information-sheet-remo-data.pdf",
+   "checked": "2026-12-26",
+   "keywords": "visa refused rejected appeal court deadline month lawyer fee berlin রিজেক্ট আপিল"
+  },
+  {
+   "id": "b2",
+   "title": "Study visa: language level",
+   "text": "For some programs you have to prove your language skills to the embassy, usually at level B2 (CEFR).",
+   "publisher": "Make it in Germany (Federal Government)",
+   "url": "https://www.make-it-in-germany.com/en/visa-residence/types/studying",
+   "checked": "2026-12-26",
+   "keywords": "language level b2 cefr ielts german english visa ভাষা"
+  },
+  {
+   "id": "work",
+   "title": "Working while studying",
+   "text": "During your studies you can work up to 140 full days or 280 half days a year, or up to 20 hours a week.",
+   "publisher": "Make it in Germany (Federal Government)",
+   "url": "https://www.make-it-in-germany.com/en/visa-residence/types/studying",
+   "checked": "2026-12-26",
+   "keywords": "work working job part-time parttime hours days student earn hiwi কাজ চাকরি পার্ট টাইম"
+  },
+  {
+   "id": "permit",
+   "title": "Residence permit",
+   "text": "Residence permits for studying are usually issued for two years at first and can be extended if you have not finished your degree.",
+   "publisher": "Make it in Germany (Federal Government)",
+   "url": "https://www.make-it-in-germany.com/en/visa-residence/types/studying",
+   "checked": "2026-12-26",
+   "keywords": "residence permit extend extension aufenthaltstitel years renew রেসিডেন্স"
+  },
+  {
+   "id": "after-graduation",
+   "title": "After you graduate",
+   "text": "After graduating in Germany you can get a residence permit of up to 18 months to look for skilled work.",
+   "publisher": "Make it in Germany (Federal Government)",
+   "url": "https://www.make-it-in-germany.com/en/visa-residence/types/studying",
+   "checked": "2026-12-26",
+   "keywords": "after graduation graduate job search jobseeker 18 months stay permanent settle পড়াশোনার পর চাকরি"
+  },
+  {
+   "id": "ua-fee",
+   "title": "uni-assist fees",
+   "text": "uni-assist charges €75 for the first course you choose in a semester and €30 for each additional one. A VPD costs the same.",
+   "publisher": "uni-assist",
+   "url": "https://www.uni-assist.de/en/how-to-apply/pay-all-fees/handling-fees/",
+   "checked": "2026-12-26",
+   "keywords": "uni-assist uniassist fee fees cost pay handling vpd application ইউনি অ্যাসিস্ট ফি"
+  },
+  {
+   "id": "vpd-what",
+   "title": "VPD: what it is",
+   "text": "A VPD is a certificate from uni-assist for one specific university. It shows how uni-assist evaluates your certificates and converts your grade to the German scale. You then submit it to the university yourself. Only some universities ask for it.",
+   "publisher": "uni-assist",
+   "url": "https://uni-assist.de/en/how-to-apply/plan-your-application/vpd",
+   "checked": "2026-12-26",
+   "keywords": "vpd vorprüfungsdokumentation preliminary review uni-assist grade cgpa conversion german ভিপিডি"
+  },
+  {
+   "id": "vpd-time",
+   "title": "VPD: time and validity",
+   "text": "A VPD usually takes 4 to 6 weeks, so request it at least 8 weeks before the deadline. It is valid for one year from its issue date.",
+   "publisher": "uni-assist",
+   "url": "https://uni-assist.de/en/how-to-apply/plan-your-application/vpd",
+   "checked": "2026-12-26",
+   "keywords": "vpd time weeks long valid validity deadline processing কতদিন"
+  },
+  {
+   "id": "ua-bd",
+   "title": "uni-assist: Bangladesh documents",
+   "text": "From Bangladesh, uni-assist asks for your school leaving certificate with subjects and grades, your university diploma with subjects and grades if you have one, and your university's grading system including the minimum passing grade.",
+   "publisher": "uni-assist",
+   "url": "https://www.uni-assist.de/en/tools/info-country-by-country/details-country/country/bd/",
+   "checked": "2026-12-26",
+   "keywords": "uni-assist bangladesh documents transcript grading system hsc ssc certificate marksheet minimum passing grade ট্রান্সক্রিপ্ট"
+  },
+  {
+   "id": "ua-deadline",
+   "title": "uni-assist: deadlines",
+   "text": "Your documents and payment must reach uni-assist before the university's deadline. That is often 15 July for the winter semester and 15 January for the summer semester, but many universities set earlier dates for master's programs.",
+   "publisher": "uni-assist",
+   "url": "https://uni-assist.de/en/how-to-apply/plan-your-application/deadlines-processing-time",
+   "checked": "2026-12-26",
+   "keywords": "deadline deadlines uni-assist winter summer semester intake last date apply when শেষ তারিখ ডেডলাইন আবেদন"
+  },
+  {
+   "id": "ua-processing",
+   "title": "uni-assist: processing time",
+   "text": "uni-assist usually needs 4 to 6 weeks and recommends applying and paying at least 8 weeks before the deadline.",
+   "publisher": "uni-assist",
+   "url": "https://uni-assist.de/en/how-to-apply/plan-your-application/deadlines-processing-time",
+   "checked": "2026-12-26",
+   "keywords": "uni-assist processing time weeks long how early apply সময়"
+  },
+  {
+   "id": "ua-certified",
+   "title": "Certified copies",
+   "text": "The university you choose decides whether your documents must be certified. Many accept simple scans. If certified copies are required, they must be sent on paper.",
+   "publisher": "uni-assist",
+   "url": "https://uni-assist.de/en/faqs/assemble-your-documents/",
+   "checked": "2026-12-26",
+   "keywords": "certified copy copies attested notary scan upload university documents সত্যায়িত"
+  },
+  {
+   "id": "ua-translation",
+   "title": "Translations for uni-assist",
+   "text": "Documents that are not in German or English generally have to be translated into German or English.",
+   "publisher": "uni-assist",
+   "url": "https://uni-assist.de/en/faqs/assemble-your-documents/",
+   "checked": "2026-12-26",
+   "keywords": "translation translate documents bangla german english uni-assist অনুবাদ"
+  },
+  {
+   "id": "ua-result",
+   "title": "uni-assist result",
+   "text": "uni-assist only checks your application. The university decides whether you are admitted.",
+   "publisher": "uni-assist",
+   "url": "https://www.uni-assist.de/en/how-to-apply/send-track/status-evaluation-result-admission/",
+   "checked": "2026-12-26",
+   "keywords": "uni-assist result evaluation okay faulty admission decision who decides rejected rejection ফলাফল"
+  },
+  {
+   "id": "ua-negative",
+   "title": "uni-assist: negative result",
+   "text": "A negative uni-assist result means your application does not meet all criteria, for example because documents are missing or late. You can upload missing documents until the deadline and it will be checked again. After the deadline you can only apply again in a later semester.",
+   "publisher": "uni-assist",
+   "url": "https://www.uni-assist.de/en/how-to-apply/send-track/status-evaluation-result-admission/",
+   "checked": "2026-12-26",
+   "keywords": "rejected rejection negative faulty missing documents reapply uni-assist reason why রিজেক্ট প্রত্যাখ্যান"
+  },
+  {
+   "id": "formal-rejection",
+   "title": "Rejected for \"formal\" reasons",
+   "text": "Universität Hamburg lists three likely causes of a formal rejection: documents not submitted by the deadline, documents incomplete, or entry requirements not met. Other universities may word this differently.",
+   "publisher": "Universität Hamburg",
+   "url": "https://www.uni-hamburg.de/en/campuscenter/bewerbung/bachelor-staatsexamen/ablehnungsbescheid/ablehnung-formal.html",
+   "checked": "2026-12-26",
+   "keywords": "rejected rejection formal reason ablehnung ablehnungsbescheid formale gründe university letter admission why রিজেক্ট প্রত্যাখ্যান কারণ"
+  },
+  {
+   "id": "tuition-bw",
+   "title": "Tuition: Baden-Württemberg",
+   "text": "State universities in Baden-Württemberg charge international students from outside the EU €1,500 per semester, with some exemptions.",
+   "publisher": "Ministry of Science, Baden-Württemberg",
+   "url": "https://mwk.baden-wuerttemberg.de/de/hochschulen-studium/studium/studienfinanzierung/gebuehren-fuer-internationale-studierende-und-zweitstudium/tuition-fees-for-international-students",
+   "checked": "2026-12-26",
+   "keywords": "tuition fee fees baden württemberg stuttgart freiburg heidelberg karlsruhe kit tübingen mannheim konstanz ulm semester cost টিউশন ফি"
+  },
+  {
+   "id": "tuition-tum",
+   "title": "Tuition: TUM",
+   "text": "TUM usually charges new students from outside the EU €2,000 or €3,000 per semester for a bachelor's and €4,000 or €6,000 for a master's. For students starting from winter semester 2027/28 this rises to €2,300 or €3,400 and €4,600 or €6,800.",
+   "publisher": "Technical University of Munich",
+   "url": "https://www.tum.de/en/studies/fees/tuition",
+   "checked": "2026-12-26",
+   "keywords": "tuition fee fees tum munich technical university semester cost bachelor master টিউশন ফি"
+  },
+  {
+   "id": "insurance-duty",
+   "title": "Student health insurance",
+   "text": "Students enrolled at a state or state-recognised university must have health insurance. Statutory student insurance generally ends in the semester you turn 30.",
+   "publisher": "gesund.bund.de (Federal Ministry of Health)",
+   "url": "https://gesund.bund.de/en/student-health-insurance",
+   "checked": "2026-12-26",
+   "keywords": "health insurance krankenversicherung student statutory compulsory age 30 স্বাস্থ্য বীমা"
+  },
+  {
+   "id": "insurance-cost",
+   "title": "Student health insurance: cost",
+   "text": "At Techniker Krankenkasse, statutory student insurance costs €148.86 a month from January 2027 if you are 23 or older without children, and €141.16 if you are younger. Other insurers differ slightly.",
+   "publisher": "Techniker Krankenkasse (statutory health insurer)",
+   "url": "https://www.tk.de/en/service-faqs/contributions/contribution-students-2038022",
+   "checked": "2026-12-26",
+   "keywords": "health insurance cost monthly price krankenkasse tk student contribution বীমা খরচ"
+  }
+ ]
+}
