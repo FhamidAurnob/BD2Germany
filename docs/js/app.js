@@ -2,76 +2,51 @@ import { BACHELOR_ECTS, convertGrade, ectsFactor, ectsMatch, ectsOverall, estima
 import { GUIDES } from './guides.js';
 import { translate, speechSupported, listen, speak, readText, hasVoice } from './translator.js';
 import { mapView } from './map.js';
+import { $, $$, emptyState, esc, euro, hero, hostOf, icon, num, plural, renderPaged, routeParams, safeUrl, skeleton, store, toast } from './ui.js';
+import { bindSaves, DAAD_URL, daadCredit, fromDaad, hasDetails, programCard, saved, toggleSaved, tuitionText } from './cards.js';
+import { daysLabel, daysUntil, parseDeadline, formatDate, programDeadlines, urgency } from './dates.js';
+import { initNav } from './nav.js';
+import { homeView } from './home.js';
+import { dashboardView } from './dashboard.js';
 
-const VERSION = '0.3.0-web';
-const DAAD_URL = 'https://www.daad.de/international-programmes';
+const VERSION = '0.6.0-web';
 // Android app download (Google Drive). Update this link when a new APK is shared.
 const APK_URL = 'https://drive.google.com/file/d/1T9CvGvL6zkzb32EjyTQh8nXlLxjeCrOt/view?usp=sharing';
 const EMBASSY_URL = 'https://dhaka.diplo.de/bd-en/service/2685884-2685884';
 
-// ---------------------------------------------------------------- helpers
-const $ = (sel, root = document) => root.querySelector(sel);
-const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
-const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const num = (v) => { const n = parseFloat(String(v).replace(',', '.')); return Number.isFinite(n) ? n : null; };
-const euro = (n) => `€${Number(n).toLocaleString('en-US')}`;
-const safeUrl = (u) => (/^https?:\/\//i.test(u || '') ? u : '');
-const hostOf = (url) => { try { return new URL(/\/\//.test(url) ? url : `https://${url}`).hostname.toLowerCase().replace(/^www\./, ''); } catch { return ''; } };
-
-const store = {
-  get(key, fallback) { try { const v = localStorage.getItem(`bd2g.${key}`); return v == null ? fallback : JSON.parse(v); } catch { return fallback; } },
-  set(key, value) { try { localStorage.setItem(`bd2g.${key}`, JSON.stringify(value)); } catch { /* storage full or blocked */ } },
-};
-
-function toast(msg) {
-  const t = $('#toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  clearTimeout(toast.timer);
-  toast.timer = setTimeout(() => t.classList.remove('show'), 2600);
-}
-
-function hero({ title, text = '', eyebrow = '', back = '', extra = '' }) {
-  return `<section class="hero"><div class="hero-inner">
-    ${back ? `<a class="back" href="${back}">← Back</a>` : ''}
-    ${eyebrow ? `<div class="eyebrow">${esc(eyebrow)}</div>` : ''}
-    <h1>${title}</h1>
-    ${text ? `<p>${text}</p>` : ''}
-    ${extra}
-  </div></section>`;
-}
-
-const daadCard = (text = 'Looking for more programs? Search the official DAAD International Programmes database (opens on daad.de).') => `
-  <div class="card daad reveal">
-    <div class="icon-badge" style="background:rgba(255,255,255,.12)">🌐</div>
+const daadCard = (text = 'Looking for more programmes? Search the official DAAD International Programmes database (opens on daad.de).') => `
+  <div class="card daad">
+    ${icon('globe', 'lead')}
     <div class="grow"><b>DAAD International Programmes</b><p>${text}</p></div>
-    <a class="btn gold" href="${DAAD_URL}" target="_blank" rel="noopener">Open DAAD search ↗</a>
+    <a class="btn secondary" href="${DAAD_URL}" target="_blank" rel="noopener">Open DAAD search ${icon('external-link')}</a>
   </div>`;
 
-const apkButton = (cls = 'gold') => `<a class="btn ${cls}" href="${APK_URL}" target="_blank" rel="noopener">📱 Download the Android app</a>`;
+const apkButton = (cls = '') => `<a class="btn ${cls}" href="${APK_URL}" target="_blank" rel="noopener">${icon('download')} Download the Android app</a>`;
 
 const apkCard = () => `
-  <div class="card apk reveal">
-    <div class="icon-badge" style="background:rgba(255,255,255,.12)">📱</div>
+  <div class="card apk">
+    ${icon('smartphone', 'lead')}
     <div class="grow"><b>Get BD2Germany on Android</b>
       <p>Free APK with the same tools, offline guides and camera translation. It opens on Google Drive: tap the download icon, then open the file to install.</p>
-      <p class="small apk-note">First time? Android may ask you to allow installs from this source: tap <b>Settings</b> → turn on <b>Allow from this source</b> for your browser or Files app, then go back and tap <b>Install</b>. The app checks for updates by itself.</p></div>
+      <p class="small apk-note">First time? Android may ask you to allow installs from this source: tap <b>Settings</b>, then turn on <b>Allow from this source</b> for your browser or Files app, then go back and tap <b>Install</b>. The app checks for updates by itself.</p></div>
     ${apkButton()}
   </div>`;
 
-const dataWarning = (note) => `<div class="notice reveal"><span>⚠️</span><div><b>Check before you apply.</b> ${esc(note || 'Program details are starter estimates compiled for this pilot, not verified data. Deadlines, fees and requirements change every year, so always confirm on the university\'s official page.')}</div></div>`;
+const dataWarning = (note) => `<div class="notice">${icon('triangle-alert')}<div><b>Check before you apply.</b> ${esc(note || 'Programme details are starter estimates compiled for this pilot, not verified data. Deadlines, fees and requirements change every year, so always confirm on the university\'s official page.')}</div></div>`;
 
 // ---------------------------------------------------------------- data
-const data = { programs: [], universities: [], phrases: [], notes: {} };
+const data = { programs: [], universities: [], phrases: [], notes: {}, updated: {} };
 async function loadData() {
-  const [p, u, ph] = await Promise.all(['programs', 'universities', 'phrases'].map((f) => fetch(`data/${f}.json`).then((r) => r.json())));
+  const [p, u, ph, updated] = await Promise.all(['programs', 'universities', 'phrases', 'updated'].map((f) => fetch(`data/${f}.json`).then((r) => r.json())));
+  // An `updated` date inside a data file wins over updated.json.
+  data.updated = { ...updated, ...(p.updated && { programs: p.updated }), ...(u.updated && { universities: u.updated }) };
   data.programs = p.programs;
   data.notes.programs = p.note;
   data.universities = u.universities;
   data.notes.universities = u.note;
   data.phrases = ph.categories;
   data.notes.phrases = ph.note;
-  // Link programs to universities by website domain, as the Android app does.
+  // Link programmes to universities by website domain, as the Android app does.
   for (const uni of data.universities) {
     const hosts = new Set([...(uni.domains || []), hostOf(uni.website)].filter(Boolean));
     uni.programs = data.programs.filter((pr) => hosts.has(hostOf(pr.website)));
@@ -83,102 +58,27 @@ async function loadData() {
 const programById = (id) => data.programs.find((p) => p.id === id);
 const uniForProgram = (p) => data.universities.find((u) => u.programs.includes(p));
 
-// saved programs
-const saved = () => new Set(store.get('saved', []));
-function toggleSaved(id) {
-  const s = saved();
-  s.has(id) ? s.delete(id) : s.add(id);
-  store.set('saved', [...s]);
-  return s.has(id);
-}
-
-// ---------------------------------------------------------------- views
-const FEATURES = [
-  { href: '#/programs', emoji: '🎓', title: 'Find programs', text: 'Search bachelor\'s and master\'s programs by field, intake and fees', tint: 'rgba(15,163,107,.14)' },
-  { href: '#/universities', emoji: '🏛️', title: 'Universities', text: 'Directory of German universities by city and state', tint: 'rgba(27,47,99,.12)' },
-  { href: '#/map', emoji: '🗺️', title: 'Germany map', text: 'Cities, universities, embassy, airports and stations, with your location and city costs', tint: 'rgba(20,184,166,.14)' },
-  { href: '#/vpd', emoji: '🧮', title: 'VPD calculator', text: 'Convert your CGPA to the German grade', tint: 'rgba(255,206,58,.25)' },
-  { href: '#/ects', emoji: '📚', title: 'ECTS matcher', text: 'Turn your credits into ECTS and check subject fit', tint: 'rgba(20,184,166,.14)' },
-  { href: '#/chances', emoji: '📈', title: 'Admission chances', text: 'A transparent estimate for each master\'s program', tint: 'rgba(244,42,65,.1)' },
-  { href: '#/guides', emoji: '🗺️', title: 'Guides', text: 'Roadmap, uni-assist, blocked account, visa portal (CSP)', tint: 'rgba(255,162,58,.18)' },
-  { href: '#/guide/documents', emoji: '✅', title: 'Document checklist', text: 'Tick off every paper you need', tint: 'rgba(15,163,107,.14)' },
-  { href: '#/applications', emoji: '📌', title: 'My applications', text: 'Your shortlist with status, steps and deadlines', tint: 'rgba(27,47,99,.12)' },
-  { href: '#/translator', emoji: '🗣️', title: 'Translator', text: 'German to English or Bangla by typing, voice or camera', tint: 'rgba(20,184,166,.14)' },
-  { href: '#/phrases', emoji: '💬', title: 'German for daily life', text: 'Everyday phrases with pronunciation, English and Bangla', tint: 'rgba(255,206,58,.25)' },
-  { href: DAAD_URL, emoji: '🌐', title: 'DAAD search', text: 'The official DAAD International Programmes database', tint: 'rgba(244,42,65,.1)', external: true },
-  { href: '#/about', emoji: 'ℹ️', title: 'About', text: 'Who made this, sources, privacy and disclaimer', tint: 'rgba(100,116,139,.14)' },
-];
-
-function homeView() {
-  const apps = store.get('apps', []);
-  const hour = new Date().getHours();
-  const greet = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
-  return {
-    html: hero({
-      eyebrow: `${greet} 👋`,
-      title: 'Your path from Bangladesh<br>to German universities',
-      text: 'Everything in one place: find programs, convert your grade, check your chances, follow the visa steps and learn the German you need on day one. Free, for every subject.',
-      extra: `<div class="stats">
-        <div class="stat"><b data-count="${data.programs.length}">0</b><span>starter programs</span></div>
-        <div class="stat"><b data-count="${data.universities.length}">0</b><span>universities</span></div>
-        <div class="stat"><b data-count="${data.fields.length}">0</b><span>fields of study</span></div>
-        <div class="stat"><b data-count="${data.phrases.reduce((s, c) => s + c.phrases.length, 0)}">0</b><span>German phrases</span></div>
-      </div>
-      <div class="hero-cta">${apkButton()}<a class="btn secondary" href="#/programs">Find programs</a></div>`,
-    }) + `<div class="wrap stack">
-      ${apkCard()}
-      <div class="grid cols-3">
-        ${FEATURES.map((f, i) => `<a class="card tile lift reveal" style="--i:${i};--tint:${f.tint}" href="${f.href}" ${f.external ? 'target="_blank" rel="noopener"' : ''}>
-          <span class="emoji">${f.emoji}</span><h3>${f.title}</h3><p>${f.text}</p></a>`).join('')}
-      </div>
-      ${apps.length ? `<a class="card lift reveal" href="#/applications"><h2><span class="icon-badge">📌</span> You're tracking ${apps.length} application${apps.length > 1 ? 's' : ''}</h2><p class="muted" style="margin:0">Open My applications to update their status and steps.</p></a>` : ''}
-    </div>`,
-    mount(root) {
-      $$('[data-count]', root).forEach((el) => {
-        const target = +el.dataset.count;
-        const start = performance.now();
-        const step = (t) => {
-          const k = Math.min(1, (t - start) / 1200);
-          el.textContent = Math.round(target * (1 - Math.pow(1 - k, 3)));
-          if (k < 1) requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
-      });
-    },
-  };
-}
-
-// ---------- Programs
-function programCard(p, i, isSaved) {
-  return `<a class="card prog lift reveal" style="--i:${Math.min(i, 12)}" href="#/program/${encodeURIComponent(p.id)}">
-    <div class="head"><div><h3>${esc(p.name)}</h3><div class="uni">${esc(p.university)} · ${esc(p.city)}</div></div>
-      <button class="icon-btn" data-save="${esc(p.id)}" aria-label="Save program">${isSaved ? '❤️' : '🤍'}</button></div>
-    <div class="meta">
-      <span class="tag navy">${esc(p.degree)}</span>
-      <span class="tag">${esc(p.field)}</span>
-      <span class="tag">${esc(p.language)}</span>
-      ${p.intakes.map((x) => `<span class="tag gold">${x === 'Winter' ? '❄️' : '☀️'} ${x}</span>`).join('')}
-      ${p.tuitionPerSemester === 0 ? '<span class="tag green">No tuition</span>' : `<span class="tag red">${euro(p.tuitionPerSemester)}/sem</span>`}
-    </div>
-  </a>`;
-}
-
+// ---------- Programmes
 function programsView() {
-  const f = store.get('programFilters', { q: '', degree: '', intake: '', field: '', free: false, saved: false });
+  const none = { q: '', degree: '', intake: '', field: '', free: false, saved: false };
+  const params = routeParams();
+  // A link such as #/programs?q=physics starts a fresh search instead of adding to the last one.
+  const f = Object.keys(params).length ? { ...none, ...params, free: params.free === '1', saved: params.saved === '1' } : store.get('programFilters', none);
   return {
-    html: hero({ eyebrow: 'Find programs', title: 'Programs for every subject', text: 'Search the starter list by name, university or city, then filter by degree, intake, field and fees.' }) +
+    html: hero({ title: 'Programmes for every subject', text: 'Search the starter list by name, university or city, then filter by degree, intake, field and fees.' }) +
       `<div class="wrap stack">
-        <div class="search reveal"><input class="input" id="q" type="search" placeholder="Search programs, universities, cities…" value="${esc(f.q)}" autocomplete="off"></div>
-        <div class="card reveal stack">
+        <div class="search">${icon('search')}<input class="input" id="q" type="search" aria-label="Search programmes" placeholder="Search programmes, universities, cities…" value="${esc(f.q)}" autocomplete="off"></div>
+        <div class="card stack filters">
           <div class="chips" id="degree">${['', 'Bachelor', 'Master'].map((d) => `<button class="chip ${f.degree === d ? 'on' : ''}" data-v="${d}">${d || 'All degrees'}</button>`).join('')}</div>
-          <div class="chips" id="intake">${['', 'Winter', 'Summer'].map((d) => `<button class="chip ${f.intake === d ? 'on' : ''}" data-v="${d}">${d ? `${d === 'Winter' ? '❄️' : '☀️'} ${d} intake` : 'Any intake'}</button>`).join('')}</div>
+          <div class="chips" id="intake">${['', 'Winter', 'Summer'].map((d) => `<button class="chip ${f.intake === d ? 'on' : ''}" data-v="${d}">${d ? `${icon(d === 'Winter' ? 'snowflake' : 'sun')} ${d} intake` : 'Any intake'}</button>`).join('')}</div>
           <div class="row">
-            <select class="input grow" id="field"><option value="">All fields</option>${data.fields.map((x) => `<option ${f.field === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>
+            <select class="input grow" id="field" aria-label="Field of study"><option value="">All fields</option>${data.fields.map((x) => `<option ${f.field === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>
             <label class="toggle">No tuition <input type="checkbox" id="free" ${f.free ? 'checked' : ''}></label>
             <label class="toggle">Saved only <input type="checkbox" id="savedOnly" ${f.saved ? 'checked' : ''}></label>
           </div>
         </div>
         ${dataWarning(data.notes.programs)}
+        <p class="source">Most programmes on this list come from ${daadCredit}, the database of the German Academic Exchange Service.</p>
         <div class="result-count" id="count"></div>
         <div class="grid cols-2" id="list"></div>
         ${daadCard()}
@@ -192,10 +92,11 @@ function programsView() {
         const res = data.programs.filter((p) =>
           (!q || `${p.name} ${p.university} ${p.city} ${p.field} ${p.state}`.toLowerCase().includes(q)) &&
           (!f.degree || p.degree === f.degree) && (!f.intake || p.intakes.includes(f.intake)) &&
-          (!f.field || p.field === f.field) && (!f.free || p.tuitionPerSemester === 0) && (!f.saved || s.has(p.id)));
-        $('#count', root).textContent = `${res.length} program${res.length === 1 ? '' : 's'}`;
-        list.innerHTML = res.length ? res.map((p, i) => programCard(p, i, s.has(p.id))).join('')
-          : `<div class="card empty" style="grid-column:1/-1"><span class="big">🔭</span>No programs match. Try fewer filters, or search the DAAD database below.</div>`;
+          (!f.field || p.field === f.field) && (!f.free || tuitionText(p) === 'No tuition') && (!f.saved || s.has(p.id)));
+        // Entries with admission details come first; the order is otherwise unchanged.
+        res.sort((a, b) => hasDetails(b) - hasDetails(a));
+        $('#count', root).textContent = plural(res.length, 'programme');
+        renderPaged(list, res, (p) => programCard(p, s.has(p.id)), { empty: emptyState('search', 'No programmes match. Remove a filter, or search the DAAD database below.') });
       };
       $('#q', root).addEventListener('input', (e) => { f.q = e.target.value; render(); });
       for (const id of ['degree', 'intake']) {
@@ -209,66 +110,61 @@ function programsView() {
       $('#field', root).addEventListener('change', (e) => { f.field = e.target.value; render(); });
       $('#free', root).addEventListener('change', (e) => { f.free = e.target.checked; render(); });
       $('#savedOnly', root).addEventListener('change', (e) => { f.saved = e.target.checked; render(); });
-      list.addEventListener('click', (e) => {
-        const b = e.target.closest('[data-save]'); if (!b) return;
-        e.preventDefault();
-        const on = toggleSaved(b.dataset.save);
-        b.textContent = on ? '❤️' : '🤍';
-        b.classList.remove('on'); void b.offsetWidth; b.classList.add('on');
-        toast(on ? 'Saved' : 'Removed from saved');
-        if (f.saved) render();
-      });
+      bindSaves(list, () => { if (f.saved) render(); });
       render();
     },
   };
 }
 
+const saveLabel = (on) => `${icon('bookmark', on ? 'filled' : '')} ${on ? 'Saved' : 'Save'}`;
 function programDetailView(id) {
   const p = programById(id);
   if (!p) return notFound();
   const uni = uniForProgram(p);
   const s = saved();
+  const upcoming = Object.fromEntries(programDeadlines(p).map((d) => [d.intake, d]));
+  const due = (intake, text) => { const d = upcoming[intake]; return esc(text) + (d ? ` <span class="due ${urgency(d.days)}">${daysLabel(d.days)}</span>` : ''); };
   const row = (label, value) => (value == null || value === '' ? '' : `<div><small>${label}</small><b>${value}</b></div>`);
   return {
     html: hero({
-      back: '#/programs', eyebrow: `${p.degree} · ${p.field}`, title: esc(p.name),
-      text: `${uni ? `<a style="color:var(--gold)" href="#/university/${encodeURIComponent(uni.id)}">${esc(p.university)}</a>` : esc(p.university)} · ${esc(p.city)}, ${esc(p.state)}`,
+      back: '#/programs', title: esc(p.name),
+      text: `${uni ? `<a href="#/university/${encodeURIComponent(uni.id)}">${esc(p.university)}</a>` : esc(p.university)} · ${esc(p.city)}, ${esc(p.state)}`,
     }) + `<div class="wrap stack">
-      <div class="card reveal">
+      <div class="card">
         <div class="row" style="justify-content:space-between;margin-bottom:16px">
-          <div class="chips">${p.intakes.map((x) => `<span class="tag gold">${x === 'Winter' ? '❄️' : '☀️'} ${x} intake</span>`).join('')}<span class="tag">${esc(p.language)}</span><span class="tag">${esc(p.uniType)}</span></div>
+          <div class="chips">${p.intakes.map((x) => `<span class="tag gold">${icon(x === 'Winter' ? 'snowflake' : 'sun')} ${x} intake</span>`).join('')}<span class="tag">${esc(p.language)}</span><span class="tag">${esc(p.uniType)}</span></div>
           <div class="row">
-            <button class="btn secondary small" id="save">${s.has(p.id) ? '❤️ Saved' : '🤍 Save'}</button>
-            <button class="btn small" id="track">📌 Add to My applications</button>
+            <button class="btn secondary small" id="save">${saveLabel(s.has(p.id))}</button>
+            <button class="btn small" id="track">${icon('plus')} Add to My applications</button>
           </div>
         </div>
         <div class="kv">
-          ${row('Winter deadline', esc(p.winterDeadline))}${row('Summer deadline', esc(p.summerDeadline))}
-          ${row('Tuition / semester', p.tuitionPerSemester === 0 ? 'None' : euro(p.tuitionPerSemester))}
+          ${row('Winter deadline', due('Winter', p.winterDeadline))}${row('Summer deadline', due('Summer', p.summerDeadline))}
+          ${row('Tuition', tuitionText(p) ?? 'Not listed')}
           ${row('Semester fee', p.semesterContribution ? `≈ ${euro(p.semesterContribution)}` : '')}
-          ${row('Duration', `${p.durationSemesters} semesters`)}${row('ECTS', p.ects || '')}
-          ${row('IELTS (min.)', p.ieltsMin ?? '')}${row('German', esc(p.germanLevel) || 'Not required')}
+          ${row('Duration', p.durationSemesters ? `${p.durationSemesters} semesters` : '')}${row('ECTS', p.ects || '')}
+          ${row('IELTS (min.)', p.ieltsMin ?? '')}${row('German', esc(p.germanLevel) || (hasDetails(p) ? 'Not required' : ''))}
           ${row('Typical grade', p.competitiveGrade ? `≈ ${p.competitiveGrade.toFixed(1)} (German)` : '')}
-          ${row('uni-assist', p.uniAssist ? 'Yes' : 'Apply directly')}
+          ${row('Apply through', hasDetails(p) ? (p.uniAssist ? 'uni-assist' : 'The university') : '')}
         </div>
       </div>
-      <div class="card reveal" style="--i:1"><h2><span class="icon-badge">📋</span>Requirements</h2><p style="margin:0">${esc(p.requirements) || 'See the official page.'}</p>
+      <div class="card"><h2>${icon('list-checks')}Requirements</h2><p style="margin:0">${esc(p.requirements) || 'See the official page.'}</p>
         <div class="row" style="margin-top:16px">
-          ${safeUrl(p.website) ? `<a class="btn" href="${esc(safeUrl(p.website))}" target="_blank" rel="noopener">Official program page ↗</a>` : ''}
+          ${safeUrl(p.website) ? `<a class="btn" href="${esc(safeUrl(p.website))}" target="_blank" rel="noopener">${fromDaad(p) ? 'Programme page on DAAD' : 'Official programme page'} ${icon('external-link')}</a>` : ''}
           ${p.degree === 'Master' ? '<a class="btn secondary" href="#/chances">Check my chances</a>' : ''}
           <a class="btn secondary" href="#/vpd">Convert my grade</a>
         </div></div>
-      ${dataWarning()}
+      ${fromDaad(p) ? `<div class="notice info">${icon('info')}<div>Source: ${daadCredit}, German Academic Exchange Service.${p.lastChecked ? ` Copied on ${esc(formatDate(new Date(`${p.lastChecked}T00:00`)))}.` : ''} The DAAD page has the current details.</div></div>` : dataWarning()}
     </div>`,
     mount(root) {
-      $('#save', root).addEventListener('click', (e) => { const on = toggleSaved(p.id); e.target.textContent = on ? '❤️ Saved' : '🤍 Save'; toast(on ? 'Saved' : 'Removed from saved'); });
+      $('#save', root).addEventListener('click', (e) => { const on = toggleSaved(p.id); e.currentTarget.innerHTML = saveLabel(on); toast(on ? 'Saved to your dashboard' : 'Removed from saved'); });
       $('#track', root).addEventListener('click', () => {
         const apps = store.get('apps', []);
         if (apps.some((a) => a.programId === p.id)) { toast('Already in My applications'); return; }
         const intake = p.intakes[0] || 'Winter';
         apps.push(newApp({ university: p.university, program: p.name, programId: p.id, intake, deadline: (intake === 'Winter' ? p.winterDeadline : p.summerDeadline) || '' }));
         store.set('apps', apps);
-        toast('Added to My applications 📌');
+        toast('Added to My applications');
       });
     },
   };
@@ -278,13 +174,13 @@ function programDetailView(id) {
 function universitiesView() {
   const f = { q: '', state: '', type: '', withPrograms: false };
   return {
-    html: hero({ eyebrow: 'Universities', title: 'German universities', text: 'Find universities by name, city or state. Those with programs in this app are marked.' }) +
+    html: hero({ title: 'German universities', text: 'Find universities by name, city or state. Those with programmes in this app are marked.' }) +
       `<div class="wrap stack">
-        <div class="search reveal"><input class="input" id="q" type="search" placeholder="Search by name or city…" autocomplete="off"></div>
-        <div class="card reveal row">
-          <select class="input grow" id="state"><option value="">All states</option>${data.states.map((x) => `<option>${esc(x)}</option>`).join('')}</select>
-          <select class="input grow" id="type"><option value="">All types</option>${data.uniTypes.map((x) => `<option>${esc(x)}</option>`).join('')}</select>
-          <label class="toggle">With programs here <input type="checkbox" id="wp"></label>
+        <div class="search">${icon('search')}<input class="input" id="q" type="search" aria-label="Search universities" placeholder="Search by name or city…" autocomplete="off"></div>
+        <div class="card row">
+          <select class="input grow" id="state" aria-label="State"><option value="">All states</option>${data.states.map((x) => `<option>${esc(x)}</option>`).join('')}</select>
+          <select class="input grow" id="type" aria-label="Type of university"><option value="">All types</option>${data.uniTypes.map((x) => `<option>${esc(x)}</option>`).join('')}</select>
+          <label class="toggle">With programmes here <input type="checkbox" id="wp"></label>
         </div>
         <div class="result-count" id="count"></div>
         <div class="grid cols-3" id="list"></div>
@@ -296,10 +192,10 @@ function universitiesView() {
         const res = data.universities.filter((u) => (!q || `${u.name} ${u.city || ''} ${u.state || ''}`.toLowerCase().includes(q)) &&
           (!f.state || u.state === f.state) && (!f.type || u.type === f.type) && (!f.withPrograms || u.programs.length));
         $('#count', root).textContent = `${res.length} universit${res.length === 1 ? 'y' : 'ies'}`;
-        $('#list', root).innerHTML = res.length ? res.map((u, i) => `<a class="card lift reveal" style="--i:${Math.min(i, 12)}" href="#/university/${encodeURIComponent(u.id)}">
-          <h3>${esc(u.name)}</h3><div class="muted small">📍 ${esc([u.city, u.state].filter(Boolean).join(', ') || 'Germany')}</div>
-          <div class="meta row" style="margin-top:10px;gap:6px"><span class="tag">${esc(u.type)}</span>${u.programs.length ? `<span class="tag green">${u.programs.length} program${u.programs.length > 1 ? 's' : ''}</span>` : ''}</div></a>`).join('')
-          : '<div class="card empty" style="grid-column:1/-1"><span class="big">🏛️</span>No universities match.</div>';
+        renderPaged($('#list', root), res, (u) => `<a class="card lift" href="#/university/${encodeURIComponent(u.id)}">
+          <h3>${esc(u.name)}</h3><p class="muted small place">${icon('map-pin')} ${esc([u.city, u.state].filter(Boolean).join(', ') || 'Germany')}</p>
+          <div class="row tags"><span class="tag">${esc(u.type)}</span>${u.programs.length ? `<span class="tag green">${plural(u.programs.length, 'programme')}</span>` : ''}</div></a>`,
+        { empty: emptyState('university', 'No universities match. Remove a filter or check the spelling.') });
       };
       $('#q', root).addEventListener('input', (e) => { f.q = e.target.value; render(); });
       $('#state', root).addEventListener('change', (e) => { f.state = e.target.value; render(); });
@@ -315,32 +211,32 @@ function universityDetailView(id) {
   if (!u) return notFound();
   const s = saved();
   return {
-    html: hero({ back: '#/universities', eyebrow: u.type, title: esc(u.name), text: `📍 ${esc([u.city, u.state].filter(Boolean).join(', ') || 'Germany')}` }) +
+    html: hero({ back: '#/universities', title: esc(u.name), text: `${esc([u.city, u.state].filter(Boolean).join(', ') || 'Germany')}` }) +
       `<div class="wrap stack">
-        <div class="card reveal row" style="justify-content:space-between">
+        <div class="card row" style="justify-content:space-between">
           <div><b>Official website</b><div class="muted small">${esc(hostOf(u.website))}</div></div>
-          <div class="row" style="gap:8px"><a class="btn secondary" href="#/map/uni/${encodeURIComponent(u.id)}">🗺️ On the map</a>
-          ${safeUrl(u.website) ? `<a class="btn" href="${esc(safeUrl(u.website))}" target="_blank" rel="noopener">Visit website ↗</a>` : ''}</div>
+          <div class="row" style="gap:8px"><a class="btn secondary" href="#/map/uni/${encodeURIComponent(u.id)}">${icon('map')} On the map</a>
+          ${safeUrl(u.website) ? `<a class="btn" href="${esc(safeUrl(u.website))}" target="_blank" rel="noopener">Visit website ${icon('external-link')}</a>` : ''}</div>
         </div>
-        ${u.programs.length ? `<h2 class="reveal">Programs in this app</h2><div class="grid cols-2">${u.programs.map((p, i) => programCard(p, i, s.has(p.id))).join('')}</div>`
-          : daadCard('This app has no detailed programs for this university yet. Search its English-taught programs in the official DAAD database.')}
+        ${u.programs.length ? `<h2>Programmes in this app</h2><div class="grid cols-2">${u.programs.map((p) => programCard(p, s.has(p.id))).join('')}</div>`
+          : daadCard('This app has no detailed programmes for this university yet. Search its English-taught programmes in the official DAAD database.')}
       </div>`,
     mount(root) {
-      root.addEventListener('click', (e) => {
-        const b = e.target.closest('[data-save]'); if (!b) return;
-        e.preventDefault();
-        b.textContent = toggleSaved(b.dataset.save) ? '❤️' : '🤍';
-      });
+      return bindSaves(root);
     },
   };
 }
 
 // ---------- Tools hub
 function toolsView() {
-  const tools = FEATURES.filter((f) => ['#/vpd', '#/ects', '#/chances'].includes(f.href));
+  const tools = [
+    { href: '#/vpd', icon: 'calculator', title: 'VPD calculator', text: 'Convert your CGPA to the German grade' },
+    { href: '#/ects', icon: 'scale', title: 'ECTS matcher', text: 'Turn your credits into ECTS and check subject fit' },
+    { href: '#/chances', icon: 'chart-line', title: 'Admission chances', text: 'A transparent estimate for each master\'s programme' },
+  ];
   return {
-    html: hero({ eyebrow: 'Tools', title: 'Calculators', text: 'Convert your grade, match your credits and see where you stand. Use them in this order for the best estimate.' }) +
-      `<div class="wrap"><div class="grid cols-3">${tools.map((f, i) => `<a class="card tile lift reveal" style="--i:${i};--tint:${f.tint}" href="${f.href}"><span class="emoji">${f.emoji}</span><h3>${i + 1}. ${f.title}</h3><p>${f.text}</p></a>`).join('')}</div></div>`,
+    html: hero({ title: 'Calculators', text: 'Convert your grade, match your credits and see where you stand. Use them in this order for the best estimate.' }) +
+      `<div class="wrap"><div class="grid cols-3">${tools.map((f, i) => `<a class="card tile lift" href="${f.href}">${icon(f.icon, 'lead')}<h3>${i + 1}. ${f.title}</h3><p>${f.text}</p></a>`).join('')}</div></div>`,
   };
 }
 
@@ -353,27 +249,27 @@ const PRESETS = [
 function vpdView() {
   const st = store.get('vpd', { grade: '', max: '4.00', min: '2.00' });
   return {
-    html: hero({ back: '#/tools', eyebrow: 'VPD grade calculator', title: 'Convert your grade to the German scale', text: 'uni-assist and most German universities use the modified Bavarian formula. 1.0 is the best German grade and 4.0 the lowest pass.' }) +
+    html: hero({ back: '#/tools', title: 'Convert your grade to the German scale', text: 'uni-assist and most German universities use the modified Bavarian formula. 1.0 is the best German grade and 4.0 the lowest pass.' }) +
       `<div class="wrap grid cols-2 start">
-        <div class="card reveal gauge-card">
+        <div class="card gauge-card">
           <div class="gauge">
             <svg viewBox="0 0 200 120"><path class="track" d="M20 110 A80 80 0 0 1 180 110" fill="none" stroke-width="16" stroke-linecap="round"/>
-              <defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#f42a41"/><stop offset=".5" stop-color="#ffce3a"/><stop offset="1" stop-color="#0fa36b"/></linearGradient></defs>
+              <defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="var(--danger)"/><stop offset=".5" stop-color="var(--gold)"/><stop offset="1" stop-color="var(--ok)"/></linearGradient></defs>
               <path class="bar" id="bar" d="M20 110 A80 80 0 0 1 180 110" fill="none" stroke="url(#gg)" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg>
             <div class="value"><b id="gv">–</b><span id="gb">Enter your grade</span></div>
           </div>
           <p class="muted small" id="exact" style="text-align:center;margin:0"></p>
         </div>
-        <div class="card reveal stack" style="--i:1">
-          <h2><span class="icon-badge">🧮</span>Your grades</h2>
+        <div class="card stack">
+          <h2>${icon('calculator')}Your grades</h2>
           <div class="chips" id="presets">${PRESETS.map((p, i) => `<button class="chip" data-i="${i}">${p.label}</button>`).join('')}</div>
           <div class="field"><label for="g">Your CGPA / grade</label><input class="input" id="g" inputmode="decimal" value="${esc(st.grade)}" placeholder="e.g. 3.45"></div>
           <div class="row"><div class="field grow"><label for="mx">Best possible</label><input class="input" id="mx" inputmode="decimal" value="${esc(st.max)}"></div>
             <div class="field grow"><label for="mn">Lowest pass</label><input class="input" id="mn" inputmode="decimal" value="${esc(st.min)}"></div></div>
           <p class="muted small" style="margin:0">Check your transcript for the lowest passing grade. Many Bangladeshi universities use 2.00 on a 4.00 scale, but some differ.</p>
         </div>
-        <div class="card reveal" style="--i:2;grid-column:1/-1">
-          <h2><span class="icon-badge">∑</span>How it's calculated</h2>
+        <div class="card" style="grid-column:1/-1">
+          <h2>How it's calculated</h2>
           <div class="formula">German grade = 1 + 3 × (Best − Yours) ÷ (Best − Lowest pass)</div>
           <p class="muted" style="margin-bottom:0">uni-assist cuts the result after the first decimal (2.37 becomes 2.3). Your official VPD from uni-assist is what counts; this is a preview. Next: <a href="#/chances">check your chances</a>.</p>
         </div>
@@ -395,7 +291,7 @@ function vpdView() {
         }
         bar.style.strokeDashoffset = 100 - ((4 - r.truncated) / 3) * 100;
         $('#gv', root).textContent = r.truncated.toFixed(1);
-        $('#gb', root).textContent = `${r.band.english} · ${r.band.german}`;
+        $('#gb', root).textContent = `${r.band.english} (${r.band.german})`;
         $('#exact', root).textContent = `Exact: ${r.exact.toFixed(3)}`;
         store.set('germanGrade', r.truncated);
       };
@@ -416,30 +312,30 @@ const ECTS_TEMPLATES = [
 function ectsView() {
   const st = store.get('ects', { total: '160', categories: [], courses: [], nextId: 1 });
   return {
-    html: hero({ back: '#/tools', eyebrow: 'ECTS matcher', title: 'Do your credits match the program?', text: 'German universities count your bachelor\'s as 180 ECTS, whether it took 3 or 4 years. Add the program\'s required subject areas, then your courses, and see how much is covered.' }) +
+    html: hero({ back: '#/tools', title: 'Do your credits match the programme?', text: 'German universities count your bachelor\'s as 180 ECTS, whether it took 3 or 4 years. Add the programme\'s required subject areas, then your courses, and see how much is covered.' }) +
       `<div class="wrap stack">
         <div class="grid cols-2">
-          <div class="card reveal stack">
-            <h2><span class="icon-badge">🎓</span>Your degree</h2>
+          <div class="card stack">
+            <h2>${icon('graduation-cap')}Your degree</h2>
             <div class="row"><div class="field grow"><label for="tc">Total credits of your bachelor's</label><input class="input" id="tc" inputmode="decimal" value="${esc(st.total)}"></div></div>
             <div class="notice info" id="factor"></div>
           </div>
-          <div class="card reveal" style="--i:1;text-align:center">
+          <div class="card" style="text-align:center">
             <h2 style="justify-content:center">Overall subject match</h2>
             <div style="font-size:3.4rem;font-weight:800" id="overall">0%</div>
             <div class="progress"><i id="overallBar"></i></div>
             <p class="muted small" id="overallHint"></p>
-            <button class="btn small" id="useIt">Use in chance checker →</button>
+            <button class="btn small" id="useIt">Use in chance checker</button>
           </div>
         </div>
-        <div class="card reveal stack" style="--i:2">
-          <h2><span class="icon-badge">🧩</span>Required subject areas</h2>
+        <div class="card stack">
+          <h2>${icon('scale')}Required subject areas</h2>
           <div><span class="muted small">Start from a template:</span> <div class="chips" id="tpl" style="margin-top:6px">${ECTS_TEMPLATES.map((t, i) => `<button class="chip" data-i="${i}">${t.name}</button>`).join('')}</div></div>
           <form class="row" id="catForm"><input class="input grow" name="name" placeholder="Area, e.g. Mathematics" required><input class="input" style="width:130px" name="ects" inputmode="decimal" placeholder="Req. ECTS" required><button class="btn">Add area</button></form>
           <div id="cats"></div>
         </div>
-        <div class="card reveal stack" style="--i:3">
-          <h2><span class="icon-badge">📚</span>Your courses</h2>
+        <div class="card stack">
+          <h2>${icon('book-open')}Your courses</h2>
           <form class="row" id="courseForm"><input class="input grow" name="name" placeholder="Course name" required><input class="input" style="width:110px" name="credits" inputmode="decimal" placeholder="Credits" required>
             <select class="input grow" name="cat" id="catSelect"></select><button class="btn">Add course</button></form>
           <div id="courses"></div>
@@ -450,18 +346,18 @@ function ectsView() {
       const render = () => {
         save();
         const factor = ectsFactor(num(st.total));
-        $('#factor', root).innerHTML = factor ? `<span>ℹ️</span><div>1 of your credits = <b>${factor.toFixed(3)} ECTS</b> · your bachelor's = <b>${BACHELOR_ECTS} ECTS</b> (Germany counts it as 180, whether it took 3 or 4 years)</div>` : '<span>⚠️</span><div>Enter your bachelor\'s total credits.</div>';
+        $('#factor', root).innerHTML = factor ? `${icon('info')}<div>1 of your credits = <b>${factor.toFixed(3)} ECTS</b>. Your bachelor's = <b>${BACHELOR_ECTS} ECTS</b> (Germany counts it as 180, whether it took 3 or 4 years)</div>` : `${icon('triangle-alert')}<div>Enter your bachelor's total credits.</div>`;
         const matches = factor ? ectsMatch(st.categories, st.courses, factor) : [];
         const pct = ectsOverall(matches);
         $('#overall', root).textContent = `${pct}%`;
         requestAnimationFrame(() => { $('#overallBar', root).style.width = `${pct}%`; });
-        $('#overallHint', root).textContent = st.categories.length ? (pct >= 90 ? 'Great fit for this program.' : pct >= 70 ? 'Mostly covered: check the missing areas.' : 'Big gaps: the program may reject or ask for extra courses.') : 'Add subject areas to see your match.';
+        $('#overallHint', root).textContent = st.categories.length ? (pct >= 90 ? 'Great fit for this programme.' : pct >= 70 ? 'Mostly covered: check the missing areas.' : 'Big gaps: the programme may reject or ask for extra courses.') : 'Add subject areas to see your match.';
         $('#cats', root).innerHTML = matches.length ? matches.map((m) => `<div style="margin:12px 0">
-            <div class="row" style="justify-content:space-between"><b>${m.met ? '✅' : '⏳'} ${esc(m.category.name)}</b><span class="muted small">${m.matched.toFixed(1)} / ${m.category.required} ECTS <button class="icon-btn" data-delcat="${m.category.id}" aria-label="Remove">✕</button></span></div>
+            <div class="row" style="justify-content:space-between"><b>${icon(m.met ? 'check' : 'clock')} ${esc(m.category.name)}</b><span class="muted small">${m.matched.toFixed(1)} / ${m.category.required} ECTS <button class="icon-btn" data-delcat="${m.category.id}" aria-label="Remove">${icon('x')}</button></span></div>
             <div class="progress ${m.met ? '' : 'gold'}"><i style="width:${m.progress * 100}%"></i></div></div>`).join('')
-          : st.categories.length ? '' : '<p class="muted">No areas yet. Copy them from the program\'s requirements, or pick a template.</p>';
+          : st.categories.length ? '' : '<p class="muted">No areas yet. Copy them from the programme\'s requirements, or pick a template.</p>';
         $('#catSelect', root).innerHTML = `<option value="">No area</option>${st.categories.map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}`;
-        $('#courses', root).innerHTML = st.courses.length ? `<table class="list"><tr><th>Course</th><th>Credits</th><th>ECTS</th><th>Area</th><th></th></tr>${st.courses.map((c) => `<tr><td>${esc(c.name)}</td><td>${c.credits}</td><td>${factor ? (c.credits * factor).toFixed(1) : '–'}</td><td>${esc(st.categories.find((k) => k.id === c.categoryId)?.name || '–')}</td><td><button class="icon-btn" data-delcourse="${c.id}" aria-label="Remove">✕</button></td></tr>`).join('')}</table>`
+        $('#courses', root).innerHTML = st.courses.length ? `<table class="list"><tr><th>Course</th><th>Credits</th><th>ECTS</th><th>Area</th><th></th></tr>${st.courses.map((c) => `<tr><td>${esc(c.name)}</td><td>${c.credits}</td><td>${factor ? (c.credits * factor).toFixed(1) : '–'}</td><td>${esc(st.categories.find((k) => k.id === c.categoryId)?.name || '–')}</td><td><button class="icon-btn" data-delcourse="${c.id}" aria-label="Remove">${icon('x')}</button></td></tr>`).join('')}</table>`
           : '<p class="muted">Add the courses from your transcript that fit the areas above.</p>';
         st.lastPercent = pct;
         save();
@@ -508,10 +404,10 @@ function chancesView() {
   const masters = data.programs.filter((p) => p.degree === 'Master');
   const fields = [...new Set(masters.map((p) => p.field))].sort();
   return {
-    html: hero({ back: '#/tools', eyebrow: 'Admission chances', title: 'Where do you stand?', text: 'A transparent, rule-based estimate that compares your profile with each master\'s program\'s typical grade, language requirement and subject fit. It is a rough guide, not a prediction.' }) +
+    html: hero({ back: '#/tools', title: 'Where do you stand?', text: 'A transparent, rule-based estimate that compares your profile with each master\'s programme\'s typical grade, language requirement and subject fit. It is a rough guide, not a prediction.' }) +
       `<div class="wrap stack">
-        <div class="card reveal stack">
-          <h2><span class="icon-badge">👤</span>Your profile</h2>
+        <div class="card stack">
+          <h2>${icon('user')}Your profile</h2>
           <div class="row">
             <div class="field grow"><label for="cg">German grade (1.0–4.0)</label><input class="input" id="cg" inputmode="decimal" value="${esc(st.grade)}"></div>
             <div class="field grow"><label for="ci">IELTS (leave empty if none)</label><input class="input" id="ci" inputmode="decimal" value="${esc(st.ielts)}"></div>
@@ -522,8 +418,9 @@ function chancesView() {
           <div class="field"><label>Work experience: <b id="wv"></b></label><input type="range" id="cw" min="0" max="5" step="1" value="${st.work}"></div>
           <div class="row"><label class="toggle grow">GRE score <input type="checkbox" id="cgre" ${st.gre ? 'checked' : ''}></label><label class="toggle grow">Research publication <input type="checkbox" id="cpub" ${st.pub ? 'checked' : ''}></label></div>
         </div>
-        <div class="row" style="justify-content:space-between"><div class="result-count" id="count"></div><div class="chips">${Object.entries(LEVELS).reverse().map(([, l]) => `<span class="tag" style="background:${l.color}22;color:${l.color}">● ${l.label}</span>`).join('')}</div></div>
+        <div class="row" style="justify-content:space-between"><div class="result-count" id="count"></div><div class="chips">${Object.entries(LEVELS).reverse().map(([, l]) => `<span class="tag level-tag" style="--c:${l.color}">${l.label}</span>`).join('')}</div></div>
         <div class="grid cols-2" id="list"></div>
+        <p class="source">Many of these programmes come from ${daadCredit}.</p>
       </div>`,
     mount(root) {
       const render = () => {
@@ -533,20 +430,19 @@ function chancesView() {
         $$('input[type=range]', root).forEach((r) => r.style.setProperty('--p', `${((r.value - r.min) / (r.max - r.min)) * 100}%`));
         $('#wv', root).textContent = st.work ? `${st.work} year${st.work > 1 ? 's' : ''}` : 'None';
         const g = num(st.grade);
-        if (g == null || g < 1 || g > 4) { $('#list', root).innerHTML = '<div class="card empty" style="grid-column:1/-1"><span class="big">🎯</span>Enter a German grade between 1.0 and 4.0 to see estimates.</div>'; $('#count', root).textContent = ''; return; }
+        if (g == null || g < 1 || g > 4) { $('#list', root).innerHTML = emptyState('chart-line', 'Enter a German grade between 1.0 and 4.0 to see estimates.'); $('#count', root).textContent = ''; return; }
         const profile = { germanGrade: g, ielts: num(st.ielts), ectsMatchPercent: st.ects, workYears: st.work, hasGre: st.gre, hasPublication: st.pub };
         const res = masters.filter((p) => !st.field || p.field === st.field)
           .map((p) => ({ p, e: estimateChance(profile, p.competitiveGrade, p.ieltsMin, p.germanLevel) }))
           .sort((a, b) => b.e.score - a.e.score);
-        $('#count', root).textContent = `${res.length} master's programs, best match first`;
-        $('#list', root).innerHTML = res.map(({ p, e }, i) => {
+        $('#count', root).textContent = `${plural(res.length, "master's programme")}, best match first`;
+        renderPaged($('#list', root), res, ({ p, e }) => {
           const l = LEVELS[e.level];
-          return `<a class="card chance lift reveal" style="--i:${Math.min(i, 12)}" href="#/program/${encodeURIComponent(p.id)}">
+          return `<a class="card chance lift" href="#/program/${encodeURIComponent(p.id)}">
             <div class="row" style="justify-content:space-between;align-items:flex-start;flex-wrap:nowrap"><div><h3 style="margin:0">${esc(p.name)}</h3><div class="muted small">${esc(p.university)}</div></div><span class="level" style="color:${l.color}">${l.label}</span></div>
-            <div class="bar-wrap" style="margin-top:10px"><div class="progress"><i data-w="${Math.round(e.score * 100)}" style="background:${l.color}"></i></div><b class="small">${Math.round(e.score * 100)}%</b></div>
+            <div class="bar-wrap" style="margin-top:10px"><div class="progress"><i style="width:${Math.round(e.score * 100)}%;background:${l.color}"></i></div><b class="small">${Math.round(e.score * 100)}%</b></div>
             ${e.reasons.length ? `<ul>${e.reasons.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}</a>`;
-        }).join('');
-        requestAnimationFrame(() => $$('#list [data-w]', root).forEach((b) => { b.style.width = `${b.dataset.w}%`; }));
+        });
       };
       $$('input, select', root).forEach((el) => el.addEventListener('input', render));
       render();
@@ -555,15 +451,15 @@ function chancesView() {
 }
 
 // ---------- Guides
-const GUIDE_EMOJI = { map: '🗺️', school: '🏫', graduation: '🎓', checklist: '✅', assignment: '📝', translate: '🔤', money: '💶', flight: '✈️', home: '🏠', voice: '🗣️', transport: '🚌' };
+const GUIDE_ICON = { map: 'compass', school: 'school', graduation: 'graduation-cap', checklist: 'list-checks', assignment: 'file-text', translate: 'languages', money: 'wallet', flight: 'plane', home: 'house', voice: 'volume-2', transport: 'bus' };
 function guidesView() {
   return {
-    html: hero({ eyebrow: 'Guides', title: 'Step-by-step guides', text: 'From your first shortlist to your first week in Germany. Rules and amounts change, so each guide links to the official source.' }) +
+    html: hero({ title: 'Step-by-step guides', text: 'From your first shortlist to your first week in Germany. Rules and amounts change, so each guide links to the official source.' }) +
       `<div class="wrap"><div class="grid cols-3">${GUIDES.map((g, i) => {
         const done = checklistDone();
         const total = g.checklist.length;
         const ticked = g.checklist.filter((c) => done.has(c.id)).length;
-        return `<a class="card tile lift reveal" style="--i:${i}" href="#/guide/${g.id}"><span class="emoji">${GUIDE_EMOJI[g.iconKey] || '📘'}</span><h3>${esc(g.title)}</h3><p>${esc(g.subtitle)}</p>
+        return `<a class="card tile lift" href="#/guide/${g.id}">${icon(GUIDE_ICON[g.iconKey] || 'book-open', 'lead')}<h3>${esc(g.title)}</h3><p>${esc(g.subtitle)}</p>
           ${total ? `<div class="progress" style="margin-top:12px"><i style="width:${(ticked / total) * 100}%"></i></div><p class="small" style="margin-top:4px">${ticked} of ${total} done</p>` : ''}</a>`;
       }).join('')}</div></div>`,
   };
@@ -574,13 +470,13 @@ function guideDetailView(id) {
   if (!g) return notFound();
   const done = checklistDone();
   return {
-    html: hero({ back: '#/guides', eyebrow: g.subtitle, title: `${GUIDE_EMOJI[g.iconKey] || ''} ${esc(g.title)}` }) +
+    html: hero({ back: '#/guides', title: esc(g.title), text: esc(g.subtitle) }) +
       `<div class="wrap stack">
-        ${g.checklist.length ? `<div class="card reveal"><div class="row" style="justify-content:space-between"><h2 style="margin:0"><span class="icon-badge">✅</span>Checklist</h2><b id="cnt"></b></div>
+        ${g.checklist.length ? `<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${icon('list-checks')}Checklist</h2><b id="cnt"></b></div>
           <div class="progress" style="margin:12px 0"><i id="cbar"></i></div>
           ${g.checklist.map((c) => `<label class="check"><input type="checkbox" data-id="${esc(c.id)}" ${done.has(c.id) ? 'checked' : ''}><span>${esc(c.text)}</span></label>`).join('')}</div>` : ''}
-        ${g.steps.length ? `<div class="timeline">${g.steps.map((s, i) => `<div class="card step reveal" style="--i:${i}" data-n="${i + 1}"><h3>${esc(s.title)}</h3><p>${esc(s.body)}</p></div>`).join('')}</div>` : ''}
-        ${g.source ? `<div class="notice info reveal"><span>🔗</span><div>Official source: <a href="${esc(g.source)}" target="_blank" rel="noopener">${esc(hostOf(g.source))}</a>. Always confirm current rules there before you act.</div></div>` : ''}
+        ${g.steps.length ? `<div class="timeline">${g.steps.map((s, i) => `<div class="card step" data-n="${i + 1}"><h3>${esc(s.title)}</h3><p>${esc(s.body)}</p></div>`).join('')}</div>` : ''}
+        ${g.source ? `<div class="notice info">${icon('link')}<div>Official source: <a href="${esc(g.source)}" target="_blank" rel="noopener">${esc(hostOf(g.source))}</a>. Always confirm current rules there before you act.</div></div>` : ''}
       </div>`,
     mount(root) {
       const count = () => {
@@ -588,7 +484,7 @@ function guideDetailView(id) {
         const n = boxes.filter((b) => b.checked).length;
         $('#cnt', root).textContent = `${n} / ${boxes.length}`;
         $('#cbar', root).style.width = `${(n / boxes.length) * 100}%`;
-        if (n === boxes.length) toast('All done! 🎉');
+        if (n === boxes.length) toast('All done');
       };
       root.addEventListener('change', (e) => {
         const b = e.target.closest('.check input'); if (!b) return;
@@ -600,11 +496,11 @@ function guideDetailView(id) {
   };
 }
 
-// Help for students whose device reads German badly. Shown near every 🔊 button.
-const voiceHelp = () => `<details class="notice info reveal voice-help"><summary>🔊 Pronunciation sounds wrong or silent? Fix your device's voice</summary>
+// Help for students whose device reads German badly. Shown near every speaker button.
+const voiceHelp = () => `<details class="notice info voice-help"><summary>${icon('volume-2')} Pronunciation sounds wrong or silent? Fix your device's voice</summary>
   <div class="stack" style="margin-top:8px">
-    <p class="voice-warn hidden"><b>Your browser has no German voice yet</b>, so 🔊 may read German like English or stay silent.</p>
-    <p>The 🔊 buttons use your device's own text-to-speech voice. Add a German voice once and it sounds right everywhere:</p>
+    <p class="voice-warn hidden"><b>Your browser has no German voice yet</b>, so the speaker buttons may read German like English or stay silent.</p>
+    <p>The speaker buttons use your device's own text-to-speech voice. Add a German voice once and it sounds right everywhere:</p>
     <ul>
       <li><b>Android:</b> install <a href="https://play.google.com/store/apps/details?id=com.google.android.tts" target="_blank" rel="noopener">Speech Recognition &amp; Synthesis by Google</a>, then Settings › Text-to-speech output › Preferred engine › choose it. Tap its gear icon › Install voice data › Deutsch (and বাংলা) and download. Restart Chrome.</li>
       <li><b>Windows:</b> Settings › Time &amp; language › Speech › Add voices › German (Germany). Microsoft Edge also has natural online voices.</li>
@@ -619,17 +515,17 @@ const mountVoiceHelp = (root) => hasVoice('de-DE').then((ok) => {
 });
 
 // ---------- Phrases
-const CAT_EMOJI = { waving: '👋', flight: '✈️', hotel: '🏨', home: '🏠', badge: '🪪', bank: '🏦', school: '🎓', work: '💼', restaurant: '🍽️', cart: '🛒', train: '🚆', health: '🩺', emergency: '🚨', phone: '📱', people: '🧑‍🤝‍🧑', mail: '📮' };
+const CAT_ICON = { waving: 'hand', flight: 'plane', hotel: 'hotel', home: 'house', badge: 'id-card', bank: 'landmark', school: 'graduation-cap', work: 'briefcase', restaurant: 'utensils', cart: 'shopping-cart', train: 'train-front', health: 'stethoscope', emergency: 'siren', phone: 'smartphone', people: 'users', mail: 'mail' };
 function phrasesView() {
   let cat = data.phrases[0]?.id;
   let q = '';
   return {
-    html: hero({ eyebrow: 'German for daily life', title: 'Speak German from day one', text: 'Everyday phrases for the airport, flat hunting, offices, university, work and more, with pronunciation, English and Bangla. Tap 🔊 to hear them.' }) +
+    html: hero({ title: 'Speak German from day one', text: 'Everyday phrases for the airport, flat hunting, offices, university, work and more, with pronunciation, English and Bangla. Tap the speaker to hear them.' }) +
       `<div class="wrap stack">
-        <div class="search reveal"><input class="input" id="q" type="search" placeholder="Search German, English or Bangla…" autocomplete="off"></div>
-        <div class="cat-tabs" id="tabs">${data.phrases.map((c) => `<button class="chip" data-id="${c.id}">${CAT_EMOJI[c.icon] || '💬'} ${esc(c.title)}</button>`).join('')}</div>
+        <div class="search">${icon('search')}<input class="input" id="q" type="search" aria-label="Search phrases" placeholder="Search German, English or Bangla…" autocomplete="off"></div>
+        <div class="cat-tabs" id="tabs">${data.phrases.map((c) => `<button class="chip" data-id="${c.id}">${icon(CAT_ICON[c.icon] || 'messages-square')} ${esc(c.title)}</button>`).join('')}</div>
         ${voiceHelp()}
-        <div class="card reveal" id="list"></div>
+        <div class="card" id="list"></div>
         <p class="muted small">${esc(data.notes.phrases)}</p>
       </div>`,
     mount(root) {
@@ -638,10 +534,10 @@ function phrasesView() {
         $$('#tabs .chip', root).forEach((c) => c.classList.toggle('on', !term && c.dataset.id === cat));
         const items = term ? data.phrases.flatMap((c) => c.phrases.filter((p) => `${p.de} ${p.en} ${p.bn}`.toLowerCase().includes(term)))
           : data.phrases.find((c) => c.id === cat).phrases;
-        $('#list', root).innerHTML = items.length ? items.map((p, i) => `<div class="phrase reveal" style="--i:${Math.min(i, 15)}">
+        $('#list', root).innerHTML = items.length ? items.map((p, i) => `<div class="phrase">
           <div class="de" lang="de">${esc(p.de)}</div><div class="pron">${esc(p.pron)}</div><div class="en">${esc(p.en)}</div><div class="bn" lang="bn">${esc(p.bn)}</div>
-          <button class="icon-btn" data-say="${esc(p.de)}" aria-label="Listen">🔊</button></div>`).join('')
-          : '<div class="empty"><span class="big">💬</span>No phrases found.</div>';
+          <button class="icon-btn" data-say="${esc(p.de)}" aria-label="Listen">${icon('volume-2')}</button></div>`).join('')
+          : `<div class="empty">${icon('messages-square', 'big')}<p>No phrases found. Try another word.</p></div>`;
       };
       $('#tabs', root).addEventListener('click', (e) => { const c = e.target.closest('.chip'); if (!c) return; cat = c.dataset.id; q = ''; $('#q', root).value = ''; render(); });
       $('#q', root).addEventListener('input', (e) => { q = e.target.value; render(); });
@@ -659,24 +555,24 @@ function translatorView() {
   let rec = null;
   let stream = null;
   return {
-    html: hero({ eyebrow: 'Live translator', title: 'German → English or বাংলা', text: 'Type, speak or point your camera at German text: letters, signs, forms, menus.' }) +
+    html: hero({ title: 'German to English or বাংলা', text: 'Type, speak or point your camera at German text: letters, signs, forms, menus.' }) +
       `<div class="wrap stack">
-        <div class="card reveal stack">
+        <div class="card stack">
           <div class="row" style="justify-content:space-between">
-            <div class="modes" id="modes"><button data-m="type" class="on">⌨️ Type</button><button data-m="listen">🎙️ Listen</button><button data-m="camera">📷 Camera</button></div>
+            <div class="modes" id="modes"><button data-m="type" class="on">${icon('keyboard')} Type</button><button data-m="listen">${icon('mic')} Listen</button><button data-m="camera">${icon('camera')} Camera</button></div>
             <div class="chips" id="target"><button class="chip" data-t="en">English</button><button class="chip bn" data-t="bn">বাংলা</button></div>
           </div>
           <div id="pane"></div>
         </div>
         <div class="grid cols-2">
-          <div class="card reveal" style="--i:1"><div class="row" style="justify-content:space-between"><h3 style="margin:0">🇩🇪 German</h3><button class="icon-btn" id="sayDe" aria-label="Listen">🔊</button></div>
+          <div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">German</h3><button class="icon-btn" id="sayDe" aria-label="Listen">${icon('volume-2')}</button></div>
             <textarea class="input" id="src" lang="de" placeholder="Deutschen Text hier eingeben…" style="margin-top:10px"></textarea>
             <div class="row" style="margin-top:10px"><button class="btn" id="go">Translate</button><button class="btn ghost" id="clear">Clear</button></div></div>
-          <div class="card reveal" style="--i:2"><div class="row" style="justify-content:space-between"><h3 style="margin:0" id="tgtLabel"></h3><button class="icon-btn" id="copy" aria-label="Copy">📋</button></div>
+          <div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0" id="tgtLabel"></h3><button class="icon-btn" id="copy" aria-label="Copy">${icon('copy')}</button></div>
             <div class="out" id="out" style="margin-top:10px"></div><p class="muted small" id="engine" style="margin:8px 0 0"></p></div>
         </div>
         ${voiceHelp()}
-        <div class="notice info reveal"><span>🔒</span><div>Chrome on desktop can translate on your device. Other browsers use the free MyMemory service, which receives the text you translate and allows a limited amount per day. Don't translate passwords or personal documents there. Camera text reading runs in your browser.</div></div>
+        <div class="notice info">${icon('lock')}<div>Chrome on desktop can translate on your device. Other browsers use the free MyMemory service, which receives the text you translate and allows a limited amount per day. Don't translate passwords or personal documents there. Camera text reading runs in your browser.</div></div>
       </div>`,
     mount(root) {
       const src = $('#src', root), out = $('#out', root);
@@ -688,7 +584,7 @@ function translatorView() {
       const setTarget = (t) => {
         target = t; store.set('target', t);
         $$('#target .chip', root).forEach((c) => c.classList.toggle('on', c.dataset.t === t));
-        $('#tgtLabel', root).innerHTML = t === 'bn' ? '🇧🇩 <span class="bn">বাংলা</span>' : '🇬🇧 English';
+        $('#tgtLabel', root).innerHTML = t === 'bn' ? '<span class="bn">বাংলা</span>' : 'English';
         out.classList.toggle('bn', t === 'bn');
       };
       let runId = 0;
@@ -713,11 +609,11 @@ function translatorView() {
       const panes = {
         type: () => '<p class="muted" style="margin:0">Type or paste German text below and press Translate.</p>',
         listen: () => (speechSupported()
-          ? '<div style="text-align:center;padding:10px"><button class="mic" id="mic" aria-label="Start listening">🎙️</button><p class="muted" id="micHint">Tap and speak German. Tap again to stop.</p></div>'
-          : '<div class="notice"><span>⚠️</span><div>Speech recognition isn\'t available in this browser. Try Chrome or Edge, or use Type or Camera.</div></div>'),
+          ? `<div style="text-align:center;padding:10px"><button class="mic" id="mic" aria-label="Start listening">${icon('mic')}</button><p class="muted" id="micHint">Tap and speak German. Tap again to stop.</p></div>`
+          : `<div class="notice">${icon('triangle-alert')}<div>Speech recognition isn't available in this browser. Try Chrome or Edge, or use Type or Camera.</div></div>`),
         camera: () => `<div class="stack"><div class="cam" id="cam"><video id="video" playsinline muted></video></div>
-          <div class="row"><button class="btn" id="startCam">📷 Start camera</button><button class="btn gold hidden" id="snap">📸 Capture & read</button>
-          <label class="btn secondary">🖼️ Upload photo<input type="file" accept="image/*" id="file" hidden></label></div>
+          <div class="row"><button class="btn" id="startCam">${icon('camera')} Start camera</button><button class="btn hidden" id="snap">${icon('camera')} Capture and read</button>
+          <label class="btn secondary">${icon('image')} Upload photo<input type="file" accept="image/*" id="file" hidden></label></div>
           <p class="muted small" id="ocrHint" style="margin:0">The first scan downloads the German text reader (about 5 MB).</p></div>`,
       };
       const showPane = () => {
@@ -811,16 +707,21 @@ const APP_STEPS = ['Checked requirements and deadline', 'Documents and translati
 function newApp({ university, program, programId = null, intake = 'Winter', deadline = '' }) {
   return { id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()), university: university.trim(), program: program.trim(), programId, intake, deadline: deadline.trim(), status: 'Shortlisted', favourite: false, notes: '', doneSteps: [], createdAt: Date.now() };
 }
+const deadlineTag = (text) => {
+  const d = parseDeadline(text);
+  const days = d && daysUntil(d);
+  return `<span class="tag ${d ? urgency(days) : ''}">${icon('clock')} ${esc(text)}${d ? ` (${daysLabel(days).toLowerCase()})` : ''}</span>`;
+};
 function applicationsView() {
   return {
-    html: hero({ eyebrow: 'My applications', title: 'Your application tracker', text: 'Keep your shortlist in one place: favourite the ones you love, move each through its status and tick off the steps. Saved in this browser only.' }) +
+    html: hero({ title: 'Your application tracker', text: 'Keep your shortlist in one place: favourite the ones you love, move each through its status and tick off the steps. Saved in this browser only.' }) +
       `<div class="wrap stack">
-        <div class="row reveal"><button class="btn" id="add">＋ Add application</button><a class="btn secondary" href="#/programs">Add from Find programs</a><span class="grow"></span><span class="muted" id="summary"></span></div>
+        <div class="row"><button class="btn" id="add">${icon('plus')} Add application</button><a class="btn secondary" href="#/programs">Add from Find programmes</a><span class="grow"></span><span class="muted" id="summary"></span></div>
         <div class="grid cols-2" id="list"></div>
         <dialog id="dlg"><form method="dialog" id="form" class="stack">
           <h2>Add application</h2>
           <div class="field"><label>University</label><input class="input" name="university" required list="uniNames"></div>
-          <div class="field"><label>Program</label><input class="input" name="program" required></div>
+          <div class="field"><label>Programme</label><input class="input" name="program" required></div>
           <div class="row"><div class="field grow"><label>Intake</label><select class="input" name="intake"><option>Winter</option><option>Summer</option></select></div>
             <div class="field grow"><label>Deadline</label><input class="input" name="deadline" placeholder="e.g. 15 Jan 2027"></div></div>
           <div class="row" style="justify-content:flex-end"><button class="btn ghost" value="cancel" formnovalidate>Cancel</button><button class="btn" value="ok">Add</button></div>
@@ -833,30 +734,30 @@ function applicationsView() {
         const apps = store.get('apps', []).sort((a, b) => (b.favourite - a.favourite) || ((a.status === 'Rejected') - (b.status === 'Rejected')) || (a.createdAt - b.createdAt));
         const admitted = apps.filter((a) => a.status === 'Admitted').length;
         $('#summary', root).textContent = apps.length ? `${apps.length} tracked · ${admitted} admitted` : '';
-        list.innerHTML = apps.length ? apps.map((a, i) => `<div class="card app-card reveal" style="--i:${Math.min(i, 10)}" data-id="${a.id}">
+        list.innerHTML = apps.length ? apps.map((a, i) => `<div class="card app-card" data-id="${a.id}">
           <div class="top"><div><h3 style="margin:0">${esc(a.program)}</h3><div class="muted small">${esc(a.university)}</div></div>
-            <button class="icon-btn" data-act="fav" aria-label="Favourite">${a.favourite ? '⭐' : '☆'}</button></div>
+            <button class="icon-btn" data-act="fav" aria-label="Favourite">${icon('star', a.favourite ? 'filled' : '')}</button></div>
           <div class="row" style="margin:12px 0;gap:8px">
-            <button class="status ${a.status}" data-act="status" title="Change status">${a.status} ▾</button>
-            <span class="tag gold">${a.intake === 'Winter' ? '❄️' : '☀️'} ${esc(a.intake)}</span>
-            ${a.deadline ? `<span class="tag red">⏰ ${esc(a.deadline)}</span>` : ''}
-            ${a.programId && programById(a.programId) ? `<a class="tag green" href="#/program/${encodeURIComponent(a.programId)}">View program</a>` : ''}
+            <button class="status ${a.status}" data-act="status" title="Change status">${a.status} ${icon('chevron-down')}</button>
+            <span class="tag gold">${icon(a.intake === 'Winter' ? 'snowflake' : 'sun')} ${esc(a.intake)}</span>
+            ${a.deadline ? `${deadlineTag(a.deadline)}` : ''}
+            ${a.programId && programById(a.programId) ? `<a class="tag green" href="#/program/${encodeURIComponent(a.programId)}">View programme</a>` : ''}
           </div>
           <div class="bar-wrap row" style="flex-wrap:nowrap"><div class="progress" style="flex:1"><i style="width:${(a.doneSteps.length / APP_STEPS.length) * 100}%"></i></div><span class="small muted">${a.doneSteps.length}/${APP_STEPS.length}</span></div>
           <details><summary>Steps, deadline & notes</summary>
             ${APP_STEPS.map((s, k) => `<label class="check"><input type="checkbox" data-step="${k}" ${a.doneSteps.includes(k) ? 'checked' : ''}><span>${s}</span></label>`).join('')}
             <div class="field" style="margin-top:10px"><label>Deadline</label><input class="input" data-field="deadline" value="${esc(a.deadline)}"></div>
             <div class="field" style="margin-top:10px"><label>Notes</label><textarea class="input" data-field="notes" placeholder="Portal login, contact person, documents to send…">${esc(a.notes)}</textarea></div>
-            <button class="btn ghost small" data-act="del" style="margin-top:8px;color:var(--bd-red)">🗑 Remove</button>
+            <button class="btn ghost small" data-act="del" style="margin-top:8px;color:var(--danger)">${icon('trash-2')} Remove</button>
           </details></div>`).join('')
-          : '<div class="card empty" style="grid-column:1/-1"><span class="big">📌</span>No applications yet. Add one here or from any program page.</div>';
+          : emptyState('clipboard-list', 'No applications yet. Add one here or from any programme page.');
       };
       const update = (id, fn, rerender = true) => { const apps = store.get('apps', []); const a = apps.find((x) => x.id === id); if (!a) return; fn(a); store.set('apps', apps); if (rerender) render(); };
       list.addEventListener('click', (e) => {
         const card = e.target.closest('[data-id]'); const b = e.target.closest('[data-act]'); if (!card || !b) return;
         const id = card.dataset.id;
         if (b.dataset.act === 'fav') update(id, (a) => { a.favourite = !a.favourite; });
-        if (b.dataset.act === 'status') update(id, (a) => { a.status = STATUSES[(STATUSES.indexOf(a.status) + 1) % STATUSES.length]; if (a.status === 'Admitted') toast('Congratulations! 🎉'); });
+        if (b.dataset.act === 'status') update(id, (a) => { a.status = STATUSES[(STATUSES.indexOf(a.status) + 1) % STATUSES.length]; if (a.status === 'Admitted') toast('Congratulations!'); });
         if (b.dataset.act === 'del' && confirmDelete(b)) { store.set('apps', store.get('apps', []).filter((a) => a.id !== id)); render(); toast('Removed'); }
       });
       list.addEventListener('change', (e) => {
@@ -878,7 +779,7 @@ function applicationsView() {
         const fd = new FormData($('#form', root));
         const apps = store.get('apps', []);
         apps.push(newApp({ university: fd.get('university'), program: fd.get('program'), intake: fd.get('intake'), deadline: fd.get('deadline') }));
-        store.set('apps', apps); render(); toast('Added 📌');
+        store.set('apps', apps); render(); toast('Added');
       });
       render();
     },
@@ -888,28 +789,29 @@ function applicationsView() {
 function confirmDelete(btn) {
   if (btn.dataset.armed) return true;
   btn.dataset.armed = '1'; btn.textContent = 'Tap again to remove';
-  setTimeout(() => { delete btn.dataset.armed; btn.textContent = '🗑 Remove'; }, 3000);
+  setTimeout(() => { delete btn.dataset.armed; btn.innerHTML = `${icon('trash-2')} Remove`; }, 3000);
   return false;
 }
 
 // ---------- About
 function aboutView() {
-  const feats = ['Program and university search with winter/summer intakes', 'Interactive Germany map with your location, nearest universities and city costs', 'VPD grade calculator and ECTS matcher', 'Admission chance estimate', 'Step-by-step guides, including the visa portal (CSP)', 'German for daily life with pronunciation, English and Bangla', 'My applications: your list of favourites and progress', 'Live translator by typing, voice and camera'];
+  const feats = ['Programme and university search with winter/summer intakes', 'Interactive Germany map with your location, nearest universities and city costs', 'VPD grade calculator and ECTS matcher', 'Admission chance estimate', 'Step-by-step guides, including the visa portal (CSP)', 'German for daily life with pronunciation, English and Bangla', 'My applications: your list of favourites and progress', 'Live translator by typing, voice and camera'];
   return {
-    html: hero({ eyebrow: 'About', title: 'Made by Fhamid', text: 'Applying to Germany from Bangladesh means juggling uni-assist, VPD, ECTS, blocked accounts, the visa portal and a new language. BD2Germany puts the tools and steps in one place, for every subject: engineering, business, environmental science, languages, social sciences and more.' }) +
+    html: hero({ title: 'Made by Fhamid', text: 'Applying to Germany from Bangladesh means juggling uni-assist, VPD, ECTS, blocked accounts, the visa portal and a new language. BD2Germany puts the tools and steps in one place, for every subject: engineering, business, environmental science, languages, social sciences and more.' }) +
       `<div class="wrap grid cols-2">
-        <div class="card reveal"><h2><span class="icon-badge">✨</span>What's inside</h2><ul>${feats.map((f) => `<li>${f}</li>`).join('')}</ul><p class="muted small">BD2Germany website · version ${VERSION}. Also available as an Android app.</p></div>
+        <div class="card"><h2>${icon('sparkles')}What's inside</h2><ul>${feats.map((f) => `<li>${f}</li>`).join('')}</ul><p class="muted small">BD2Germany website, version ${VERSION}. Also available as an Android app.</p></div>
         <div class="span-all">${apkCard()}</div>
-        <div class="card reveal" style="--i:1"><h2><span class="icon-badge">📚</span>Data & credits</h2><ul>
+        <div class="card"><h2>${icon('book-open')}Data & credits</h2><ul>
           <li>University list: Hipolabs world universities list (MIT licence)</li><li>City data: GeoNames (CC BY 4.0)</li>
           <li>Map: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> (ODbL), drawn with Leaflet (BSD-2-Clause); public transport map: ÖPNVKarte by memomaps.de (CC BY-SA)</li>
           <li>Translation: Chrome's on-device Translator where available, otherwise MyMemory (free online service)</li>
           <li>Text recognition: Tesseract.js, in your browser</li>
+          <li>Icons: <a href="https://lucide.dev" target="_blank" rel="noopener">Lucide</a> (ISC licence)</li>
           <li>Visa information: <a href="${EMBASSY_URL}" target="_blank" rel="noopener">German Embassy Dhaka</a>, plus tips shared by students in the SiGBa community</li>
-          <li>Program details were compiled for this pilot and must be checked on each university's website</li>
-          <li><a href="${DAAD_URL}" target="_blank" rel="noopener">DAAD International Programmes database</a> (linked only; no DAAD data is used)</li></ul></div>
-        <div class="card reveal" style="--i:2"><h2><span class="icon-badge">🔒</span>Privacy</h2><p style="margin:0">There are no accounts. Your saved programs, checklist ticks, calculator inputs and application list stay in this browser's storage and are never uploaded. Clearing your browser data removes them. If you use My location on the map, your position is used only on your device to measure distances. Text you translate outside Chrome's on-device translator is sent to MyMemory.</p></div>
-        <div class="card reveal" style="--i:3"><h2><span class="icon-badge">⚖️</span>Disclaimer</h2><p style="margin:0">BD2Germany is an independent student project. It is not affiliated with DAAD, uni-assist, the German Embassy or any university. Rules, fees and deadlines change often: always confirm on the official websites before you act. Admission chance estimates are a rough guide, not a prediction.</p></div>
+          <li>Programme details were compiled for this pilot and must be checked on each university's website</li>
+          <li><a href="${DAAD_URL}" target="_blank" rel="noopener">DAAD International Programmes database</a>: source of ${data.programs.filter(fromDaad).length.toLocaleString('en-US')} programme entries, used with DAAD's permission</li></ul></div>
+        <div class="card"><h2>${icon('lock')}Privacy</h2><p style="margin:0">There are no accounts. Your saved programmes, reminders, checklist ticks, calculator inputs and application list stay in this browser's storage and are never uploaded. Clearing your browser data removes them. If you use My location on the map, your position is used only on your device to measure distances. Text you translate outside Chrome's on-device translator is sent to MyMemory.</p></div>
+        <div class="card"><h2>${icon('scale')}Disclaimer</h2><p style="margin:0">BD2Germany is an independent student project. It is not affiliated with DAAD, uni-assist, the German Embassy or any university. Rules, fees and deadlines change often: always confirm on the official websites before you act. Admission chance estimates are a rough guide, not a prediction.</p></div>
       </div>`,
   };
 }
@@ -920,18 +822,18 @@ function notFound() {
 
 // ---------------------------------------------------------------- router
 const routes = [
-  [/^\/?$/, homeView], [/^\/programs$/, programsView], [/^\/program\/(.+)$/, programDetailView],
+  [/^\/?$/, () => homeView({ data, guides: GUIDES, apkCard })], [/^\/dashboard$/, () => dashboardView({ data, guides: GUIDES, appSteps: APP_STEPS.length })], [/^\/programs$/, programsView], [/^\/program\/(.+)$/, programDetailView],
   [/^\/universities$/, universitiesView], [/^\/university\/(.+)$/, universityDetailView], [/^\/tools$/, toolsView],
   [/^\/vpd$/, vpdView], [/^\/ects$/, ectsView], [/^\/chances$/, chancesView], [/^\/guides$/, guidesView],
   [/^\/guide\/(.+)$/, guideDetailView], [/^\/phrases$/, phrasesView], [/^\/translator$/, translatorView],
   [/^\/applications$/, applicationsView], [/^\/about$/, aboutView],
   [/^\/map(?:\/(.+))?$/, (target) => mapView({ data, esc, hero, store, toast, safeUrl }, target || '')],
 ];
-const NAV_SECTION = { program: 'programs', university: 'universities', vpd: 'tools', ects: 'tools', chances: 'tools', guide: 'guides' };
+const markActive = initNav();
 let cleanup = null;
 
 function router() {
-  const path = decodeURIComponent(location.hash.replace(/^#/, '') || '/');
+  const path = decodeURIComponent(location.hash.replace(/^#/, '').split('?')[0] || '/');
   let view = null;
   for (const [re, fn] of routes) { const m = path.match(re); if (m) { view = fn(...m.slice(1)); break; } }
   view ??= notFound();
@@ -939,13 +841,10 @@ function router() {
   const app = $('#app');
   app.innerHTML = `<div class="page-enter">${view.html}</div>`;
   cleanup = view.mount?.(app) || null;
-  const first = path.split('/')[1] || '';
-  const section = NAV_SECTION[first] || first;
-  $$('#nav a').forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#/${section}`));
-  $('#nav').classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded', 'false');
+  markActive(path);
   window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
-  const title = $('.hero h1', app)?.textContent.trim();
-  document.title = title && path !== '/' ? `${title} · BD2Germany` : 'BD2Germany · Your path from Bangladesh to German universities';
+  const title = $('h1', app)?.textContent.trim();
+  document.title = title && path !== '/' ? `${title} | BD2Germany` : 'BD2Germany | Your path from Bangladesh to German universities';
 }
 
 // ---------------------------------------------------------------- splash
@@ -975,14 +874,11 @@ function splash() {
 }
 
 // ---------------------------------------------------------------- start
-$('#menuBtn').addEventListener('click', (e) => {
-  const open = $('#nav').classList.toggle('open');
-  e.currentTarget.setAttribute('aria-expanded', String(open));
-});
+$('#app').innerHTML = skeleton('page');
 splash();
 loadData().then(() => {
   addEventListener('hashchange', router);
   router();
 }).catch(() => {
-  $('#app').innerHTML = hero({ title: 'Could not load data', text: 'Please check your connection and reload the page.' });
+  $('#app').innerHTML = hero({ title: 'The data did not load', text: 'Check your connection, then reload the page.', extra: '<button class="btn" onclick="location.reload()">Reload</button>' });
 });

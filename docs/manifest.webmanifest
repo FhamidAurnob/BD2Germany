@@ -4,7 +4,7 @@
   "description": "Your path from Bangladesh to German universities",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0b1630",
-  "theme_color": "#0b1630",
+  "background_color": "#0a1f44",
+  "theme_color": "#0a1f44",
   "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
 }
