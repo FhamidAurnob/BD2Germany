@@ -1,0 +1,2807 @@
+{
+ "format": 1,
+ "updated": "2026-12-26",
+ "note": "Read from each university's own web page on the date shown. Rules, fees and dates change every year, so open the official page before you apply.",
+ "subjects": [
+  {
+   "id": "cs",
+   "label": "Computer science, IT or software",
+   "match": "comput|informat|software|data|artificial|machine learning|media tech|robot|web|cyber"
+  },
+  {
+   "id": "ee",
+   "label": "Electrical, electronics or telecom",
+   "match": "electr|communicat.*(engineer|tech|signal|info)|microsys|photon|automation|embedded|mechatron|optoel|signal|power engineer|energy|computer engineer|information technology"
+  },
+  {
+   "id": "me",
+   "label": "Mechanical, industrial or production",
+   "match": "mechan|automotive|manufactur|production|engineering and management|material|aeronaut|space|energ|process tech|plastics|marine engineer|systems engineer|plant engineer|mechatron|robot"
+  },
+  {
+   "id": "ce",
+   "label": "Civil, environmental or water",
+   "match": "civil|environment|water|hydr|infrastruct|structural|geotech|waste|traffic|spatial|urban|geodesy|geoinform|building|energ|landscape|resource"
+  },
+  {
+   "id": "arch",
+   "label": "Architecture, planning or design",
+   "match": "architect|urban|spatial|design|landscape|historic pres|planning"
+  },
+  {
+   "id": "chem",
+   "label": "Chemistry or chemical engineering",
+   "match": "chem|process|material|nano|plastics|food tech|pharm|ceramic"
+  },
+  {
+   "id": "phys",
+   "label": "Physics or mathematics",
+   "match": "physic|mathemat|statist|astro|photon|optic|geophys|meteoro|data|nano|quantum|laser|logic"
+  },
+  {
+   "id": "bio",
+   "label": "Biology, biotechnology or pharmacy",
+   "match": "bio|pharma|neuro|botany|marine|ecolog|life science|genetic|molecular|medical|food"
+  },
+  {
+   "id": "health",
+   "label": "Medicine, public health or nursing",
+   "match": "health|medic|neuro|biomed|dental|sport|speech|psycholog|nursing|pharma"
+  },
+  {
+   "id": "agri",
+   "label": "Agriculture, forestry or food",
+   "match": "agri|agro|forest|food|crop|plant|viticult|botany|ecolog|resource|nature cons|landscape"
+  },
+  {
+   "id": "bus",
+   "label": "Business, finance or management",
+   "match": "business|manage|financ|econom|account|market|trade|logist|tourism|human resource|insurance|administrat"
+  },
+  {
+   "id": "econ",
+   "label": "Economics or development studies",
+   "match": "econom|develop|statist|financ|politic|business|agricultural econ|public manag"
+  },
+  {
+   "id": "soc",
+   "label": "Social sciences or politics",
+   "match": "social|sociolog|politic|international rel|anthropo|cultur|gender|develop|governance|europe|geograph|intercult|public manag"
+  },
+  {
+   "id": "law",
+   "label": "Law",
+   "match": "law|jurisprud|governance|human rights|international rel"
+  },
+  {
+   "id": "lang",
+   "label": "English, languages or linguistics",
+   "match": "english|linguist|literary|german|studies|language|translation|intercult|education|pedagog"
+  },
+  {
+   "id": "media",
+   "label": "Media, journalism or arts",
+   "match": "media|journal|commun.*(design|studies)|art|music|design|photo|film|theat|stage"
+  },
+  {
+   "id": "edu",
+   "label": "Education or psychology",
+   "match": "educat|pedagog|psycholog|teach|german as|social work"
+  },
+  {
+   "id": "tex",
+   "label": "Textile or fashion",
+   "match": "textil|cloth|fashion|material|design eng|production"
+  }
+ ],
+ "details": [
+  {
+   "id": "ubonn-cs",
+   "source": "https://www.informatik.uni-bonn.de/en/studies/master-programs/master-program-application",
+   "sources": [
+    "https://www.informatik.uni-bonn.de/en/studies/master-programs/master-program-application",
+    "https://www.informatik.uni-bonn.de/en/studies/examination-office/deadlines-at-a-glance"
+   ],
+   "lastChecked": "2026-12-25",
+   "currentName": null,
+   "intakes": [
+    "Winter",
+    "Summer"
+   ],
+   "applyVia": "direct",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": "04-01",
+     "closes": "05-01",
+     "via": "direct",
+     "year": 2027
+    },
+    {
+     "semester": "Summer",
+     "opens": "10-01",
+     "closes": "11-01",
+     "via": "direct",
+     "year": 2027
+    }
+   ],
+   "ieltsMin": 7.0,
+   "toeflMin": 95,
+   "englishLevel": "C1",
+   "minGermanGrade": null,
+   "ectsRequired": [
+    {
+     "area": "Mathematics",
+     "group": "math",
+     "ects": 18
+    },
+    {
+     "area": "Algorithms, complexity or formal languages",
+     "group": "cs-theory",
+     "ects": 14
+    },
+    {
+     "area": "Programming, software or information systems",
+     "group": "cs",
+     "ects": 18
+    },
+    {
+     "area": "Bachelor's thesis",
+     "group": "thesis",
+     "ects": 12
+    }
+   ],
+   "background": "Degree in computer science or a closely related subject.",
+   "tuitionPerSemester": null,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": null,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "Very selective: the university says about the top 1% of non-EEA applicants were admitted. The later deadlines on its site are for EEA students only. English-medium certificates are not accepted."
+  },
+  {
+   "id": "univer-agricultural-science-and-resource-managem",
+   "source": "https://www.arts.uni-bonn.de/application",
+   "sources": [
+    "https://www.arts.uni-bonn.de/application"
+   ],
+   "lastChecked": "2026-12-26",
+   "currentName": null,
+   "intakes": [
+    "Winter"
+   ],
+   "applyVia": "direct",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": "12-15",
+     "closes": "07-15",
+     "via": "direct",
+     "year": 2027
+    }
+   ],
+   "ieltsMin": 6.5,
+   "toeflMin": null,
+   "englishLevel": null,
+   "minGermanGrade": null,
+   "ectsRequired": [],
+   "background": "B.Sc. in agricultural sciences or a related field, with an above-average grade.",
+   "tuitionPerSemester": null,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": null,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "Apply early: the programme warns that students who need a visa may not arrive in time if they apply close to July."
+  },
+  {
+   "id": "univer-life-science-informatics",
+   "source": "https://www.b-it-center.de/b-it-programmes/msc-in-life-science-informatics/administrative-information/application",
+   "sources": [
+    "https://www.b-it-center.de/b-it-programmes/msc-in-life-science-informatics/administrative-information/application"
+   ],
+   "lastChecked": "2026-12-26",
+   "currentName": null,
+   "intakes": [
+    "Winter"
+   ],
+   "applyVia": "direct",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": null,
+     "closes": "03-01",
+     "via": "direct",
+     "year": null
+    }
+   ],
+   "ieltsMin": 6.0,
+   "toeflMin": null,
+   "englishLevel": null,
+   "minGermanGrade": null,
+   "ectsRequired": [],
+   "background": "B.Sc. or B.Eng. with grades well above average.",
+   "tuitionPerSemester": null,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": null,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "GRE is strongly recommended, not required."
+  },
+  {
+   "id": "tum-informatics",
+   "source": "https://www.cit.tum.de/en/cit/studies/degree-programs/master-informatics/",
+   "sources": [
+    "https://www.cit.tum.de/en/cit/studies/degree-programs/master-informatics/",
+    "https://www.tum.de/en/studies/fees/tuition"
+   ],
+   "lastChecked": "2026-10-27",
+   "currentName": null,
+   "intakes": [
+    "Winter",
+    "Summer"
+   ],
+   "applyVia": "vpd",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": "02-01",
+     "closes": "05-31",
+     "via": "direct",
+     "year": null
+    },
+    {
+     "semester": "Summer",
+     "opens": "10-01",
+     "closes": "11-30",
+     "via": "direct",
+     "year": null
+    }
+   ],
+   "ieltsMin": null,
+   "toeflMin": null,
+   "englishLevel": null,
+   "minGermanGrade": null,
+   "ectsRequired": [],
+   "background": "Bachelor's in informatics or computer science equivalent to TUM's own B.Sc. Other degrees do not qualify.",
+   "tuitionPerSemester": null,
+   "tuitionMin": 4600,
+   "tuitionNote": "TUM charges non-EU students tuition: €4,600 or €6,800 per semester for master's programmes from winter 2027/28. The programme page gives the exact amount.",
+   "semesterContribution": null,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "Selection by aptitude assessment. A VPD from uni-assist does not replace the application on the TUM portal."
+  },
+  {
+   "id": "techni-data-engineering-and-analytics",
+   "source": "https://www.cit.tum.de/en/cit/studies/degree-programs/master-data-engineering-and-analytics/",
+   "sources": [
+    "https://www.cit.tum.de/en/cit/studies/degree-programs/master-data-engineering-and-analytics/",
+    "https://www.tum.de/en/studies/fees/tuition"
+   ],
+   "lastChecked": "2026-10-27",
+   "currentName": null,
+   "intakes": [
+    "Winter",
+    "Summer"
+   ],
+   "applyVia": "vpd",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": "02-01",
+     "closes": "05-31",
+     "via": "direct",
+     "year": null
+    },
+    {
+     "semester": "Summer",
+     "opens": "10-01",
+     "closes": "11-30",
+     "via": "direct",
+     "year": null
+    }
+   ],
+   "ieltsMin": null,
+   "toeflMin": null,
+   "englishLevel": null,
+   "minGermanGrade": null,
+   "ectsRequired": [],
+   "background": "Bachelor's in informatics or computer science equivalent to TUM's own B.Sc. Other degrees do not qualify.",
+   "tuitionPerSemester": null,
+   "tuitionMin": 4600,
+   "tuitionNote": "TUM charges non-EU students tuition: €4,600 or €6,800 per semester for master's programmes from winter 2027/28. The programme page gives the exact amount.",
+   "semesterContribution": null,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "Applicants from Bangladesh must submit a GRE (quantitative 164, writing 4.0) or GATE score. TUM recommends that visa applicants apply by 31 March for the winter semester."
+  },
+  {
+   "id": "tum-commeng",
+   "source": "https://www.cit.tum.de/en/cit/studies/degree-programs/master-communications-electronics-engineering/",
+   "sources": [
+    "https://www.cit.tum.de/en/cit/studies/degree-programs/master-communications-electronics-engineering/",
+    "https://www.tum.de/en/studies/fees/tuition"
+   ],
+   "lastChecked": "2026-10-26",
+   "currentName": "M.Sc. Communications and Electronics Engineering",
+   "intakes": [
+    "Winter"
+   ],
+   "applyVia": "direct",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": "02-01",
+     "closes": "05-31",
+     "via": "direct",
+     "year": null
+    }
+   ],
+   "ieltsMin": null,
+   "toeflMin": null,
+   "englishLevel": null,
+   "minGermanGrade": null,
+   "ectsRequired": [],
+   "background": "Bachelor's in electrical engineering or IT with a focus on communications engineering.",
+   "tuitionPerSemester": null,
+   "tuitionMin": 4600,
+   "tuitionNote": "TUM charges non-EU students tuition: €4,600 or €6,800 per semester for master's programmes from winter 2027/28. The programme page gives the exact amount.",
+   "semesterContribution": null,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "Two-stage aptitude assessment, with interviews from March to July."
+  },
+  {
+   "id": "ufr-ese",
+   "source": "https://www.tf.uni-freiburg.de/en/study-programs/embedded-systems-engineering/m-sc-embedded-systems-engineering",
+   "sources": [
+    "https://www.tf.uni-freiburg.de/en/study-programs/embedded-systems-engineering/m-sc-embedded-systems-engineering"
+   ],
+   "lastChecked": "2026-12-25",
+   "currentName": null,
+   "intakes": [
+    "Winter",
+    "Summer"
+   ],
+   "applyVia": "direct",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": "03-01",
+     "closes": "05-15",
+     "via": "direct",
+     "year": null
+    },
+    {
+     "semester": "Summer",
+     "opens": "11-01",
+     "closes": "12-15",
+     "via": "direct",
+     "year": null
+    }
+   ],
+   "ieltsMin": 7.0,
+   "toeflMin": 95,
+   "englishLevel": "C1",
+   "minGermanGrade": null,
+   "ectsRequired": [],
+   "background": "Bachelor's in mechatronics, IT, electronics, electrical engineering, computer science or similar.",
+   "tuitionPerSemester": 1500,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": 190,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": null
+  },
+  {
+   "id": "univer-computer-science",
+   "source": "https://www.tf.uni-freiburg.de/en/study-programs/computer-science/m-sc-computer-science",
+   "sources": [
+    "https://www.tf.uni-freiburg.de/en/study-programs/computer-science/m-sc-computer-science"
+   ],
+   "lastChecked": "2026-12-26",
+   "currentName": null,
+   "intakes": [
+    "Winter",
+    "Summer"
+   ],
+   "applyVia": "direct",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": "04-15",
+     "closes": "05-31",
+     "via": "direct",
+     "year": null
+    },
+    {
+     "semester": "Summer",
+     "opens": "11-01",
+     "closes": "12-15",
+     "via": "direct",
+     "year": null
+    }
+   ],
+   "ieltsMin": 7.0,
+   "toeflMin": 95,
+   "englishLevel": "C1",
+   "minGermanGrade": null,
+   "ectsRequired": [],
+   "background": "Computer science, mathematics or a closely related field, with very good mathematics and theoretical computer science.",
+   "tuitionPerSemester": 1500,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": 190,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": null
+  },
+  {
+   "id": "univer-environmental-governance",
+   "source": "https://www.meg.uni-freiburg.de/admissions/Admissions%20Requirements",
+   "sources": [
+    "https://www.meg.uni-freiburg.de/admissions/Admissions%20Requirements",
+    "https://www.meg.uni-freiburg.de/admissions/Application%20deadlines"
+   ],
+   "lastChecked": "2026-12-26",
+   "currentName": null,
+   "intakes": [
+    "Winter"
+   ],
+   "applyVia": "direct",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": null,
+     "closes": "05-15",
+     "via": "direct",
+     "year": null
+    }
+   ],
+   "ieltsMin": 7.0,
+   "toeflMin": 95,
+   "englishLevel": "C1",
+   "minGermanGrade": 2.5,
+   "ectsRequired": [],
+   "background": "BSc or BA in environmental management, geography, law, economics or similar.",
+   "tuitionPerSemester": 1500,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": null,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "DAAD-EPOS scholarship applicants must apply by 15 October, one year before the start."
+  },
+  {
+   "id": "saarla-computer-science",
+   "source": "https://www.uni-saarland.de/en/study/programmes/master/informatics.html",
+   "sources": [
+    "https://www.uni-saarland.de/en/study/programmes/master/informatics.html",
+    "https://www.uni-saarland.de/en/study/organisation/fees/semester-fee.html"
+   ],
+   "lastChecked": "2026-12-26",
+   "currentName": null,
+   "intakes": [
+    "Winter",
+    "Summer"
+   ],
+   "applyVia": "direct",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": null,
+     "closes": "11-15",
+     "via": "direct",
+     "year": null,
+     "label": "Early deadline"
+    },
+    {
+     "semester": "Winter",
+     "opens": null,
+     "closes": "05-15",
+     "via": "direct",
+     "year": null
+    },
+    {
+     "semester": "Summer",
+     "opens": null,
+     "closes": "05-15",
+     "via": "direct",
+     "year": null,
+     "label": "Early deadline"
+    },
+    {
+     "semester": "Summer",
+     "opens": null,
+     "closes": "11-15",
+     "via": "direct",
+     "year": null
+    }
+   ],
+   "ieltsMin": null,
+   "toeflMin": null,
+   "englishLevel": "C1",
+   "minGermanGrade": null,
+   "ectsRequired": [],
+   "background": "Bachelor's in computer science or a related field, two academic references and a motivation letter.",
+   "tuitionPerSemester": 0,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": 412,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "Medium-of-instruction certificates are not accepted."
+  },
+  {
+   "id": "saarla-data-science-and-artificial-intelligence",
+   "source": "https://www.uni-saarland.de/en/study/programmes/master/data-science.html",
+   "sources": [
+    "https://www.uni-saarland.de/en/study/programmes/master/data-science.html",
+    "https://www.uni-saarland.de/en/study/organisation/fees/semester-fee.html"
+   ],
+   "lastChecked": "2026-12-26",
+   "currentName": null,
+   "intakes": [
+    "Winter",
+    "Summer"
+   ],
+   "applyVia": "direct",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": null,
+     "closes": "11-15",
+     "via": "direct",
+     "year": null,
+     "label": "Early deadline"
+    },
+    {
+     "semester": "Winter",
+     "opens": null,
+     "closes": "05-15",
+     "via": "direct",
+     "year": null
+    },
+    {
+     "semester": "Summer",
+     "opens": null,
+     "closes": "05-15",
+     "via": "direct",
+     "year": null,
+     "label": "Early deadline"
+    },
+    {
+     "semester": "Summer",
+     "opens": null,
+     "closes": "11-15",
+     "via": "direct",
+     "year": null
+    }
+   ],
+   "ieltsMin": null,
+   "toeflMin": null,
+   "englishLevel": "C1",
+   "minGermanGrade": null,
+   "ectsRequired": [],
+   "background": null,
+   "tuitionPerSemester": 0,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": 412,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "Medium-of-instruction certificates are not accepted."
+  },
+  {
+   "id": "upb-cs",
+   "source": "https://cs.uni-paderborn.de/en/studies/getting-started/information-for-international-students",
+   "sources": [
+    "https://cs.uni-paderborn.de/en/studies/getting-started/information-for-international-students",
+    "https://www.uni-paderborn.de/en/studies/international-office/degree-students/application-for-admission-terms/application-deadlines"
+   ],
+   "lastChecked": "2026-12-26",
+   "currentName": null,
+   "intakes": [
+    "Winter",
+    "Summer"
+   ],
+   "applyVia": "uni-assist",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": null,
+     "closes": "05-31",
+     "via": "uni-assist",
+     "year": null
+    },
+    {
+     "semester": "Summer",
+     "opens": null,
+     "closes": "11-30",
+     "via": "uni-assist",
+     "year": null
+    }
+   ],
+   "ieltsMin": 6.5,
+   "toeflMin": 80,
+   "englishLevel": null,
+   "minGermanGrade": null,
+   "ectsRequired": [
+    {
+     "area": "Software engineering",
+     "group": "cs",
+     "ects": 20
+    },
+    {
+     "area": "Theoretical computer science",
+     "group": "cs-theory",
+     "ects": 20
+    },
+    {
+     "area": "Computer engineering",
+     "group": "cs-hw",
+     "ects": 15
+    },
+    {
+     "area": "Mathematics for computer science",
+     "group": "math",
+     "ects": 15
+    }
+   ],
+   "background": null,
+   "tuitionPerSemester": 0,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": 330,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "A GRE or dMat test is required unless your bachelor's grade is better than 1.8 on the German scale."
+  },
+  {
+   "id": "paderb-electrical-systems-engineering",
+   "source": "https://www.uni-paderborn.de/en/studies/international-office/degree-students/application-for-admission-terms/application-deadlines",
+   "sources": [
+    "https://www.uni-paderborn.de/en/studies/international-office/degree-students/application-for-admission-terms/application-deadlines"
+   ],
+   "lastChecked": "2026-12-25",
+   "currentName": null,
+   "intakes": [
+    "Winter",
+    "Summer"
+   ],
+   "applyVia": "uni-assist",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": null,
+     "closes": "05-31",
+     "via": "uni-assist",
+     "year": null
+    },
+    {
+     "semester": "Summer",
+     "opens": null,
+     "closes": "11-30",
+     "via": "uni-assist",
+     "year": null
+    }
+   ],
+   "ieltsMin": null,
+   "toeflMin": null,
+   "englishLevel": null,
+   "minGermanGrade": null,
+   "ectsRequired": [],
+   "background": null,
+   "tuitionPerSemester": null,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": null,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "This is the university-wide date for English-taught master's programmes applied for through uni-assist."
+  },
+  {
+   "id": "paderb-computer-engineering",
+   "source": "https://www.uni-paderborn.de/en/studies/international-office/degree-students/application-for-admission-terms/application-deadlines",
+   "sources": [
+    "https://www.uni-paderborn.de/en/studies/international-office/degree-students/application-for-admission-terms/application-deadlines",
+    "https://ei.uni-paderborn.de/en/studies/getting-started/how-to-apply/admission-requirements-for-electrical-engineering-masters-programmes"
+   ],
+   "lastChecked": "2026-12-25",
+   "currentName": null,
+   "intakes": [
+    "Winter",
+    "Summer"
+   ],
+   "applyVia": "uni-assist",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": null,
+     "closes": "05-31",
+     "via": "uni-assist",
+     "year": null
+    },
+    {
+     "semester": "Summer",
+     "opens": null,
+     "closes": "11-30",
+     "via": "uni-assist",
+     "year": null
+    }
+   ],
+   "ieltsMin": null,
+   "toeflMin": null,
+   "englishLevel": "B2",
+   "minGermanGrade": null,
+   "ectsRequired": [],
+   "background": null,
+   "tuitionPerSemester": null,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": null,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "A GRE is required for this programme. The date is the university-wide one for English-taught master's programmes."
+  },
+  {
+   "id": "chemni-embedded-systems",
+   "source": "https://www.tu-chemnitz.de/etit/studium/stugang/index.php.en?page=m_es",
+   "sources": [
+    "https://www.tu-chemnitz.de/etit/studium/stugang/index.php.en?page=m_es"
+   ],
+   "lastChecked": "2026-12-25",
+   "currentName": null,
+   "intakes": [
+    "Winter"
+   ],
+   "applyVia": "uni-assist",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": "04-01",
+     "closes": "07-15",
+     "via": "uni-assist",
+     "year": null
+    }
+   ],
+   "ieltsMin": null,
+   "toeflMin": null,
+   "englishLevel": "B2",
+   "minGermanGrade": null,
+   "ectsRequired": [],
+   "background": "Bachelor's in electrical engineering and information technology or an equivalent degree.",
+   "tuitionPerSemester": null,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": null,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "German A1 is required for regular admission, and A2 by the end of the third semester."
+  },
+  {
+   "id": "chemni-web-engineering",
+   "source": "https://www.tu-chemnitz.de/studierendenservice/studserv/bewerbung/bew_bamala.php.en",
+   "sources": [
+    "https://www.tu-chemnitz.de/studierendenservice/studserv/bewerbung/bew_bamala.php.en"
+   ],
+   "lastChecked": "2026-12-26",
+   "currentName": null,
+   "intakes": [
+    "Winter"
+   ],
+   "applyVia": "direct",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": null,
+     "closes": "07-15",
+     "via": "direct",
+     "year": null
+    }
+   ],
+   "ieltsMin": null,
+   "toeflMin": null,
+   "englishLevel": null,
+   "minGermanGrade": null,
+   "ectsRequired": [],
+   "background": null,
+   "tuitionPerSemester": null,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": null,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "Applications go directly through the EduApplication portal, not uni-assist. The date is the general one for the winter semester."
+  },
+  {
+   "id": "tuc-ase",
+   "source": "https://www.tu-chemnitz.de/studierendenservice/studserv/bewerbung/bew_bamala.php.en",
+   "sources": [
+    "https://www.tu-chemnitz.de/studierendenservice/studserv/bewerbung/bew_bamala.php.en"
+   ],
+   "lastChecked": "2026-12-26",
+   "currentName": null,
+   "intakes": [
+    "Winter"
+   ],
+   "applyVia": "direct",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": null,
+     "closes": "07-15",
+     "via": "direct",
+     "year": null
+    }
+   ],
+   "ieltsMin": null,
+   "toeflMin": null,
+   "englishLevel": null,
+   "minGermanGrade": null,
+   "ectsRequired": [],
+   "background": null,
+   "tuitionPerSemester": null,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": null,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "Applications go directly through the EduApplication portal, not uni-assist. The date is the general one for the winter semester."
+  },
+  {
+   "id": "univer-artificial-intelligence-engineering",
+   "source": "https://www.uni-passau.de/en/msc-ai-eng",
+   "sources": [
+    "https://www.uni-passau.de/en/msc-ai-eng"
+   ],
+   "lastChecked": "2026-12-25",
+   "currentName": null,
+   "intakes": [
+    "Winter",
+    "Summer"
+   ],
+   "applyVia": "uni-assist",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": "04-01",
+     "closes": "05-31",
+     "via": "uni-assist",
+     "year": null
+    },
+    {
+     "semester": "Summer",
+     "opens": "11-01",
+     "closes": "12-15",
+     "via": null,
+     "year": null
+    }
+   ],
+   "ieltsMin": null,
+   "toeflMin": null,
+   "englishLevel": "B2",
+   "minGermanGrade": 2.7,
+   "ectsRequired": [
+    {
+     "area": "Mathematics, including theoretical computer science",
+     "group": "math",
+     "ects": 35
+    },
+    {
+     "area": "Computer science",
+     "group": "cs",
+     "ects": 40
+    }
+   ],
+   "background": "Computer science, mathematics or a related subject.",
+   "tuitionPerSemester": 0,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": null,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "A grade below 2.7 can still qualify if you were in the best 70% of your class. German A1 is needed by the end of the first year."
+  },
+  {
+   "id": "upassau-devstudies",
+   "source": "https://www.uni-passau.de/fileadmin/dokumente/studium/infoschriften/Development_Studies_MA_EN.pdf",
+   "sources": [
+    "https://www.uni-passau.de/fileadmin/dokumente/studium/infoschriften/Development_Studies_MA_EN.pdf"
+   ],
+   "lastChecked": "2026-12-25",
+   "currentName": null,
+   "intakes": [
+    "Winter"
+   ],
+   "applyVia": null,
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": null,
+     "closes": "05-31",
+     "via": null,
+     "year": null
+    }
+   ],
+   "ieltsMin": null,
+   "toeflMin": null,
+   "englishLevel": "B2",
+   "minGermanGrade": 2.5,
+   "ectsRequired": [
+    {
+     "area": "Relevant disciplines listed by the programme",
+     "group": "subject",
+     "ects": 60
+    },
+    {
+     "area": "of which empirical research methods",
+     "group": "methods",
+     "ects": 10
+    }
+   ],
+   "background": null,
+   "tuitionPerSemester": null,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": null,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "German A1 is required from international applicants."
+  },
+  {
+   "id": "univer-development-economics",
+   "source": "https://www.uni-goettingen.de/en/655725.html",
+   "sources": [
+    "https://www.uni-goettingen.de/en/655725.html",
+    "https://www.uni-goettingen.de/en/678426.html"
+   ],
+   "lastChecked": "2026-12-26",
+   "currentName": null,
+   "intakes": [
+    "Winter"
+   ],
+   "applyVia": "direct",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": "10-01",
+     "closes": "11-15",
+     "via": "direct",
+     "year": null
+    }
+   ],
+   "ieltsMin": null,
+   "toeflMin": null,
+   "englishLevel": null,
+   "minGermanGrade": null,
+   "ectsRequired": [
+    {
+     "area": "Economics degree in total",
+     "group": "total",
+     "ects": 180
+    }
+   ],
+   "background": "Economics or a closely related subject, at least 6 semesters.",
+   "tuitionPerSemester": null,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": null,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "Non-EU applicants apply almost a year ahead: 1 October to 15 November of the year before the start."
+  },
+  {
+   "id": "ugoe-sia",
+   "source": "https://www.uni-goettingen.de/en/122863.html",
+   "sources": [
+    "https://www.uni-goettingen.de/en/122863.html"
+   ],
+   "lastChecked": "2026-12-23",
+   "currentName": null,
+   "intakes": [
+    "Winter"
+   ],
+   "applyVia": "direct",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": "11-01",
+     "closes": "01-31",
+     "via": "direct",
+     "year": null
+    }
+   ],
+   "ieltsMin": null,
+   "toeflMin": null,
+   "englishLevel": null,
+   "minGermanGrade": null,
+   "ectsRequired": [
+    {
+     "area": "Agricultural sciences",
+     "group": "subject",
+     "ects": 60
+    }
+   ],
+   "background": "Bachelor's of at least three years in agricultural sciences or a related subject.",
+   "tuitionPerSemester": null,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": null,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "Medium-of-instruction letters are not accepted. The upload portal is only reachable through the university VPN until 4 January 2027."
+  },
+  {
+   "id": "friedr-artificial-intelligence",
+   "source": "https://www.fau.eu/wp-content/uploads/sites/6/2025/11/Master_degree_programmes_information_sheet.pdf",
+   "sources": [
+    "https://www.fau.eu/wp-content/uploads/sites/6/2025/11/Master_degree_programmes_information_sheet.pdf"
+   ],
+   "lastChecked": "2026-12-26",
+   "currentName": null,
+   "intakes": [
+    "Winter"
+   ],
+   "applyVia": "direct",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": null,
+     "closes": "05-31",
+     "via": "direct",
+     "year": null
+    }
+   ],
+   "ieltsMin": null,
+   "toeflMin": null,
+   "englishLevel": "B2",
+   "minGermanGrade": null,
+   "ectsRequired": [],
+   "background": "Bachelor's in computer science.",
+   "tuitionPerSemester": null,
+   "tuitionMin": 1000,
+   "tuitionNote": "FAU starts charging new non-EU students €1,000 to €6,000 per semester from summer semester 2027. Check the exact amount for this programme.",
+   "semesterContribution": null,
+   "applicationFee": 100,
+   "discontinued": false,
+   "note": null
+  },
+  {
+   "id": "friedr-data-science",
+   "source": "https://www.fau.eu/wp-content/uploads/sites/6/2025/11/Master_degree_programmes_information_sheet.pdf",
+   "sources": [
+    "https://www.fau.eu/wp-content/uploads/sites/6/2025/11/Master_degree_programmes_information_sheet.pdf"
+   ],
+   "lastChecked": "2026-12-26",
+   "currentName": null,
+   "intakes": [
+    "Winter",
+    "Summer"
+   ],
+   "applyVia": "direct",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": null,
+     "closes": "05-31",
+     "via": "direct",
+     "year": null
+    },
+    {
+     "semester": "Summer",
+     "opens": null,
+     "closes": "11-30",
+     "via": "direct",
+     "year": null
+    }
+   ],
+   "ieltsMin": null,
+   "toeflMin": null,
+   "englishLevel": "B2",
+   "minGermanGrade": null,
+   "ectsRequired": [],
+   "background": "Good bachelor's in a relevant subject.",
+   "tuitionPerSemester": null,
+   "tuitionMin": 1000,
+   "tuitionNote": "FAU starts charging new non-EU students €1,000 to €6,000 per semester from summer semester 2027. Check the exact amount for this programme.",
+   "semesterContribution": null,
+   "applicationFee": 100,
+   "discontinued": false,
+   "note": null
+  },
+  {
+   "id": "fau-cme",
+   "source": "https://www.fau.eu/wp-content/uploads/sites/6/2025/11/Master_degree_programmes_information_sheet.pdf",
+   "sources": [
+    "https://www.fau.eu/wp-content/uploads/sites/6/2025/11/Master_degree_programmes_information_sheet.pdf"
+   ],
+   "lastChecked": "2026-12-26",
+   "currentName": null,
+   "intakes": [
+    "Winter"
+   ],
+   "applyVia": "direct",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": null,
+     "closes": "07-15",
+     "via": "direct",
+     "year": null
+    }
+   ],
+   "ieltsMin": 6.0,
+   "toeflMin": 80,
+   "englishLevel": "B2",
+   "minGermanGrade": null,
+   "ectsRequired": [],
+   "background": null,
+   "tuitionPerSemester": null,
+   "tuitionMin": 1000,
+   "tuitionNote": "FAU starts charging new non-EU students €1,000 to €6,000 per semester from summer semester 2027. Check the exact amount for this programme.",
+   "semesterContribution": null,
+   "applicationFee": 100,
+   "discontinued": false,
+   "note": null
+  },
+  {
+   "id": "friedr-advanced-materials-and-processes",
+   "source": "https://www.fau.eu/wp-content/uploads/sites/6/2025/11/Master_degree_programmes_information_sheet.pdf",
+   "sources": [
+    "https://www.fau.eu/wp-content/uploads/sites/6/2025/11/Master_degree_programmes_information_sheet.pdf"
+   ],
+   "lastChecked": "2026-12-26",
+   "currentName": null,
+   "intakes": [
+    "Winter"
+   ],
+   "applyVia": "direct",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": null,
+     "closes": "05-31",
+     "via": "direct",
+     "year": null
+    }
+   ],
+   "ieltsMin": null,
+   "toeflMin": 85,
+   "englishLevel": "B2",
+   "minGermanGrade": null,
+   "ectsRequired": [],
+   "background": "Above-average degree in chemical and biological engineering, materials science or a related subject.",
+   "tuitionPerSemester": null,
+   "tuitionMin": 1000,
+   "tuitionNote": "FAU starts charging new non-EU students €1,000 to €6,000 per semester from summer semester 2027. Check the exact amount for this programme.",
+   "semesterContribution": null,
+   "applicationFee": 100,
+   "discontinued": false,
+   "note": "Admission includes a selection interview."
+  },
+  {
+   "id": "deggen-life-science-informatics",
+   "source": "https://www.th-deg.de/lsi-m-en",
+   "sources": [
+    "https://www.th-deg.de/lsi-m-en",
+    "https://www.th-deg.de/en/students/documents/application-and-service-fees"
+   ],
+   "lastChecked": "2026-12-26",
+   "currentName": null,
+   "intakes": [
+    "Winter"
+   ],
+   "applyVia": "direct",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": "04-15",
+     "closes": "06-15",
+     "via": "direct",
+     "year": null
+    }
+   ],
+   "ieltsMin": null,
+   "toeflMin": null,
+   "englishLevel": null,
+   "minGermanGrade": null,
+   "ectsRequired": [],
+   "background": "B.Sc. in the life sciences or computer science.",
+   "tuitionPerSemester": 500,
+   "tuitionMin": null,
+   "tuitionNote": "No tuition, but non-EU students pay a €500 service fee every semester.",
+   "semesterContribution": null,
+   "applicationFee": 60,
+   "discontinued": false,
+   "note": "You must pass an aptitude test, usually held in May and June."
+  },
+  {
+   "id": "thd-aids",
+   "source": "https://th-deg.de/aid-m-en",
+   "sources": [
+    "https://th-deg.de/aid-m-en",
+    "https://www.th-deg.de/en/students/documents/application-and-service-fees"
+   ],
+   "lastChecked": "2026-12-26",
+   "currentName": null,
+   "intakes": [
+    "Summer"
+   ],
+   "applyVia": "direct",
+   "deadlines": [
+    {
+     "semester": "Summer",
+     "opens": "10-15",
+     "closes": "11-15",
+     "via": "direct",
+     "year": null
+    }
+   ],
+   "ieltsMin": null,
+   "toeflMin": null,
+   "englishLevel": null,
+   "minGermanGrade": null,
+   "ectsRequired": [
+    {
+     "area": "AI or data science courses",
+     "group": "cs",
+     "ects": 18
+    }
+   ],
+   "background": "AI, data science, computer science or a closely related field.",
+   "tuitionPerSemester": 500,
+   "tuitionMin": null,
+   "tuitionNote": "No tuition, but non-EU students pay a €500 service fee every semester.",
+   "semesterContribution": null,
+   "applicationFee": 60,
+   "discontinued": false,
+   "note": "Winter intake is at the partner University of South Bohemia, with its own deadline in mid-January. A paid admission test takes place in November; there are only 20 places."
+  },
+  {
+   "id": "ustutt-infotech",
+   "source": "https://www.infotech.uni-stuttgart.de/application/",
+   "sources": [
+    "https://www.infotech.uni-stuttgart.de/application/",
+    "https://www.infotech.uni-stuttgart.de/support/faq/"
+   ],
+   "lastChecked": "2026-12-25",
+   "currentName": null,
+   "intakes": [
+    "Winter",
+    "Summer"
+   ],
+   "applyVia": "direct",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": "11-15",
+     "closes": "01-15",
+     "via": "direct",
+     "year": null
+    },
+    {
+     "semester": "Summer",
+     "opens": "05-15",
+     "closes": "07-15",
+     "via": "direct",
+     "year": null
+    }
+   ],
+   "ieltsMin": 7.0,
+   "toeflMin": 95,
+   "englishLevel": null,
+   "minGermanGrade": null,
+   "ectsRequired": [],
+   "background": null,
+   "tuitionPerSemester": 1500,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": 185,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "A certificate that your bachelor's was taught in English is not accepted."
+  },
+  {
+   "id": "ustutt-warem",
+   "source": "https://www.warem.uni-stuttgart.de/applications/",
+   "sources": [
+    "https://www.warem.uni-stuttgart.de/applications/",
+    "https://www.uni-stuttgart.de/en/study/application/master/admission/"
+   ],
+   "lastChecked": "2026-12-26",
+   "currentName": null,
+   "intakes": [
+    "Winter"
+   ],
+   "applyVia": "direct",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": "11-15",
+     "closes": "01-15",
+     "via": "direct",
+     "year": null
+    }
+   ],
+   "ieltsMin": 6.0,
+   "toeflMin": 79,
+   "englishLevel": null,
+   "minGermanGrade": null,
+   "ectsRequired": [],
+   "background": null,
+   "tuitionPerSemester": 1500,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": null,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "English-medium instruction is not accepted as proof of English."
+  },
+  {
+   "id": "univer-computational-mechanics-of-materials-and-",
+   "source": "https://www.uni-stuttgart.de/en/study/application/master/admission/",
+   "sources": [
+    "https://www.uni-stuttgart.de/en/study/application/master/admission/"
+   ],
+   "lastChecked": "2026-12-26",
+   "currentName": null,
+   "intakes": [
+    "Winter"
+   ],
+   "applyVia": "direct",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": "11-15",
+     "closes": "02-15",
+     "via": "direct",
+     "year": null
+    }
+   ],
+   "ieltsMin": null,
+   "toeflMin": null,
+   "englishLevel": null,
+   "minGermanGrade": null,
+   "ectsRequired": [],
+   "background": null,
+   "tuitionPerSemester": 1500,
+   "tuitionMin": null,
+   "tuitionNote": "Baden-Württemberg charges non-EU students €1,500 per semester.",
+   "semesterContribution": null,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": null
+  },
+  {
+   "id": "univer-infrastructure-planning",
+   "source": "https://www.mip.uni-stuttgart.de/application/",
+   "sources": [
+    "https://www.mip.uni-stuttgart.de/application/",
+    "https://www.uni-stuttgart.de/en/study/application/master/admission/"
+   ],
+   "lastChecked": "2026-12-26",
+   "currentName": null,
+   "intakes": [
+    "Winter"
+   ],
+   "applyVia": "direct",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": "11-15",
+     "closes": "01-15",
+     "via": "direct",
+     "year": null
+    }
+   ],
+   "ieltsMin": null,
+   "toeflMin": null,
+   "englishLevel": null,
+   "minGermanGrade": null,
+   "ectsRequired": [],
+   "background": "Civil engineering, architecture, urban or regional planning, geodesy, environmental engineering or related.",
+   "tuitionPerSemester": 1500,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": null,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "Only final certificates are accepted, not provisional ones."
+  },
+  {
+   "id": "univer-air-quality-control-solid-waste-and-waste",
+   "source": "https://www.waste.uni-stuttgart.de/about-us/application-procedure/",
+   "sources": [
+    "https://www.waste.uni-stuttgart.de/about-us/application-procedure/",
+    "https://www.uni-stuttgart.de/en/study/application/master/admission/"
+   ],
+   "lastChecked": "2026-12-26",
+   "currentName": null,
+   "intakes": [
+    "Winter"
+   ],
+   "applyVia": "direct",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": "11-15",
+     "closes": "02-15",
+     "via": "direct",
+     "year": 2027
+    }
+   ],
+   "ieltsMin": null,
+   "toeflMin": null,
+   "englishLevel": null,
+   "minGermanGrade": null,
+   "ectsRequired": [],
+   "background": null,
+   "tuitionPerSemester": 1500,
+   "tuitionMin": null,
+   "tuitionNote": "Baden-Württemberg charges non-EU students €1,500 per semester.",
+   "semesterContribution": null,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": null
+  },
+  {
+   "id": "univer-electrical-engineering",
+   "source": "https://www.uni-stuttgart.de/en/study/application/master/admission/",
+   "sources": [
+    "https://www.uni-stuttgart.de/en/study/application/master/admission/"
+   ],
+   "lastChecked": "2026-12-26",
+   "currentName": null,
+   "intakes": [
+    "Winter",
+    "Summer"
+   ],
+   "applyVia": "direct",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": "11-15",
+     "closes": "01-15",
+     "via": "direct",
+     "year": null
+    },
+    {
+     "semester": "Summer",
+     "opens": "05-15",
+     "closes": "07-15",
+     "via": "direct",
+     "year": null
+    }
+   ],
+   "ieltsMin": null,
+   "toeflMin": null,
+   "englishLevel": null,
+   "minGermanGrade": null,
+   "ectsRequired": [],
+   "background": null,
+   "tuitionPerSemester": 1500,
+   "tuitionMin": null,
+   "tuitionNote": "Baden-Württemberg charges non-EU students €1,500 per semester.",
+   "semesterContribution": null,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "Interviews follow 4 to 6 weeks after the deadline."
+  },
+  {
+   "id": "rwth-datascience",
+   "source": "https://sc.informatik.rwth-aachen.de/en/studium/master/master-data-science/application-for-admission/",
+   "sources": [
+    "https://sc.informatik.rwth-aachen.de/en/studium/master/master-data-science/application-for-admission/"
+   ],
+   "lastChecked": "2026-12-21",
+   "currentName": null,
+   "intakes": [
+    "Winter",
+    "Summer"
+   ],
+   "applyVia": "direct",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": null,
+     "closes": "03-01",
+     "via": "direct",
+     "year": null
+    },
+    {
+     "semester": "Summer",
+     "opens": null,
+     "closes": "09-01",
+     "via": "direct",
+     "year": null
+    }
+   ],
+   "ieltsMin": null,
+   "toeflMin": null,
+   "englishLevel": null,
+   "minGermanGrade": null,
+   "ectsRequired": [],
+   "background": "First degree in computer science, mathematics, physics or a closely related field.",
+   "tuitionPerSemester": null,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": null,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "Non-EU applicants need a GRE: quantitative above the 75th percentile, verbal above the 15th and writing 3.5 or more."
+  },
+  {
+   "id": "ovgu-dke",
+   "source": "https://www.ovgu.de/en/Study/Study+Programmes/Master/Data+and+Knowledge+Engineering.html",
+   "sources": [
+    "https://www.ovgu.de/en/Study/Study+Programmes/Master/Data+and+Knowledge+Engineering.html"
+   ],
+   "lastChecked": "2026-12-26",
+   "currentName": null,
+   "intakes": [
+    "Winter",
+    "Summer"
+   ],
+   "applyVia": "uni-assist",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": null,
+     "closes": "05-15",
+     "via": "uni-assist",
+     "year": null
+    },
+    {
+     "semester": "Summer",
+     "opens": null,
+     "closes": "11-26",
+     "via": "uni-assist",
+     "year": null
+    }
+   ],
+   "ieltsMin": null,
+   "toeflMin": null,
+   "englishLevel": "C1",
+   "minGermanGrade": 2.2,
+   "ectsRequired": [
+    {
+     "area": "Computer science (or 40, plus 20 in applied statistics)",
+     "group": "cs",
+     "ects": 60
+    }
+   ],
+   "background": "Computer science or a closely related field, including a course on databases.",
+   "tuitionPerSemester": null,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": null,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "The grade must be strictly better than 2.3."
+  },
+  {
+   "id": "otto-digital-engineering",
+   "source": "https://www.fin.ovgu.de/inf/en/Study/Before+you+start+your+studies/Study+courses/Master+courses/Digital+Engineering.html",
+   "sources": [
+    "https://www.fin.ovgu.de/inf/en/Study/Before+you+start+your+studies/Study+courses/Master+courses/Digital+Engineering.html"
+   ],
+   "lastChecked": "2026-12-26",
+   "currentName": null,
+   "intakes": [
+    "Winter",
+    "Summer"
+   ],
+   "applyVia": "uni-assist",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": "04-15",
+     "closes": "05-15",
+     "via": "uni-assist",
+     "year": null
+    },
+    {
+     "semester": "Summer",
+     "opens": null,
+     "closes": "11-26",
+     "via": "uni-assist",
+     "year": null
+    }
+   ],
+   "ieltsMin": null,
+   "toeflMin": null,
+   "englishLevel": "C1",
+   "minGermanGrade": null,
+   "ectsRequired": [],
+   "background": "Bachelor's in engineering or computer science.",
+   "tuitionPerSemester": null,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": null,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "The admission criteria changed for the summer 2027 intake. Read the checklist on the official page."
+  },
+  {
+   "id": "otto-medical-systems-engineering",
+   "source": "https://www.ovgu.de/unimagdeburg/en/Study/Study+Programmes/Master/Medical+Systems+Engineering-p-17659.html",
+   "sources": [
+    "https://www.ovgu.de/unimagdeburg/en/Study/Study+Programmes/Master/Medical+Systems+Engineering-p-17659.html"
+   ],
+   "lastChecked": "2026-12-26",
+   "currentName": null,
+   "intakes": [
+    "Summer"
+   ],
+   "applyVia": "uni-assist",
+   "deadlines": [
+    {
+     "semester": "Summer",
+     "opens": "10-15",
+     "closes": "12-15",
+     "via": "uni-assist",
+     "year": null
+    }
+   ],
+   "ieltsMin": null,
+   "toeflMin": null,
+   "englishLevel": "B2",
+   "minGermanGrade": 2.5,
+   "ectsRequired": [
+    {
+     "area": "Mathematics",
+     "group": "math",
+     "ects": 20
+    },
+    {
+     "area": "Physics or medical physics",
+     "group": "physics",
+     "ects": 15
+    },
+    {
+     "area": "Electrical engineering, IT or electronics",
+     "group": "ee",
+     "ects": 20
+    },
+    {
+     "area": "Computer science or programming",
+     "group": "cs",
+     "ects": 10
+    }
+   ],
+   "background": "Medical or electrical engineering, IT, computer science, physics or a related technical field.",
+   "tuitionPerSemester": null,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": null,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "Applicants with a degree from Bangladesh must also submit a GRE or GATE score. Summer intake only."
+  },
+  {
+   "id": "brande-artificial-intelligence",
+   "source": "https://www.b-tu.de/en/artificial-intelligence-ms/faq",
+   "sources": [
+    "https://www.b-tu.de/en/artificial-intelligence-ms/faq",
+    "https://www.b-tu.de/en/artificial-intelligence-ms"
+   ],
+   "lastChecked": "2026-12-26",
+   "currentName": null,
+   "intakes": [
+    "Winter",
+    "Summer"
+   ],
+   "applyVia": "uni-assist",
+   "deadlines": [
+    {
+     "semester": "Summer",
+     "opens": "11-01",
+     "closes": "01-15",
+     "via": "uni-assist",
+     "year": 2027
+    },
+    {
+     "semester": "Winter",
+     "opens": "03-01",
+     "closes": "07-15",
+     "via": "uni-assist",
+     "year": 2027
+    }
+   ],
+   "ieltsMin": null,
+   "toeflMin": null,
+   "englishLevel": null,
+   "minGermanGrade": null,
+   "ectsRequired": [],
+   "background": "Bachelor's in a closely related field; the programme is strongly mathematical.",
+   "tuitionPerSemester": null,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": 374,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "There is no minimum grade. Medium-of-instruction certificates are not accepted."
+  },
+  {
+   "id": "btu-power",
+   "source": "http://www.b-tu.de/en/powerengineering-ms/admission",
+   "sources": [
+    "http://www.b-tu.de/en/powerengineering-ms/admission"
+   ],
+   "lastChecked": "2026-12-26",
+   "currentName": null,
+   "intakes": [
+    "Winter"
+   ],
+   "applyVia": "uni-assist",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": "03-01",
+     "closes": "05-15",
+     "via": "uni-assist",
+     "year": null
+    }
+   ],
+   "ieltsMin": null,
+   "toeflMin": null,
+   "englishLevel": "B2",
+   "minGermanGrade": null,
+   "ectsRequired": [],
+   "background": "Bachelor's in power engineering or a related engineering field.",
+   "tuitionPerSemester": null,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": null,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "You must choose between two specialisations when you apply. The dates shown are from the 2026 round."
+  },
+  {
+   "id": "brande-environmental-and-resource-management",
+   "source": "https://www.b-tu.de/en/environment-ms/prospective-students/how-to-apply",
+   "sources": [
+    "https://www.b-tu.de/en/environment-ms/prospective-students/how-to-apply"
+   ],
+   "lastChecked": "2026-12-25",
+   "currentName": null,
+   "intakes": [
+    "Winter"
+   ],
+   "applyVia": "uni-assist",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": null,
+     "closes": "05-15",
+     "via": "uni-assist",
+     "year": null
+    }
+   ],
+   "ieltsMin": 6.0,
+   "toeflMin": 79,
+   "englishLevel": null,
+   "minGermanGrade": null,
+   "ectsRequired": [],
+   "background": "Relevant degree with modules in natural sciences, environmental sciences, engineering or socioeconomics.",
+   "tuitionPerSemester": null,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": null,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "The page still showed the 2025 round when checked."
+  },
+  {
+   "id": "usiegen-mechatronics",
+   "source": "https://www.uni-siegen.de/en/study/master/mechatronics",
+   "sources": [
+    "https://www.uni-siegen.de/en/study/master/mechatronics"
+   ],
+   "lastChecked": "2026-12-26",
+   "currentName": null,
+   "intakes": [
+    "Winter"
+   ],
+   "applyVia": "direct",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": "01-01",
+     "closes": "04-30",
+     "via": "direct",
+     "year": null
+    }
+   ],
+   "ieltsMin": null,
+   "toeflMin": null,
+   "englishLevel": "B2",
+   "minGermanGrade": null,
+   "ectsRequired": [],
+   "background": "First degree in an engineering subject.",
+   "tuitionPerSemester": null,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": null,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": null
+  },
+  {
+   "id": "tuhh-mechatronics",
+   "source": "https://www.tuhh.de/t3resources/tuhh/download/studium/studieninteressierte/How-to-apply-at-TUHH-alle-engl-MSc-2026.pdf",
+   "sources": [
+    "https://www.tuhh.de/t3resources/tuhh/download/studium/studieninteressierte/How-to-apply-at-TUHH-alle-engl-MSc-2026.pdf"
+   ],
+   "lastChecked": "2026-12-26",
+   "currentName": null,
+   "intakes": [
+    "Winter"
+   ],
+   "applyVia": "direct",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": "12-01",
+     "closes": "03-01",
+     "via": "direct",
+     "year": null
+    }
+   ],
+   "ieltsMin": 6.5,
+   "toeflMin": 90,
+   "englishLevel": null,
+   "minGermanGrade": null,
+   "ectsRequired": [],
+   "background": "Mechanical engineering or mechatronics.",
+   "tuitionPerSemester": null,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": 390,
+   "applicationFee": 0,
+   "discontinued": false,
+   "note": "The dates are from the guide for the winter 2026 intake. TUHH does not work with uni-assist."
+  },
+  {
+   "id": "hambur-environmental-engineering",
+   "source": "https://www.tuhh.de/t3resources/tuhh/download/studium/studieninteressierte/How-to-apply-at-TUHH-alle-engl-MSc-2026.pdf",
+   "sources": [
+    "https://www.tuhh.de/t3resources/tuhh/download/studium/studieninteressierte/How-to-apply-at-TUHH-alle-engl-MSc-2026.pdf"
+   ],
+   "lastChecked": "2026-12-26",
+   "currentName": null,
+   "intakes": [
+    "Winter"
+   ],
+   "applyVia": "direct",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": "12-01",
+     "closes": "03-01",
+     "via": "direct",
+     "year": null
+    }
+   ],
+   "ieltsMin": 6.5,
+   "toeflMin": 90,
+   "englishLevel": null,
+   "minGermanGrade": null,
+   "ectsRequired": [],
+   "background": "Environmental, civil or chemical engineering.",
+   "tuitionPerSemester": null,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": 390,
+   "applicationFee": 0,
+   "discontinued": false,
+   "note": "The dates are from the guide for the winter 2026 intake. TUHH does not work with uni-assist."
+  },
+  {
+   "id": "hambur-information-and-communication-systems",
+   "source": "https://www.tuhh.de/t3resources/tuhh/download/studium/studieninteressierte/How-to-apply-at-TUHH-alle-engl-MSc-2026.pdf",
+   "sources": [
+    "https://www.tuhh.de/t3resources/tuhh/download/studium/studieninteressierte/How-to-apply-at-TUHH-alle-engl-MSc-2026.pdf"
+   ],
+   "lastChecked": "2026-12-26",
+   "currentName": null,
+   "intakes": [
+    "Winter"
+   ],
+   "applyVia": "direct",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": "12-01",
+     "closes": "03-01",
+     "via": "direct",
+     "year": null
+    }
+   ],
+   "ieltsMin": 6.5,
+   "toeflMin": 90,
+   "englishLevel": null,
+   "minGermanGrade": null,
+   "ectsRequired": [],
+   "background": "Electrical or computer engineering.",
+   "tuitionPerSemester": null,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": 390,
+   "applicationFee": 0,
+   "discontinued": false,
+   "note": "The dates are from the guide for the winter 2026 intake. TUHH does not work with uni-assist."
+  },
+  {
+   "id": "uhoh-agritropics",
+   "source": "https://dein-studium.uni-hohenheim.de/en/applying-and-enrollment/applying/application-for-masters-in-agricultural-sciences-in-the-tropics-and-subtropics",
+   "sources": [
+    "https://dein-studium.uni-hohenheim.de/en/applying-and-enrollment/applying/application-for-masters-in-agricultural-sciences-in-the-tropics-and-subtropics"
+   ],
+   "lastChecked": "2026-12-26",
+   "currentName": null,
+   "intakes": [
+    "Winter"
+   ],
+   "applyVia": "direct",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": null,
+     "closes": "03-15",
+     "via": "direct",
+     "year": null
+    }
+   ],
+   "ieltsMin": 6.5,
+   "toeflMin": 90,
+   "englishLevel": null,
+   "minGermanGrade": null,
+   "ectsRequired": [
+    {
+     "area": "Degree in total",
+     "group": "total",
+     "ects": 180
+    }
+   ],
+   "background": "Above-average degree in agricultural, environmental or natural sciences.",
+   "tuitionPerSemester": 1500,
+   "tuitionMin": null,
+   "tuitionNote": "Baden-Württemberg charges non-EU students €1,500 per semester.",
+   "semesterContribution": null,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": null
+  },
+  {
+   "id": "univer-cognitive-systems",
+   "source": "https://www.uni-potsdam.de/en/studium/what-to-study/master/cognitive-systems",
+   "sources": [
+    "https://www.uni-potsdam.de/en/studium/what-to-study/master/cognitive-systems"
+   ],
+   "lastChecked": "2026-12-25",
+   "currentName": null,
+   "intakes": null,
+   "applyVia": null,
+   "deadlines": [],
+   "ieltsMin": null,
+   "toeflMin": null,
+   "englishLevel": "C1",
+   "minGermanGrade": null,
+   "ectsRequired": [
+    {
+     "area": "Programming",
+     "group": "cs",
+     "ects": 6
+    }
+   ],
+   "background": "Computer science, computational linguistics, linguistics or another relevant field.",
+   "tuitionPerSemester": 0,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": null,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "The page does not state the deadline."
+  },
+  {
+   "id": "univer-machine-learning",
+   "source": "https://uni-tuebingen.de/fakultaeten/mathematisch-naturwissenschaftliche-fakultaet/fachbereiche/informatik/studium/studierende/lehre-studienorganisation/studiengaenge/machine-learning/admission-and-application/",
+   "sources": [
+    "https://uni-tuebingen.de/fakultaeten/mathematisch-naturwissenschaftliche-fakultaet/fachbereiche/informatik/studium/studierende/lehre-studienorganisation/studiengaenge/machine-learning/admission-and-application/"
+   ],
+   "lastChecked": "2026-12-26",
+   "currentName": null,
+   "intakes": [
+    "Winter"
+   ],
+   "applyVia": "direct",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": null,
+     "closes": "04-30",
+     "via": "direct",
+     "year": 2027
+    }
+   ],
+   "ieltsMin": 7.0,
+   "toeflMin": 100,
+   "englishLevel": null,
+   "minGermanGrade": 2.0,
+   "ectsRequired": [
+    {
+     "area": "Mathematics",
+     "group": "math",
+     "ects": 27
+    },
+    {
+     "area": "Computer science",
+     "group": "cs",
+     "ects": 18
+    },
+    {
+     "area": "Degree in total",
+     "group": "total",
+     "ects": 180
+    }
+   ],
+   "background": "Computer science, mathematics, physics or a related field.",
+   "tuitionPerSemester": 1500,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": 200,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "The 2.0 grade is a hard limit. An English-taught bachelor's does not replace the test. Applications open in February 2027."
+  },
+  {
+   "id": "univer-photonics",
+   "source": "https://www.asp.uni-jena.de/74/application",
+   "sources": [
+    "https://www.asp.uni-jena.de/74/application"
+   ],
+   "lastChecked": "2026-12-26",
+   "currentName": null,
+   "intakes": [
+    "Winter"
+   ],
+   "applyVia": "direct",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": null,
+     "closes": "01-15",
+     "via": "direct",
+     "year": 2027,
+     "label": "First priority deadline"
+    },
+    {
+     "semester": "Winter",
+     "opens": null,
+     "closes": "03-01",
+     "via": "direct",
+     "year": 2027,
+     "label": "Second priority deadline"
+    },
+    {
+     "semester": "Winter",
+     "opens": null,
+     "closes": "04-15",
+     "via": "direct",
+     "year": 2027
+    }
+   ],
+   "ieltsMin": 6.5,
+   "toeflMin": 85,
+   "englishLevel": null,
+   "minGermanGrade": null,
+   "ectsRequired": [],
+   "background": "B.Sc., B.Eng. or B.Tech. with solid physics fundamentals.",
+   "tuitionPerSemester": null,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": null,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "The portal reopens on 4 January 2027. Later dates on the page are for EU and German applicants only."
+  },
+  {
+   "id": "univer-renewable-energy-ppre",
+   "source": "https://uol.de/en/ppre/application",
+   "sources": [
+    "https://uol.de/en/ppre/application"
+   ],
+   "lastChecked": "2026-12-26",
+   "currentName": "M.Sc. Sustainable Renewable Energy Technologies (SuRE)",
+   "intakes": [
+    "Winter"
+   ],
+   "applyVia": "uni-assist",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": null,
+     "closes": "01-15",
+     "via": "uni-assist",
+     "year": 2027
+    }
+   ],
+   "ieltsMin": null,
+   "toeflMin": null,
+   "englishLevel": null,
+   "minGermanGrade": null,
+   "ectsRequired": [],
+   "background": "Degree in engineering or natural science. Energy work experience is welcome, and required for the DAAD scholarship.",
+   "tuitionPerSemester": 1500,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": null,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": null
+  },
+  {
+   "id": "ulm-communications-technology",
+   "source": "https://www.uni-ulm.de/en/study/application-and-enrolment/masters-programmes/master-communication-and-information-technology/",
+   "sources": [
+    "https://www.uni-ulm.de/en/study/application-and-enrolment/masters-programmes/master-communication-and-information-technology/"
+   ],
+   "lastChecked": "2026-12-25",
+   "currentName": "M.Sc. Communication and Information Technology",
+   "intakes": [
+    "Summer"
+   ],
+   "applyVia": "uni-assist",
+   "deadlines": [
+    {
+     "semester": "Summer",
+     "opens": "08-15",
+     "closes": "09-30",
+     "via": "uni-assist",
+     "year": null
+    }
+   ],
+   "ieltsMin": null,
+   "toeflMin": null,
+   "englishLevel": "C1",
+   "minGermanGrade": 2.0,
+   "ectsRequired": [],
+   "background": "Electrical engineering, communications engineering, electronics or a related degree.",
+   "tuitionPerSemester": 1500,
+   "tuitionMin": null,
+   "tuitionNote": "Baden-Württemberg charges non-EU students €1,500 per semester.",
+   "semesterContribution": null,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "A top 20% ranking in your class can replace the 2.0 grade. Summer intake only."
+  },
+  {
+   "id": "frankf-high-integrity-systems",
+   "source": "https://www.frankfurt-university.de/en/studies/master-programs/high-integrity-systems-msc/for-prospective-students/",
+   "sources": [
+    "https://www.frankfurt-university.de/en/studies/master-programs/high-integrity-systems-msc/for-prospective-students/"
+   ],
+   "lastChecked": "2026-12-26",
+   "currentName": null,
+   "intakes": [
+    "Winter",
+    "Summer"
+   ],
+   "applyVia": "uni-assist",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": null,
+     "closes": "04-15",
+     "via": "uni-assist",
+     "year": null
+    },
+    {
+     "semester": "Summer",
+     "opens": null,
+     "closes": "10-15",
+     "via": "uni-assist",
+     "year": null
+    }
+   ],
+   "ieltsMin": null,
+   "toeflMin": null,
+   "englishLevel": "B2",
+   "minGermanGrade": 2.0,
+   "ectsRequired": [
+    {
+     "area": "Degree in total, at least 60% computer science",
+     "group": "total",
+     "ects": 180
+    }
+   ],
+   "background": "Computer science or a comparable degree.",
+   "tuitionPerSemester": null,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": null,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "Grades from 2.0 to 3.1 can be admitted with special qualifications such as relevant work experience."
+  },
+  {
+   "id": "bonn-r-autonomous-systems",
+   "source": "https://www.h-brs.de/en/inf/admission-application-master-autonomous-systems",
+   "sources": [
+    "https://www.h-brs.de/en/inf/admission-application-master-autonomous-systems"
+   ],
+   "lastChecked": "2026-12-26",
+   "currentName": null,
+   "intakes": [
+    "Winter",
+    "Summer"
+   ],
+   "applyVia": "uni-assist",
+   "deadlines": [
+    {
+     "semester": "Summer",
+     "opens": "05-15",
+     "closes": "08-15",
+     "via": "uni-assist",
+     "year": null
+    },
+    {
+     "semester": "Winter",
+     "opens": "11-15",
+     "closes": "02-15",
+     "via": "uni-assist",
+     "year": null
+    }
+   ],
+   "ieltsMin": null,
+   "toeflMin": null,
+   "englishLevel": "B2+",
+   "minGermanGrade": null,
+   "ectsRequired": [
+    {
+     "area": "Computer science",
+     "group": "cs",
+     "ects": 90
+    }
+   ],
+   "background": "Computer science, or mathematics, natural sciences, engineering or economics with enough computer science.",
+   "tuitionPerSemester": null,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": null,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "No minimum grade from winter 2027/28. These dates are for applicants who need a visa. There are 15 places."
+  },
+  {
+   "id": "hsfulda-gsd",
+   "source": "https://www.hs-fulda.de/en/studyprogramme/global-software-development-msc",
+   "sources": [
+    "https://www.hs-fulda.de/en/studyprogramme/global-software-development-msc"
+   ],
+   "lastChecked": "2026-12-26",
+   "currentName": null,
+   "intakes": [
+    "Winter",
+    "Summer"
+   ],
+   "applyVia": null,
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": "05-01",
+     "closes": "05-31",
+     "via": null,
+     "year": null
+    },
+    {
+     "semester": "Summer",
+     "opens": "11-01",
+     "closes": "12-01",
+     "via": null,
+     "year": null
+    }
+   ],
+   "ieltsMin": 6.5,
+   "toeflMin": 85,
+   "englishLevel": null,
+   "minGermanGrade": 2.5,
+   "ectsRequired": [
+    {
+     "area": "Degree in total",
+     "group": "total",
+     "ects": 180
+    }
+   ],
+   "background": "Computer science or a related subject.",
+   "tuitionPerSemester": null,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": null,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "German A1 is required, and you must pass an aptitude test."
+  },
+  {
+   "id": "univer-web-and-data-science",
+   "source": "https://www.uni-koblenz.de/en/degree-programs/web-and-data-science-msc",
+   "sources": [
+    "https://www.uni-koblenz.de/en/degree-programs/web-and-data-science-msc"
+   ],
+   "lastChecked": "2026-12-26",
+   "currentName": null,
+   "intakes": [
+    "Winter"
+   ],
+   "applyVia": null,
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": null,
+     "closes": "06-15",
+     "via": null,
+     "year": null
+    }
+   ],
+   "ieltsMin": 6.5,
+   "toeflMin": 79,
+   "englishLevel": null,
+   "minGermanGrade": 2.5,
+   "ectsRequired": [],
+   "background": "Computer science, computational visualistics, information systems or comparable.",
+   "tuitionPerSemester": null,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": null,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "The university advises non-EU applicants to apply by 15 May because visas take long. Studies in English do not replace the test."
+  },
+  {
+   "id": "tud-nanoelec",
+   "source": "https://tu-dresden.de/studium/vor-dem-studium/studienangebot/sins/sins_studiengang?autoid=1858&set_language=en",
+   "sources": [
+    "https://tu-dresden.de/studium/vor-dem-studium/studienangebot/sins/sins_studiengang?autoid=1858&set_language=en"
+   ],
+   "lastChecked": "2026-12-24",
+   "currentName": null,
+   "intakes": [
+    "Winter"
+   ],
+   "applyVia": null,
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": "04-01",
+     "closes": "05-31",
+     "via": null,
+     "year": null
+    }
+   ],
+   "ieltsMin": null,
+   "toeflMin": null,
+   "englishLevel": "B2",
+   "minGermanGrade": null,
+   "ectsRequired": [],
+   "background": "Electrical engineering, information systems engineering, computer science, physics or equivalent.",
+   "tuitionPerSemester": null,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": null,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "You must pass an aptitude assessment."
+  },
+  {
+   "id": "tu-hydro-science-and-engineering",
+   "source": "https://tu-dresden.de/studium/vor-dem-studium/studienangebot/sins/sins_studiengang?set_language=en&autoid=71",
+   "sources": [
+    "https://tu-dresden.de/studium/vor-dem-studium/studienangebot/sins/sins_studiengang?set_language=en&autoid=71"
+   ],
+   "lastChecked": "2026-11-19",
+   "currentName": null,
+   "intakes": [
+    "Winter"
+   ],
+   "applyVia": null,
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": "04-01",
+     "closes": "05-31",
+     "via": null,
+     "year": null
+    }
+   ],
+   "ieltsMin": null,
+   "toeflMin": null,
+   "englishLevel": "C1",
+   "minGermanGrade": null,
+   "ectsRequired": [],
+   "background": "First degree in a science or engineering field.",
+   "tuitionPerSemester": null,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": null,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "You must pass an aptitude assessment."
+  },
+  {
+   "id": "tud-complogic",
+   "source": "https://iccl.inf.tu-dresden.de/web/MCL/For_Prospective_Students/How_Apply/en",
+   "sources": [
+    "https://iccl.inf.tu-dresden.de/web/MCL/For_Prospective_Students/How_Apply/en"
+   ],
+   "lastChecked": "2026-10-03",
+   "currentName": null,
+   "intakes": [
+    "Winter"
+   ],
+   "applyVia": "uni-assist",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": "04-01",
+     "closes": "05-31",
+     "via": "uni-assist",
+     "year": null
+    }
+   ],
+   "ieltsMin": null,
+   "toeflMin": null,
+   "englishLevel": null,
+   "minGermanGrade": null,
+   "ectsRequired": [],
+   "background": null,
+   "tuitionPerSemester": null,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": null,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "You must pass an aptitude assessment."
+  },
+  {
+   "id": "tu-distributed-systems-engineering",
+   "source": "https://tu-dresden.de/ing/informatik/studium/studienangebot/master-studiengaenge/distributed-systems-engineering",
+   "sources": [
+    "https://tu-dresden.de/ing/informatik/studium/studienangebot/master-studiengaenge/distributed-systems-engineering"
+   ],
+   "lastChecked": "2026-12-26",
+   "currentName": null,
+   "intakes": null,
+   "applyVia": null,
+   "deadlines": [],
+   "ieltsMin": null,
+   "toeflMin": null,
+   "englishLevel": null,
+   "minGermanGrade": null,
+   "ectsRequired": [],
+   "background": null,
+   "tuitionPerSemester": null,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": null,
+   "applicationFee": null,
+   "discontinued": true,
+   "note": "TU Dresden no longer offers this programme."
+  },
+  {
+   "id": "buw-nhre",
+   "source": "https://www.uni-weimar.de/en/studies/degree-programmes/natural-hazards-and-risks-in-structural-engineering/",
+   "sources": [
+    "https://www.uni-weimar.de/en/studies/degree-programmes/natural-hazards-and-risks-in-structural-engineering/"
+   ],
+   "lastChecked": "2026-12-25",
+   "currentName": null,
+   "intakes": [
+    "Winter"
+   ],
+   "applyVia": "uni-assist",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": "04-01",
+     "closes": "07-15",
+     "via": "uni-assist",
+     "year": null
+    }
+   ],
+   "ieltsMin": 6.5,
+   "toeflMin": 85,
+   "englishLevel": "B2",
+   "minGermanGrade": 2.5,
+   "ectsRequired": [],
+   "background": "Civil engineering or a related field.",
+   "tuitionPerSemester": null,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": null,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "IELTS needs at least 6.0 in every section. DAAD-EPOS applicants apply by 15 October of the year before."
+  },
+  {
+   "id": "bauhau-digital-engineering",
+   "source": "https://www.uni-weimar.de/en/civil-and-environmental-engineering/studies/master-degree-programmes/digital-engineering/application-procedure/",
+   "sources": [
+    "https://www.uni-weimar.de/en/civil-and-environmental-engineering/studies/master-degree-programmes/digital-engineering/application-procedure/"
+   ],
+   "lastChecked": "2026-12-26",
+   "currentName": null,
+   "intakes": null,
+   "applyVia": "uni-assist",
+   "deadlines": [],
+   "ieltsMin": 6.5,
+   "toeflMin": 85,
+   "englishLevel": "B2",
+   "minGermanGrade": 2.3,
+   "ectsRequired": [],
+   "background": "Subject-related degree such as civil engineering or computer science.",
+   "tuitionPerSemester": null,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": null,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "IELTS needs at least 6.0 in every section. The page does not state the deadline."
+  },
+  {
+   "id": "univer-electrical-communication-engineering",
+   "source": "https://www.uni-kassel.de/eecs/en/ece/application.html",
+   "sources": [
+    "https://www.uni-kassel.de/eecs/en/ece/application.html"
+   ],
+   "lastChecked": "2026-10-26",
+   "currentName": null,
+   "intakes": [
+    "Winter"
+   ],
+   "applyVia": "uni-assist",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": null,
+     "closes": "07-15",
+     "via": "uni-assist",
+     "year": null
+    }
+   ],
+   "ieltsMin": null,
+   "toeflMin": null,
+   "englishLevel": "B2",
+   "minGermanGrade": null,
+   "ectsRequired": [],
+   "background": "B.Sc. in electrical engineering, communications or a related area with a good grade.",
+   "tuitionPerSemester": 0,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": 392,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "The date is from the winter 2026/27 round."
+  },
+  {
+   "id": "th-natural-resources-management-and-development",
+   "source": "https://www.th-koeln.de/en/academics/natural-resources-management-and-development-masters-program_10753.php",
+   "sources": [
+    "https://www.th-koeln.de/en/academics/natural-resources-management-and-development-masters-program_10753.php"
+   ],
+   "lastChecked": "2026-12-26",
+   "currentName": null,
+   "intakes": [
+    "Winter"
+   ],
+   "applyVia": "uni-assist",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": "02-01",
+     "closes": "03-31",
+     "via": "uni-assist",
+     "year": null
+    }
+   ],
+   "ieltsMin": 6.0,
+   "toeflMin": 80,
+   "englishLevel": null,
+   "minGermanGrade": null,
+   "ectsRequired": [],
+   "background": "Bachelor's in a suitable field, already completed when you apply.",
+   "tuitionPerSemester": null,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": null,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "IELTS needs at least 5.5 in every part. The dates are from the 2026 round (early February to 31 March)."
+  },
+  {
+   "id": "th-integrated-water-resources-management",
+   "source": "https://www.th-koeln.de/en/academics/integrated-water-resources-management-masters-program---how-to-apply_10942.php",
+   "sources": [
+    "https://www.th-koeln.de/en/academics/integrated-water-resources-management-masters-program---how-to-apply_10942.php"
+   ],
+   "lastChecked": "2026-12-26",
+   "currentName": null,
+   "intakes": [
+    "Winter"
+   ],
+   "applyVia": "uni-assist",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": "02-01",
+     "closes": "03-31",
+     "via": "uni-assist",
+     "year": null
+    }
+   ],
+   "ieltsMin": 6.0,
+   "toeflMin": 80,
+   "englishLevel": null,
+   "minGermanGrade": null,
+   "ectsRequired": [],
+   "background": "Bachelor's in a suitable field, already completed when you apply.",
+   "tuitionPerSemester": null,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": null,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "IELTS needs at least 5.5 in every part. The dates are from the 2026 round (early February to 31 March)."
+  },
+  {
+   "id": "univer-data-analytics",
+   "source": "https://www.uni-hildesheim.de/en/studium/studieninteressierte/studiengaenge/masterstudium/data-analytics-msc/",
+   "sources": [
+    "https://www.uni-hildesheim.de/en/studium/studieninteressierte/studiengaenge/masterstudium/data-analytics-msc/"
+   ],
+   "lastChecked": "2026-12-26",
+   "currentName": null,
+   "intakes": null,
+   "applyVia": null,
+   "deadlines": [],
+   "ieltsMin": 6.0,
+   "toeflMin": null,
+   "englishLevel": null,
+   "minGermanGrade": null,
+   "ectsRequired": [],
+   "background": "Computer science, IT, mathematics, statistics, data science, AI or related.",
+   "tuitionPerSemester": 0,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": null,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "The page does not state the deadline."
+  },
+  {
+   "id": "anhalt-biomedical-engineering",
+   "source": "https://www.hs-anhalt.de/en/degree-programs/mbe/study-mbe/about-our-program/application-process-and-required-documents.html",
+   "sources": [
+    "https://www.hs-anhalt.de/en/degree-programs/mbe/study-mbe/about-our-program/application-process-and-required-documents.html"
+   ],
+   "lastChecked": "2026-12-26",
+   "currentName": null,
+   "intakes": [
+    "Winter",
+    "Summer"
+   ],
+   "applyVia": "uni-assist",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": "03-15",
+     "closes": "07-15",
+     "via": "uni-assist",
+     "year": null
+    },
+    {
+     "semester": "Summer",
+     "opens": "09-15",
+     "closes": "01-15",
+     "via": "uni-assist",
+     "year": null
+    }
+   ],
+   "ieltsMin": null,
+   "toeflMin": null,
+   "englishLevel": null,
+   "minGermanGrade": null,
+   "ectsRequired": [],
+   "background": null,
+   "tuitionPerSemester": 0,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": 323,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "TOEFL or IELTS is required; a medium-of-instruction letter is not enough."
+  },
+  {
+   "id": "ravens-mechatronics",
+   "source": "https://www.rwu.de/en/studies/study-programs/mechatronics-en",
+   "sources": [
+    "https://www.rwu.de/en/studies/study-programs/mechatronics-en"
+   ],
+   "lastChecked": "2026-12-26",
+   "currentName": null,
+   "intakes": [
+    "Winter"
+   ],
+   "applyVia": "direct",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": "02-01",
+     "closes": "04-15",
+     "via": "direct",
+     "year": null
+    }
+   ],
+   "ieltsMin": 6.0,
+   "toeflMin": 70,
+   "englishLevel": null,
+   "minGermanGrade": 2.5,
+   "ectsRequired": [
+    {
+     "area": "Degree in total (with 180, you make up 30 during the master's)",
+     "group": "total",
+     "ects": 210
+    }
+   ],
+   "background": "Mechanical or electrical engineering, mechatronics, computer science or related.",
+   "tuitionPerSemester": 1500,
+   "tuitionMin": null,
+   "tuitionNote": "Baden-Württemberg charges non-EU students €1,500 per semester.",
+   "semesterContribution": null,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "Medium-of-instruction certificates are not accepted. Signed documents must also arrive by post."
+  },
+  {
+   "id": "univer-computer-engineering-ise",
+   "source": "https://www.uni-due.de/iw/en/study/m-ce.php",
+   "sources": [
+    "https://www.uni-due.de/iw/en/study/m-ce.php",
+    "https://www.uni-due.de/international/international-admissions-en.php"
+   ],
+   "lastChecked": "2026-10-26",
+   "currentName": null,
+   "intakes": [
+    "Winter"
+   ],
+   "applyVia": "uni-assist",
+   "deadlines": [
+    {
+     "semester": "Winter",
+     "opens": "05-01",
+     "closes": "07-15",
+     "via": "uni-assist",
+     "year": null
+    }
+   ],
+   "ieltsMin": null,
+   "toeflMin": null,
+   "englishLevel": "B2",
+   "minGermanGrade": 2.5,
+   "ectsRequired": [],
+   "background": null,
+   "tuitionPerSemester": 0,
+   "tuitionMin": null,
+   "tuitionNote": null,
+   "semesterContribution": 320,
+   "applicationFee": null,
+   "discontinued": false,
+   "note": "German at B2 level is required as well as English. Two pages of the university give different dates (15 July and 31 July); the earlier one is shown."
+  }
+ ]
+}

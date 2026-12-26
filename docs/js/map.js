@@ -4,6 +4,7 @@
 
 import { icon, plural, skeleton, emptyState } from './ui.js';
 import { daadCredit, fromDaad, hasDetails } from './cards.js';
+import { factsFor } from './facts.js';
 
 const GERMANY = [[47.2, 5.8], [55.1, 15.1]];
 const CATEGORIES = {
@@ -141,7 +142,7 @@ export function mapView({ data, esc, hero, store, toast, safeUrl }, target = '')
     const budgetOk = (c) => !S.budget || !c.rent || c.rent <= S.budget;
     // What each city has left after the filters. Pins count programmes once a programme filter is on.
     const byProgram = () => Boolean(S.f.degree || S.f.field || S.f.intake);
-    const progOk = (p) => (!S.f.degree || p.degree === S.f.degree) && (!S.f.field || p.field === S.f.field) && (!S.f.intake || (p.intakes || []).includes(S.f.intake));
+    const progOk = (p) => (!S.f.degree || p.degree === S.f.degree) && (!S.f.field || p.field === S.f.field) && (!S.f.intake || factsFor(p).intakes.includes(S.f.intake));
     const uniOk = (u) => !S.f.type || u.type === S.f.type;
     function match(c) {
       const unis = c.unis.filter(uniOk);

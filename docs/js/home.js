@@ -7,7 +7,7 @@ import { journeyLine } from './journey.js';
 // One row per date and intake, so a day shared by many programmes doesn't fill the board.
 function boardRows(programs, size = 5) {
   const groups = new Map();
-  for (const d of programs.flatMap((p) => programDeadlines(p))) {
+  for (const d of programs.flatMap((p) => programDeadlines(p)).filter((d) => !d.estimate)) {
     const key = `${d.date.getTime()}-${d.intake}`;
     groups.has(key) ? groups.get(key).push(d) : groups.set(key, [d]);
   }
@@ -26,7 +26,7 @@ function board(programs) {
         <span class="to"><b>${esc(d.program.name)}</b><small>${esc(d.program.university)}, ${d.semester}${g.length > 1 ? ` (+${g.length - 1} more)` : ''}</small></span>
         <span class="in ${urgency(d.days)}">${daysLabel(d.days)}</span></a></li>`;
     }).join('')}</ol>
-    <p>Estimated dates. Confirm each one on the university's page.</p>
+    <p>For non-EU applicants. Confirm each date on the university's page. <a href="#/deadlines">See all deadlines</a></p>
   </section>`;
 }
 
@@ -61,7 +61,7 @@ export function homeView({ data, guides, apkCard }) {
     <div class="wrap home">
       <section class="stat-strip" aria-label="What is on this site">
         ${stat('#/programs', programs.length, 'programmes', updated('programs'))}
-        ${stat('#/programs', detailed, 'with deadlines and requirements', 'Estimates to confirm with the university')}
+        ${stat('#/programs', detailed, 'with deadlines and requirements', 'Confirm them with the university')}
         ${stat('#/universities', universities.length, 'universities', updated('universities'))}
         ${stat('#/map', cities, 'cities', 'Each with a university on our list')}
       </section>
@@ -73,6 +73,8 @@ export function homeView({ data, guides, apkCard }) {
           <a href="#/programs">See all ${plural(data.fields.length, 'subject')}</a></section>
         <section class="card"><h2>Tools for today</h2><ul class="links">
           ${[['#/chances', 'chart-line', 'Admission chances', 'Compare your profile with master\'s programmes'],
+            ['#/finder', 'compass', 'Programme finder', 'See which programmes fit your grades'],
+            ['#/deadlines', 'calendar-clock', 'Deadline tracker', 'Countdown, calendar and reminders'],
             ['#/ects', 'scale', 'ECTS matcher', 'Turn your credits into ECTS'],
             ['#/translator', 'languages', 'Translator', 'German to English or Bangla by text, voice or camera'],
             ['#/phrases', 'messages-square', 'German phrases', 'Everyday German with pronunciation'],
