@@ -55,21 +55,24 @@ export function findGuideSteps(guides, query, limit = 4) {
   return search(steps, query, (s) => [[s.title, 2], [s.guide, 2], [s.body, 1]], limit);
 }
 
-// Entries that point to these sites came from databases whose owners do not allow reuse (DAAD named AI
-// explicitly when it refused), so the assistant must neither send them to the AI nor list them.
-const NO_REUSE = /(^|\.)(daad\.de|mygermanuniversity\.com)$/i;
-export function usablePrograms(programs) {
+// Entries that link to these databases are shown on the site and found by its normal search, but they are
+// not sent to the AI service unless the database's owner has agreed to AI use.
+const NO_AI = /(^|\.)(daad\.de|mygermanuniversity\.com)$/i;
+export function aiPrograms(programs) {
   return programs.filter((p) => {
-    try { return !NO_REUSE.test(new URL(p.website).hostname); } catch { return false; }
+    try { return !NO_AI.test(new URL(p.website).hostname); } catch { return false; }
   });
 }
 
+/** Plain word search. The server passes only aiPrograms(); the page may pass every programme. */
 export function findPrograms(programs, query, limit = 8) {
   const q = String(query || '').toLowerCase();
   // "bachelor" usually describes the degree a student already has, so only trust it without "master".
   const degree = /\bmaster|\bm\.?sc\b|মাস্টার/.test(q) ? 'Master' : /\bafter hsc\b|\bbachelor'?s? (program|in)|ব্যাচেলর/.test(q) ? 'Bachelor' : '';
-  const pool = usablePrograms(programs).filter((p) => !degree || p.degree === degree);
-  return search(pool, query, (p) => [[p.name, 3], [p.field, 3], [`${p.city} ${p.state} ${p.university}`, 2], [p.requirements, 1]], limit);
+  const pool = programs.filter((p) => !degree || p.degree === degree);
+  // Words about the student's level say nothing about the subject, but appear in many programme names.
+  const topic = q.replace(/\b(bachelor|master|degree|programme|program|course|cgpa|gpa|ielts|toefl|intake|winter|summer|fit|suit|best)('?s)?\b|\b[bm]\.?\s?(sc|a|eng)\b\.?|[\d.]+/g, ' ');
+  return search(pool, topic, (p) => [[p.name, 3], [p.field, 3], [`${p.city} ${p.state} ${p.university}`, 2], [p.requirements, 1]], limit);
 }
 
 // ---------------------------------------------------------------- privacy

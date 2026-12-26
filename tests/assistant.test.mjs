@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { figures, findFacts, findPrograms, parseReply, redact, usablePrograms } from '../docs/js/assistant-core.js';
+import { aiPrograms, figures, findFacts, findPrograms, parseReply, redact } from '../docs/js/assistant-core.js';
 import { GUIDES } from '../docs/js/guides.js';
 import { handle, providers } from '../netlify/lib/assistant.mjs';
 
@@ -34,12 +34,14 @@ test('common questions find the right fact first or second', () => {
   for (const [q, id] of Object.entries(cases)) assert.ok(findFacts(facts, 'ask', q).slice(0, 2).some((f) => f.id === id), `${q} -> ${findFacts(facts, 'ask', q).map((f) => f.id)}`);
 });
 
-test('programmes from sources that forbid reuse are never offered', () => {
-  const ok = usablePrograms(programs);
-  assert.ok(ok.length > 50);
-  assert.ok(ok.every((p) => !/daad\.de|mygermanuniversity/.test(p.website)));
-  const found = findPrograms(programs, 'BSc in Computer Science, CGPA 3.4, master in data science');
-  assert.ok(found.length && found.every((p) => p.degree === 'Master' && !/daad/.test(p.website)));
+test('DAAD-linked programmes are searchable on the page but never sent to the AI', async () => {
+  const query = 'BSc in Computer Science, CGPA 3.4, master in data science';
+  assert.ok(findPrograms(programs, query, 50).some((p) => /daad\.de/.test(p.website)));
+  const only = { ...data, programs: programs.filter((p) => /daad\.de/.test(p.website)) };
+  assert.ok(only.programs.length && !aiPrograms(only.programs).length);
+  const calls = [];
+  await handle(post({ mode: 'programs', question: query }), { env, data: only, fetchFn: aiSays('ANSWER: ok', calls) });
+  assert.match(calls[0].body.messages[0].content, /PROGRAMMES\nnone found/);
 });
 
 test('contact details are removed, study details are kept', () => {

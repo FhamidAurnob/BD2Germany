@@ -1,5 +1,5 @@
 // Study assistant: builds the prompt from checked facts, asks the AI service and returns labelled parts.
-import { LIMITS, MODES, findFacts, findGuideSteps, findPrograms, parseReply } from '../../docs/js/assistant-core.js';
+import { LIMITS, MODES, aiPrograms, findFacts, findGuideSteps, findPrograms, parseReply } from '../../docs/js/assistant-core.js';
 
 const RULES = `You are the study assistant of BD2Germany, a free website for students from Bangladesh who want to study in Germany.
 
@@ -52,7 +52,7 @@ export function buildPrompt({ mode, question, doc, history }, { facts, guides, p
   const useFacts = findFacts(facts, mode, query);
   const useGuides = findGuideSteps(guides, query);
   const wantsPrograms = mode === 'programs' || (mode === 'ask' && /program|course|universit|subject|কোর্স|বিশ্ববিদ্যালয়|সাবজেক্ট/i.test(query));
-  const usePrograms = wantsPrograms ? findPrograms(programs, query) : [];
+  const usePrograms = wantsPrograms ? findPrograms(aiPrograms(programs), query) : [];
 
   const list = (rows, empty) => rows.join('\n') || empty;
   const material = [

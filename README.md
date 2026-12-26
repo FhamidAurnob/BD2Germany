@@ -102,7 +102,7 @@ The assistant page (`docs/js/assistant.js`) calls `/api/assistant`, a Netlify Fu
   `CLOUDFLARE_AI_TOKEN` (a token with only the Workers AI permission), then redeploy. `BD2G_GROQ_KEY` (Groq) also works,
   alone or as a backup. **Never put a key in this repository.** Without a key, the page shows matching facts and guides.
 - **Update a fact:** read its source page, edit the text and change `checked` to today's date.
-- **Programmes:** entries that link to DAAD or mygermanuniversity.com are never sent to the AI or suggested.
+- **Programmes:** entries that link to DAAD or mygermanuniversity.com are shown as normal search matches but never sent to the AI.
 - **Tests:** `node --test tests/*.test.mjs`
 
 ## 📱 Screenshots
