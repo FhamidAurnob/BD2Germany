@@ -42,6 +42,8 @@ public health and the humanities.
 | | Feature | What it does |
 |---|---|---|
 | 🔎 | **Find programs** | 2266 starter programs at 212 universities in 21 fields. Filter by degree, winter/summer intake, field and tuition-free; save favourites and open a detail page for each. |
+| 🧭 | **Programme finder** | Enter your CGPA, credits and IELTS or TOEFL score and see which programs' stated requirements you meet, what is missing and what is unknown. Filter by subject, semester, public or private, and tuition. |
+| ⏰ | **Deadline tracker** | Opening dates, uni-assist and direct deadlines for non-EU applicants, with countdown, month calendar and reminders (phone notifications in the app, a calendar file on the website). |
 | 🏛️ | **Universities** | Directory of 321 German higher-education institutions with city, state, type and website, linked to their programs. |
 | 🗺️ | **Germany map** | Interactive OpenStreetMap of every university city, the Bangladesh embassy, uni-assist, immigration office, airports and main stations, with your GPS position, a public transport layer (bus, tram, U-Bahn, S-Bahn and train lines from ÖPNVKarte), "How to get there" routes by public transport, nearest universities, city rent estimates with a budget filter, and one-tap search for the Ausländerbehörde, Bürgeramt, halal food and more. |
 | 🧮 | **VPD calculator** | Converts your grade to the German scale with the modified Bavarian formula, shown on an animated gauge. |
