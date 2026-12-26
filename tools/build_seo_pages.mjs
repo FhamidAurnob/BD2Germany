@@ -138,7 +138,7 @@ function programPage(p) {
   const status = d
     ? `<div class="notice info"><span>✅</span><div><b>Checked on ${esc(d.lastChecked)}</b> against <a href="${esc(source)}" rel="noopener">the official page</a>. Details can still change, so confirm there before you apply.</div></div>`
     : isDaad(p)
-    ? `<div class="notice info"><span>ℹ️</span><div><b>Basic listing.</b> Source: <a href="${esc(source)}" rel="noopener">DAAD International Programmes</a>${p.lastChecked ? `, listed ${esc(p.lastChecked)}` : ''}. We don't have the deadlines, tuition fees, IELTS score or entry requirements yet, so check them with the university before you apply.</div></div>`
+    ? `<div class="notice info"><span>ℹ️</span><div><b>Basic listing.</b> We don't have the deadlines, tuition fees, IELTS score or entry requirements yet, so check them with the university before you apply.</div></div>`
     : `<div class="notice"><span>⚠️</span><div><b>Not verified yet.</b> The figures below are estimates, not confirmed requirements. Deadlines, fees and requirements change every year, so rely only on ${source ? `<a href="${esc(source)}" rel="noopener">the university's official page</a>` : "the university's official page"}.</div></div>`;
   const related = programs.filter((x) => x !== p && x.field === p.field && x.degree === p.degree).slice(0, 6);
   const body = `${hero(`${esc(p.degree)} · ${esc(p.field)}`, esc(p.name), `${esc(p.university)} · ${esc([p.city, p.state].filter(Boolean).join(', '))}`, `<a class="back" href="${fieldPath(p.field).slice(1)}">← ${esc(p.field)}</a>`)}
@@ -158,6 +158,7 @@ function programPage(p) {
           <a class="btn secondary" href="#/program/${encodeURIComponent(p.id)}">Save or track this programme</a>
           <a class="btn secondary" href="#/vpd">Convert my CGPA</a>
         </div></div>
+      ${isDaad(p) ? `<div class="card"><p class="small">Original source of ${d ? 'the unchecked details' : 'this listing'}: ${DAAD_SOURCE} (<a href="${esc(p.website)}" rel="noopener">this programme's entry</a>)${p.lastChecked ? `, as of ${esc(p.lastChecked)}` : ''}. The programme may have changed since then.</p></div>` : ''}
       ${related.length ? `<div class="card"><h2>More in ${esc(p.field)}</h2><ul>${related.map((x) => `<li><a href="programs/${x.id}/">${esc(x.name)}, ${esc(x.university)}</a></li>`).join('')}</ul></div>` : ''}
     </div>`;
   const ld = {
@@ -175,6 +176,9 @@ function programPage(p) {
   return page({ path, title, description, ld, body });
 }
 
+// DAAD's permission asks for clear credit and a link to its database wherever its data appears.
+const DAAD_SOURCE = '<a href="https://www.daad.de/international-programmes" rel="noopener">DAAD International Programmes database</a>';
+
 const uniCount = (list) => new Set(list.map((p) => p.university)).size;
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
@@ -183,6 +187,7 @@ function indexPage() {
     <div class="wrap stack">
       <div class="card"><div class="notice"><span>ℹ️</span><div><b>${programs.filter(isVerified).length} of ${programs.length} programmes are fully checked</b> against an official page. Confirm deadlines, fees and requirements with the university before you apply.</div></div></div>
       <div class="card"><h2>Subjects</h2><ul>${fields.map((f) => `<li><a href="${fieldPath(f).slice(1)}">${esc(f)}</a> (${programs.filter((p) => p.field === f).length})</li>`).join('')}</ul></div>
+      <div class="card"><p class="small">Original source of ${programs.filter(isDaad).length} listings: ${DAAD_SOURCE}.</p></div>
     </div>`;
   return page({
     path: '/programs/',
@@ -207,7 +212,7 @@ function fieldPage(f) {
     description: `${f}: ${summary}, for students from Bangladesh.`,
     ld: { '@context': 'https://schema.org', '@graph': [breadcrumbs([['Home', '/'], ['Programmes', '/programs/'], [f, path]])] },
     body: `${hero('Study in Germany', esc(f), `${summary}.`, '<a class="back" href="programs/">← All subjects</a>')}
-    <div class="wrap stack">${['Master', 'Bachelor'].map(group).join('')}</div>`,
+    <div class="wrap stack">${['Master', 'Bachelor'].map(group).join('')}${list.some(isDaad) ? `<div class="card"><p class="small">Original source of ${list.every(isDaad) ? 'these' : `${list.filter(isDaad).length} of these`} listings: ${DAAD_SOURCE}.</p></div>` : ''}</div>`,
   });
 }
 
