@@ -3,6 +3,7 @@ import { factsFor, nextDates, datesFor, daysBetween, addDays, iso, isSourced, up
 import { longDate, inDays } from './finder.js';
 import { emptyState, esc, hero, icon, store, toast } from './ui.js';
 import { daadCredit, fromDaad, statusTag } from './cards.js';
+import { REMINDER_EMAILS } from './firebase-config.js';
 import { calendarFile, dueReminders, listReminders, toggleReminder } from './reminders.js';
 
 const PAGE = 30;
@@ -35,7 +36,7 @@ export function deadlinesView({ data }) {
             <div id="cal"></div><p class="muted small" id="calNote"></p></div>
           <div class="card stack"><h2>Reminders</h2><p id="remCount" class="small"></p>
             <button class="btn" id="ics">Add my reminders to a calendar</button>
-            <p class="muted small">The calendar file works with Google Calendar, Apple Calendar and Outlook, and alerts you 30, 14, 7 and 1 days before each date. This website can only remind you while you have it open.</p></div>
+            <p class="muted small">The calendar file works with Google Calendar, Apple Calendar and Outlook, and alerts you 30, 14, 7 and 1 days before each date. ${REMINDER_EMAILS ? 'For reminders by email, <a href="#/account">sign in and turn them on</a>.' : 'This website can only remind you while you have it open.'}</p></div>
         </div>
         <div class="row"><div class="result-count grow" id="count" aria-live="polite"></div><button class="btn ghost small" id="clearDay" hidden>Show all dates</button></div>
         <div class="stack" id="list"></div>

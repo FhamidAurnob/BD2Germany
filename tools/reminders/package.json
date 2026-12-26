@@ -1,0 +1,13 @@
+{
+  "name": "bd2germany-reminders",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test digest.test.mjs"
+  },
+  "dependencies": {
+    "firebase-admin": "^14.7.0",
+    "nodemailer": "^11.4.0"
+  }
+}

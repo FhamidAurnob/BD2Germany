@@ -9,5 +9,9 @@ export const FIREBASE_CONFIG = {
   appId: '1:950024820280:web:41bfbf3ddd5956a396f8cd',
 };
 
+// Shows the reminder email switch on the account page. Turn on once the daily job is set up and tested
+// (README, "Reminder emails"), so that no student waits for emails that never come.
+export const REMINDER_EMAILS = false;
+
 // Set by the tests only: { auth: 'http://127.0.0.1:9099', firestore: ['127.0.0.1', 8080] }
 export const EMULATORS = null;

@@ -60,7 +60,7 @@ service cloud.firestore {
     match /users/{uid}/data/{key} {
       allow get, list, delete: if isMe(uid);
       allow create, update: if isMe(uid)
-        && key in ['saved', 'apps', 'checklist', 'profile', 'reminders', 'germanGrade']
+        && key in ['saved', 'apps', 'checklist', 'profile', 'reminders', 'deadlineReminders', 'germanGrade']
         && request.resource.data.keys().hasOnly(['json', 'updatedAt'])
         && request.resource.data.json is string && request.resource.data.json.size() < 200000
         && request.resource.data.updatedAt == request.time;

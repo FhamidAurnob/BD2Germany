@@ -225,6 +225,24 @@ The programme finder and the deadline tracker read `program-details.json`. Anyth
 
 ---
 
+### ✉️ Reminder emails
+
+Signed-in students can get an email 30, 14, 7 and 1 days before their deadlines. `.github/workflows/reminder-emails.yml` runs
+`tools/reminders/send.mjs` every morning (08:17 in Bangladesh). Until the secrets below exist it does nothing. One-time setup:
+
+1. **Gmail:** create a Gmail account only for BD2Germany, turn on 2-Step Verification, then create an
+   [app password](https://myaccount.google.com/apppasswords). Gmail allows 500 emails a day.
+2. **Database key:** in [Google Cloud > Service accounts](https://console.cloud.google.com/iam-admin/serviceaccounts?project=bd2germany)
+   create an account named `reminder-emails` with only the roles **Cloud Datastore Viewer** and **Firebase Authentication Viewer**.
+   Open it, then *Keys > Add key > Create new key > JSON*. This key can read every student's data, so never share or commit it.
+3. **Secrets:** in *Settings > Secrets and variables > Actions* on GitHub add `GMAIL_ADDRESS`, `GMAIL_APP_PASSWORD` and
+   `FIREBASE_SERVICE_ACCOUNT` (the whole content of the JSON file). Then delete the downloaded file.
+4. **Test:** on the Actions tab open *Reminder emails > Run workflow*. It sends one test email to the Gmail account itself.
+5. Set `REMINDER_EMAILS` to `true` in `docs/js/firebase-config.js` to show the switch on the account page.
+
+The log of each run is public and shows only counts. GitHub pauses scheduled jobs after 60 days without activity in the
+repository; the Actions tab then has a button to turn the job on again.
+
 ## 🔄 Updates without a new APK
 
 The app updates itself in two ways.
