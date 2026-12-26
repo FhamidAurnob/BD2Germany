@@ -5,10 +5,9 @@ import { assertFails as no, assertSucceeds as yes, initializeTestEnvironment } f
 import { collection, collectionGroup, deleteDoc, doc, getDoc, getDocs, query, serverTimestamp, setDoc, updateDoc, where } from 'firebase/firestore';
 
 let env, guest, alice, bob, boss;
-const today = new Date().toISOString().slice(0, 10);
-const program = (extra = {}) => ({
-  data: { id: 'p1', name: 'One', website: 'https://uni.de' }, details: null, published: true,
-  sourceUrl: 'https://uni.de/one', verifiedOn: null, verifiedBy: null, updatedAt: serverTimestamp(), ...extra,
+const edit = (extra = {}) => ({
+  data: { id: 'p1', name: 'One' }, details: { id: 'p1', source: 'https://uni.de/one', lastChecked: '2026-12-26' }, hidden: false,
+  updatedAt: serverTimestamp(), updatedBy: 'boss', ...extra,
 });
 const mine = (extra = {}) => ({ json: '["p1"]', updatedAt: serverTimestamp(), ...extra });
 const report = (extra = {}) => ({ uid: 'alice', programId: 'p1', message: 'Deadline is wrong', sourceUrl: null, status: 'open', createdAt: serverTimestamp(), ...extra });
@@ -25,27 +24,38 @@ before(async () => {
 });
 after(() => env.cleanup());
 
-test('admins manage programmes, nobody else reaches them', async () => {
-  await yes(setDoc(doc(boss, 'programs/p1'), program()));
+test('admins manage edits, nobody else reaches them', async () => {
+  await yes(setDoc(doc(boss, 'programs/p1'), edit()));
+  await yes(setDoc(doc(boss, 'programs/p1'), edit({ data: null, details: null, hidden: true })));
   await yes(getDocs(collection(boss, 'programs')));
   for (const db of [guest, alice]) {
     await no(getDoc(doc(db, 'programs/p1')));
-    await no(setDoc(doc(db, 'programs/p1'), program()));
+    await no(setDoc(doc(db, 'programs/p1'), edit({ updatedBy: 'alice' })));
     await no(deleteDoc(doc(db, 'programs/p1')));
   }
 });
 
-test('a check needs a source, an admin and today\'s date, and ends when the facts change', async () => {
+test('checked facts need an official link and a date, and edits name their author', async () => {
   const ref = doc(boss, 'programs/p1');
-  await no(setDoc(ref, program({ verifiedOn: today, verifiedBy: 'boss', sourceUrl: null })));
-  await no(setDoc(ref, program({ verifiedOn: '2020-01-01', verifiedBy: 'boss' })));
-  await no(setDoc(ref, program({ verifiedOn: today, verifiedBy: 'alice' })));
-  await yes(setDoc(ref, program({ verifiedOn: today, verifiedBy: 'boss' })));
-  await yes(updateDoc(ref, { published: false, updatedAt: serverTimestamp() }));
-  const other = env.authenticatedContext('boss2').firestore();
-  await env.withSecurityRulesDisabled((c) => setDoc(doc(c.firestore(), 'admins/boss2'), {}));
-  await no(updateDoc(doc(other, 'programs/p1'), { 'data.name': 'Changed', updatedAt: serverTimestamp() }));
-  await yes(updateDoc(doc(other, 'programs/p1'), { 'data.name': 'Changed', verifiedOn: null, verifiedBy: null, updatedAt: serverTimestamp() }));
+  await no(setDoc(ref, edit({ details: { id: 'p1', lastChecked: '2026-12-26' } })));
+  await no(setDoc(ref, edit({ details: { id: 'p1', source: 'https://uni.de', lastChecked: null } })));
+  await no(setDoc(ref, edit({ data: { id: 'other', name: 'One' } })));
+  await no(setDoc(ref, edit({ updatedBy: 'alice' })));
+});
+
+test('published edits can be read by anyone and written by admins only', async () => {
+  const live = { json: '[]', updatedAt: serverTimestamp() };
+  await yes(setDoc(doc(boss, 'published/programs'), live));
+  await yes(getDoc(doc(guest, 'published/programs')));
+  await no(setDoc(doc(alice, 'published/programs'), live));
+  await no(setDoc(doc(guest, 'published/programs'), live));
+});
+
+test('only admins see or set the build address', async () => {
+  const hook = { hook: 'https://api.netlify.com/build_hooks/abc123' };
+  await yes(setDoc(doc(boss, 'settings/deploy'), hook));
+  await no(setDoc(doc(boss, 'settings/deploy'), { hook: 'https://evil.example/build_hooks/abc' }));
+  for (const db of [guest, alice]) { await no(getDoc(doc(db, 'settings/deploy'))); await no(setDoc(doc(db, 'settings/deploy'), hook)); }
 });
 
 test('history can be added but not changed', async () => {

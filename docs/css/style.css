@@ -102,7 +102,7 @@ main { min-height: 70vh; outline: none !important; }
   .tabs .active { color: var(--primary); font-weight: 600; }
   .tabs .active::before { content: ''; position: absolute; top: -1px; width: 36px; height: 3px; background: var(--accent); border-radius: 0 0 3px 3px; }
 }
-@media (max-width: 599px) { .top-search { visibility: hidden; } }
+@media (max-width: 599px) { .top-search { display: none; } }
 
 /* ---------- Page layout ---------- */
 .page-head, .wrap { max-width: 1240px; padding-inline: var(--gutter); }
@@ -282,6 +282,8 @@ a.card, button.card { color: inherit; display: block; text-decoration: none; tex
 /* ---------- Forms ---------- */
 .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
 .field label, .field > span { font-size: .9rem; font-weight: 500; }
+#editor .toggle { justify-content: flex-start; }
+.deadline > .input { flex: 1 1 130px; width: auto; }
 .input, select.input, textarea.input { width: 100%; min-height: 44px; border: 1px solid color-mix(in srgb, var(--muted) 55%, var(--line)); background: var(--surface); border-radius: var(--r); padding: 9px 12px; }
 .input::placeholder { color: var(--muted); opacity: 1; }
 .input:focus { outline: 3px solid color-mix(in srgb, var(--primary) 35%, transparent); outline-offset: 0; border-color: var(--primary); }

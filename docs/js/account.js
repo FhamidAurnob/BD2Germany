@@ -2,8 +2,9 @@
 // Google's code is loaded only when a student opens the sign-in page or is signed in already,
 // so other visitors' browsers never contact Firebase.
 import { $, esc, hero, icon, store, toast } from './ui.js';
+import { REMIND_DAYS } from './reminders.js';
 import { resolve, SYNC_KEYS } from './sync.js';
-import { EMULATORS, FIREBASE_CONFIG } from './firebase-config.js';
+import { EMULATORS, FIREBASE_CONFIG, REMINDER_EMAILS } from './firebase-config.js';
 
 const SDK = 'https://www.gstatic.com/firebasejs/13.5.1';
 export const accountsOn = Boolean(FIREBASE_CONFIG);
@@ -112,7 +113,10 @@ function sync(pull = false) {
         snap.forEach((d) => { if (SYNC_KEYS.includes(d.id) && d.data().updatedAt.toMillis() !== meta().seen[d.id]) keys.add(d.id); });
       }
       let changed = false;
-      for (const k of keys) changed = (await syncKey(k)) || changed;
+      for (const k of keys) {
+        // A key that the published firestore.rules don't know yet must not hold up the others.
+        try { changed = (await syncKey(k)) || changed; } catch (e) { if (e.code !== 'permission-denied') throw e; console.warn('Sync refused', k); }
+      }
       setStatus('saved');
       // Show data from another device, unless the student is typing.
       if (changed && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)) refresh();
@@ -191,6 +195,45 @@ export function accountView() {
   };
 }
 
+/** Shows `page(box)` once signed in; otherwise says that this page needs an account. */
+function forMembers(title, text, page) {
+  return {
+    html: hero({ title, text }) + '<div class="wrap" id="account"><div class="card"><p>Loading…</p></div></div>',
+    mount(root) {
+      const box = $('#account', root);
+      load().then(() => {
+        if (!box.isConnected) return;
+        if (user) page(box);
+        else box.innerHTML = `<div class="card stack"><p>Sign in first, then come back to this page.</p><p><a class="btn" href="#/account">Sign in</a></p></div>`;
+      }).catch((e) => { console.warn(e.code || e); box.innerHTML = '<div class="notice"><div>This page could not load. Check your connection, then reload.</div></div>'; });
+    },
+  };
+}
+
+export const adminView = () => forMembers('Admin dashboard', 'Edit programmes, answer student reports and publish changes.',
+  (box) => import('./admin.js').then((m) => m.mountAdmin(box, { fb, user })));
+
+/** Lets a signed-in student tell the admins about a mistake in one programme. */
+export function reportView(program) {
+  return forMembers('Report a mistake', `${esc(program.name)}, ${esc(program.university)}`, (box) => {
+    box.innerHTML = `<form class="card stack">
+      <div class="field"><label for="msg">What is wrong, and what should it say?</label><textarea class="input" id="msg" rows="5" minlength="5" maxlength="2000" required></textarea></div>
+      <div class="field"><label for="src">Link to the official page (optional)</label><input class="input" id="src" type="url" maxlength="490" placeholder="https://"></div>
+      <p class="muted small">The people who run BD2Germany see your message together with your account id.</p>
+      <p class="form-error" role="alert"></p><div class="row"><button class="btn">Send report</button><a class="btn ghost" href="#/program/${encodeURIComponent(program.id)}">Cancel</a></div></form>`;
+    $('form', box).addEventListener('submit', (e) => {
+      e.preventDefault();
+      attempt(box, $('button', e.target), async () => {
+        await fb.f.addDoc(fb.f.collection(fb.db, 'corrections'), {
+          uid: user.uid, programId: program.id, message: $('#msg', box).value.trim(), sourceUrl: $('#src', box).value.trim() || null, status: 'open', createdAt: fb.f.serverTimestamp(),
+        });
+        toast('Thank you. We will check it.');
+        location.hash = `#/program/${encodeURIComponent(program.id)}`;
+      });
+    });
+  });
+}
+
 /** Runs an account action with its button disabled, and shows a readable error. */
 async function attempt(box, button, action) {
   const err = $('.form-error', box);
@@ -234,6 +277,31 @@ function signInPage(box) {
   }));
 }
 
+/** The switch for reminder emails (tools/reminders). Only confirmed addresses get any. */
+async function reminderEmails(box) {
+  const { a, f, db } = fb;
+  const settings = f.doc(db, 'users', user.uid, 'settings', 'reminders');
+  let on;
+  try {
+    if (!user.emailVerified) await user.reload(); // it may have been confirmed since signing in
+    on = (await f.getDoc(settings)).data()?.email === true;
+  } catch (e) { console.warn(e.code || e); return; }
+  if (!box.isConnected) return;
+  box.innerHTML = `<h2>${icon('bell')}Reminder emails</h2>
+    ${user.emailVerified ? `<label class="toggle">Email me before my deadlines <input type="checkbox" ${on ? 'checked' : ''}></label>` : '<p>Confirm your email address first, using the link we sent you. Then reload this page.</p><button type="button" class="btn secondary small">Send the link again</button>'}
+    <p class="muted small">You get an email ${REMIND_DAYS.slice(0, -1).join(', ')} and ${REMIND_DAYS.at(-1)} days before deadlines where you pressed "Remind me", and before the dates in My applications and your own reminders. It is sent through Gmail to ${esc(user.email)}. An email can be late or land in spam, so keep your own note of important dates.</p>
+    <p class="form-error" role="alert"></p>`;
+  $('input', box)?.addEventListener('change', async (e) => {
+    const input = e.target;
+    input.disabled = true;
+    await attempt(box, input, async () => {
+      try { await f.setDoc(settings, { email: input.checked, daysBefore: REMIND_DAYS }); } catch (x) { input.checked = !input.checked; throw x; }
+      toast(input.checked ? 'Reminder emails are on' : 'Reminder emails are off');
+    });
+  });
+  $('button', box)?.addEventListener('click', (e) => attempt(box, e.currentTarget, async () => { await a.sendEmailVerification(user); toast('Sent. Check your inbox and spam folder.'); }));
+}
+
 function signedInPage(box) {
   const { a, f, auth, db } = fb;
   const byPassword = user.providerData.some((p) => p.providerId === 'password');
@@ -242,8 +310,10 @@ function signedInPage(box) {
       <h2>${icon('smartphone')}Sync</h2>
       <p id="syncStatus" role="status">${STATUS[status]}</p>
       <div class="row"><button type="button" class="btn secondary" id="syncNow">Sync now</button><button type="button" class="btn secondary" id="signOut">Sign out</button></div>
+      <p id="adminLink" hidden><a href="#/admin">Open the admin dashboard</a></p>
       <p class="muted small">Signing out also removes your saved data from this browser. It stays in your account.</p>
       <p class="form-error" role="alert"></p>
+      ${REMINDER_EMAILS ? '<div id="mails"></div>' : ''}
     </div>
     <div class="card"><h2>${icon('lock')}What is stored</h2>${PRIVACY}
       <details><summary>Delete my account</summary>
@@ -251,6 +321,8 @@ function signedInPage(box) {
           ${byPassword ? '<div class="field"><label for="confirmPw">Your password</label><input class="input" id="confirmPw" type="password" autocomplete="current-password" required></div>' : '<p>Google will ask you to confirm that it is you.</p>'}
           <button class="btn accent">Delete my account</button></form></details></div>
   </div>`;
+  f.getDoc(f.doc(db, 'admins', user.uid)).then((d) => { if (d.exists() && box.isConnected) $('#adminLink', box).hidden = false; }).catch(() => {});
+  if (REMINDER_EMAILS) reminderEmails($('#mails', box));
   $('#syncNow', box).addEventListener('click', (e) => attempt(box, e.currentTarget, () => sync(true)));
   $('#signOut', box).addEventListener('click', (e) => attempt(box, e.currentTarget, async () => {
     if (!(await sync())) { $('.form-error', box).textContent = "Your latest changes aren't saved to your account yet. Connect to the internet and try again."; return; }

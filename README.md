@@ -87,9 +87,14 @@ calculators, admission chances, guides and checklists, German phrases, the trans
   GitHub Pages works too (*Settings → Pages → branch `main`, folder `/docs`*).
 - **Pages for Google:** Netlify also runs `tools/build_seo_pages.mjs`, which writes `/programs/<id>/` for each programme
   and `sitemap.xml`. Programmes without a checked official source are labelled "Not verified yet", and DAAD listings show their source and leave unknown details blank.
-- **Accounts (off until connected):** optional sign-in and sync with Firebase. Paste the project's web config into
-  `docs/js/firebase-config.js` and publish `firebase/firestore.rules` in the Firebase console. The rules decide who may read and
+- **Accounts:** optional sign-in and sync with Firebase. The project's web config is in
+  `docs/js/firebase-config.js`; after changing the rules, publish `firebase/firestore.rules` in the Firebase console. The rules decide who may read and
   write what; `cd firebase && npm install && npm test` checks them (needs Java 25). `docs/js/account.js` is the sign-in page, `docs/js/sync.js` how two devices are combined.
+- **Admin dashboard (`#/admin`):** admins edit, add or hide programmes and answer students' mistake reports. An admin is an account
+  with a document `admins/<user id>`, added by hand in the Firebase console. Edits are saved as drafts in Firestore and laid over
+  `programs.json` and `program-details.json` during the Netlify build once published (`tools/apply_admin_edits.mjs`), so they reach the site
+  and the app's data without changing the files in this repository. An edited programme keeps the admin's version even if the
+  file changes later; "Remove my changes" goes back to the file.
 - **Look:** colours, light and dark mode are variables at the top of `docs/css/style.css`; the menu is `docs/js/nav.js`; shared
   parts (icons, page header, long lists) are in `docs/js/ui.js`. When you replace a data file, set its date in
   `docs/data/updated.json`, which the homepage shows as "Updated".
@@ -233,6 +238,24 @@ The programme finder and the deadline tracker read `program-details.json`. Anyth
 - **Check:** `node --test tools/*.test.mjs`
 
 ---
+
+### ✉️ Reminder emails
+
+Signed-in students can get an email 30, 14, 7 and 1 days before their deadlines. `.github/workflows/reminder-emails.yml` runs
+`tools/reminders/send.mjs` every morning (08:17 in Bangladesh). Until the secrets below exist it does nothing. One-time setup:
+
+1. **Gmail:** create a Gmail account only for BD2Germany, turn on 2-Step Verification, then create an
+   [app password](https://myaccount.google.com/apppasswords). Gmail allows 500 emails a day.
+2. **Database key:** in [Google Cloud > Service accounts](https://console.cloud.google.com/iam-admin/serviceaccounts?project=bd2germany)
+   create an account named `reminder-emails` with only the roles **Cloud Datastore Viewer** and **Firebase Authentication Viewer**.
+   Open it, then *Keys > Add key > Create new key > JSON*. This key can read every student's data, so never share or commit it.
+3. **Secrets:** in *Settings > Secrets and variables > Actions* on GitHub add `GMAIL_ADDRESS`, `GMAIL_APP_PASSWORD` and
+   `FIREBASE_SERVICE_ACCOUNT` (the whole content of the JSON file). Then delete the downloaded file.
+4. **Test:** on the Actions tab open *Reminder emails > Run workflow*. It sends one test email to the Gmail account itself.
+5. Set `REMINDER_EMAILS` to `true` in `docs/js/firebase-config.js` to show the switch on the account page.
+
+The log of each run is public and shows only counts. GitHub pauses scheduled jobs after 60 days without activity in the
+repository; the Actions tab then has a button to turn the job on again.
 
 ## 🔄 Updates without a new APK
 

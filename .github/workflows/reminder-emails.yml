@@ -1,0 +1,38 @@
+# Emails students who turned on reminders when a deadline is 30, 14, 7 or 1 days away.
+# Does nothing until its three repository secrets exist (README, "Reminder emails").
+# "Run workflow" on the Actions tab only checks the setup: it writes to the sending address, not to students.
+name: Reminder emails
+
+on:
+  schedule:
+    - cron: "17 2 * * *" # 08:17 in Bangladesh
+  workflow_dispatch:
+
+concurrency:
+  group: reminder-emails
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: read # when the last run was, so that a skipped day is made up for
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: tools/reminders
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Send
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node send.mjs ${{ github.event_name == 'workflow_dispatch' && '--test' || '' }}

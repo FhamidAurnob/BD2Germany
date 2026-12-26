@@ -13,7 +13,7 @@ import { initNav } from './nav.js';
 import { homeView } from './home.js';
 import { dashboardView } from './dashboard.js';
 import { assistantView } from './assistant.js';
-import { accountsOn, accountView, initAccount, keptWhere } from './account.js';
+import { accountsOn, accountView, adminView, initAccount, keptWhere, reportView } from './account.js';
 
 const VERSION = '0.6.0-web';
 // Android app download (Google Drive). Update this link when a new APK is shared.
@@ -174,7 +174,8 @@ function programDetailView(id) {
           ${p.degree === 'Master' ? '<a class="btn secondary" href="#/chances">Check my chances</a>' : ''}
           <a class="btn secondary" href="#/vpd">Convert my grade</a>
           <a class="btn secondary" href="#/deadlines">Deadlines and reminders</a>
-        </div></div>
+        </div>
+        ${accountsOn ? `<p class="small" style="margin:12px 0 0"><a href="#/report/${encodeURIComponent(p.id)}">Report a mistake</a></p>` : ''}</div>
       ${fromDaad(p) ? `<div class="notice info">${icon('info')}<div>Source: ${daadCredit}, German Academic Exchange Service.${f.lastChecked || p.lastChecked ? ` Copied on ${day(f.lastChecked || p.lastChecked)}.` : ''} The DAAD page has the current details.</div></div>` : dataWarning(f.status === 'verified' ? `Read from the university's own page on ${day(f.lastChecked)}. Dates, fees and requirements change every year, so confirm them there.` : '')}
     </div>`,
     mount(root) {
@@ -834,7 +835,7 @@ function aboutView() {
           <li>Visa information: <a href="${EMBASSY_URL}" target="_blank" rel="noopener">German Embassy Dhaka</a>, plus tips shared by students in the SiGBa community</li>
           <li>Programme details were compiled for this pilot and must be checked on each university's website</li>
           <li><a href="${DAAD_URL}" target="_blank" rel="noopener">DAAD International Programmes database</a>: source of ${data.programs.filter(fromDaad).length.toLocaleString('en-US')} programme entries, used with DAAD's permission</li></ul></div>
-        <div class="card"><h2>${icon('lock')}Privacy</h2><p style="margin:0">${accountsOn ? 'Without an account, your' : 'There are no accounts. Your'} saved programmes, reminders, checklist ticks, calculator inputs and application list stay in this browser's storage and are never uploaded. Clearing your browser data removes them.${accountsOn ? ' If you sign in, most of them are also stored in your account: the <a href="#/account">account page</a> lists what is kept, where, and how to delete it.' : ''} If you use My location on the map, your position is used only on your device to measure distances. Text you translate outside Chrome's on-device translator is sent to MyMemory. What you send to the study assistant goes through our server to the AI service named on that page; we don't store it.</p></div>
+        <div class="card"><h2>${icon('lock')}Privacy</h2><p style="margin:0">${accountsOn ? 'Without an account, your' : 'There are no accounts. Your'} saved programmes, reminders, checklist ticks, calculator inputs and application list stay in this browser's storage and are never uploaded. Clearing your browser data removes them.${accountsOn ? ' If you sign in, most of them are also stored in your account: the <a href="#/account">account page</a> lists what is kept, where, and how to delete it. A mistake you report is stored with your account id so that an admin can check it.' : ''} If you use My location on the map, your position is used only on your device to measure distances. Text you translate outside Chrome's on-device translator is sent to MyMemory. What you send to the study assistant goes through our server to the AI service named on that page; we don't store it.</p></div>
         <div class="card"><h2>${icon('scale')}Disclaimer</h2><p style="margin:0">BD2Germany is an independent student project. It is not affiliated with DAAD, uni-assist, the German Embassy or any university. Rules, fees and deadlines change often: always confirm on the official websites before you act. Admission chance estimates are a rough guide, not a prediction.</p></div>
       </div>`,
   };
@@ -853,7 +854,7 @@ const routes = [
   [/^\/guide\/(.+)$/, guideDetailView], [/^\/phrases$/, phrasesView], [/^\/translator$/, translatorView],
   [/^\/assistant$/, () => assistantView(data)],
   [/^\/applications$/, applicationsView], [/^\/about$/, aboutView],
-  ...(accountsOn ? [[/^\/account$/, accountView]] : []),
+  ...(accountsOn ? [[/^\/account$/, accountView], [/^\/admin$/, adminView], [/^\/report\/(.+)$/, (id) => { const p = programById(id); return p ? reportView(p) : notFound(); }]] : []),
   [/^\/costs$/, () => costsView()],
   [/^\/map(?:\/(.+))?$/, (target) => mapView({ data, esc, hero, store, toast, safeUrl }, target || '')],
 ];

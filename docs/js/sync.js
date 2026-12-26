@@ -1,9 +1,9 @@
 // Combines what this browser has with what the account has. No Firebase here, so it can be tested alone.
 
 /** Store keys that follow the student to other devices. Keep in step with firebase/firestore.rules. */
-export const SYNC_KEYS = ['saved', 'apps', 'checklist', 'profile', 'reminders', 'germanGrade'];
+export const SYNC_KEYS = ['saved', 'apps', 'checklist', 'profile', 'reminders', 'deadlineReminders', 'germanGrade'];
 
-const byId = (remote, local) => [...new Map([...remote, ...local].map((x) => [x.id, x])).values()];
+const join = (field, remote, local) => [...new Map([...remote, ...local].map((x) => [x[field], x])).values()];
 
 /**
  * Used only when both sides changed since the last sync. Nothing a student added is dropped:
@@ -13,7 +13,8 @@ export function merge(key, remote, local) {
   if (remote == null) return local;
   if (local == null) return remote;
   if (key === 'saved' || key === 'checklist') return [...new Set([...remote, ...local])];
-  if (key === 'apps' || key === 'reminders') return byId(remote, local);
+  if (key === 'apps' || key === 'reminders') return join('id', remote, local);
+  if (key === 'deadlineReminders') return join('key', remote, local);
   if (key === 'profile') return { ...remote, ...local };
   return local;
 }
