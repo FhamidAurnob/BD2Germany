@@ -119,6 +119,12 @@ test('a wrong key is reported as such, so a setup mistake is easy to find', asyn
   assert.deepEqual(await (await handle(post({ mode: 'ask', question: 'visa fee?' }), { env, data, fetchFn: wrong })).json(), { error: 'key' });
 });
 
+test('the status names a missing setting without showing any value', async () => {
+  const status = async (e) => (await handle(new Request('https://site.test/api/assistant'), { env: e, data })).json();
+  assert.deepEqual(await status({ CLOUDFLARE_ACCOUNT_ID: 'acc' }), { ready: false, service: null, missing: ['CLOUDFLARE_AI_TOKEN'] });
+  assert.deepEqual(await status(env), { ready: true, service: 'Cloudflare Workers AI', missing: [] });
+});
+
 test('keys that Netlify fills in by itself are not used', () => {
   assert.equal(providers({ GEMINI_API_KEY: 'x', OPENAI_API_KEY: 'x', GROQ_API_KEY: 'x' }).length, 0);
 });
