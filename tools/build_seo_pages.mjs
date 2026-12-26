@@ -105,7 +105,7 @@ function checkedFacts(d) {
         ${row('Apply through', VIA[d.applyVia])}
         ${row('IELTS (min.)', d.ieltsMin)}${row('TOEFL (min.)', d.toeflMin)}${row('English', d.englishLevel)}
         ${row('German grade (min.)', d.minGermanGrade)}
-        ${row('Tuition / semester', fee(d.tuitionPerSemester))}${row('Semester fee', fee(d.semesterContribution))}${row('Application fee', fee(d.applicationFee))}
+        ${row('Tuition / semester', fee(d.tuitionPerSemester) || (d.tuitionMin ? `From ${euro(d.tuitionMin)}` : ''))}${row('Semester fee', fee(d.semesterContribution))}${row('Application fee', fee(d.applicationFee))}
         ${(d.ectsRequired || []).map((x) => row(`ECTS in ${esc(x.area)}`, x.ects)).join('')}`;
 }
 
@@ -125,8 +125,10 @@ function programPage(p) {
   const title = `${p.name}, ${p.university} | BD2Germany`;
   // No fees or deadlines here: a search result has no room for the "not verified" warning.
   const description = `${p.name} at ${p.university} in ${p.city}, Germany: ${p.degree.toLowerCase()}'s in ${p.field}, taught in ${p.language}${intakes ? `, ${intakes.toLowerCase()} intake` : ''}. For students from Bangladesh.`;
-  const status = d
-    ? `<div class="notice info"><div><b>Checked on ${esc(d.lastChecked)}</b> against <a href="${esc(source)}" rel="noopener">the official page</a>. Details can still change, so confirm there before you apply.</div></div>`
+  const status = d?.discontinued
+    ? `<div class="notice"><div><b>This programme may no longer be offered.</b> Its page was missing or closed when we checked on ${esc(d.lastChecked)}. Ask the university before you plan with it.</div></div>`
+    : d
+    ? `<div class="notice info"><div><b>Checked on ${esc(d.lastChecked)}</b> against <a href="${esc(source)}" rel="noopener">${d.origin === 'daad' ? "the programme's page at DAAD" : 'the official page'}</a>. Details can still change, so confirm there before you apply.</div></div>`
     : isDaad(p)
     ? `<div class="notice info"><div><b>Basic listing.</b> We don't have the deadlines, tuition fees, IELTS score or entry requirements yet, so check them with the university before you apply.</div></div>`
     : `<div class="notice"><div><b>Not verified yet.</b> The figures below are estimates, not confirmed requirements. Deadlines, fees and requirements change every year, so rely only on ${source ? `<a href="${esc(source)}" rel="noopener">the university's official page</a>` : "the university's official page"}.</div></div>`;
@@ -136,7 +138,7 @@ function programPage(p) {
       ${status}
       ${d ? `<div class="card"><h2>Checked facts</h2><div class="kv">
         ${checkedFacts(d)}
-      </div>${d.note ? `<p class="muted small">${esc(d.note)}</p>` : ''}</div>` : ''}
+      </div>${[d.currentName && `Now called ${d.currentName}.`, d.tuitionNote, d.note].filter(Boolean).map((x) => `<p class="muted small">${esc(x)}</p>`).join('')}</div>` : ''}
       <div class="card"><h2>${d ? 'Other details (not checked)' : isDaad(p) ? 'Key facts' : 'Estimated key facts'}</h2><div class="kv">
         ${row('Taught in', p.language)}${row('Intake', intakes)}
         ${row('Duration', p.durationSemesters ? `${p.durationSemesters} semesters` : '')}${row('ECTS', p.ects || '')}
@@ -144,7 +146,7 @@ function programPage(p) {
       </div></div>
       <div class="card"><h2>Requirements</h2><p>${esc(d ? d.background : p.requirements) || 'Not available yet. See the official page.'}</p>
         <div class="row">
-          ${source ? `<a class="btn" href="${esc(source)}" rel="noopener">${!d && isDaad(p) ? 'DAAD page' : 'Official page'}</a>` : ''}
+          ${source ? `<a class="btn" href="${esc(source)}" rel="noopener">${(d ? d.origin === 'daad' : isDaad(p)) ? 'DAAD page' : 'Official page'}</a>` : ''}
           <a class="btn secondary" href="#/program/${encodeURIComponent(p.id)}">Save or track this programme</a>
           <a class="btn secondary" href="#/vpd">Convert my CGPA</a>
         </div></div>

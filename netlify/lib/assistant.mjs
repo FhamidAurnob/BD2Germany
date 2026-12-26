@@ -122,7 +122,7 @@ export function providers(env) {
 }
 
 export async function askAi(messages, services, { fetchFn = fetch, timeoutMs = 25000 } = {}) {
-  let limited = false;
+  let limited = false, badKey = false;
   for (const s of services) {
     try {
       const res = await fetchFn(s.url, {
@@ -135,6 +135,7 @@ export async function askAi(messages, services, { fetchFn = fetch, timeoutMs = 2
         const detail = (await res.text()).slice(0, 300);
         // Cloudflare reports a used-up daily allowance in the error text.
         if (res.status === 429 || /neurons|daily.*(limit|allocation)/i.test(detail)) limited = true;
+        else if ([400, 401, 403, 404].includes(res.status) && /auth|token|account|route/i.test(detail)) badKey = true;
         console.error(`${s.name} answered ${res.status}: ${detail}`);
         continue;
       }
@@ -145,7 +146,7 @@ export async function askAi(messages, services, { fetchFn = fetch, timeoutMs = 2
       console.error(`${s.name} failed: ${e.name}`);
     }
   }
-  return { error: limited ? 'limit' : 'unavailable' };
+  return { error: limited ? 'limit' : badKey ? 'key' : 'unavailable' };
 }
 
 const json = (status, body) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });

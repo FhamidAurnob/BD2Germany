@@ -114,6 +114,11 @@ test('a used-up allowance is reported, and a backup service is tried', async () 
   assert.equal(out.service, 'Groq');
 });
 
+test('a wrong key is reported as such, so a setup mistake is easy to find', async () => {
+  const wrong = async () => new Response('{"errors":[{"code":10000,"message":"Authentication error"}]}', { status: 401 });
+  assert.deepEqual(await (await handle(post({ mode: 'ask', question: 'visa fee?' }), { env, data, fetchFn: wrong })).json(), { error: 'key' });
+});
+
 test('keys that Netlify fills in by itself are not used', () => {
   assert.equal(providers({ GEMINI_API_KEY: 'x', OPENAI_API_KEY: 'x', GROQ_API_KEY: 'x' }).length, 0);
 });
