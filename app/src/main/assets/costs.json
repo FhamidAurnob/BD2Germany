@@ -1,0 +1,124 @@
+{
+ "updated": "2026-12-26",
+ "note": "Lines marked Official come from the authority or provider that charges them. Lines marked Estimate are planning figures; prices differ by person, city and season. Always check the linked page before you pay or transfer money.",
+ "rate": {
+  "bdtPerEur": 137.87,
+  "source": "EBL student-file rate, 1 December 2026 (market rate on 25 December: about 133.64)",
+  "url": "https://www.ebl.com.bd/assets/other/exchange/Exchange_Rate_01_December_2026__Revised1.pdf",
+  "checked": "2026-12-26"
+ },
+ "rent": {
+  "average": 510,
+  "source": "Average for a room in a shared flat, winter semester 2026/27 (Moses Mendelssohn Institut). City figures are the app's own rough estimates.",
+  "url": "https://www.moses-mendelssohn-institut.de/aktuelles/WiSe2026"
+ },
+ "groups": [
+  { "id": "apply", "title": "Applications", "icon": "📝" },
+  { "id": "visa", "title": "Visa and permit", "icon": "🛂" },
+  { "id": "funds", "title": "Blocked account", "icon": "🏦" },
+  { "id": "insurance", "title": "Health insurance", "icon": "🩺" },
+  { "id": "travel", "title": "Flight", "icon": "✈️" },
+  { "id": "home", "title": "First accommodation", "icon": "🏠" },
+  { "id": "uni", "title": "University", "icon": "🎓" },
+  { "id": "other", "title": "Anything else", "icon": "➕" }
+ ],
+ "items": [
+  {
+   "id": "uni_assist", "group": "apply", "title": "uni-assist fees", "kind": "official", "on": true,
+   "currency": "EUR", "amount": 30, "first": 75, "count": 3, "countLabel": "courses via uni-assist",
+   "note": "€75 for the first course and €30 for each further course in the same semester. A VPD costs the same.",
+   "source": "uni-assist", "url": "https://www.uni-assist.de/en/how-to-apply/pay-all-fees/handling-fees/", "checked": "2026-12-26"
+  },
+  {
+   "id": "uni_direct", "group": "apply", "title": "University application fees", "kind": "estimate", "on": true,
+   "currency": "EUR", "amount": 0, "count": 2, "countLabel": "direct applications",
+   "note": "Many universities charge nothing when you apply directly, so this starts at 0. If one of yours charges a fee, enter it from the programme's page."
+  },
+  {
+   "id": "visa_fee", "group": "visa", "title": "National visa fee", "kind": "official", "on": true,
+   "currency": "EUR", "amount": 75, "count": 1,
+   "note": "Fixed in euros but paid in taka at the embassy's own rate (VFS listed BDT 10,600 in December 2026). Not refunded if the visa is refused. Scholarship holders paid from public funds are exempt.",
+   "source": "German Embassy Dhaka", "url": "https://dhaka.diplo.de/bd-en/service/visa-einreise/-/2668284", "checked": "2026-12-26"
+  },
+  {
+   "id": "vfs", "group": "visa", "title": "VFS service fee", "kind": "official", "on": true,
+   "currency": "BDT", "amount": 1422, "count": 1,
+   "note": "For study visas, VAT included. Courier, SMS and lounge are optional extras.",
+   "source": "VFS Global", "url": "https://visa.vfsglobal.com/one-pager/germany/bangladesh/english/", "checked": "2026-12-26"
+  },
+  {
+   "id": "verification", "group": "visa", "title": "Document verification", "kind": "official", "on": false,
+   "currency": "BDT", "amount": 28000, "count": 1,
+   "note": "Only if the embassy decides your certificates must be verified. Keep this amount in reserve.",
+   "source": "German Embassy Dhaka", "url": "https://dhaka.diplo.de/bd-en/service/visa-einreise/-/2668284", "checked": "2026-12-26"
+  },
+  {
+   "id": "permit", "group": "visa", "title": "Residence permit in Germany", "kind": "official", "on": true,
+   "currency": "EUR", "amount": 100, "count": 1,
+   "note": "Paid at the Ausländerbehörde after you arrive.",
+   "source": "Residence Ordinance, section 45", "url": "https://www.gesetze-im-internet.de/aufenthv/__45.html", "checked": "2026-12-26"
+  },
+  {
+   "id": "blocked", "group": "funds", "title": "Blocked account deposit", "kind": "official", "on": true, "yours": true,
+   "currency": "EUR", "amount": 992, "count": 12, "countLabel": "months",
+   "note": "€11,904 for a year. This stays your money: you get €992 back every month in Germany. Untick it if a scholarship or a declaration of commitment covers you. The amount follows the BAföG rates, which are planned to rise in 2027, so check the embassy page right before you transfer.",
+   "source": "German Embassy Dhaka", "url": "https://dhaka.diplo.de/bd-en/service/2685884-2685884", "checked": "2026-12-26"
+  },
+  {
+   "id": "blocked_fee", "group": "funds", "title": "Blocked account provider", "kind": "official", "on": true,
+   "currency": "EUR", "amount": 9, "base": 119, "count": 12, "countLabel": "months",
+   "note": "Expatrio: €119 set-up plus €9 a month. Fintiba: €159 plus €9.90 a month. Your bank's transfer charge comes on top.",
+   "source": "Expatrio", "url": "https://www.expatrio.com/value-package", "checked": "2026-12-26"
+  },
+  {
+   "id": "insurance_travel", "group": "insurance", "title": "Insurance until you enrol", "kind": "estimate", "on": true,
+   "currency": "EUR", "amount": 33, "count": 3, "countLabel": "months",
+   "note": "The embassy asks for at least 3 months of cover from arrival until enrolment. Some blocked account packages include it.",
+   "source": "Expatrio price", "url": "https://www.expatrio.com/value-package", "checked": "2026-12-26"
+  },
+  {
+   "id": "insurance_public", "group": "insurance", "title": "Public student insurance", "kind": "official", "on": true,
+   "currency": "EUR", "amount": 148.86, "count": 1, "countLabel": "months to pay in advance",
+   "note": "TK's 2027 rate from age 23 without children; €141.16 if you are younger. Later months are paid from your blocked account money. A higher rate is expected from October 2027.",
+   "source": "Techniker Krankenkasse", "url": "https://www.tk.de/techniker/versicherung/gut-versichert-in-jeder-lebenslage/versichert-als-studierende/krankenversicherung-und-studium/beitrag-studierende-2131472", "checked": "2026-12-26"
+  },
+  {
+   "id": "flight", "group": "travel", "title": "One-way flight from Dhaka", "kind": "estimate", "on": true,
+   "currency": "BDT", "amount": 80000, "count": 1,
+   "note": "Typical one-way fares to Frankfurt are about US$520 to 660. September, October and last-minute tickets can cost much more.",
+   "source": "Kayak", "url": "https://www.kayak.com/flight-routes/Dhaka-Hazrat-Shahjalal-Intl-DAC/Frankfurt-am-Main-FRA", "checked": "2026-12-26"
+  },
+  {
+   "id": "temporary", "group": "home", "title": "Hostel or short stay", "kind": "estimate", "on": true,
+   "currency": "EUR", "amount": 40, "count": 7, "countLabel": "nights",
+   "note": "Only if your room isn't ready when you land. Our own planning figure; big cities cost more."
+  },
+  {
+   "id": "first_rent", "group": "home", "title": "First month's rent", "kind": "estimate", "on": true, "amountFrom": "rent",
+   "currency": "EUR", "amount": 510, "count": 1,
+   "note": "Follows the city you pick above. A student dormitory is usually cheaper."
+  },
+  {
+   "id": "deposit", "group": "home", "title": "Rent deposit (Kaution)", "kind": "estimate", "on": true, "amountFrom": "rent", "yours": true,
+   "currency": "EUR", "amount": 510, "count": 2, "countLabel": "months of rent",
+   "note": "Two months is our assumption; the law allows up to three months' rent without utilities. You get it back when you move out if nothing is owed.",
+   "source": "Civil Code, section 551", "url": "https://www.gesetze-im-internet.de/bgb/__551.html"
+  },
+  {
+   "id": "semester", "group": "uni", "title": "Semester contribution", "kind": "estimate", "on": true,
+   "currency": "EUR", "amount": 358, "count": 1, "countLabel": "semesters",
+   "note": "Median of 141 universities in winter 2026/27; they range from €82 to €484, often with a transport ticket included. Your admission letter has the exact amount.",
+   "source": "Comparison of 141 universities", "url": "https://apren.ai/deutschland/hochschulen/semesterbeitrag", "checked": "2026-12-26"
+  },
+  {
+   "id": "tuition", "group": "uni", "title": "Tuition fee", "kind": "estimate", "on": true,
+   "currency": "EUR", "amount": 0, "count": 1, "countLabel": "semesters",
+   "note": "Most public universities charge none. Public universities in Baden-Württemberg charge non-EU students €1,500 a semester; private ones charge much more."
+  },
+  {
+   "id": "other", "group": "other", "title": "Your own extra costs", "kind": "estimate", "on": true,
+   "currency": "BDT", "amount": 0, "count": 1,
+   "note": "For example IELTS, translations, document copies, warm clothes or money for the first weeks."
+  }
+ ]
+}

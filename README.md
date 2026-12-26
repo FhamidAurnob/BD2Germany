@@ -47,6 +47,7 @@ public health and the humanities.
 | 🧮 | **VPD calculator** | Converts your grade to the German scale with the modified Bavarian formula, shown on an animated gauge. |
 | 📐 | **ECTS matcher** | Converts Bangladeshi credits to ECTS and checks them against a program's subject requirements. |
 | 📊 | **Admission chances** | A transparent, rule-based estimate for each master's program, so you can see *why* a chance is high or low. |
+| 💶 | **Germany cost calculator** | Full budget in taka and euros: applications, uni-assist, visa, blocked account, insurance, flight, first accommodation and semester contribution. Every amount can be changed, and each official fee links its source. |
 | 🌐 | **DAAD search** | Opens the official DAAD International Programmes database in an in-app browser. |
 
 ### 🧭 Get through the process
@@ -169,10 +170,20 @@ Unit tests for the grade converter, ECTS calculator and chance estimator live in
 | `app/src/main/assets/map.json` | City coordinates, student places, rent estimates (also `docs/data/map.json`) | City coordinates from [GeoNames](https://www.geonames.org/) (CC BY 4.0); places and rents curated, approximate. Rebuild with `python tools/build_map_data.py`. Map tiles © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors; public transport tiles by [ÖPNVKarte](https://www.öpnvkarte.de) / memomaps.de (CC BY-SA). |
 | `app/src/main/assets/phrases.json` | 166 phrases in 17 situations | Written for this app |
 | `app/src/main/assets/guides.json` | The step-by-step guides (visa, CSP, money, transport, ...) | Written for this app; each guide links its official source |
+| `app/src/main/assets/costs.json` | Exchange rate, official fees and estimates for the cost calculator (app **and** website) | Each line names its source, link and the date it was checked |
 
 **About DAAD:** BD2Germany does **not** use, store or copy any data from the DAAD database. The app only **links** to
 the official [DAAD International Programmes](https://www.daad.de/international-programmes) search, which opens in an
 in-app browser.
+
+### 💶 Updating fees and the exchange rate
+
+Edit `app/src/main/assets/costs.json` on GitHub and commit to `main`. Netlify copies it to the website
+(`docs/data/costs.json`) and sends it to installed apps, so no new APK is needed.
+
+- `rate.bdtPerEur` is the exchange rate; `amount` and `count` on each line are the suggested values.
+- `first` is a different price for the first unit (uni-assist), `base` a one-off fee on top (blocked account set-up).
+- When you change an official amount, check the page in `url` and update `checked` and the `updated` date at the top.
 
 ### ✏️ Updating the program list
 

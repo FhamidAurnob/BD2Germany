@@ -20,6 +20,7 @@ const FILES = {
   'phrases.json': 'categories',
   'map.json': 'places',
   'guides.json': 'guides',
+  'costs.json': 'items',
 };
 
 // Apps older than this versionCode stop receiving data updates. Raise it if you
@@ -44,6 +45,9 @@ for (const [name, key] of Object.entries(FILES)) {
   files[name] = { sha256: createHash('sha256').update(bytes).digest('hex'), size: bytes.length };
   console.log(`app-data: ${name} (${data[key].length} ${key}, ${bytes.length} bytes)`);
 }
+
+// The website's cost calculator reads the same file as the app, so prices are edited in one place.
+writeFileSync(join(root, 'docs', 'data', 'costs.json'), readFileSync(join(assets, 'costs.json')));
 
 const manifest = { format: 1, generated: new Date().toISOString(), minAppVersionCode: MIN_APP_VERSION_CODE, files };
 writeFileSync(join(out, 'manifest.json'), JSON.stringify(manifest, null, 1));

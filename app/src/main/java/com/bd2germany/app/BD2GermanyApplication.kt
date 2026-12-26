@@ -5,6 +5,7 @@ import android.widget.Toast
 import androidx.core.content.pm.PackageInfoCompat
 import org.osmdroid.config.Configuration
 import com.bd2germany.app.data.applications.ApplicationRepository
+import com.bd2germany.app.data.costs.CostRepository
 import com.bd2germany.app.data.auth.AuthRepository
 import com.bd2germany.app.data.auth.LocalAuthRepository
 import com.bd2germany.app.data.phrases.PhraseRepository
@@ -40,6 +41,8 @@ class BD2GermanyApplication : Application() {
         private set
     lateinit var mapRepository: MapRepository
         private set
+    lateinit var costRepository: CostRepository
+        private set
     lateinit var dataFiles: DataFiles
         private set
     lateinit var dataUpdater: DataUpdater
@@ -62,6 +65,7 @@ class BD2GermanyApplication : Application() {
         phraseRepository = PhraseRepository(dataFiles)
         applicationRepository = ApplicationRepository(this)
         mapRepository = MapRepository(universityRepository, dataFiles)
+        costRepository = CostRepository(this, dataFiles)
         // guides.json is small, so it is read right away and the guide screens can use it directly.
         GuideContent.replace(dataFiles.load(GUIDES_FILE) { GuideContent.parse(it) })
 
@@ -73,6 +77,7 @@ class BD2GermanyApplication : Application() {
                 UniversityRepository.FILE to { text: String -> check(UniversityRepository.parse(text, emptyList()).isNotEmpty()) },
                 PhraseRepository.FILE to { text: String -> check(PhraseRepository.parse(text).isNotEmpty()) },
                 MapRepository.FILE to { text: String -> check(MapRepository.parse(text, emptyList()).places.isNotEmpty()) },
+                CostRepository.FILE to { text: String -> check(CostRepository.parse(text).items.isNotEmpty()) },
                 GUIDES_FILE to { text: String -> check(GuideContent.parse(text).isNotEmpty()) },
             ),
             onUpdated = { changed -> reloadData(changed) },
@@ -102,6 +107,7 @@ class BD2GermanyApplication : Application() {
         universityRepository.invalidate()
         mapRepository.invalidate()
         phraseRepository.invalidate()
+        costRepository.invalidate()
         if (GUIDES_FILE in changed) {
             withContext(Dispatchers.IO) { runCatching { GuideContent.replace(dataFiles.load(GUIDES_FILE) { GuideContent.parse(it) }) } }
         }

@@ -1,0 +1,45 @@
+/* Germany cost calculator (js/costs.js). Colours fall back to the older variable names. */
+.costs { display: grid; grid-template-columns: minmax(290px, 360px) minmax(0, 1fr); gap: 18px; align-items: start; }
+.costs-loading { min-height: 220px; }
+.costs-sum { position: sticky; top: 84px; }
+.costs-label { margin: 0; font-weight: 600; }
+.costs-big { font-size: clamp(1.9rem, 5vw, 2.4rem); font-weight: 800; line-height: 1.15; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.costs-eur { font-size: 1.15rem; font-weight: 700; color: var(--muted); }
+.costs-bar { height: 10px; border-radius: 99px; background: var(--ok, var(--green)); overflow: hidden; margin: 16px 0 12px; }
+.costs-bar i { display: block; height: 100%; background: var(--danger, var(--bd-red)); border-right: 2px solid var(--surface-2, #fff); transition: width .35s; }
+.costs-split { margin: 0; display: grid; gap: 8px; font-size: .9rem; }
+.costs-split dt { font-weight: 600; }
+.costs-split dt::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; background: var(--danger, var(--bd-red)); }
+.costs-split div + div dt::before { background: var(--ok, var(--green)); }
+.costs-split dt span { font-weight: 400; }
+.costs-split dd { margin: 0 0 0 17px; font-variant-numeric: tabular-nums; }
+.costs-groups { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line, var(--outline)); display: grid; gap: 7px; font-size: .9rem; }
+.costs-groups div { display: flex; justify-content: space-between; gap: 12px; }
+.costs-groups b { font-variant-numeric: tabular-nums; }
+.costs-monthly:not(:empty) { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line, var(--outline)); }
+.costs-monthly p { margin: 4px 0 0; }
+.costs-hint { margin: 10px 0 0; }
+
+.cost-line { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 14px; padding: 14px 0; border-top: 1px solid var(--line, var(--outline)); }
+h2 + .cost-line { border-top: 0; padding-top: 4px; }
+.cost-line:last-child { padding-bottom: 0; }
+.cost-name { display: flex; gap: 10px; align-items: center; font-weight: 700; cursor: pointer; }
+.cost-name input { width: 20px; height: 20px; accent-color: var(--ok, var(--green)); flex: none; }
+.cost-total { text-align: right; font-variant-numeric: tabular-nums; }
+.cost-inputs { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.cost-inputs label { display: flex; align-items: center; gap: 8px; }
+.cost-inputs .input { width: 96px; padding: 8px 12px; }
+.cost-inputs .cost-count { width: 58px; }
+.cost-unit { color: var(--muted); font-weight: 700; }
+.cost-note { grid-column: 1 / -1; margin: 0; }
+.cost-note .tag { margin-right: 4px; }
+.cost-line.off .cost-inputs, .cost-line.off .cost-total { opacity: .5; font-weight: 500; }
+.costs-dock { display: none; }
+
+@media (max-width: 900px) {
+  .costs { grid-template-columns: minmax(0, 1fr); }
+  .costs-sum { position: static; }
+  /* The total stays in view while the student edits the lines below. */
+  .costs-dock { position: sticky; bottom: 10px; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 14px; padding: 12px 18px; border-radius: 14px; background: #0b1630; color: #fff; box-shadow: var(--shadow); font-size: .9rem; }
+  .costs-dock b { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+}

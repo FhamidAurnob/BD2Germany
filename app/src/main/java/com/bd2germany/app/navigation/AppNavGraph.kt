@@ -20,6 +20,7 @@ import com.bd2germany.app.ui.about.AboutScreen
 import com.bd2germany.app.ui.applications.ApplicationsScreen
 import com.bd2germany.app.ui.auth.AuthScreen
 import com.bd2germany.app.ui.chances.ChancesScreen
+import com.bd2germany.app.ui.costs.CostsScreen
 import com.bd2germany.app.ui.ects.EctsScreen
 import com.bd2germany.app.ui.guides.GuideDetailScreen
 import com.bd2germany.app.ui.guides.GuidesScreen
@@ -46,6 +47,7 @@ object Routes {
     const val PROGRAM = "program/{id}"
     const val VPD = "vpd"
     const val ECTS = "ects"
+    const val COSTS = "costs"
     const val CHANCES = "chances?programId={programId}"
     const val GUIDES = "guides"
     const val GUIDE = "guide/{id}"
@@ -121,6 +123,7 @@ fun AppNavGraph(navController: NavHostController = rememberNavController()) {
             }
             composable(Routes.VPD) { VpdScreen(onBack = back) }
             composable(Routes.ECTS) { EctsScreen(onBack = back) }
+            composable(Routes.COSTS) { CostsScreen(onBack = back) }
             composable(
                 Routes.CHANCES,
                 arguments = listOf(navArgument("programId") { type = NavType.StringType; nullable = true; defaultValue = null }),
