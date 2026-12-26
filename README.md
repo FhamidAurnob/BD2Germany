@@ -173,9 +173,9 @@ Unit tests for the grade converter, ECTS calculator and chance estimator live in
 | `app/src/main/assets/phrases.json` | 166 phrases in 17 situations | Written for this app |
 | `app/src/main/assets/guides.json` | The step-by-step guides (visa, CSP, money, transport, ...) | Written for this app; each guide links its official source |
 
-**About DAAD:** BD2Germany does **not** use, store or copy any data from the DAAD database. The app only **links** to
-the official [DAAD International Programmes](https://www.daad.de/international-programmes) search, which opens in an
-in-app browser.
+**About DAAD:** 2,140 of the listed programs carry names and links from the official
+[DAAD International Programmes](https://www.daad.de/international-programmes) database. BD2Germany is free for everyone and
+is not affiliated with DAAD. The app and website also link to the DAAD search itself.
 
 ### ✏️ Updating the program list
 
