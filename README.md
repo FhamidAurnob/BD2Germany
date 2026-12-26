@@ -42,6 +42,8 @@ public health and the humanities.
 | | Feature | What it does |
 |---|---|---|
 | 🔎 | **Find programs** | 2266 starter programs at 212 universities in 21 fields. Filter by degree, winter/summer intake, field and tuition-free; save favourites and open a detail page for each. |
+| 🧭 | **Programme finder** | Enter your CGPA, credits and IELTS or TOEFL score and see which programs' stated requirements you meet, what is missing and what is unknown. Filter by subject, semester, public or private, and tuition. |
+| ⏰ | **Deadline tracker** | Opening dates, uni-assist and direct deadlines for non-EU applicants, with countdown, month calendar and reminders (phone notifications in the app, a calendar file on the website). |
 | 🏛️ | **Universities** | Directory of 321 German higher-education institutions with city, state, type and website, linked to their programs. |
 | 🗺️ | **Germany map** | Interactive OpenStreetMap of every university city, the Bangladesh embassy, uni-assist, immigration office, airports and main stations, with your GPS position, a public transport layer (bus, tram, U-Bahn, S-Bahn and train lines from ÖPNVKarte), "How to get there" routes by public transport, nearest universities, city rent estimates with a budget filter, and one-tap search for the Ausländerbehörde, Bürgeramt, halal food and more. |
 | 🧮 | **VPD calculator** | Converts your grade to the German scale with the modified Bavarian formula, shown on an animated gauge. |
@@ -82,6 +84,9 @@ calculators, admission chances, guides and checklists, German phrases, the trans
   folder with no build step. Connect the repository once (*Add new site → Import an existing project → GitHub →
   BD2Germany*), keep the detected settings and deploy; every push to `main` then updates the site.
   GitHub Pages works too (*Settings → Pages → branch `main`, folder `/docs`*).
+- **Pages for Google:** Netlify also runs `tools/build_seo_pages.mjs`, which writes `/programs/<id>/` for each programme
+  and `sitemap.xml`. Programmes without a checked official source are labelled "Not verified yet", and DAAD listings show their source and leave unknown details blank.
+- **Database (not live yet):** Firebase. `firebase/firestore.rules` says who may read and write what; `firebase/tests/` checks it.
 - **Look:** colours, light and dark mode are variables at the top of `docs/css/style.css`; the menu is `docs/js/nav.js`; shared
   parts (icons, page header, long lists) are in `docs/js/ui.js`. When you replace a data file, set its date in
   `docs/data/updated.json`, which the homepage shows as "Updated".
@@ -106,7 +111,7 @@ The assistant page (`docs/js/assistant.js`) calls `/api/assistant`, a Netlify Fu
   alone or as a backup. **Never put a key in this repository.** Without a key, the page shows matching facts and guides.
 - **Update a fact:** read its source page, edit the text and change `checked` to today's date.
 - **Programmes:** DAAD programmes are used with DAAD's agreement: always name DAAD as the source and link its database. Entries from mygermanuniversity.com are never sent to the AI.
-- **Tests:** `node --test tests/*.test.mjs`
+- **Tests:** `node --test tools/*.test.mjs`
 
 ## 📱 Screenshots
 
@@ -181,6 +186,7 @@ Unit tests for the grade converter, ECTS calculator and chance estimator live in
 | File | Contents | Source |
 |---|---|---|
 | `app/src/main/assets/programs.json` | 176 programs, 67 universities, 21 fields | Starter estimates, **not verified** |
+| `app/src/main/assets/program-details.json` | Checked deadlines, fees and requirements, each with a source link and the date it was read (identical copy in `docs/data/`) | University pages, read by hand; entries with `"origin": "daad"` come from DAAD via `tools/collect_daad.mjs` |
 | `app/src/main/assets/universities.json` | 321 institutions with city, state, type, website | [Hipolabs university-domains-list](https://github.com/Hipo/university-domains-list) (MIT) + [GeoNames](https://www.geonames.org/) (CC BY 4.0). Cities are matched from names automatically, so a few are missing. |
 | `app/src/main/assets/map.json` | City coordinates, student places, rent estimates (also `docs/data/map.json`) | City coordinates from [GeoNames](https://www.geonames.org/) (CC BY 4.0); places and rents curated, approximate. Rebuild with `python tools/build_map_data.py`. Map tiles © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors; public transport tiles by [ÖPNVKarte](https://www.öpnvkarte.de) / memomaps.de (CC BY-SA). |
 | `app/src/main/assets/phrases.json` | 166 phrases in 17 situations | Written for this app |
@@ -201,6 +207,16 @@ You can maintain programs in a spreadsheet instead of editing JSON by hand:
    python tools/xlsx_to_json.py
    ```
 3. The script checks required fields and duplicate IDs, then writes `app/src/main/assets/programs.json`.
+
+### ✏️ Updating deadlines, fees and requirements
+
+The programme finder and the deadline tracker read `program-details.json`. Anything missing there is shown as unknown.
+
+- **By hand:** edit `docs/data/program-details.json`, set `source` and `lastChecked`, and copy the file to `app/src/main/assets/`.
+  Dates are `MM-DD`; `year` is the year the semester starts and is only set when the university's page names that intake.
+- **From DAAD:** `node tools/collect_daad.mjs` reads the pages of all DAAD programs (about an hour) and updates both copies. It never
+  changes entries checked by hand, and writes nothing if DAAD is offline or its pages have changed. Try `--limit 20 --dry-run` first.
+- **Check:** `node --test tools/*.test.mjs`
 
 ---
 
@@ -300,7 +316,7 @@ app/src/main/
     └── ui/                    # one package per screen (splash, auth, home, programs,
                                #   universities, vpd, ects, chances, guides, applications,
                                #   translator, phrases, web, about) + components & theme
-tools/                         # programs_template.xlsx + xlsx_to_json.py
+tools/                         # programs_template.xlsx + xlsx_to_json.py, collect_daad.mjs, tests
 ```
 
 ### Tech stack

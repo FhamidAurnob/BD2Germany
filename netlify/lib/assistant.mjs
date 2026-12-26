@@ -1,5 +1,6 @@
 // Study assistant: builds the prompt from checked facts, asks the AI service and returns labelled parts.
 import { LIMITS, MODES, aiPrograms, findFacts, findGuideSteps, findPrograms, parseReply } from '../../docs/js/assistant-core.js';
+import { factsFor } from '../../docs/js/facts.js';
 
 const RULES = `You are the study assistant of BD2Germany, a free website for students from Bangladesh who want to study in Germany.
 
@@ -14,7 +15,7 @@ Rules for the answer:
 - The page shows the full text of each fact you pick, so do not repeat it. Explain what it means for this student and what to do next.
 - Never state a rule, amount, date or deadline that is not in the material below. If the material does not cover the question, say so and name the office to ask: the university's international office, uni-assist or the German Embassy in Dhaka.
 - Never promise admission or a visa, and never guess a student's chances as a percentage.
-- GUIDE NOTES and PROGRAMMES are helpful but not verified. Say "check on the university's page" when you rely on them.
+- GUIDE NOTES and unchecked estimates are helpful but not verified. Say "check on the university's page" when you rely on them.
 - When a programme's fees, deadlines or scores are "not known", never fill them in. Tell the student to look them up.
 - If an official fact and a guide note disagree, follow the official fact.
 - Only help with studying in Germany. For anything else, say in one sentence that you can't help with it.
@@ -47,13 +48,22 @@ export function readRequest(body) {
   return { mode, question, doc, history };
 }
 
-// Most entries only have a name and a link. Their fees are stored as 0 and uniAssist as false, which mean
-// "unknown" there, so those fields must not reach the AI as facts.
-function describeProgram(p) {
-  const intakes = (p.intakes || []).join(' and ');
-  const base = `${p.name}, ${p.university}, ${p.city}. ${p.degree}, taught in ${p.language}.${intakes ? ` Intake: ${intakes}.` : ''}`;
-  if (!(p.winterDeadline || p.summerDeadline || p.ieltsMin || p.requirements)) return `${base} Fees, deadlines, grade and language scores: not known.`;
-  return `${base} IELTS: ${p.ieltsMin ?? 'not known'}. German: ${p.germanLevel || 'not known'}. Typical German grade: ${p.competitiveGrade ?? 'not known'}. Tuition per semester: ${p.tuitionPerSemester ?? 'not known'} euros. Deadlines: winter ${p.winterDeadline || 'not known'}, summer ${p.summerDeadline || 'not known'}. ${p.requirements || ''}`;
+const day = (md) => new Date(`2024-${md}T00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+
+/** One programme for the prompt, from the same facts as the programme finder. Unknown values are left out, never sent as 0. */
+export function describeProgram(p) {
+  const f = factsFor(p);
+  const checked = { verified: `read from the university's page on ${f.lastChecked}`, daad: `read from the DAAD database on ${f.lastChecked}`, estimate: 'unchecked estimates' }[f.status];
+  const known = [
+    f.intakes.length && `Intake: ${f.intakes.join(' and ')}`,
+    ...f.deadlines.map((d) => `${d.semester} deadline${d.label ? ` (${d.label})` : ''}: ${day(d.closes)}`),
+    f.ieltsMin != null && `IELTS at least ${f.ieltsMin}`,
+    f.minGermanGrade != null && `German grade ${f.minGermanGrade} or better`,
+    f.ectsRequired.length && `ECTS required: ${f.ectsRequired.map((e) => `${e.ects} in ${e.area}`).join(', ')}`,
+    f.tuitionPerSemester != null && `Tuition ${f.tuitionPerSemester} euros per semester`,
+    f.background, f.note,
+  ].filter(Boolean).map((x) => String(x).replace(/\.$/, '')).join('. ');
+  return `${f.currentName || p.name}, ${p.university}, ${p.city}. ${p.degree}, taught in ${p.language}. ${checked ? `${known}. (${checked}; anything missing is not known)` : `${known ? `${known}. ` : ''}Fees, deadlines, grade and language scores: not known.`}`;
 }
 
 export function buildPrompt({ mode, question, doc, history }, { facts, guides, programs }) {
@@ -62,7 +72,7 @@ export function buildPrompt({ mode, question, doc, history }, { facts, guides, p
   const useFacts = findFacts(facts, mode, query);
   const useGuides = findGuideSteps(guides, query);
   const wantsPrograms = mode === 'programs' || (mode === 'ask' && /program|course|universit|subject|কোর্স|বিশ্ববিদ্যালয়|সাবজেক্ট/i.test(query));
-  const usePrograms = wantsPrograms ? findPrograms(aiPrograms(programs), query, 12) : [];
+  const usePrograms = wantsPrograms ? findPrograms(aiPrograms(programs).filter((p) => !factsFor(p).discontinued), query, 12) : [];
 
   const list = (rows, empty) => rows.join('\n') || empty;
   const material = [

@@ -2,9 +2,12 @@
 // Nothing a student sends is stored or logged here.
 import official from '../../docs/data/official-facts.json' with { type: 'json' };
 import programs from '../../docs/data/programs.json' with { type: 'json' };
+import details from '../../docs/data/program-details.json' with { type: 'json' };
+import { setDetails } from '../../docs/js/facts.js';
 import { GUIDES } from '../../docs/js/guides.js';
 import { handle } from '../lib/assistant.mjs';
 
+setDetails(details);
 const data = { facts: official.facts, programs: programs.programs, guides: GUIDES };
 
 export default (req) => handle(req, { env: process.env, data });

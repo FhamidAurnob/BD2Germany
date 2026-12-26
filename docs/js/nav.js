@@ -9,6 +9,8 @@ export const NAV = [
   ] },
   { title: 'Find', links: [
     { href: '#/programs', icon: 'graduation-cap', label: 'Programmes' },
+    { href: '#/finder', icon: 'compass', label: 'Programme finder' },
+    { href: '#/deadlines', icon: 'calendar-clock', label: 'Deadlines' },
     { href: '#/universities', icon: 'university', label: 'Universities' },
     { href: '#/map', icon: 'map', label: 'Map' },
   ] },

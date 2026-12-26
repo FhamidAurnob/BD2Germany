@@ -25,6 +25,7 @@ class ProgramRepository(context: Context, private val dataFiles: DataFiles) {
     private val prefs = appContext.userPrefs
     private val mutex = Mutex()
     private var cache: List<Program>? = null
+    private var detailsCache: ProgramDetails? = null
 
     suspend fun all(): List<Program> = mutex.withLock {
         cache ?: withContext(Dispatchers.IO) {
@@ -32,8 +33,18 @@ class ProgramRepository(context: Context, private val dataFiles: DataFiles) {
         }.also { cache = it }
     }
 
+    /** Checked requirements, fees and deadlines from program-details.json. */
+    suspend fun details(): ProgramDetails = mutex.withLock {
+        detailsCache ?: withContext(Dispatchers.IO) {
+            dataFiles.load(ProgramDetails.FILE) { ProgramDetails.parse(it) }
+        }.also { detailsCache = it }
+    }
+
     /** Forgets the loaded list, so the next screen reads the updated file. */
-    suspend fun invalidate() = mutex.withLock { cache = null }
+    suspend fun invalidate() = mutex.withLock {
+        cache = null
+        detailsCache = null
+    }
 
     suspend fun byId(id: String): Program? = all().firstOrNull { it.id == id }
 

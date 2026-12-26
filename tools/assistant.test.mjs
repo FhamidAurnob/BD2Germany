@@ -3,11 +3,13 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { aiPrograms, figures, findFacts, findPrograms, parseReply, redact } from '../docs/js/assistant-core.js';
 import { GUIDES } from '../docs/js/guides.js';
-import { handle, providers } from '../netlify/lib/assistant.mjs';
+import { factsFor, setDetails } from '../docs/js/facts.js';
+import { describeProgram, handle, providers } from '../netlify/lib/assistant.mjs';
 
 const load = (f) => JSON.parse(readFileSync(new URL(`../docs/data/${f}.json`, import.meta.url)));
 const { facts } = load('official-facts');
 const { programs } = load('programs');
+setDetails(load('program-details'));
 const data = { facts, programs, guides: GUIDES };
 const env = { CLOUDFLARE_ACCOUNT_ID: 'acc', CLOUDFLARE_AI_TOKEN: 'tok' };
 const post = (body, origin = 'https://site.test') => new Request('https://site.test/api/assistant', { method: 'POST', headers: origin ? { origin } : {}, body: JSON.stringify(body) });
@@ -43,10 +45,18 @@ test('DAAD programmes can reach the AI, mygermanuniversity.com ones cannot', asy
     return calls[0].body.messages[0].content;
   };
   assert.match(await sent(daad), /PROGRAMMES\nP1\. /);
-  assert.doesNotMatch((await sent(daad)).split('PROGRAMMES\n')[1], /Tuition per semester: 0/);
   const banned = daad.map((p) => ({ ...p, website: 'https://www.mygermanuniversity.com/x' }));
   assert.equal(aiPrograms(banned).length, 0);
   assert.match(await sent(banned), /PROGRAMMES\nnone found/);
+});
+
+test('programme lines say what is checked and never turn unknown into 0', () => {
+  const line = (id) => describeProgram(programs.find((p) => p.id === id));
+  assert.match(line('ubonn-cs'), /Winter deadline: 1 May.*IELTS at least 7.*university's page on 2026-/);
+  const listing = programs.find((p) => factsFor(p).status === 'listing');
+  assert.match(describeProgram(listing), /not known/);
+  assert.doesNotMatch(describeProgram(listing), /Tuition 0|IELTS at least/);
+  for (const p of programs) assert.doesNotMatch(describeProgram(p), /undefined|null|Invalid/);
 });
 
 test('contact details are removed, study details are kept', () => {

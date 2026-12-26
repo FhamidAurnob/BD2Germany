@@ -18,7 +18,10 @@ function agenda(data) {
   const ids = saved();
   const fromSaved = data.programs.filter((p) => ids.has(p.id) && !tracked.has(p.id)).flatMap((p) => programDeadlines(p).slice(0, 1))
     .map((d) => ({ title: d.program.name, sub: `${d.program.university}, ${d.semester}`, date: d.date, href: `#/program/${encodeURIComponent(d.program.id)}` }));
-  return [...own, ...fromApps, ...fromSaved].filter((x) => x.date)
+  const listed = new Set([...fromApps, ...fromSaved].filter((x) => x.date).map((x) => `${x.title}|${x.date.getTime()}`));
+  const fromTracker = store.get('deadlineReminders', []).map((r) => ({ title: r.title, sub: 'Deadline reminder', date: parseDeadline(r.date), href: '#/deadlines' }))
+    .filter((x) => x.date && daysUntil(x.date) >= 0 && ![...listed].some((k) => k.endsWith(`|${x.date.getTime()}`) && x.title.startsWith(k.slice(0, k.lastIndexOf('|')))));
+  return [...own, ...fromApps, ...fromSaved, ...fromTracker].filter((x) => x.date)
     .map((x) => ({ ...x, days: daysUntil(x.date) })).sort((a, b) => a.days - b.days);
 }
 
@@ -66,7 +69,7 @@ export function dashboardView({ data, guides, appSteps }) {
                 : '<p class="muted">Deadlines of your saved programmes and applications appear here. You can also add your own.</p>'}
               <form id="remind" class="remind"><label class="sr" for="rt">Reminder</label><input class="input" id="rt" name="text" required maxlength="120" placeholder="Book IELTS test">
                 <label class="sr" for="rd">Date</label><input class="input" id="rd" name="date" type="date" required min="${today()}"><button class="btn secondary">Add reminder</button></form>
-              <p class="muted small">Reminders show here when you open the site. They don't send notifications.</p>
+              <p class="muted small">Reminders show here when you open the site. They don't send notifications, but the <a href="#/deadlines">deadline tracker</a> can put deadlines in your calendar.</p>
             </section>
           </div>
           <section><div class="card-head"><h2>Saved programmes</h2>${savedPrograms.length > 4 ? `<a href="#/programs?saved=1">See all ${savedPrograms.length}</a>` : ''}</div>

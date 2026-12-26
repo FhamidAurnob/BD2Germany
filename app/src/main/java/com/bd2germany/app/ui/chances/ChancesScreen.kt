@@ -55,6 +55,7 @@ import androidx.compose.ui.unit.dp
 import com.bd2germany.app.BD2GermanyApplication
 import com.bd2germany.app.data.programs.Degree
 import com.bd2germany.app.data.programs.Program
+import com.bd2germany.app.data.programs.ProgramDetails
 import com.bd2germany.app.domain.ChanceEstimator
 import com.bd2germany.app.domain.ChanceEstimator.Level
 import com.bd2germany.app.ui.components.ScreenScaffold
@@ -80,6 +81,8 @@ fun ChancesScreen(onBack: () -> Unit, onOpenProgram: (String) -> Unit, highlight
     val repo = (LocalContext.current.applicationContext as BD2GermanyApplication).programRepository
     val programs by produceState(initialValue = emptyList<Program>()) { value = repo.all() }
 
+    val details by produceState<ProgramDetails?>(initialValue = null) { value = repo.details() }
+
     var grade by rememberSaveable { mutableStateOf("2.5") }
     var ielts by rememberSaveable { mutableStateOf("6.5") }
     var ects by rememberSaveable { mutableFloatStateOf(80f) }
@@ -95,7 +98,7 @@ fun ChancesScreen(onBack: () -> Unit, onOpenProgram: (String) -> Unit, highlight
     val masters = programs.filter { it.degree == Degree.Master }
     val results = if (profile == null) emptyList() else masters
         .filter { field == null || it.field == field }
-        .map { it to ChanceEstimator.estimate(profile, it.competitiveGrade, it.ieltsMin, it.germanLevel) }
+        .map { it to ChanceEstimator.estimate(profile, it.competitiveGrade, details?.factsFor(it)?.ieltsMin ?: it.ieltsMin, it.germanLevel) }
         .sortedWith(compareByDescending<Pair<Program, ChanceEstimator.Estimate>> { it.first.id == highlightProgramId }.thenByDescending { it.second.score })
 
     ScreenScaffold(title = "Admission chances", subtitle = "A rough guide for master's programs", onBack = onBack) {
