@@ -4,6 +4,7 @@ import { $, emptyState, esc, hero, icon, plural, store, toast } from './ui.js';
 import { bindSaves, programCard, saved } from './cards.js';
 import { daysLabel, daysUntil, formatDate, parseDeadline, programDeadlines, urgency } from './dates.js';
 import { keptWhere } from './account.js';
+import { REMINDER_EMAILS } from './firebase-config.js';
 import { journey } from './journey.js';
 
 const STAGES = ['Shortlisted', 'Preparing', 'Applied', 'Admitted', 'Rejected'];
@@ -70,7 +71,7 @@ export function dashboardView({ data, guides, appSteps }) {
                 : '<p class="muted">Deadlines of your saved programmes and applications appear here. You can also add your own.</p>'}
               <form id="remind" class="remind"><label class="sr" for="rt">Reminder</label><input class="input" id="rt" name="text" required maxlength="120" placeholder="Book IELTS test">
                 <label class="sr" for="rd">Date</label><input class="input" id="rd" name="date" type="date" required min="${today()}"><button class="btn secondary">Add reminder</button></form>
-              <p class="muted small">Reminders show here when you open the site. They don't send notifications, but the <a href="#/deadlines">deadline tracker</a> can put deadlines in your calendar.</p>
+              <p class="muted small">Reminders show here when you open the site. ${REMINDER_EMAILS ? 'To get them by email too, <a href="#/account">sign in and turn on reminder emails</a>. The' : "They don't send notifications, but the"} <a href="#/deadlines">deadline tracker</a> can put deadlines in your calendar.</p>
             </section>
           </div>
           <section><div class="card-head"><h2>Saved programmes</h2>${savedPrograms.length > 4 ? `<a href="#/programs?saved=1">See all ${savedPrograms.length}</a>` : ''}</div>

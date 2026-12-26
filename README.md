@@ -259,7 +259,7 @@ Signed-in students can get an email 30, 14, 7 and 1 days before their deadlines.
 3. **Secrets:** in *Settings > Secrets and variables > Actions* on GitHub add `GMAIL_ADDRESS`, `GMAIL_APP_PASSWORD` and
    `FIREBASE_SERVICE_ACCOUNT` (the whole content of the JSON file). Then delete the downloaded file.
 4. **Test:** on the Actions tab open *Reminder emails > Run workflow*. It sends one test email to the Gmail account itself.
-5. Set `REMINDER_EMAILS` to `true` in `docs/js/firebase-config.js` to show the switch on the account page.
+5. `REMINDER_EMAILS` in `docs/js/firebase-config.js` shows the switch on the account page (on since the test in December 2026).
 
 The log of each run is public and shows only counts. GitHub pauses scheduled jobs after 60 days without activity in the
 repository; the Actions tab then has a button to turn the job on again.
