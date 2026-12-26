@@ -72,7 +72,8 @@ export function homeView({ data, guides, apkCard }) {
           <p class="source">Programme source: mostly ${daadCredit}</p>
           <a href="#/programs">See all ${plural(data.fields.length, 'subject')}</a></section>
         <section class="card"><h2>Tools for today</h2><ul class="links">
-          ${[['#/chances', 'chart-line', 'Admission chances', 'Compare your profile with master\'s programmes'],
+          ${[['#/assistant', 'bot', 'Study assistant', 'Ask about admission and visas, or get feedback on your CV'],
+            ['#/chances', 'chart-line', 'Admission chances', 'Compare your profile with master\'s programmes'],
             ['#/finder', 'compass', 'Programme finder', 'See which programmes fit your grades'],
             ['#/deadlines', 'calendar-clock', 'Deadline tracker', 'Countdown, calendar and reminders'],
             ['#/ects', 'scale', 'ECTS matcher', 'Turn your credits into ECTS'],
