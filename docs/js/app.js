@@ -177,7 +177,7 @@ function programDetailView(id) {
           <a class="btn secondary" href="#/deadlines">Deadlines and reminders</a>
         </div>
         ${accountsOn ? `<p class="small" style="margin:12px 0 0"><a href="#/report/${encodeURIComponent(p.id)}">Report a mistake</a></p>` : ''}</div>
-      ${fromDaad(p) ? `<div class="notice info">${icon('info')}<div>Source: ${daadCredit}, German Academic Exchange Service.${f.lastChecked || p.lastChecked ? ` Copied on ${day(f.lastChecked || p.lastChecked)}.` : ''} The DAAD page has the current details.</div></div>` : dataWarning(f.status === 'verified' ? `Read from the university's own page on ${day(f.lastChecked)}. Dates, fees and requirements change every year, so confirm them there.` : '')}
+      ${fromDaad(p) ? `<div class="notice info">${icon('info')}<div>Source: ${daadCredit}, German Academic Exchange Service.${f.lastChecked || p.lastChecked ? ` Copied on ${day(f.lastChecked || p.lastChecked)}.` : ''} The DAAD page has the current details.</div></div>` : dataWarning(f.status === 'verified' ? `${f.savedCopy ? "Read from a saved copy of the university's page, not the live one" : `We read the university's own page on ${day(f.lastChecked)}`}. Dates, fees and requirements change every year, so confirm them there.` : '')}
     </div>`,
     mount(root) {
       $('#save', root).addEventListener('click', (e) => { const on = toggleSaved(p.id); e.currentTarget.innerHTML = saveLabel(on); toast(on ? 'Saved to your dashboard' : 'Removed from saved'); });

@@ -131,7 +131,7 @@ function programPage(p) {
   const status = d?.discontinued
     ? `<div class="notice"><div><b>This programme may no longer be offered.</b> Its page was missing or closed when we checked on ${esc(d.lastChecked)}. Ask the university before you plan with it.</div></div>`
     : d
-    ? `<div class="notice info"><div><b>Checked on ${esc(d.lastChecked)}</b> against <a href="${esc(source)}" rel="noopener">${d.origin === 'daad' ? "the programme's page at DAAD" : 'the official page'}</a>. Details can still change, so confirm there before you apply.</div></div>`
+    ? `<div class="notice info"><div><b>${d.savedCopy ? 'Read from a saved copy' : `Checked on ${esc(d.lastChecked)}`}</b>${d.savedCopy ? ' of' : ' against'} <a href="${esc(source)}" rel="noopener">${d.origin === 'daad' ? "the programme's page at DAAD" : 'the official page'}</a>. Details can still change, so confirm there before you apply.</div></div>`
     : isDaad(p)
     ? `<div class="notice info"><div><b>Basic listing.</b> We don't have the deadlines, tuition fees, IELTS score or entry requirements yet, so check them with the university before you apply.</div></div>`
     : `<div class="notice"><div><b>Not verified yet.</b> The figures below are estimates, not confirmed requirements. Deadlines, fees and requirements change every year, so rely only on ${source ? `<a href="${esc(source)}" rel="noopener">the university's official page</a>` : "the university's official page"}.</div></div>`;

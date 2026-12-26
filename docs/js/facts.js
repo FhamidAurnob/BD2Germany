@@ -20,7 +20,7 @@ export function setDetails(json) {
 const UNKNOWN = {
   currentName: null, applyVia: null, deadlines: [], ieltsMin: null, toeflMin: null, englishLevel: null, minGermanGrade: null,
   ectsRequired: [], background: null, tuitionPerSemester: null, tuitionMin: null, tuitionNote: null,
-  semesterContribution: null, applicationFee: null, note: null, discontinued: false, source: null, lastChecked: null,
+  semesterContribution: null, applicationFee: null, note: null, discontinued: false, source: null, lastChecked: null, savedCopy: false,
 };
 
 export function factsFor(p) {

@@ -30,6 +30,7 @@ export function tuitionText(p) {
 /** Where a programme's facts come from, in the same words on every page. */
 export function statusTag(f) {
   const on = f.lastChecked ? ` ${esc(formatDate(new Date(`${f.lastChecked}T00:00`)))}` : '';
+  if (f.status === 'verified' && f.savedCopy) return '<span class="tag">Read from a saved copy</span>';
   if (f.status === 'verified') return `<span class="tag green">${icon('check')} Checked${on}</span>`;
   if (f.status === 'daad') return `<span class="tag green">From DAAD${on}</span>`;
   return f.status === 'estimate' ? '<span class="tag soon">Unchecked estimate</span>' : '<span class="tag">Details not known yet</span>';
