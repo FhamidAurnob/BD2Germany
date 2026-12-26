@@ -2,9 +2,9 @@
  "updated": "2026-12-26",
  "note": "Lines marked Official come from the authority or provider that charges them. Lines marked Estimate are planning figures; prices differ by person, city and season. Always check the linked page before you pay or transfer money.",
  "rate": {
-  "bdtPerEur": 137.87,
-  "source": "EBL student-file rate, 1 December 2026 (market rate on 25 December: about 133.64)",
-  "url": "https://www.ebl.com.bd/assets/other/exchange/Exchange_Rate_01_December_2026__Revised1.pdf",
+  "bdtPerEur": 134.56,
+  "source": "City Bank rate, seen 26 December 2026 (market rate on 25 December: about 133.64)",
+  "url": "https://www.citybankplc.com/exchange-rates",
   "checked": "2026-12-26"
  },
  "rent": {
