@@ -1,5 +1,6 @@
 // Germany cost calculator. Every amount, fee, exchange rate and source comes from data/costs.json
 // (a copy of app/src/main/assets/costs.json), so prices change without touching this file.
+import { esc, hero, icon, safeUrl, skeleton, store, toast } from './ui.js';
 
 // ---------------------------------------------------------------- calculation (same as the app's domain/CostCalculator.kt)
 
@@ -43,12 +44,15 @@ export const formatBdt = (v) => `৳${Math.round(v).toLocaleString('en-IN')}`;
 
 // ---------------------------------------------------------------- page
 const KEY = 'costs';
+// costs.json carries emojis for the app; the website draws its own icons.
+const GROUP_ICONS = { apply: 'file-text', visa: 'id-card', funds: 'landmark', insurance: 'stethoscope', travel: 'plane', home: 'house', uni: 'graduation-cap', other: 'plus' };
+const groupIcon = (g) => icon(GROUP_ICONS[g.id] || 'wallet');
 const getJson = (url) => fetch(url).then((r) => { if (!r.ok) throw new Error(`${url}: ${r.status}`); return r.json(); });
 
-export function costsView({ esc, hero, store, toast, safeUrl }) {
+export function costsView() {
   return {
-    html: hero({ back: '#/tools', eyebrow: 'Germany cost calculator', title: 'What will Germany cost you?', text: 'Everything you need to have ready before and right after you fly, in taka and euros. Change any amount to match your own plan.' }) +
-      '<div class="wrap" id="costs" aria-busy="true"><div class="card costs-loading">Loading current fees…</div></div>',
+    html: hero({ back: '#/tools', title: 'Germany cost calculator', text: 'Everything you need to have ready before and right after you fly, in taka and euros. Change any amount to match your own plan.' }) +
+      `<div class="wrap" id="costs" aria-busy="true"><div class="grid cols-2" role="status" aria-label="Loading current fees">${skeleton('card', 4)}</div></div>`,
     mount(root) {
       const box = root.querySelector('#costs');
       let alive = true;
@@ -76,7 +80,7 @@ export function costsView({ esc, hero, store, toast, safeUrl }) {
           <label><span class="cost-unit">${item.currency === 'BDT' ? '৳' : '€'}</span><input class="input" data-f="amount" inputmode="decimal" value="${amount}" aria-label="${esc(item.title)}: amount in ${item.currency === 'BDT' ? 'taka' : 'euros'}"></label>
           ${item.countLabel ? `<label><span class="cost-unit">×</span><input class="input cost-count" data-f="count" inputmode="numeric" value="${count}" aria-label="${esc(item.title)}: number of ${esc(item.countLabel)}"><span class="small muted">${esc(item.countLabel)}</span></label>` : ''}
         </div>
-        <p class="small muted cost-note"><span class="tag ${item.kind === 'official' ? 'green' : 'gold'}">${item.kind === 'official' ? 'Official' : 'Estimate'}</span> ${esc(item.note)}
+        <p class="small muted cost-note"><span class="tag ${item.kind === 'official' ? 'green' : 'soon'}">${item.kind === 'official' ? 'Official' : 'Estimate'}</span> ${esc(item.note)}
           ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(item.source)}</a>${item.checked ? `, checked ${esc(item.checked)}` : ''}` : ''}</p>
       </div>`;
     };
@@ -106,8 +110,8 @@ export function costsView({ esc, hero, store, toast, safeUrl }) {
             </div>
             <p class="small muted costs-hint">Rate: <a href="${esc(safeUrl(config.rate.url))}" target="_blank" rel="noopener">${esc(config.rate.source)}</a>. Enter your own bank's rate for a closer result. Rent: <a href="${esc(safeUrl(config.rent.url))}" target="_blank" rel="noopener">source</a>. ${esc(config.rent.source)}</p>
           </div>
-          ${config.groups.map((g) => `<div class="card"><h2><span class="icon-badge">${g.icon}</span>${esc(g.title)}</h2>${s.lines.filter((l) => l.item.group === g.id).map(lineHtml).join('')}</div>`).join('')}
-          <div class="notice"><span>⚠️</span><div>${esc(config.note)} Amounts last updated ${esc(config.updated)}.</div></div>
+          ${config.groups.map((g) => `<div class="card"><h2 class="cost-head">${groupIcon(g)}${esc(g.title)}</h2>${s.lines.filter((l) => l.item.group === g.id).map(lineHtml).join('')}</div>`).join('')}
+          <div class="notice">${icon('triangle-alert')}<div>${esc(config.note)} Amounts last updated ${esc(config.updated)}.</div></div>
           <button class="btn secondary" type="button" id="cReset">Reset to suggested amounts</button>
         </div>
       </div>
@@ -122,7 +126,7 @@ export function costsView({ esc, hero, store, toast, safeUrl }) {
       $('#cEur').textContent = formatEur(s.eur);
       $('#cBar').style.width = `${s.eur ? (s.spent / s.eur) * 100 : 0}%`;
       for (const [id, v] of [['#cSpent', s.spent], ['#cYours', s.yours]]) $(id).textContent = `${formatBdt(v * s.rate)} · ${formatEur(v)}`;
-      $('#cGroups').innerHTML = s.groups.filter((g) => g.eur > 0).map((g) => `<div><span>${g.icon} ${esc(g.title)}</span><b>${formatBdt(g.eur * s.rate)}</b></div>`).join('');
+      $('#cGroups').innerHTML = s.groups.filter((g) => g.eur > 0).map((g) => `<div><span>${groupIcon(g)} ${esc(g.title)}</span><b>${formatBdt(g.eur * s.rate)}</b></div>`).join('');
       const m = s.monthly;
       $('#cMonthly').innerHTML = m.on ? `<b>Each month in Germany</b><p class="small">The blocked account pays you ${formatEur(m.income)}. After rent (${formatEur(m.rent)}) and student insurance (${formatEur(m.insurance)}), ${m.left >= 0
         ? `<b>${formatEur(m.left)}</b> is left for food, phone and transport.`
