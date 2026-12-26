@@ -40,6 +40,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -50,12 +51,17 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.bd2germany.app.BD2GermanyApplication
 import com.bd2germany.app.data.programs.Program
+import com.bd2germany.app.data.programs.ProgramDetails
+import com.bd2germany.app.domain.Deadlines
 import com.bd2germany.app.ui.components.GradientButton
 import com.bd2germany.app.ui.components.ScreenScaffold
+import com.bd2germany.app.ui.components.DaadCredit
+import com.bd2germany.app.ui.finder.StatusTag
 import com.bd2germany.app.ui.theme.BdGreen
 import com.bd2germany.app.ui.theme.DeGold
 import com.bd2germany.app.ui.theme.InkMuted
 import kotlinx.coroutines.launch
+import java.time.LocalDate
 
 @Composable
 fun ProgramDetailScreen(programId: String, onBack: () -> Unit, onCheckChances: () -> Unit) {
@@ -67,7 +73,11 @@ fun ProgramDetailScreen(programId: String, onBack: () -> Unit, onCheckChances: (
     val tracked by appRepo.applications.collectAsState(initial = emptyList())
     val scope = rememberCoroutineScope()
 
+    val details by produceState<ProgramDetails?>(initialValue = null) { value = repo.details() }
+    val today = remember { LocalDate.now() }
+
     val p = program
+    val f = p?.let { details?.factsFor(it) }
     ScreenScaffold(
         title = p?.university ?: "Program",
         subtitle = p?.let { "${it.city}, ${it.state}" },
@@ -85,7 +95,7 @@ fun ProgramDetailScreen(programId: String, onBack: () -> Unit, onCheckChances: (
             }
         },
     ) {
-        if (p == null) {
+        if (p == null || f == null) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = BdGreen) }
             return@ScreenScaffold
         }
@@ -101,45 +111,55 @@ fun ProgramDetailScreen(programId: String, onBack: () -> Unit, onCheckChances: (
                 UniversityBadge(p.university, size = 56)
                 Spacer(Modifier.width(14.dp))
                 Column {
-                    Text(p.name, style = MaterialTheme.typography.titleLarge)
+                    Text(f.currentName ?: p.name, style = MaterialTheme.typography.titleLarge)
                     Text("${p.uniType} · ${p.field}", style = MaterialTheme.typography.bodyMedium, color = InkMuted)
+                    Spacer(Modifier.height(6.dp))
+                    StatusTag(f)
+                    if (p.fromDaad) DaadCredit()
                 }
             }
 
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 FactTile(Icons.Outlined.School, "Degree", p.degree.name, Modifier.weight(1f))
-                FactTile(Icons.Outlined.AccessTime, "Duration", "${p.durationSemesters} semesters", Modifier.weight(1f))
-                FactTile(Icons.Outlined.Stars, "Credits", "${p.ects} ECTS", Modifier.weight(1f))
+                FactTile(Icons.Outlined.AccessTime, "Duration", if (p.durationSemesters > 0) "${p.durationSemesters} semesters" else "Not known", Modifier.weight(1f))
+                FactTile(Icons.Outlined.Stars, "Credits", if (p.ects > 0) "${p.ects} ECTS" else "Not known", Modifier.weight(1f))
             }
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 FactTile(Icons.Outlined.Language, "Taught in", p.language, Modifier.weight(1f))
-                FactTile(Icons.Outlined.RecordVoiceOver, "IELTS", p.ieltsMin?.let { "$it+" } ?: "—", Modifier.weight(1f))
-                FactTile(Icons.Outlined.Euro, "Tuition", if (p.isTuitionFree) "None" else "€${p.tuitionPerSemester}", Modifier.weight(1f))
+                FactTile(Icons.Outlined.RecordVoiceOver, "IELTS", f.ieltsMin?.let { "$it+" } ?: "Not known", Modifier.weight(1f))
+                FactTile(Icons.Outlined.Euro, "Tuition", when { f.tuitionPerSemester == 0 -> "None"; f.tuitionPerSemester != null -> "€${f.tuitionPerSemester}"; f.tuitionMin != null -> "€${f.tuitionMin}+"; else -> "Not known" }, Modifier.weight(1f))
             }
 
             InfoCard(Icons.Outlined.Event, "Intakes and deadlines") {
-                if (com.bd2germany.app.data.programs.Intake.Winter in p.intakes) {
-                    KeyValue("Winter semester (starts Oct)", p.winterDeadline ?: "Check website")
+                f.intakes.forEach { semester ->
+                    val dates = f.deadlines.filter { it.semester == semester }.map { Deadlines.next(it, today) }.sortedBy { it.closes }
+                    if (dates.isEmpty()) KeyValue("${semester.name} semester", "Not known")
+                    dates.forEach { d ->
+                        KeyValue("${d.deadline.label ?: "Closes"}, for ${d.intake}", Deadlines.format(d.closes))
+                        val how = if (!f.isSourced) "Unchecked estimate" else if (d.confirmed) "Named for this intake" else "Expected from the yearly date"
+                        Text(d.opens?.let { "Opens ${Deadlines.format(it)}. $how" } ?: how, style = MaterialTheme.typography.labelMedium, color = InkMuted)
+                    }
                 }
-                if (com.bd2germany.app.data.programs.Intake.Summer in p.intakes) {
-                    KeyValue("Summer semester (starts Apr)", p.summerDeadline ?: "Check website")
-                }
-                KeyValue("Apply through", if (p.uniAssist) "uni-assist" else "University portal")
+                KeyValue("Apply through", f.viaText)
             }
 
             InfoCard(Icons.Outlined.Euro, "Costs") {
-                KeyValue("Tuition per semester", if (p.isTuitionFree) "€0" else "€${p.tuitionPerSemester}")
-                KeyValue("Semester contribution", "≈ €${p.semesterContribution}")
+                KeyValue("Tuition", f.tuitionText)
+                KeyValue("Semester contribution", f.semesterContribution?.let { "About €$it" } ?: "Not known")
+                f.applicationFee?.let { KeyValue("Application fee", if (it == 0) "None" else "€$it") }
+                f.tuitionNote?.let { Text(it, style = MaterialTheme.typography.labelMedium, color = InkMuted) }
                 KeyValue("Living costs (blocked account)", "≈ €992 / month")
             }
 
             InfoCard(Icons.Outlined.School, "Admission requirements") {
-                Text(p.requirements, style = MaterialTheme.typography.bodyMedium)
-                p.competitiveGrade?.let {
-                    Spacer(Modifier.height(8.dp))
-                    KeyValue("Competitive German grade (estimate)", "≤ $it")
-                }
+                Text(f.background ?: "Not known. See the official page.", style = MaterialTheme.typography.bodyMedium)
+                Spacer(Modifier.height(8.dp))
+                f.minGermanGrade?.let { KeyValue("Minimum grade (German scale)", "$it") }
+                f.toeflMin?.let { KeyValue("TOEFL iBT", "${it.toInt()}+") }
+                f.englishLevel?.let { KeyValue("English level", it) }
+                f.ectsRequired.forEach { KeyValue(it.area, "${it.ects.toInt()} ECTS") }
                 p.germanLevel?.let { KeyValue("German level", it) }
+                f.note?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = InkMuted) }
             }
 
             Surface(shape = RoundedCornerShape(16.dp), color = DeGold.copy(alpha = 0.14f)) {
@@ -160,15 +180,15 @@ fun ProgramDetailScreen(programId: String, onBack: () -> Unit, onCheckChances: (
                     if (onList) {
                         Toast.makeText(context, "Already on your list. Open My applications to track it.", Toast.LENGTH_SHORT).show()
                     } else {
-                        scope.launch { appRepo.addProgram(p) }
+                        scope.launch { appRepo.addProgram(p, f) }
                         Toast.makeText(context, "Added to My applications", Toast.LENGTH_SHORT).show()
                     }
                 },
                 brush = androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(Color(0xFFEC4899), Color(0xFF8B5CF6))),
             )
             GradientButton(
-                text = "Open official website",
-                onClick = { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(p.website))) },
+                text = if (p.fromDaad) "Open programme page on DAAD" else "Open official website",
+                onClick = { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(f.source ?: p.website))) },
             )
             GradientButton(
                 text = "Check my admission chances",

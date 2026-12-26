@@ -27,6 +27,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.outlined.AccountBalance
 import androidx.compose.material.icons.outlined.Calculate
+import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.automirrored.outlined.CompareArrows
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.outlined.FactCheck
@@ -35,6 +36,7 @@ import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Map
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Translate
+import androidx.compose.material.icons.outlined.TravelExplore
 import androidx.compose.material.icons.automirrored.outlined.TrendingUp
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -68,6 +70,8 @@ private data class Feature(val title: String, val subtitle: String, val icon: Im
 
 private val features = listOf(
     Feature("Find programs", "Every subject, both intakes", Icons.Outlined.Search, BdGreen, "programs"),
+    Feature("Programme finder", "See which programmes fit your grades", Icons.Outlined.TravelExplore, Color(0xFF1D4ED8), "finder"),
+    Feature("Deadline tracker", "Countdown and reminders", Icons.Outlined.CalendarMonth, BdRed, "deadlines"),
     Feature("Universities", "All 300+ German universities", Icons.Outlined.AccountBalance, Color(0xFF8B5CF6), "universities"),
     Feature("Germany map", "Cities, unis & places near you", Icons.Outlined.Map, Color(0xFF0D9488), "map"),
     Feature("My applications", "Favourites & your progress", Icons.Outlined.FactCheck, Color(0xFFEC4899), "applications"),

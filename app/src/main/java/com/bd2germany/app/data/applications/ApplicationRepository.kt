@@ -6,11 +6,15 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.bd2germany.app.data.programs.Intake
 import com.bd2germany.app.data.programs.Program
+import com.bd2germany.app.data.programs.ProgramFacts
+import com.bd2germany.app.domain.Deadlines
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import org.json.JSONArray
 import org.json.JSONObject
+import java.time.LocalDate
 import java.util.UUID
 
 private val Context.applicationsStore: DataStore<Preferences> by preferencesDataStore(name = "applications")
@@ -80,10 +84,12 @@ class ApplicationRepository(context: Context) {
         )
     }
 
-    suspend fun addProgram(p: Program) {
-        val intake = p.intakes.firstOrNull()?.name ?: "Winter"
-        val deadline = if (intake == "Summer") p.summerDeadline else p.winterDeadline
-        add(p.university, p.name, intake, deadline.orEmpty(), p.id)
+    /** Plans for the next deadline. Estimated dates are left out; the student can add others. */
+    suspend fun addProgram(p: Program, facts: ProgramFacts) {
+        val next = Deadlines.nextMain(facts.deadlines, LocalDate.now())
+        val intake = next?.deadline?.semester ?: facts.intakes.firstOrNull() ?: Intake.Winter
+        val deadline = next?.takeIf { facts.isSourced }?.let { Deadlines.format(it.closes) }
+        add(p.university, p.name, intake.name, deadline.orEmpty(), p.id)
     }
 
     suspend fun remove(id: String) = update { list -> list.filterNot { it.id == id } }
