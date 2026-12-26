@@ -12,6 +12,7 @@ import { daysLabel, daysUntil, parseDeadline, formatDate, urgency } from './date
 import { initNav } from './nav.js';
 import { homeView } from './home.js';
 import { dashboardView } from './dashboard.js';
+import { countError, countPage, SITE_CODE, watchErrors } from './usage.js';
 import { assistantView } from './assistant.js';
 import { accountsOn, accountView, adminView, initAccount, keptWhere, reportView } from './account.js';
 
@@ -835,7 +836,7 @@ function aboutView() {
           <li>Visa information: <a href="${EMBASSY_URL}" target="_blank" rel="noopener">German Embassy Dhaka</a>, plus tips shared by students in the SiGBa community</li>
           <li>Programme details were compiled for this pilot and must be checked on each university's website</li>
           <li><a href="${DAAD_URL}" target="_blank" rel="noopener">DAAD International Programmes database</a>: source of ${data.programs.filter(fromDaad).length.toLocaleString('en-US')} programme entries, used with DAAD's permission</li></ul></div>
-        <div class="card"><h2>${icon('lock')}Privacy</h2><p style="margin:0">${accountsOn ? 'Without an account, your' : 'There are no accounts. Your'} saved programmes, reminders, checklist ticks, calculator inputs and application list stay in this browser's storage and are never uploaded. Clearing your browser data removes them.${accountsOn ? ' If you sign in, most of them are also stored in your account: the <a href="#/account">account page</a> lists what is kept, where, and how to delete it. A mistake you report is stored with your account id so that an admin can check it.' : ''} If you use My location on the map, your position is used only on your device to measure distances. Text you translate outside Chrome's on-device translator is sent to MyMemory. What you send to the study assistant goes through our server to the AI service named on that page; we don't store it.</p></div>
+        <div class="card"><h2>${icon('lock')}Privacy</h2><p style="margin:0">${accountsOn ? 'Without an account, your' : 'There are no accounts. Your'} saved programmes, reminders, checklist ticks, calculator inputs and application list stay in this browser's storage and are never uploaded. Clearing your browser data removes them.${accountsOn ? ' If you sign in, most of them are also stored in your account: the <a href="#/account">account page</a> lists what is kept, where, and how to delete it. A mistake you report is stored with your account id so that an admin can check it.' : ''} If you use My location on the map, your position is used only on your device to measure distances. Text you translate outside Chrome's on-device translator is sent to MyMemory. What you send to the study assistant goes through our server to the AI service named on that page; we don't store it.${SITE_CODE ? ' We count page views and technical errors with GoatCounter, without cookies and without names, notes or search words. Browsers that send a "do not track" signal are not counted.' : ''}</p></div>
         <div class="card"><h2>${icon('scale')}Disclaimer</h2><p style="margin:0">BD2Germany is an independent student project. It is not affiliated with DAAD, uni-assist, the German Embassy or any university. Rules, fees and deadlines change often: always confirm on the official websites before you act. Admission chance estimates are a rough guide, not a prediction.</p></div>
       </div>`,
   };
@@ -860,11 +861,13 @@ const routes = [
 ];
 const markActive = initNav();
 let cleanup = null;
+let counted = null;
 
 function router() {
   const path = decodeURIComponent(location.hash.replace(/^#/, '').split('?')[0] || '/');
   let view = null;
   for (const [re, fn] of routes) { const m = path.match(re); if (m) { view = fn(...m.slice(1)); break; } }
+  const known = Boolean(view);
   view ??= notFound();
   if (typeof cleanup === 'function') cleanup();
   const app = $('#app');
@@ -874,6 +877,9 @@ function router() {
   window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
   const title = $('h1', app)?.textContent.trim();
   document.title = title && path !== '/' ? `${title} | BD2Germany` : 'BD2Germany | Your path from Bangladesh to German universities';
+  // The router also runs again when synced data arrives; that is not a new visit.
+  if (path !== counted) countPage(path, known);
+  counted = path;
 }
 
 // ---------------------------------------------------------------- splash
@@ -904,11 +910,14 @@ function splash() {
 
 // ---------------------------------------------------------------- start
 $('#app').innerHTML = skeleton('page');
+watchErrors();
 splash();
 loadData().then(() => {
   addEventListener('hashchange', router);
   router();
   initAccount({ refresh: router });
-}).catch(() => {
+}).catch((e) => {
+  console.warn(e);
+  countError('The data did not load', 'start');
   $('#app').innerHTML = hero({ title: 'The data did not load', text: 'Check your connection, then reload the page.', extra: '<button class="btn" onclick="location.reload()">Reload</button>' });
 });
