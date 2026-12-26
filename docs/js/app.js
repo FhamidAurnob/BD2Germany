@@ -2,6 +2,7 @@ import { BACHELOR_ECTS, convertGrade, ectsFactor, ectsMatch, ectsOverall, estima
 import { GUIDES } from './guides.js';
 import { translate, speechSupported, listen, speak, readText, hasVoice } from './translator.js';
 import { mapView } from './map.js';
+import { costsView } from './costs.js';
 import { $, $$, emptyState, esc, euro, hero, hostOf, icon, num, plural, renderPaged, routeParams, safeUrl, skeleton, store, toast } from './ui.js';
 import { setDetails, factsFor, isSourced, iso, nextDates, nextMain, viaLabel } from './facts.js';
 import { finderView } from './finder.js';
@@ -253,9 +254,10 @@ function toolsView() {
     { href: '#/vpd', icon: 'calculator', title: 'VPD calculator', text: 'Convert your CGPA to the German grade' },
     { href: '#/ects', icon: 'scale', title: 'ECTS matcher', text: 'Turn your credits into ECTS and check subject fit' },
     { href: '#/chances', icon: 'chart-line', title: 'Admission chances', text: 'A transparent estimate for each master\'s programme' },
+    { href: '#/costs', icon: 'wallet', title: 'Cost calculator', text: 'Your full Germany budget in taka and euros' },
   ];
   return {
-    html: hero({ title: 'Calculators', text: 'Convert your grade, match your credits and see where you stand. Use them in this order for the best estimate.' }) +
+    html: hero({ title: 'Calculators', text: 'Convert your grade, match your credits, see where you stand and plan your budget. Use them in this order for the best estimate.' }) +
       `<div class="wrap"><div class="grid cols-3">${tools.map((f, i) => `<a class="card tile lift" href="${f.href}">${icon(f.icon, 'lead')}<h3>${i + 1}. ${f.title}</h3><p>${f.text}</p></a>`).join('')}</div></div>`,
   };
 }
@@ -815,7 +817,7 @@ function confirmDelete(btn) {
 
 // ---------- About
 function aboutView() {
-  const feats = ['Programme and university search with winter/summer intakes', 'Interactive Germany map with your location, nearest universities and city costs', 'VPD grade calculator and ECTS matcher', 'Admission chance estimate', 'Step-by-step guides, including the visa portal (CSP)', 'German for daily life with pronunciation, English and Bangla', 'My applications: your list of favourites and progress', 'Live translator by typing, voice and camera'];
+  const feats = ['Programme and university search with winter/summer intakes', 'Interactive Germany map with your location, nearest universities and city costs', 'VPD grade calculator and ECTS matcher', 'Admission chance estimate', 'Germany cost calculator in taka and euros', 'Step-by-step guides, including the visa portal (CSP)', 'German for daily life with pronunciation, English and Bangla', 'My applications: your list of favourites and progress', 'Live translator by typing, voice and camera'];
   return {
     html: hero({ title: 'Made by Fhamid', text: 'Applying to Germany from Bangladesh means juggling uni-assist, VPD, ECTS, blocked accounts, the visa portal and a new language. BD2Germany puts the tools and steps in one place, for every subject: engineering, business, environmental science, languages, social sciences and more.' }) +
       `<div class="wrap grid cols-2">
@@ -848,6 +850,7 @@ const routes = [
   [/^\/vpd$/, vpdView], [/^\/ects$/, ectsView], [/^\/chances$/, chancesView], [/^\/guides$/, guidesView],
   [/^\/guide\/(.+)$/, guideDetailView], [/^\/phrases$/, phrasesView], [/^\/translator$/, translatorView],
   [/^\/applications$/, applicationsView], [/^\/about$/, aboutView],
+  [/^\/costs$/, () => costsView()],
   [/^\/map(?:\/(.+))?$/, (target) => mapView({ data, esc, hero, store, toast, safeUrl }, target || '')],
 ];
 const markActive = initNav();

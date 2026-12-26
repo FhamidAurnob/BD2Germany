@@ -76,6 +76,7 @@ export function homeView({ data, guides, apkCard }) {
             ['#/finder', 'compass', 'Programme finder', 'See which programmes fit your grades'],
             ['#/deadlines', 'calendar-clock', 'Deadline tracker', 'Countdown, calendar and reminders'],
             ['#/ects', 'scale', 'ECTS matcher', 'Turn your credits into ECTS'],
+            ['#/costs', 'wallet', 'Cost calculator', 'Your full Germany budget in taka and euros'],
             ['#/translator', 'languages', 'Translator', 'German to English or Bangla by text, voice or camera'],
             ['#/phrases', 'messages-square', 'German phrases', 'Everyday German with pronunciation'],
             ['#/guides', 'book-open', 'Guides', 'uni-assist, blocked account, visa and arrival']]
