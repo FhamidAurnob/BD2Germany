@@ -16,6 +16,7 @@ const out = join(root, 'docs', 'app-data');
 // Files the app knows how to update, with a key each must contain.
 const FILES = {
   'programs.json': 'programs',
+  'program-details.json': 'details',
   'universities.json': 'universities',
   'phrases.json': 'categories',
   'map.json': 'places',

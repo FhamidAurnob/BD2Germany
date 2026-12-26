@@ -2,6 +2,9 @@ import { BACHELOR_ECTS, convertGrade, ectsFactor, ectsMatch, ectsOverall, estima
 import { GUIDES } from './guides.js';
 import { translate, speechSupported, listen, speak, readText, hasVoice } from './translator.js';
 import { mapView } from './map.js';
+import { setDetails, factsFor, tuitionFloor, viaLabel, nextDates, iso } from './facts.js';
+import { finderView, longDate, statusTag, tuitionText } from './finder.js';
+import { deadlinesView } from './deadlines.js';
 
 const VERSION = '0.3.0-web';
 const DAAD_URL = 'https://www.daad.de/international-programmes';
@@ -64,7 +67,8 @@ const dataWarning = (note) => `<div class="notice reveal"><span>⚠️</span><di
 // ---------------------------------------------------------------- data
 const data = { programs: [], universities: [], phrases: [], notes: {} };
 async function loadData() {
-  const [p, u, ph] = await Promise.all(['programs', 'universities', 'phrases'].map((f) => fetch(`data/${f}.json`).then((r) => r.json())));
+  const [p, u, ph, details] = await Promise.all(['programs', 'universities', 'phrases', 'program-details'].map((f) => fetch(`data/${f}.json`).then((r) => r.json())));
+  setDetails(details);
   data.programs = p.programs;
   data.notes.programs = p.note;
   data.universities = u.universities;
@@ -95,6 +99,8 @@ function toggleSaved(id) {
 // ---------------------------------------------------------------- views
 const FEATURES = [
   { href: '#/programs', emoji: '🎓', title: 'Find programs', text: 'Search bachelor\'s and master\'s programs by field, intake and fees', tint: 'rgba(15,163,107,.14)' },
+  { href: '#/finder', emoji: '🧭', title: 'Programme finder', text: 'Enter your grades and see which programmes fit you', tint: 'rgba(27,47,99,.12)' },
+  { href: '#/deadlines', emoji: '⏰', title: 'Deadline tracker', text: 'Opening and closing dates with countdown and reminders', tint: 'rgba(244,42,65,.1)' },
   { href: '#/universities', emoji: '🏛️', title: 'Universities', text: 'Directory of German universities by city and state', tint: 'rgba(27,47,99,.12)' },
   { href: '#/map', emoji: '🗺️', title: 'Germany map', text: 'Cities, universities, embassy, airports and stations, with your location and city costs', tint: 'rgba(20,184,166,.14)' },
   { href: '#/vpd', emoji: '🧮', title: 'VPD calculator', text: 'Convert your CGPA to the German grade', tint: 'rgba(255,206,58,.25)' },
@@ -150,6 +156,7 @@ function homeView() {
 
 // ---------- Programs
 function programCard(p, i, isSaved) {
+  const f = factsFor(p);
   return `<a class="card prog lift reveal" style="--i:${Math.min(i, 12)}" href="#/program/${encodeURIComponent(p.id)}">
     <div class="head"><div><h3>${esc(p.name)}</h3><div class="uni">${esc(p.university)} · ${esc(p.city)}</div></div>
       <button class="icon-btn" data-save="${esc(p.id)}" aria-label="Save program">${isSaved ? '❤️' : '🤍'}</button></div>
@@ -157,8 +164,8 @@ function programCard(p, i, isSaved) {
       <span class="tag navy">${esc(p.degree)}</span>
       <span class="tag">${esc(p.field)}</span>
       <span class="tag">${esc(p.language)}</span>
-      ${p.intakes.map((x) => `<span class="tag gold">${x === 'Winter' ? '❄️' : '☀️'} ${x}</span>`).join('')}
-      ${p.tuitionPerSemester === 0 ? '<span class="tag green">No tuition</span>' : `<span class="tag red">${euro(p.tuitionPerSemester)}/sem</span>`}
+      ${f.intakes.map((x) => `<span class="tag gold">${x === 'Winter' ? '❄️' : '☀️'} ${x}</span>`).join('')}
+      ${tuitionFloor(f) == null ? '' : `<span class="tag ${f.tuitionPerSemester === 0 ? 'green' : 'red'}">${tuitionText(f, euro)}</span>`}
     </div>
   </a>`;
 }
@@ -191,8 +198,8 @@ function programsView() {
         const q = f.q.trim().toLowerCase();
         const res = data.programs.filter((p) =>
           (!q || `${p.name} ${p.university} ${p.city} ${p.field} ${p.state}`.toLowerCase().includes(q)) &&
-          (!f.degree || p.degree === f.degree) && (!f.intake || p.intakes.includes(f.intake)) &&
-          (!f.field || p.field === f.field) && (!f.free || p.tuitionPerSemester === 0) && (!f.saved || s.has(p.id)));
+          (!f.degree || p.degree === f.degree) && (!f.intake || factsFor(p).intakes.includes(f.intake)) &&
+          (!f.field || p.field === f.field) && (!f.free || factsFor(p).tuitionPerSemester === 0) && (!f.saved || s.has(p.id)));
         $('#count', root).textContent = `${res.length} program${res.length === 1 ? '' : 's'}`;
         list.innerHTML = res.length ? res.map((p, i) => programCard(p, i, s.has(p.id))).join('')
           : `<div class="card empty" style="grid-column:1/-1"><span class="big">🔭</span>No programs match. Try fewer filters, or search the DAAD database below.</div>`;
@@ -228,45 +235,58 @@ function programDetailView(id) {
   if (!p) return notFound();
   const uni = uniForProgram(p);
   const s = saved();
+  const f = factsFor(p);
+  const today = iso(new Date());
+  const unknown = '<span class="muted">Not known</span>';
+  const deadline = (semester) => f.deadlines.filter((d) => d.semester === semester).map((d) => {
+    const n = nextDates(d, today);
+    return `<div><small>${esc(d.label || 'Deadline')}, ${semester.toLowerCase()} ${n.startYear}</small><b>${longDate(n.closes)}</b><div class="muted small">${n.opens ? `Opens ${longDate(n.opens)}. ` : ''}${f.status !== 'verified' ? 'Unchecked estimate' : n.confirmed ? 'Named for this intake' : 'Expected from the yearly date'}</div></div>`;
+  }).join('') || `<div><small>${semester} deadline</small><b>${unknown}</b></div>`;
   const row = (label, value) => (value == null || value === '' ? '' : `<div><small>${label}</small><b>${value}</b></div>`);
   return {
     html: hero({
-      back: '#/programs', eyebrow: `${p.degree} · ${p.field}`, title: esc(p.name),
+      back: '#/programs', eyebrow: `${p.degree} · ${p.field}`, title: esc(f.currentName || p.name),
       text: `${uni ? `<a style="color:var(--gold)" href="#/university/${encodeURIComponent(uni.id)}">${esc(p.university)}</a>` : esc(p.university)} · ${esc(p.city)}, ${esc(p.state)}`,
     }) + `<div class="wrap stack">
       <div class="card reveal">
         <div class="row" style="justify-content:space-between;margin-bottom:16px">
-          <div class="chips">${p.intakes.map((x) => `<span class="tag gold">${x === 'Winter' ? '❄️' : '☀️'} ${x} intake</span>`).join('')}<span class="tag">${esc(p.language)}</span><span class="tag">${esc(p.uniType)}</span></div>
+          <div class="chips">${statusTag(f, esc)}${f.intakes.map((x) => `<span class="tag gold">${x === 'Winter' ? '❄️' : '☀️'} ${x} intake</span>`).join('')}<span class="tag">${esc(p.language)}</span><span class="tag">${esc(p.uniType)}</span></div>
           <div class="row">
             <button class="btn secondary small" id="save">${s.has(p.id) ? '❤️ Saved' : '🤍 Save'}</button>
             <button class="btn small" id="track">📌 Add to My applications</button>
           </div>
         </div>
         <div class="kv">
-          ${row('Winter deadline', esc(p.winterDeadline))}${row('Summer deadline', esc(p.summerDeadline))}
-          ${row('Tuition / semester', p.tuitionPerSemester === 0 ? 'None' : euro(p.tuitionPerSemester))}
-          ${row('Semester fee', p.semesterContribution ? `≈ ${euro(p.semesterContribution)}` : '')}
-          ${row('Duration', `${p.durationSemesters} semesters`)}${row('ECTS', p.ects || '')}
-          ${row('IELTS (min.)', p.ieltsMin ?? '')}${row('German', esc(p.germanLevel) || 'Not required')}
-          ${row('Typical grade', p.competitiveGrade ? `≈ ${p.competitiveGrade.toFixed(1)} (German)` : '')}
-          ${row('uni-assist', p.uniAssist ? 'Yes' : 'Apply directly')}
+          ${f.intakes.map(deadline).join('')}
+          ${row('Tuition', tuitionFloor(f) == null ? unknown : tuitionText(f, euro))}
+          ${row('Semester fee', f.semesterContribution != null ? `About ${euro(f.semesterContribution)}` : unknown)}
+          ${row('Duration', p.durationSemesters ? `${p.durationSemesters} semesters` : unknown)}${row('ECTS', p.ects || unknown)}
+          ${row('English', [f.ieltsMin != null && `IELTS ${f.ieltsMin}`, f.toeflMin != null && `TOEFL iBT ${f.toeflMin}`].filter(Boolean).join(' or ') || (f.englishLevel ? `Level ${esc(f.englishLevel)}` : unknown))}
+          ${row('Minimum grade', f.minGermanGrade != null ? `${f.minGermanGrade.toFixed(1)} (German scale)` : unknown)}
+          ${row('Apply through', viaLabel(f.applyVia) || unknown)}
+          ${f.applicationFee != null ? row('Application fee', f.applicationFee ? euro(f.applicationFee) : 'None') : ''}
         </div>
       </div>
-      <div class="card reveal" style="--i:1"><h2><span class="icon-badge">📋</span>Requirements</h2><p style="margin:0">${esc(p.requirements) || 'See the official page.'}</p>
+      <div class="card reveal" style="--i:1"><h2><span class="icon-badge">📋</span>Requirements</h2><p style="margin:0">${esc(f.background) || 'Not known. See the official page.'}</p>
+        ${f.ectsRequired.length ? `<ul>${f.ectsRequired.map((r) => `<li>${esc(r.area)}: ${r.ects} ECTS</li>`).join('')}</ul>` : ''}
+        ${[f.note, f.tuitionNote].filter(Boolean).map((t) => `<p class="muted">${esc(t)}</p>`).join('')}
         <div class="row" style="margin-top:16px">
-          ${safeUrl(p.website) ? `<a class="btn" href="${esc(safeUrl(p.website))}" target="_blank" rel="noopener">Official program page ↗</a>` : ''}
+          ${safeUrl(f.source || p.website) ? `<a class="btn" href="${esc(safeUrl(f.source || p.website))}" target="_blank" rel="noopener">Official program page ↗</a>` : ''}
           ${p.degree === 'Master' ? '<a class="btn secondary" href="#/chances">Check my chances</a>' : ''}
+          <a class="btn secondary" href="#/deadlines">Deadlines and reminders</a>
           <a class="btn secondary" href="#/vpd">Convert my grade</a>
         </div></div>
-      ${dataWarning()}
+      ${dataWarning(f.status === 'verified' ? `Read from the university's own page on ${longDate(f.lastChecked)}. Dates, fees and requirements change every year, so confirm them on the official page.` : '')}
     </div>`,
     mount(root) {
       $('#save', root).addEventListener('click', (e) => { const on = toggleSaved(p.id); e.target.textContent = on ? '❤️ Saved' : '🤍 Save'; toast(on ? 'Saved' : 'Removed from saved'); });
       $('#track', root).addEventListener('click', () => {
         const apps = store.get('apps', []);
         if (apps.some((a) => a.programId === p.id)) { toast('Already in My applications'); return; }
-        const intake = p.intakes[0] || 'Winter';
-        apps.push(newApp({ university: p.university, program: p.name, programId: p.id, intake, deadline: (intake === 'Winter' ? p.winterDeadline : p.summerDeadline) || '' }));
+        // The next deadline decides which intake to plan for. Optional early rounds don't count.
+        const next = f.deadlines.filter((d) => !d.label).map((d) => nextDates(d, today)).sort((x, y) => x.closes.localeCompare(y.closes))[0];
+        const intake = next?.semester || f.intakes[0] || 'Winter';
+        apps.push(newApp({ university: p.university, program: p.name, programId: p.id, intake, deadline: next && f.status === 'verified' ? longDate(next.closes) : '' }));
         store.set('apps', apps);
         toast('Added to My applications 📌');
       });
@@ -536,7 +556,7 @@ function chancesView() {
         if (g == null || g < 1 || g > 4) { $('#list', root).innerHTML = '<div class="card empty" style="grid-column:1/-1"><span class="big">🎯</span>Enter a German grade between 1.0 and 4.0 to see estimates.</div>'; $('#count', root).textContent = ''; return; }
         const profile = { germanGrade: g, ielts: num(st.ielts), ectsMatchPercent: st.ects, workYears: st.work, hasGre: st.gre, hasPublication: st.pub };
         const res = masters.filter((p) => !st.field || p.field === st.field)
-          .map((p) => ({ p, e: estimateChance(profile, p.competitiveGrade, p.ieltsMin, p.germanLevel) }))
+          .map((p) => ({ p, e: estimateChance(profile, p.competitiveGrade, factsFor(p).ieltsMin ?? p.ieltsMin, p.germanLevel) }))
           .sort((a, b) => b.e.score - a.e.score);
         $('#count', root).textContent = `${res.length} master's programs, best match first`;
         $('#list', root).innerHTML = res.map(({ p, e }, i) => {
@@ -924,6 +944,7 @@ const routes = [
   [/^\/universities$/, universitiesView], [/^\/university\/(.+)$/, universityDetailView], [/^\/tools$/, toolsView],
   [/^\/vpd$/, vpdView], [/^\/ects$/, ectsView], [/^\/chances$/, chancesView], [/^\/guides$/, guidesView],
   [/^\/guide\/(.+)$/, guideDetailView], [/^\/phrases$/, phrasesView], [/^\/translator$/, translatorView],
+  [/^\/finder$/, () => finderView({ data, esc, hero, store, euro, safeUrl })], [/^\/deadlines$/, () => deadlinesView({ data, esc, hero, store, toast })],
   [/^\/applications$/, applicationsView], [/^\/about$/, aboutView],
   [/^\/map(?:\/(.+))?$/, (target) => mapView({ data, esc, hero, store, toast, safeUrl }, target || '')],
 ];
