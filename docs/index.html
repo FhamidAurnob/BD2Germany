@@ -3,14 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>BD2Germany · Your path from Bangladesh to German universities</title>
-  <meta name="description" content="Free tools for Bangladeshi students applying to German universities: program search, VPD and ECTS calculators, admission chances, visa guides, German phrases and a translator.">
-  <meta name="theme-color" content="#0b1630">
+  <title>BD2Germany | Your path from Bangladesh to German universities</title>
+  <meta name="description" content="Free tools for Bangladeshi students applying to German universities: programme search, VPD and ECTS calculators, admission chances, visa guides, German phrases and a translator.">
+  <meta name="theme-color" content="#0a1f44">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    // Set light or dark before anything is drawn, so the page never flashes the wrong one.
+    (function () {
+      var t = null;
+      try { t = JSON.parse(localStorage.getItem('bd2g.theme')); } catch (e) { /* storage blocked */ }
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -22,39 +32,45 @@
       <g class="pin de"><rect x="526" y="136" width="28" height="9.4" fill="#111"/><rect x="526" y="145.4" width="28" height="9.4" fill="#dd0000"/><rect x="526" y="154.8" width="28" height="9.4" fill="#ffce3a"/></g>
       <text x="60" y="235" text-anchor="middle" class="pin-label">Dhaka</text>
       <text x="540" y="190" text-anchor="middle" class="pin-label">Germany</text>
-      <g class="plane"><path d="M-14 -3 L6 -3 L14 0 L6 3 L-14 3 L-10 0 Z M-4 -3 L2 -14 L6 -14 L4 -3 Z M-4 3 L2 14 L6 14 L4 3 Z M-14 -3 L-12 -8 L-9 -8 L-9 -3 Z" fill="#ffce3a"/>
+      <g class="plane"><path d="M-14 -3 L6 -3 L14 0 L6 3 L-14 3 L-10 0 Z M-4 -3 L2 -14 L6 -14 L4 -3 Z M-4 3 L2 14 L6 14 L4 3 Z M-14 -3 L-12 -8 L-9 -8 L-9 -3 Z" fill="#fff"/>
         <animateMotion dur="2.6s" fill="freeze" rotate="auto" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .25 1"><mpath href="#route"/></animateMotion></g>
     </svg>
     <div class="splash-text">
-      <h1>BD<span>2</span>Germany</h1>
+      <p class="splash-name">BD<span>2</span>Germany</p>
       <p>Your path from Bangladesh to German universities</p>
       <p class="made">Made by Fhamid</p>
     </div>
-    <button class="splash-skip" type="button">Skip</button>
+    <button class="splash-skip" type="button" tabindex="-1">Skip</button>
   </div>
 
-  <header class="topbar">
-    <a href="#/" class="brand" aria-label="BD2Germany home"><img src="favicon.svg" alt="" width="30" height="30"><span>BD<b>2</b>Germany</span></a>
-    <nav class="nav" id="nav">
-      <a href="#/programs">Programs</a>
-      <a href="#/universities">Universities</a>
-      <a href="#/map">Map</a>
-      <a href="#/tools">Tools</a>
-      <a href="#/guides">Guides</a>
-      <a href="#/phrases">German phrases</a>
-      <a href="#/translator">Translator</a>
-      <a href="#/applications">My applications</a>
-    </nav>
-    <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
-  </header>
+  <a class="skip-link" href="#app" onclick="event.preventDefault();document.getElementById('app').focus()">Skip to content</a>
 
-  <main id="app" tabindex="-1"></main>
+  <aside class="side" id="side">
+    <a href="#/" class="brand" aria-label="BD2Germany home"><img src="favicon.svg" alt="" width="32" height="32"><span>BD<b>2</b>Germany</span></a>
+    <nav id="nav" aria-label="Main"></nav>
+    <a class="side-about" href="#/about">About and sources</a>
+  </aside>
+  <div id="scrim" class="scrim"></div>
 
-  <footer class="footer">
-    <p><b>BD2Germany</b> · made by Fhamid for students from Bangladesh · <a href="#/about">About, sources &amp; disclaimer</a></p>
-    <p class="muted">An independent student project, not affiliated with DAAD, uni-assist, the German Embassy or any university. Always confirm on official websites.</p>
-  </footer>
+  <div class="page">
+    <header class="topbar">
+      <a href="#/" class="brand" aria-label="BD2Germany home"><img src="favicon.svg" alt="" width="28" height="28"><span>BD<b>2</b>Germany</span></a>
+      <form id="topSearch" class="top-search" role="search">
+        <label class="sr" for="tq">Search programmes</label>
+        <input id="tq" name="q" type="search" placeholder="Search programmes" autocomplete="off" enterkeyhint="search">
+      </form>
+      <div class="top-actions"><span id="accountSlot"></span><button type="button" class="icon-btn" id="themeBtn"></button></div>
+    </header>
 
+    <main id="app" tabindex="-1"></main>
+
+    <footer class="footer">
+      <p><b>BD2Germany</b> is made by Fhamid for students from Bangladesh. <a href="#/about">About, sources and disclaimer</a></p>
+      <p>An independent student project, not affiliated with DAAD, uni-assist, the German Embassy or any university. Always confirm on official websites.</p>
+    </footer>
+  </div>
+
+  <nav class="tabs" id="tabs" aria-label="Quick"></nav>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script type="module" src="js/app.js"></script>
 </body>

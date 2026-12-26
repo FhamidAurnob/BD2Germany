@@ -43,11 +43,11 @@ export function ectsOverall(matches) {
 }
 
 export const LEVELS = {
-  NotEligible: { label: 'Not eligible yet', color: '#94a3b8' },
-  Unlikely: { label: 'Unlikely', color: '#f42a41' },
-  Ambitious: { label: 'Ambitious', color: '#ffa23a' },
-  GoodMatch: { label: 'Good match', color: '#14b8a6' },
-  Strong: { label: 'Strong chance', color: '#0fa36b' },
+  NotEligible: { label: 'Not eligible yet', color: 'var(--muted)' },
+  Unlikely: { label: 'Unlikely', color: 'var(--danger)' },
+  Ambitious: { label: 'Ambitious', color: 'var(--warn)' },
+  GoodMatch: { label: 'Good match', color: 'var(--info)' },
+  Strong: { label: 'Strong chance', color: 'var(--ok)' },
 };
 
 /** Transparent rule-based estimate, not a prediction from real admission data. */
