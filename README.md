@@ -90,8 +90,8 @@ calculators, admission chances, guides and checklists, German phrases, the trans
   MyMemory service (limited per day). Voice input uses the browser's speech recognition (Chrome or Edge);
   camera and photo text reading uses Tesseract.js in the browser.
 - **Your data:** saved programs, checklist ticks and applications are kept in the browser's local storage. There are no accounts.
-- The website uses only the starter program list (176 programs) and the Hipolabs/GeoNames university list; it links
-  to the DAAD database but contains no DAAD data. When you update program data, copy the new file to `docs/data/programs.json`.
+- The website lists 126 starter programs with estimated details, plus 2,140 program names and links from the DAAD
+  International Programmes database, and the Hipolabs/GeoNames university list. It is free for everyone. When you update program data, copy the new file to `docs/data/programs.json`.
 
 ---
 
