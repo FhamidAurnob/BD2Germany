@@ -82,13 +82,16 @@ calculators, admission chances, guides and checklists, German phrases, the trans
   folder with no build step. Connect the repository once (*Add new site → Import an existing project → GitHub →
   BD2Germany*), keep the detected settings and deploy; every push to `main` then updates the site.
   GitHub Pages works too (*Settings → Pages → branch `main`, folder `/docs`*).
+- **Pages for Google:** Netlify also runs `tools/build_seo_pages.mjs`, which writes `/programs/<id>/` for each programme
+  and `sitemap.xml`. Programmes without a checked official source are labelled "Not verified yet", and DAAD listings show their source and leave unknown details blank.
+- **Database (not live yet):** Firebase. `firebase/firestore.rules` says who may read and write what; `firebase/tests/` checks it.
 - **Try it locally:** run `python -m http.server` inside `docs/` and open http://localhost:8000.
 - **Translator on the web:** Chrome's on-device Translator where the browser supports it, otherwise the free
   MyMemory service (limited per day). Voice input uses the browser's speech recognition (Chrome or Edge);
   camera and photo text reading uses Tesseract.js in the browser.
 - **Your data:** saved programs, checklist ticks and applications are kept in the browser's local storage. There are no accounts.
-- The website uses only the starter program list (176 programs) and the Hipolabs/GeoNames university list; it links
-  to the DAAD database but contains no DAAD data. When you update program data, copy the new file to `docs/data/programs.json`.
+- The program list holds 126 starter programs and 2,140 basic listings from the DAAD International Programmes database;
+  universities come from the Hipolabs/GeoNames list. When you update program data, copy the new file to `docs/data/programs.json`.
 
 ---
 
@@ -170,9 +173,9 @@ Unit tests for the grade converter, ECTS calculator and chance estimator live in
 | `app/src/main/assets/phrases.json` | 166 phrases in 17 situations | Written for this app |
 | `app/src/main/assets/guides.json` | The step-by-step guides (visa, CSP, money, transport, ...) | Written for this app; each guide links its official source |
 
-**About DAAD:** BD2Germany does **not** use, store or copy any data from the DAAD database. The app only **links** to
-the official [DAAD International Programmes](https://www.daad.de/international-programmes) search, which opens in an
-in-app browser.
+**About DAAD:** 2,140 basic listings (name, university, city, language, intake, duration) come from the
+[DAAD International Programmes](https://www.daad.de/international-programmes) database. BD2Germany is free for everyone.
+The app also opens the official DAAD search in an in-app browser.
 
 ### ✏️ Updating the program list
 

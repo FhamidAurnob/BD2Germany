@@ -907,7 +907,7 @@ function aboutView() {
           <li>Text recognition: Tesseract.js, in your browser</li>
           <li>Visa information: <a href="${EMBASSY_URL}" target="_blank" rel="noopener">German Embassy Dhaka</a>, plus tips shared by students in the SiGBa community</li>
           <li>Program details were compiled for this pilot and must be checked on each university's website</li>
-          <li><a href="${DAAD_URL}" target="_blank" rel="noopener">DAAD International Programmes database</a> (linked only; no DAAD data is used)</li></ul></div>
+          <li><a href="${DAAD_URL}" target="_blank" rel="noopener">DAAD International Programmes database</a> (source of the basic programme listings)</li></ul></div>
         <div class="card reveal" style="--i:2"><h2><span class="icon-badge">🔒</span>Privacy</h2><p style="margin:0">There are no accounts. Your saved programs, checklist ticks, calculator inputs and application list stay in this browser's storage and are never uploaded. Clearing your browser data removes them. If you use My location on the map, your position is used only on your device to measure distances. Text you translate outside Chrome's on-device translator is sent to MyMemory.</p></div>
         <div class="card reveal" style="--i:3"><h2><span class="icon-badge">⚖️</span>Disclaimer</h2><p style="margin:0">BD2Germany is an independent student project. It is not affiliated with DAAD, uni-assist, the German Embassy or any university. Rules, fees and deadlines change often: always confirm on the official websites before you act. Admission chance estimates are a rough guide, not a prediction.</p></div>
       </div>`,
