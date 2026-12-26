@@ -5,6 +5,11 @@
   publish = "docs"
   command = "node tools/build_app_data.mjs"
 
+# Server code for the study assistant (setup: README.md, "Study assistant").
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
 [[headers]]
   for = "/data/*"
   [headers.values]

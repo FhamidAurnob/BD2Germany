@@ -92,6 +92,19 @@ calculators, admission chances, guides and checklists, German phrases, the trans
 
 ---
 
+### Study assistant
+
+The assistant page (`docs/js/assistant.js`) calls `/api/assistant`, a Netlify Function in `netlify/functions/`.
+
+- **Confirmed vs guidance:** the AI only picks facts from `docs/data/official-facts.json`. The page prints the stored fact
+  with its source and date, so the AI can't word a "confirmed" requirement itself. Everything else is marked as guidance.
+- **Turn on the AI:** in Netlify, open *Project configuration → Environment variables* and add `CLOUDFLARE_ACCOUNT_ID` and
+  `CLOUDFLARE_AI_TOKEN` (a token with only the Workers AI permission), then redeploy. `BD2G_GROQ_KEY` (Groq) also works,
+  alone or as a backup. **Never put a key in this repository.** Without a key, the page shows matching facts and guides.
+- **Update a fact:** read its source page, edit the text and change `checked` to today's date.
+- **Programmes:** DAAD programmes are used with DAAD's agreement: always name DAAD as the source and link its database. Entries from mygermanuniversity.com are never sent to the AI.
+- **Tests:** `node --test tests/*.test.mjs`
+
 ## 📱 Screenshots
 
 > 🚧 Screenshots are coming soon. To add them, save PNGs in `docs/screenshots/` with the names below

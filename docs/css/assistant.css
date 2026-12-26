@@ -1,0 +1,31 @@
+/* Study assistant page. Colours come from the site's variables, with fallbacks for names that may not exist. */
+.as-wrap { max-width: 820px; display: grid; gap: 20px; }
+.as-log { display: grid; gap: 24px; }
+.as-log:empty { display: none; }
+.as-turn { display: grid; gap: 12px; scroll-margin-top: 84px; }
+.as-me { justify-self: end; max-width: min(85%, 560px); padding: 12px 16px; border-radius: 16px 16px 4px 16px; background: var(--surface-2, #e8edf7); color: var(--text, var(--ink)); overflow-wrap: anywhere; }
+.as-me p { margin: 4px 0 0; white-space: pre-wrap; }
+.as-kind { font-size: .8rem; font-weight: 700; color: var(--muted); }
+.as-answer { display: grid; gap: 20px; overflow-wrap: anywhere; }
+.as-answer h3 { font-size: 1rem; margin: 0 0 8px; }
+.as-answer p { margin: 0 0 8px; }
+.as-answer ul { margin: 0 0 8px; padding-left: 20px; }
+.as-confirmed { border-left: 4px solid var(--ok, var(--green)); padding-left: 16px; }
+.as-confirmed ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+.as-fact p { margin: 0; }
+.as-source { font-size: .85rem; color: var(--muted); }
+.as-source a { font-weight: 600; }
+.as-guidance { border-left: 4px solid var(--line, var(--outline)); padding-left: 16px; }
+.as-notice { border-left: 4px solid var(--warn, var(--orange)); padding-left: 16px; margin: 0; }
+.as-guidance .as-notice { margin: 12px 0; }
+.as-form { display: grid; gap: 16px; }
+.as-form [hidden] { display: none; }
+.as-form textarea { width: 100%; resize: vertical; line-height: 1.5; }
+.as-form .field p { margin: 6px 0 0; }
+.as-example { text-align: left; white-space: normal; font-weight: 500; }
+.as-actions { align-items: center; }
+.as-privacy { margin: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .as-wait { animation: as-wait 1.6s ease-in-out infinite; }
+  @keyframes as-wait { 50% { opacity: .5; } }
+}
