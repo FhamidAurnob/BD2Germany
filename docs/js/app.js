@@ -2,6 +2,7 @@ import { BACHELOR_ECTS, convertGrade, ectsFactor, ectsMatch, ectsOverall, estima
 import { GUIDES } from './guides.js';
 import { translate, speechSupported, listen, speak, readText, hasVoice } from './translator.js';
 import { mapView } from './map.js';
+import { costsView } from './costs.js';
 
 const VERSION = '0.3.0-web';
 const DAAD_URL = 'https://www.daad.de/international-programmes';
@@ -100,6 +101,7 @@ const FEATURES = [
   { href: '#/vpd', emoji: '🧮', title: 'VPD calculator', text: 'Convert your CGPA to the German grade', tint: 'rgba(255,206,58,.25)' },
   { href: '#/ects', emoji: '📚', title: 'ECTS matcher', text: 'Turn your credits into ECTS and check subject fit', tint: 'rgba(20,184,166,.14)' },
   { href: '#/chances', emoji: '📈', title: 'Admission chances', text: 'A transparent estimate for each master\'s program', tint: 'rgba(244,42,65,.1)' },
+  { href: '#/costs', emoji: '💶', title: 'Cost calculator', text: 'Your full Germany budget in taka and euros', tint: 'rgba(15,163,107,.14)' },
   { href: '#/guides', emoji: '🗺️', title: 'Guides', text: 'Roadmap, uni-assist, blocked account, visa portal (CSP)', tint: 'rgba(255,162,58,.18)' },
   { href: '#/guide/documents', emoji: '✅', title: 'Document checklist', text: 'Tick off every paper you need', tint: 'rgba(15,163,107,.14)' },
   { href: '#/applications', emoji: '📌', title: 'My applications', text: 'Your shortlist with status, steps and deadlines', tint: 'rgba(27,47,99,.12)' },
@@ -337,9 +339,9 @@ function universityDetailView(id) {
 
 // ---------- Tools hub
 function toolsView() {
-  const tools = FEATURES.filter((f) => ['#/vpd', '#/ects', '#/chances'].includes(f.href));
+  const tools = FEATURES.filter((f) => ['#/vpd', '#/ects', '#/chances', '#/costs'].includes(f.href));
   return {
-    html: hero({ eyebrow: 'Tools', title: 'Calculators', text: 'Convert your grade, match your credits and see where you stand. Use them in this order for the best estimate.' }) +
+    html: hero({ eyebrow: 'Tools', title: 'Calculators', text: 'Convert your grade, match your credits, see where you stand and plan your budget. Use them in this order for the best estimate.' }) +
       `<div class="wrap"><div class="grid cols-3">${tools.map((f, i) => `<a class="card tile lift reveal" style="--i:${i};--tint:${f.tint}" href="${f.href}"><span class="emoji">${f.emoji}</span><h3>${i + 1}. ${f.title}</h3><p>${f.text}</p></a>`).join('')}</div></div>`,
   };
 }
@@ -894,7 +896,7 @@ function confirmDelete(btn) {
 
 // ---------- About
 function aboutView() {
-  const feats = ['Program and university search with winter/summer intakes', 'Interactive Germany map with your location, nearest universities and city costs', 'VPD grade calculator and ECTS matcher', 'Admission chance estimate', 'Step-by-step guides, including the visa portal (CSP)', 'German for daily life with pronunciation, English and Bangla', 'My applications: your list of favourites and progress', 'Live translator by typing, voice and camera'];
+  const feats = ['Program and university search with winter/summer intakes', 'Interactive Germany map with your location, nearest universities and city costs', 'VPD grade calculator and ECTS matcher', 'Admission chance estimate', 'Germany cost calculator in taka and euros', 'Step-by-step guides, including the visa portal (CSP)', 'German for daily life with pronunciation, English and Bangla', 'My applications: your list of favourites and progress', 'Live translator by typing, voice and camera'];
   return {
     html: hero({ eyebrow: 'About', title: 'Made by Fhamid', text: 'Applying to Germany from Bangladesh means juggling uni-assist, VPD, ECTS, blocked accounts, the visa portal and a new language. BD2Germany puts the tools and steps in one place, for every subject: engineering, business, environmental science, languages, social sciences and more.' }) +
       `<div class="wrap grid cols-2">
@@ -925,9 +927,10 @@ const routes = [
   [/^\/vpd$/, vpdView], [/^\/ects$/, ectsView], [/^\/chances$/, chancesView], [/^\/guides$/, guidesView],
   [/^\/guide\/(.+)$/, guideDetailView], [/^\/phrases$/, phrasesView], [/^\/translator$/, translatorView],
   [/^\/applications$/, applicationsView], [/^\/about$/, aboutView],
+  [/^\/costs$/, () => costsView({ esc, hero, store, toast, safeUrl })],
   [/^\/map(?:\/(.+))?$/, (target) => mapView({ data, esc, hero, store, toast, safeUrl }, target || '')],
 ];
-const NAV_SECTION = { program: 'programs', university: 'universities', vpd: 'tools', ects: 'tools', chances: 'tools', guide: 'guides' };
+const NAV_SECTION = { program: 'programs', university: 'universities', vpd: 'tools', ects: 'tools', chances: 'tools', costs: 'tools', guide: 'guides' };
 let cleanup = null;
 
 function router() {

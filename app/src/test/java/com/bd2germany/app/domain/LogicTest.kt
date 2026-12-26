@@ -44,6 +44,28 @@ class LogicTest {
         assertTrue(com.bd2germany.app.data.guides.GuideContent.parse(json).size >= 9)
     }
 
+    @Test fun costs() {
+        val config = com.bd2germany.app.data.costs.CostRepository.parse(java.io.File("src/main/assets/costs.json").readText())
+        val groups = config.groups.map { it.id }.toSet()
+        assertTrue(config.items.all { it.group in groups && it.amount >= 0 })
+        // Amounts change over time, so check the rules with fixed student input instead of today's prices.
+        val off = config.items.associate { it.id to CostCalculator.Change(on = false) }
+        fun total(id: String, change: CostCalculator.Change, city: Double? = null) =
+            CostCalculator.summary(config, CostCalculator.Plan(rate = "100", changes = off + (id to change.copy(on = true))), city)
+        val uniAssist = config.items.first { it.id == "uni_assist" }
+        assertEquals(uniAssist.first!! + 2 * 30.0, total("uni_assist", CostCalculator.Change(amount = "30", count = "3")).eur, 1e-9)
+        assertEquals(0.0, total("uni_assist", CostCalculator.Change(count = "")).eur, 1e-9)
+        val flight = total("flight", CostCalculator.Change(amount = "80000"))
+        assertEquals(800.0, flight.eur, 1e-9); assertEquals(80000.0, flight.bdt(flight.eur), 1e-9); assertEquals(null, flight.monthly)
+        val deposit = total("deposit", CostCalculator.Change(count = "2"), city = 750.0)
+        assertEquals(1500.0, deposit.yoursEur, 1e-9); assertEquals(0.0, deposit.spentEur, 1e-9)
+        assertEquals(11904.0, total("blocked", CostCalculator.Change(amount = "992", count = "12")).eur, 1e-9)
+        assertEquals("৳21,29,737", CostCalculator.formatBdt(2129736.6)); assertEquals("৳950", CostCalculator.formatBdt(950.0))
+        assertEquals("€1,500", CostCalculator.formatEur(1500.0))
+        val plan = CostCalculator.Plan("130", null, mapOf("flight" to CostCalculator.Change(amount = "70000")))
+        assertEquals(plan, com.bd2germany.app.data.costs.CostRepository.parsePlan(com.bd2germany.app.data.costs.CostRepository.planJson(plan)))
+    }
+
     @Test fun versions() {
         assertTrue(com.bd2germany.app.update.Versions.isNewer("v0.4.0", "0.3.0"))
         assertTrue(com.bd2germany.app.update.Versions.isNewer("0.10.0", "0.9.9"))

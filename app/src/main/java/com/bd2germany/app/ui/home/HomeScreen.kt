@@ -27,6 +27,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.outlined.AccountBalance
 import androidx.compose.material.icons.outlined.Calculate
+import androidx.compose.material.icons.outlined.Euro
 import androidx.compose.material.icons.automirrored.outlined.CompareArrows
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.outlined.FactCheck
@@ -74,6 +75,7 @@ private val features = listOf(
     Feature("VPD calculator", "Convert your CGPA to the German grade", Icons.Outlined.Calculate, Color(0xFF6366F1), "vpd"),
     Feature("ECTS matcher", "Check your credits", Icons.AutoMirrored.Outlined.CompareArrows, Color(0xFF0EA5E9), "ects"),
     Feature("Admission chances", "Estimate your offer chances", Icons.AutoMirrored.Outlined.TrendingUp, Color(0xFFF59E0B), "chances"),
+    Feature("Cost calculator", "Your budget in taka & euros", Icons.Outlined.Euro, Color(0xFF0F766E), "costs"),
     Feature("Step-by-step guides", "Documents, uni-assist, visa", Icons.AutoMirrored.Outlined.MenuBook, BdRed, "guides"),
     Feature("German for daily life", "Phrases with Bangla & audio", Icons.Outlined.Forum, Color(0xFF22C55E), "phrases"),
     Feature("Live translator", "German → English & Bangla", Icons.Outlined.Translate, Color(0xFF14B8A6), "translator"),
