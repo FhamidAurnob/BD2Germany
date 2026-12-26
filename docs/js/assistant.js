@@ -1,5 +1,7 @@
 // The "Study assistant" page. The AI runs behind /api/assistant (netlify/functions/assistant.mjs).
 // Without it (no key yet, daily allowance used up, offline) the page still shows matching official facts and guides.
+import { esc, hero, icon, plural, store, toast } from './ui.js';
+import { daadCredit, fromDaad } from './cards.js';
 import { GUIDES } from './guides.js';
 import { LIMITS, MODES, findFacts, findGuideSteps, findPrograms, redact } from './assistant-core.js';
 
@@ -23,7 +25,7 @@ const today = () => new Date().toLocaleDateString('en-CA');
 const monthsOld = (iso) => (Date.now() - new Date(iso)) / (30 * 864e5);
 const niceDate = (iso) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
-export function assistantView({ data, esc, hero, store, toast }) {
+export function assistantView(data) {
   const usedToday = () => { const u = store.get('assistantUse', {}); return u.day === today() ? u.n : 0; };
 
   const rich = (text) => {
@@ -42,17 +44,15 @@ export function assistantView({ data, esc, hero, store, toast }) {
   };
 
   const factCard = (f) => `<li class="as-fact"><p><b>${esc(f.title)}.</b> ${esc(f.text)}</p>
-    <p class="as-source"><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.publisher)} ↗</a> · read on ${niceDate(f.checked)}${monthsOld(f.checked) > 4 ? ' · <b>may be out of date, check the page</b>' : ''}</p></li>`;
+    <p class="as-source"><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.publisher)} ${icon('external-link')}</a> · read on ${niceDate(f.checked)}${monthsOld(f.checked) > 4 ? ' · <b>may be out of date, check the page</b>' : ''}</p></li>`;
 
   // DAAD allows its programme information here if it is named as the source, with a link to its database.
-  const fromDaad = (p) => /^https?:\/\/([\w-]+\.)*daad\.de\//i.test(p?.website || '');
   const programRow = (id) => {
     const p = data.programs.find((x) => x.id === id);
     return p ? `<li><a href="#/program/${encodeURIComponent(p.id)}">${esc(p.name)}</a><span class="muted small"> · ${esc(p.university)}, ${esc(p.city)}${fromDaad(p) ? ' · Source: DAAD' : ''}</span></li>` : '';
   };
 
-  const daadCredit = (ids) => (ids.some((id) => fromDaad(data.programs.find((p) => p.id === id)))
-    ? ' Programmes marked DAAD: information from the <a href="https://www.daad.de/international-programmes" target="_blank" rel="noopener">DAAD International Programmes Database ↗</a>.' : '');
+  const credit = (ids) => (ids.some((id) => data.programs.some((p) => p.id === id && fromDaad(p))) ? ` Programmes marked DAAD come from ${daadCredit}.` : '');
 
   const answer = (t) => {
     if (t.pending) return '<div class="as-answer card" role="status"><p class="muted as-wait">Checking the sources and writing an answer…</p></div>';
@@ -65,17 +65,17 @@ export function assistantView({ data, esc, hero, store, toast }) {
       ${r.advice ? `<section class="as-guidance"><h3>Guidance from the AI</h3>${rich(r.advice)}
         ${r.unmatched.length ? `<p class="as-notice">Not found in our sources: ${r.unmatched.map(esc).join(', ')}. Check ${r.unmatched.length > 1 ? 'these figures' : 'this figure'} before you rely on ${r.unmatched.length > 1 ? 'them' : 'it'}.</p>` : ''}
         <p class="as-source">Written by AI (${esc(r.service)}). It can be wrong, so check before you act.</p></section>` : ''}
-      ${programs ? `<section class="as-guidance"><h3>Programmes to look at</h3><ul>${programs}</ul><p class="as-source">Not verified by us. Check deadlines, fees and requirements on the university's page.${daadCredit(r.programs)}</p></section>` : ''}
-      ${r.more?.length ? `<section class="as-guidance"><h3>${programs ? 'More matches' : 'Matches'} from programme search</h3><ul>${r.more.map(programRow).join('')}</ul><p class="as-source">Found by searching our list for your words, not chosen by AI. Check the details on the university's page.${daadCredit(r.more)}</p></section>` : ''}
+      ${programs ? `<section class="as-guidance"><h3>Programmes to look at</h3><ul>${programs}</ul><p class="as-source">Not verified by us. Check deadlines, fees and requirements on the university's page.${credit(r.programs)}</p></section>` : ''}
+      ${r.more?.length ? `<section class="as-guidance"><h3>${programs ? 'More matches' : 'Matches'} from programme search</h3><ul>${r.more.map(programRow).join('')}</ul><p class="as-source">Found by searching our list for your words, not chosen by AI. Check the details on the university's page.${credit(r.more)}</p></section>` : ''}
       ${r.guides.length ? `<section class="as-guidance"><h3>From our guides</h3><ul>${r.guides.map((g) => `<li><a href="#/guide/${esc(g.guideId)}">${esc(g.guide)}: ${esc(g.title)}</a></li>`).join('')}</ul></section>` : ''}
     </div>`;
   };
 
   const turn = (t) => `<article class="as-turn"><div class="as-me"><span class="as-kind">${esc(MODES[t.mode].label)}</span>
-    ${t.question ? `<p>${esc(t.question)}</p>` : ''}${t.docWords ? `<p class="small">Your text, ${t.docWords} words${t.removed ? `. Removed before sending: ${esc(t.removed)}` : ''}</p>` : t.removed ? `<p class="small">Removed before sending: ${esc(t.removed)}</p>` : ''}</div>${answer(t)}</article>`;
+    ${t.question ? `<p>${esc(t.question)}</p>` : ''}${t.docWords ? `<p class="small">Your text, ${plural(t.docWords, 'word')}${t.removed ? `. Removed before sending: ${esc(t.removed)}` : ''}</p>` : t.removed ? `<p class="small">Removed before sending: ${esc(t.removed)}</p>` : ''}</div>${answer(t)}</article>`;
 
   return {
-    html: hero({ eyebrow: 'Study assistant', title: 'Ask about studying in Germany', text: 'Get answers in English or Bangla, feedback on your CV and motivation letter, and help with a rejection. Confirmed requirements come from official pages. AI advice is always marked.' }) +
+    html: hero({ title: 'Ask about studying in Germany', text: 'Get answers in English or Bangla, feedback on your CV and motivation letter, and help with a rejection. Confirmed requirements come from official pages. AI advice is always marked.' }) +
       `<div class="wrap as-wrap">
         <div class="as-log" id="asLog" aria-live="polite"></div>
         <form class="card as-form" id="asForm">

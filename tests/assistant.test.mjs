@@ -43,6 +43,7 @@ test('DAAD programmes can reach the AI, mygermanuniversity.com ones cannot', asy
     return calls[0].body.messages[0].content;
   };
   assert.match(await sent(daad), /PROGRAMMES\nP1\. /);
+  assert.doesNotMatch((await sent(daad)).split('PROGRAMMES\n')[1], /Tuition per semester: 0/);
   const banned = daad.map((p) => ({ ...p, website: 'https://www.mygermanuniversity.com/x' }));
   assert.equal(aiPrograms(banned).length, 0);
   assert.match(await sent(banned), /PROGRAMMES\nnone found/);
