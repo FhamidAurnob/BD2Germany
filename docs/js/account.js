@@ -191,6 +191,45 @@ export function accountView() {
   };
 }
 
+/** Shows `page(box)` once signed in; otherwise says that this page needs an account. */
+function forMembers(title, text, page) {
+  return {
+    html: hero({ title, text }) + '<div class="wrap" id="account"><div class="card"><p>Loading…</p></div></div>',
+    mount(root) {
+      const box = $('#account', root);
+      load().then(() => {
+        if (!box.isConnected) return;
+        if (user) page(box);
+        else box.innerHTML = `<div class="card stack"><p>Sign in first, then come back to this page.</p><p><a class="btn" href="#/account">Sign in</a></p></div>`;
+      }).catch((e) => { console.warn(e.code || e); box.innerHTML = '<div class="notice"><div>This page could not load. Check your connection, then reload.</div></div>'; });
+    },
+  };
+}
+
+export const adminView = () => forMembers('Admin dashboard', 'Edit programmes, answer student reports and publish changes.',
+  (box) => import('./admin.js').then((m) => m.mountAdmin(box, { fb, user })));
+
+/** Lets a signed-in student tell the admins about a mistake in one programme. */
+export function reportView(program) {
+  return forMembers('Report a mistake', `${esc(program.name)}, ${esc(program.university)}`, (box) => {
+    box.innerHTML = `<form class="card stack">
+      <div class="field"><label for="msg">What is wrong, and what should it say?</label><textarea class="input" id="msg" rows="5" minlength="5" maxlength="2000" required></textarea></div>
+      <div class="field"><label for="src">Link to the official page (optional)</label><input class="input" id="src" type="url" maxlength="490" placeholder="https://"></div>
+      <p class="muted small">The people who run BD2Germany see your message together with your account id.</p>
+      <p class="form-error" role="alert"></p><div class="row"><button class="btn">Send report</button><a class="btn ghost" href="#/program/${encodeURIComponent(program.id)}">Cancel</a></div></form>`;
+    $('form', box).addEventListener('submit', (e) => {
+      e.preventDefault();
+      attempt(box, $('button', e.target), async () => {
+        await fb.f.addDoc(fb.f.collection(fb.db, 'corrections'), {
+          uid: user.uid, programId: program.id, message: $('#msg', box).value.trim(), sourceUrl: $('#src', box).value.trim() || null, status: 'open', createdAt: fb.f.serverTimestamp(),
+        });
+        toast('Thank you. We will check it.');
+        location.hash = `#/program/${encodeURIComponent(program.id)}`;
+      });
+    });
+  });
+}
+
 /** Runs an account action with its button disabled, and shows a readable error. */
 async function attempt(box, button, action) {
   const err = $('.form-error', box);
@@ -242,6 +281,7 @@ function signedInPage(box) {
       <h2>${icon('smartphone')}Sync</h2>
       <p id="syncStatus" role="status">${STATUS[status]}</p>
       <div class="row"><button type="button" class="btn secondary" id="syncNow">Sync now</button><button type="button" class="btn secondary" id="signOut">Sign out</button></div>
+      <p id="adminLink" hidden><a href="#/admin">Open the admin dashboard</a></p>
       <p class="muted small">Signing out also removes your saved data from this browser. It stays in your account.</p>
       <p class="form-error" role="alert"></p>
     </div>
@@ -251,6 +291,7 @@ function signedInPage(box) {
           ${byPassword ? '<div class="field"><label for="confirmPw">Your password</label><input class="input" id="confirmPw" type="password" autocomplete="current-password" required></div>' : '<p>Google will ask you to confirm that it is you.</p>'}
           <button class="btn accent">Delete my account</button></form></details></div>
   </div>`;
+  f.getDoc(f.doc(db, 'admins', user.uid)).then((d) => { if (d.exists() && box.isConnected) $('#adminLink', box).hidden = false; }).catch(() => {});
   $('#syncNow', box).addEventListener('click', (e) => attempt(box, e.currentTarget, () => sync(true)));
   $('#signOut', box).addEventListener('click', (e) => attempt(box, e.currentTarget, async () => {
     if (!(await sync())) { $('.form-error', box).textContent = "Your latest changes aren't saved to your account yet. Connect to the internet and try again."; return; }

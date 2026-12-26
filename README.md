@@ -87,9 +87,14 @@ calculators, admission chances, guides and checklists, German phrases, the trans
   GitHub Pages works too (*Settings → Pages → branch `main`, folder `/docs`*).
 - **Pages for Google:** Netlify also runs `tools/build_seo_pages.mjs`, which writes `/programs/<id>/` for each programme
   and `sitemap.xml`. Programmes without a checked official source are labelled "Not verified yet", and DAAD listings show their source and leave unknown details blank.
-- **Accounts (off until connected):** optional sign-in and sync with Firebase. Paste the project's web config into
-  `docs/js/firebase-config.js` and publish `firebase/firestore.rules` in the Firebase console. The rules decide who may read and
+- **Accounts:** optional sign-in and sync with Firebase. The project's web config is in
+  `docs/js/firebase-config.js`; after changing the rules, publish `firebase/firestore.rules` in the Firebase console. The rules decide who may read and
   write what; `cd firebase && npm install && npm test` checks them (needs Java 25). `docs/js/account.js` is the sign-in page, `docs/js/sync.js` how two devices are combined.
+- **Admin dashboard (`#/admin`):** admins edit, add or hide programmes and answer students' mistake reports. An admin is an account
+  with a document `admins/<user id>`, added by hand in the Firebase console. Edits are saved as drafts in Firestore and laid over
+  `programs.json` and `program-details.json` during the Netlify build once published (`tools/apply_admin_edits.mjs`), so they reach the site
+  and the app's data without changing the files in this repository. An edited programme keeps the admin's version even if the
+  file changes later; "Remove my changes" goes back to the file.
 - **Look:** colours, light and dark mode are variables at the top of `docs/css/style.css`; the menu is `docs/js/nav.js`; shared
   parts (icons, page header, long lists) are in `docs/js/ui.js`. When you replace a data file, set its date in
   `docs/data/updated.json`, which the homepage shows as "Updated".
