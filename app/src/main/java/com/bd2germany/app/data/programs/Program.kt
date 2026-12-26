@@ -28,5 +28,5 @@ data class Program(
     val requirements: String,
     val website: String,
 ) {
-    val isTuitionFree: Boolean get() = tuitionPerSemester == 0
+    val isPrivate: Boolean get() = uniType.contains("private", ignoreCase = true)
 }

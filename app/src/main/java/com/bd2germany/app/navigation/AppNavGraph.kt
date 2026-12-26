@@ -20,7 +20,9 @@ import com.bd2germany.app.ui.about.AboutScreen
 import com.bd2germany.app.ui.applications.ApplicationsScreen
 import com.bd2germany.app.ui.auth.AuthScreen
 import com.bd2germany.app.ui.chances.ChancesScreen
+import com.bd2germany.app.ui.deadlines.DeadlinesScreen
 import com.bd2germany.app.ui.ects.EctsScreen
+import com.bd2germany.app.ui.finder.FinderScreen
 import com.bd2germany.app.ui.guides.GuideDetailScreen
 import com.bd2germany.app.ui.guides.GuidesScreen
 import com.bd2germany.app.ui.home.HomeScreen
@@ -44,6 +46,8 @@ object Routes {
     const val HOME = "home"
     const val PROGRAMS = "programs"
     const val PROGRAM = "program/{id}"
+    const val FINDER = "finder"
+    const val DEADLINES = "deadlines"
     const val VPD = "vpd"
     const val ECTS = "ects"
     const val CHANCES = "chances?programId={programId}"
@@ -119,6 +123,8 @@ fun AppNavGraph(navController: NavHostController = rememberNavController()) {
                 val id = entry.arguments?.getString("id").orEmpty()
                 ProgramDetailScreen(programId = id, onBack = back, onCheckChances = { navController.navigate(Routes.chances(id)) })
             }
+            composable(Routes.FINDER) { FinderScreen(onBack = back, onOpenProgram = { navController.navigate(Routes.program(it)) }) }
+            composable(Routes.DEADLINES) { DeadlinesScreen(onBack = back, onOpenProgram = { navController.navigate(Routes.program(it)) }) }
             composable(Routes.VPD) { VpdScreen(onBack = back) }
             composable(Routes.ECTS) { EctsScreen(onBack = back) }
             composable(
