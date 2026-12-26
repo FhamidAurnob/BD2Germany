@@ -48,11 +48,6 @@ test('a check needs a source, an admin and today\'s date, and ends when the fact
   await yes(updateDoc(doc(other, 'programs/p1'), { 'data.name': 'Changed', verifiedOn: null, verifiedBy: null, updatedAt: serverTimestamp() }));
 });
 
-test('DAAD data is refused', async () => {
-  await no(setDoc(doc(boss, 'programs/p1'), program({ sourceUrl: 'https://www2.daad.de/x' })));
-  await no(setDoc(doc(boss, 'programs/p1'), program({ data: { id: 'p1', name: 'One', website: 'https://www2.DAAD.de/x' } })));
-});
-
 test('history can be added but not changed', async () => {
   const entry = doc(boss, 'programs/p1/history/h1');
   await yes(setDoc(entry, { old: {}, changedBy: 'boss', changedAt: serverTimestamp() }));

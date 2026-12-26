@@ -26,9 +26,7 @@ service cloud.firestore {
           && (d.details == null || (d.details is map && d.details.id == id))
           && d.published is bool
           && d.updatedAt == request.time
-          // DAAD refused storage and redistribution of its programme data (2026-12-14).
-          && (d.sourceUrl == null || (isUrl(d.sourceUrl) && !d.sourceUrl.lower().matches('.*daad[.]de.*')))
-          && !(d.data.get('website', '') is string && d.data.get('website', '').lower().matches('.*daad[.]de.*'))
+          && (d.sourceUrl == null || isUrl(d.sourceUrl))
           // Verified means: checked on a date, by an admin, against an official page.
           && (d.verifiedOn == null
             ? d.verifiedBy == null

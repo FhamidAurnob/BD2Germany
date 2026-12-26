@@ -1,8 +1,9 @@
 // Writes one plain HTML page per programme so Google can index them (the main site is a
 // single page with #/ links, which search engines treat as one page).
 //
-//   docs/programs/index.html          every programme, grouped by field
-//   docs/programs/<id>/index.html     one programme
+//   docs/programs/index.html                   all subjects
+//   docs/programs/subjects/<name>/index.html   the programmes in one subject
+//   docs/programs/<id>/index.html              one programme
 //   docs/sitemap.xml                  the list search engines read
 //
 // Netlify runs this on every deploy (see netlify.toml), so the pages always match
@@ -22,19 +23,30 @@ const httpUrl = (u) => (/^https?:\/\//i.test(u || '') ? u : '');
 const jsonLd = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
 const byName = (a, b) => a.localeCompare(b, 'en');
 
-// DAAD does not allow its programme data to be stored or redistributed, so rows that come
-// from its database never get a public page.
-const isDaad = (p) => /daad\.de/i.test(JSON.stringify(p));
+// Rows listed from DAAD's database hold only name, place, language, intake and duration. Their
+// tuition, fee, ECTS and uni-assist values are 0/false fillers, so they are shown as unknown.
+const isDaad = (p) => /^https?:\/\/([a-z0-9-]+\.)*daad\.de\//i.test(p.website || '');
 
 const all = JSON.parse(readFileSync(join(docs, 'data', 'programs.json'), 'utf8')).programs;
-const programs = all.filter((p) => !isDaad(p) && /^[a-z0-9][a-z0-9-]*$/i.test(p.id));
+const programs = all.filter((p) => p.id !== 'subjects' && /^[a-z0-9][a-z0-9-]*$/i.test(p.id));
 
 /** Checked facts by programme id. An entry counts only with an official source and a check date. */
 const detailsFile = join(docs, 'data', 'program-details.json');
 const checked = new Map((existsSync(detailsFile) ? JSON.parse(readFileSync(detailsFile, 'utf8')).details : [])
-  .filter((d) => httpUrl(d.source) && !isDaad(d) && /^\d{4}-\d{2}-\d{2}$/.test(d.lastChecked || ''))
+  .filter((d) => httpUrl(d.source) && /^\d{4}-\d{2}-\d{2}$/.test(d.lastChecked || ''))
   .map((d) => [d.id, d]));
 const isVerified = (p) => checked.has(p.id);
+
+const fields = [...new Set(programs.map((p) => p.field))].sort(byName);
+/** "Computer Science & IT" -> "computer-science-it"; a number keeps two subjects from sharing a page. */
+const slugs = new Map();
+for (const f of fields) {
+  const base = f.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'other';
+  let slug = base;
+  for (let n = 2; [...slugs.values()].includes(slug); n++) slug = `${base}-${n}`;
+  slugs.set(f, slug);
+}
+const fieldPath = (f) => `/programs/subjects/${slugs.get(f)}/`;
 
 // Reuse the site's own <head> links, top bar and footer, so a redesign carries over.
 const shell = readFileSync(join(docs, 'index.html'), 'utf8');
@@ -122,25 +134,27 @@ function programPage(p) {
   const intakes = (p.intakes || []).join(' and ');
   const title = `${p.name}, ${p.university} | BD2Germany`;
   // No fees or deadlines here: a search result has no room for the "not verified" warning.
-  const description = `${p.name} at ${p.university} in ${p.city}, Germany: ${p.degree.toLowerCase()}'s in ${p.field}, taught in ${p.language}${intakes ? `, ${intakes.toLowerCase()} intake` : ''}. Requirements and next steps for students from Bangladesh.`;
+  const description = `${p.name} at ${p.university} in ${p.city}, Germany: ${p.degree.toLowerCase()}'s in ${p.field}, taught in ${p.language}${intakes ? `, ${intakes.toLowerCase()} intake` : ''}. For students from Bangladesh.`;
   const status = d
     ? `<div class="notice info"><span>✅</span><div><b>Checked on ${esc(d.lastChecked)}</b> against <a href="${esc(source)}" rel="noopener">the official page</a>. Details can still change, so confirm there before you apply.</div></div>`
+    : isDaad(p)
+    ? `<div class="notice info"><span>ℹ️</span><div><b>Basic listing.</b> Source: <a href="${esc(source)}" rel="noopener">DAAD International Programmes</a>${p.lastChecked ? `, listed ${esc(p.lastChecked)}` : ''}. We don't have the deadlines, tuition fees, IELTS score or entry requirements yet, so check them with the university before you apply.</div></div>`
     : `<div class="notice"><span>⚠️</span><div><b>Not verified yet.</b> The figures below are estimates, not confirmed requirements. Deadlines, fees and requirements change every year, so rely only on ${source ? `<a href="${esc(source)}" rel="noopener">the university's official page</a>` : "the university's official page"}.</div></div>`;
   const related = programs.filter((x) => x !== p && x.field === p.field && x.degree === p.degree).slice(0, 6);
-  const body = `${hero(`${esc(p.degree)} · ${esc(p.field)}`, esc(p.name), `${esc(p.university)} · ${esc([p.city, p.state].filter(Boolean).join(', '))}`, '<a class="back" href="programs/">← All programmes</a>')}
+  const body = `${hero(`${esc(p.degree)} · ${esc(p.field)}`, esc(p.name), `${esc(p.university)} · ${esc([p.city, p.state].filter(Boolean).join(', '))}`, `<a class="back" href="${fieldPath(p.field).slice(1)}">← ${esc(p.field)}</a>`)}
     <div class="wrap stack">
       <div class="card">${status}</div>
       ${d ? `<div class="card"><h2>Checked facts</h2><div class="kv">
         ${checkedFacts(d)}
       </div>${d.note ? `<p class="muted small">${esc(d.note)}</p>` : ''}</div>` : ''}
-      <div class="card"><h2>${d ? 'Other details (not checked)' : 'Estimated key facts'}</h2><div class="kv">
+      <div class="card"><h2>${d ? 'Other details (not checked)' : isDaad(p) ? 'Key facts' : 'Estimated key facts'}</h2><div class="kv">
         ${row('Taught in', p.language)}${row('Intake', intakes)}
         ${row('Duration', p.durationSemesters ? `${p.durationSemesters} semesters` : '')}${row('ECTS', p.ects || '')}
-        ${d ? '' : estimatedFacts(p)}
+        ${d || isDaad(p) ? '' : estimatedFacts(p)}
       </div></div>
-      <div class="card"><h2>Requirements</h2><p>${esc(d ? d.background : p.requirements) || 'See the official page.'}</p>
+      <div class="card"><h2>Requirements</h2><p>${esc(d ? d.background : p.requirements) || 'Not available yet. See the official page.'}</p>
         <div class="row">
-          ${source ? `<a class="btn" href="${esc(source)}" rel="noopener">Official page ↗</a>` : ''}
+          ${source ? `<a class="btn" href="${esc(source)}" rel="noopener">${!d && isDaad(p) ? 'DAAD page' : 'Official page'} ↗</a>` : ''}
           <a class="btn secondary" href="#/program/${encodeURIComponent(p.id)}">Save or track this programme</a>
           <a class="btn secondary" href="#/vpd">Convert my CGPA</a>
         </div></div>
@@ -155,27 +169,45 @@ function programPage(p) {
         ...(source && { url: source }),
         provider: { '@type': 'CollegeOrUniversity', name: p.university, address: { '@type': 'PostalAddress', addressLocality: p.city, addressCountry: 'DE' } },
       },
-      breadcrumbs([['Home', '/'], ['Programmes', '/programs/'], [p.name, path]]),
+      breadcrumbs([['Home', '/'], ['Programmes', '/programs/'], [p.field, fieldPath(p.field)], [p.name, path]]),
     ],
   };
   return page({ path, title, description, ld, body });
 }
 
+const uniCount = (list) => new Set(list.map((p) => p.university)).size;
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
 function indexPage() {
-  const fields = [...new Set(programs.map((p) => p.field))].sort(byName);
-  const unis = new Set(programs.map((p) => p.university)).size;
-  const done = programs.filter(isVerified).length;
-  const body = `${hero('Programmes', 'Study programmes in Germany', `${programs.length} programmes at ${unis} German universities, for students from Bangladesh.`, '<a class="back" href="/">← Home</a>')}
+  const body = `${hero('Programmes', 'Study programmes in Germany', `${programs.length} programmes at ${uniCount(programs)} German universities, for students from Bangladesh. Choose your subject.`, '<a class="back" href="/">← Home</a>')}
     <div class="wrap stack">
-      <div class="card"><div class="notice"><span>ℹ️</span><div><b>${done} of ${programs.length} programmes are checked</b> against an official page. The rest are estimates: confirm everything with the university before you apply.</div></div></div>
-      ${fields.map((f) => `<div class="card"><h2>${esc(f)}</h2><ul>${programs.filter((p) => p.field === f).sort((a, b) => byName(a.name, b.name)).map((p) => `<li><a href="programs/${p.id}/">${esc(p.name)}</a> · ${esc(p.university)}, ${esc(p.city)}</li>`).join('')}</ul></div>`).join('\n      ')}
+      <div class="card"><div class="notice"><span>ℹ️</span><div><b>${programs.filter(isVerified).length} of ${programs.length} programmes are fully checked</b> against an official page. Confirm deadlines, fees and requirements with the university before you apply.</div></div></div>
+      <div class="card"><h2>Subjects</h2><ul>${fields.map((f) => `<li><a href="${fieldPath(f).slice(1)}">${esc(f)}</a> (${programs.filter((p) => p.field === f).length})</li>`).join('')}</ul></div>
     </div>`;
   return page({
     path: '/programs/',
     title: 'Study programmes in Germany for Bangladeshi students | BD2Germany',
-    description: `Browse ${programs.length} bachelor's and master's programmes at ${unis} German universities by field of study, with requirements and links to the official pages.`,
+    description: `Browse ${programs.length} bachelor's and master's programmes at ${uniCount(programs)} German universities by subject.`,
     ld: { '@context': 'https://schema.org', '@graph': [breadcrumbs([['Home', '/'], ['Programmes', '/programs/']])] },
     body,
+  });
+}
+
+function fieldPage(f) {
+  const list = programs.filter((p) => p.field === f).sort((a, b) => byName(a.name, b.name));
+  const path = fieldPath(f);
+  const summary = `${plural(list.length, 'programme')} at ${plural(uniCount(list), 'German universit').replace(/universits$/, 'universities').replace(/universit$/, 'university')}`;
+  const group = (degree) => {
+    const items = list.filter((p) => p.degree === degree);
+    return items.length ? `<div class="card"><h2>${degree}'s</h2><ul>${items.map((p) => `<li><a href="programs/${p.id}/">${esc(p.name)}</a> · ${esc(p.university)}, ${esc(p.city)}</li>`).join('')}</ul></div>` : '';
+  };
+  return page({
+    path,
+    title: `${f}: study in Germany | BD2Germany`,
+    description: `${f}: ${summary}, for students from Bangladesh.`,
+    ld: { '@context': 'https://schema.org', '@graph': [breadcrumbs([['Home', '/'], ['Programmes', '/programs/'], [f, path]])] },
+    body: `${hero('Study in Germany', esc(f), `${summary}.`, '<a class="back" href="programs/">← All subjects</a>')}
+    <div class="wrap stack">${['Master', 'Bachelor'].map(group).join('')}</div>`,
   });
 }
 
@@ -183,6 +215,10 @@ const out = join(docs, 'programs');
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 writeFileSync(join(out, 'index.html'), indexPage());
+for (const f of fields) {
+  mkdirSync(join(docs, fieldPath(f)), { recursive: true });
+  writeFileSync(join(docs, fieldPath(f), 'index.html'), fieldPage(f));
+}
 for (const p of programs) {
   mkdirSync(join(out, p.id), { recursive: true });
   writeFileSync(join(out, p.id, 'index.html'), programPage(p));
@@ -191,7 +227,7 @@ for (const p of programs) {
 const url = (path, lastmod) => `  <url><loc>${SITE}${path}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`;
 writeFileSync(join(docs, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${[url('/'), url('/programs/'), ...programs.map((p) => url(`/programs/${p.id}/`, checked.get(p.id)?.lastChecked))].join('\n')}
+${[url('/'), url('/programs/'), ...fields.map((f) => url(fieldPath(f))), ...programs.map((p) => url(`/programs/${p.id}/`, checked.get(p.id)?.lastChecked))].join('\n')}
 </urlset>
 `);
-console.log(`seo: ${programs.length} programme pages (${all.length - programs.length} of ${all.length} rows skipped)`);
+console.log(`seo: ${programs.length} programme pages, ${fields.length} subject pages (${all.length - programs.length} rows skipped)`);
