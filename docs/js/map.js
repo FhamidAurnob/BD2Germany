@@ -3,7 +3,7 @@
 // Map tiles © OpenStreetMap contributors, drawn with Leaflet (both free, no key).
 
 import { icon, plural, skeleton, emptyState } from './ui.js';
-import { hasDetails } from './cards.js';
+import { daadCredit, fromDaad, hasDetails } from './cards.js';
 
 const GERMANY = [[47.2, 5.8], [55.1, 15.1]];
 const CATEGORIES = {
@@ -228,6 +228,7 @@ export function mapView({ data, esc, hero, store, toast, safeUrl }, target = '')
           ${top.length > 1 ? `<p class="small muted" style="margin:0 0 8px">Most common: ${top.map(([f, n]) => `${esc(f)} (${n})`).join(', ')}</p>` : ''}
           <div class="map-list">${examples.map((p) => `<a class="map-item" href="#/program/${encodeURIComponent(p.id)}">${icon('book-open')}<span class="grow"><b>${esc(p.name)}</b><small>${esc(p.university)}</small></span></a>`).join('')}</div>
           ${m.programs.length > examples.length ? `<p class="small" style="margin:8px 0 0"><a href="#/programs?q=${encodeURIComponent(m.programs[0].city)}">See all programmes in ${esc(c.name)}</a></p>` : ''}` : ''}
+        ${m.programs.some(fromDaad) ? `<p class="source" style="margin-top:8px">Programme source: ${daadCredit}</p>` : ''}
         <h3 style="margin-top:14px">Getting around</h3>
         <p class="small" style="margin:0 0 8px">${airport ? `Nearest airport on the map: ${near(airport)}. ` : ''}${station ? `Nearest big station: ${near(station)}.` : ''}</p>
         <div class="chips">${transitChip()}<a class="chip" href="#/guide/transport">${icon('ticket')} Deutschlandticket and semester ticket</a></div>

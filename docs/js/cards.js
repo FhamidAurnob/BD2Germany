@@ -1,5 +1,5 @@
 // The programme card used on every page, plus the saved-programmes list behind its bookmark.
-import { $$, esc, euro, icon, store, toast } from './ui.js';
+import { $$, esc, euro, hostOf, icon, store, toast } from './ui.js';
 import { daysLabel, programDeadlines, urgency } from './dates.js';
 
 export const saved = () => new Set(store.get('saved', []));
@@ -9,6 +9,11 @@ export function toggleSaved(id) {
   store.set('saved', [...s]);
   return s.has(id);
 }
+
+export const DAAD_URL = 'https://www.daad.de/international-programmes';
+/** True when an entry comes from DAAD's database. DAAD allows this if every use names it as the source and links to it. */
+export const fromDaad = (p) => /(^|\.)daad\.de$/.test(hostOf(p.website));
+export const daadCredit = `<a href="${DAAD_URL}" target="_blank" rel="noopener">DAAD International Programmes</a>`;
 
 /** True when an entry has real admission details, not just a name and a link. */
 export const hasDetails = (p) => Boolean(p.winterDeadline || p.summerDeadline || p.ieltsMin || p.requirements);
@@ -50,7 +55,8 @@ export function programCard(p, isSaved = saved().has(p.id)) {
     </div>
     <ul class="summary">${summary.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     ${facts.length ? `<dl class="facts">${facts.join('')}</dl>` : ''}
-    ${hasDetails(p) ? '' : '<p class="missing">Deadlines, fees and language scores are not listed here yet. Open the official page for them.</p>'}
+    ${hasDetails(p) ? '' : '<p class="missing">Deadlines, fees and language scores are not listed here yet. Open the programme for the official page.</p>'}
+    ${fromDaad(p) ? `<p class="source">Source: ${daadCredit}</p>` : ''}
   </article>`;
 }
 

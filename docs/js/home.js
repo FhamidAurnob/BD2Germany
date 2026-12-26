@@ -1,6 +1,6 @@
 // Homepage: search, next deadlines, what the site covers and the route to Germany.
 import { $, esc, icon, plural } from './ui.js';
-import { hasDetails } from './cards.js';
+import { daadCredit, hasDetails } from './cards.js';
 import { daysLabel, formatDate, programDeadlines, urgency } from './dates.js';
 import { journeyLine } from './journey.js';
 
@@ -69,6 +69,7 @@ export function homeView({ data, guides, apkCard }) {
       <div class="split">
         <section class="card"><h2>Most common subjects</h2>
           <ul class="bars">${fields.map(([f, n]) => `<li><a href="#/programs?field=${encodeURIComponent(f)}"><span>${esc(f)}</span><i style="--w:${(n / most) * 100}%"></i><b>${n}</b></a></li>`).join('')}</ul>
+          <p class="source">Programme source: mostly ${daadCredit}</p>
           <a href="#/programs">See all ${plural(data.fields.length, 'subject')}</a></section>
         <section class="card"><h2>Tools for today</h2><ul class="links">
           ${[['#/chances', 'chart-line', 'Admission chances', 'Compare your profile with master\'s programmes'],

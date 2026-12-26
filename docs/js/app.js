@@ -3,14 +3,13 @@ import { GUIDES } from './guides.js';
 import { translate, speechSupported, listen, speak, readText, hasVoice } from './translator.js';
 import { mapView } from './map.js';
 import { $, $$, emptyState, esc, euro, hero, hostOf, icon, num, plural, renderPaged, routeParams, safeUrl, skeleton, store, toast } from './ui.js';
-import { bindSaves, hasDetails, programCard, saved, toggleSaved, tuitionText } from './cards.js';
-import { daysLabel, daysUntil, parseDeadline, programDeadlines, urgency } from './dates.js';
+import { bindSaves, DAAD_URL, daadCredit, fromDaad, hasDetails, programCard, saved, toggleSaved, tuitionText } from './cards.js';
+import { daysLabel, daysUntil, parseDeadline, formatDate, programDeadlines, urgency } from './dates.js';
 import { initNav } from './nav.js';
 import { homeView } from './home.js';
 import { dashboardView } from './dashboard.js';
 
 const VERSION = '0.6.0-web';
-const DAAD_URL = 'https://www.daad.de/international-programmes';
 // Android app download (Google Drive). Update this link when a new APK is shared.
 const APK_URL = 'https://drive.google.com/file/d/1T9CvGvL6zkzb32EjyTQh8nXlLxjeCrOt/view?usp=sharing';
 const EMBASSY_URL = 'https://dhaka.diplo.de/bd-en/service/2685884-2685884';
@@ -79,6 +78,7 @@ function programsView() {
           </div>
         </div>
         ${dataWarning(data.notes.programs)}
+        <p class="source">Most programmes on this list come from ${daadCredit}, the database of the German Academic Exchange Service.</p>
         <div class="result-count" id="count"></div>
         <div class="grid cols-2" id="list"></div>
         ${daadCard()}
@@ -150,11 +150,11 @@ function programDetailView(id) {
       </div>
       <div class="card"><h2>${icon('list-checks')}Requirements</h2><p style="margin:0">${esc(p.requirements) || 'See the official page.'}</p>
         <div class="row" style="margin-top:16px">
-          ${safeUrl(p.website) ? `<a class="btn" href="${esc(safeUrl(p.website))}" target="_blank" rel="noopener">Official programme page ${icon('external-link')}</a>` : ''}
+          ${safeUrl(p.website) ? `<a class="btn" href="${esc(safeUrl(p.website))}" target="_blank" rel="noopener">${fromDaad(p) ? 'Programme page on DAAD' : 'Official programme page'} ${icon('external-link')}</a>` : ''}
           ${p.degree === 'Master' ? '<a class="btn secondary" href="#/chances">Check my chances</a>' : ''}
           <a class="btn secondary" href="#/vpd">Convert my grade</a>
         </div></div>
-      ${dataWarning()}
+      ${fromDaad(p) ? `<div class="notice info">${icon('info')}<div>Source: ${daadCredit}, German Academic Exchange Service.${p.lastChecked ? ` Copied on ${esc(formatDate(new Date(`${p.lastChecked}T00:00`)))}.` : ''} The DAAD page has the current details.</div></div>` : dataWarning()}
     </div>`,
     mount(root) {
       $('#save', root).addEventListener('click', (e) => { const on = toggleSaved(p.id); e.currentTarget.innerHTML = saveLabel(on); toast(on ? 'Saved to your dashboard' : 'Removed from saved'); });
@@ -420,6 +420,7 @@ function chancesView() {
         </div>
         <div class="row" style="justify-content:space-between"><div class="result-count" id="count"></div><div class="chips">${Object.entries(LEVELS).reverse().map(([, l]) => `<span class="tag level-tag" style="--c:${l.color}">${l.label}</span>`).join('')}</div></div>
         <div class="grid cols-2" id="list"></div>
+        <p class="source">Many of these programmes come from ${daadCredit}.</p>
       </div>`,
     mount(root) {
       const render = () => {
@@ -808,7 +809,7 @@ function aboutView() {
           <li>Icons: <a href="https://lucide.dev" target="_blank" rel="noopener">Lucide</a> (ISC licence)</li>
           <li>Visa information: <a href="${EMBASSY_URL}" target="_blank" rel="noopener">German Embassy Dhaka</a>, plus tips shared by students in the SiGBa community</li>
           <li>Programme details were compiled for this pilot and must be checked on each university's website</li>
-          <li><a href="${DAAD_URL}" target="_blank" rel="noopener">DAAD International Programmes database</a>: names and links of many programmes. Free for everyone to use here</li></ul></div>
+          <li><a href="${DAAD_URL}" target="_blank" rel="noopener">DAAD International Programmes database</a>: source of ${data.programs.filter(fromDaad).length.toLocaleString('en-US')} programme entries, used with DAAD's permission</li></ul></div>
         <div class="card"><h2>${icon('lock')}Privacy</h2><p style="margin:0">There are no accounts. Your saved programmes, reminders, checklist ticks, calculator inputs and application list stay in this browser's storage and are never uploaded. Clearing your browser data removes them. If you use My location on the map, your position is used only on your device to measure distances. Text you translate outside Chrome's on-device translator is sent to MyMemory.</p></div>
         <div class="card"><h2>${icon('scale')}Disclaimer</h2><p style="margin:0">BD2Germany is an independent student project. It is not affiliated with DAAD, uni-assist, the German Embassy or any university. Rules, fees and deadlines change often: always confirm on the official websites before you act. Admission chance estimates are a rough guide, not a prediction.</p></div>
       </div>`,
