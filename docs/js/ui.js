@@ -14,7 +14,10 @@ export const hostOf = (url) => { try { return new URL(/\/\//.test(url) ? url : `
 // Everything a student saves lives in localStorage under "bd2g.<key>".
 export const store = {
   get(key, fallback) { try { const v = localStorage.getItem(`bd2g.${key}`); return v == null ? fallback : JSON.parse(v); } catch { return fallback; } },
-  set(key, value) { try { localStorage.setItem(`bd2g.${key}`, JSON.stringify(value)); } catch { /* storage full or blocked */ } },
+  set(key, value) {
+    try { localStorage.setItem(`bd2g.${key}`, JSON.stringify(value)); } catch { /* storage full or blocked */ }
+    dispatchEvent(new CustomEvent('bd2g-store', { detail: key })); // account.js syncs it when signed in
+  },
 };
 
 export function toast(msg) {
