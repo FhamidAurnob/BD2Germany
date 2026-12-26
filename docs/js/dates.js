@@ -1,4 +1,6 @@
 // Turns deadline text such as "15 Jul", "15 Jan 2027" or "2027-01-15" into real dates.
+import { factsFor, iso, nextDates } from './facts.js';
+
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 const DAY = 86400000;
 const startOfDay = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
@@ -32,12 +34,16 @@ export function semesterFor(intake, deadline) {
   return `Winter ${start}/${String(start + 1).slice(2)}`;
 }
 
-/** Upcoming deadlines of a programme, soonest first. */
+/**
+ * Upcoming deadlines of a programme, soonest first. `estimate` marks dates nobody has checked,
+ * `expected` a yearly date that the university has not named for this intake yet.
+ */
 export function programDeadlines(p, now = new Date()) {
-  return [['Winter', p.winterDeadline], ['Summer', p.summerDeadline]].flatMap(([intake, text]) => {
-    const date = parseDeadline(text, now);
-    if (!date) return [];
-    const days = daysUntil(date, now);
-    return days < 0 ? [] : [{ program: p, intake, text, date, days, semester: semesterFor(intake, date) }];
+  const facts = factsFor(p);
+  if (facts.discontinued) return [];
+  return facts.deadlines.filter((d) => !d.label).map((d) => {
+    const n = nextDates(d, iso(now));
+    const date = new Date(`${n.closes}T00:00`);
+    return { program: p, intake: n.semester, text: formatDate(date), date, days: daysUntil(date, now), semester: semesterFor(n.semester, date), estimate: facts.status === 'estimate', expected: !n.confirmed };
   }).sort((a, b) => a.days - b.days);
 }

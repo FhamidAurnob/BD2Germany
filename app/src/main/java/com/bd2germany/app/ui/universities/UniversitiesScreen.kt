@@ -53,6 +53,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.bd2germany.app.BD2GermanyApplication
 import com.bd2germany.app.data.universities.University
+import com.bd2germany.app.ui.components.DaadCredit
 import com.bd2germany.app.ui.components.DaadLinkCard
 import com.bd2germany.app.ui.components.GradientButton
 import com.bd2germany.app.ui.components.ScreenScaffold
@@ -256,6 +257,9 @@ fun UniversityDetailScreen(
             }
             if (u.programs.isEmpty()) {
                 item { DaadLinkCard() }
+            }
+            if (u.programs.any { it.fromDaad }) {
+                item(key = "daad-credit") { DaadCredit() }
             }
             items(u.programs, key = { it.id }) { p ->
                 Surface(

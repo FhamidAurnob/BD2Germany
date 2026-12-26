@@ -9,7 +9,10 @@ import com.bd2germany.app.data.costs.CostRepository
 import com.bd2germany.app.data.auth.AuthRepository
 import com.bd2germany.app.data.auth.LocalAuthRepository
 import com.bd2germany.app.data.phrases.PhraseRepository
+import com.bd2germany.app.data.programs.ProgramDetails
 import com.bd2germany.app.data.programs.ProgramRepository
+import com.bd2germany.app.data.reminders.ReminderAlarm
+import com.bd2germany.app.data.reminders.ReminderRepository
 import com.bd2germany.app.data.guides.ChecklistRepository
 import com.bd2germany.app.data.map.MapRepository
 import com.bd2germany.app.data.guides.GuideContent
@@ -39,6 +42,8 @@ class BD2GermanyApplication : Application() {
         private set
     lateinit var applicationRepository: ApplicationRepository
         private set
+    lateinit var reminderRepository: ReminderRepository
+        private set
     lateinit var mapRepository: MapRepository
         private set
     lateinit var costRepository: CostRepository
@@ -64,6 +69,8 @@ class BD2GermanyApplication : Application() {
         universityRepository = UniversityRepository(programRepository, dataFiles)
         phraseRepository = PhraseRepository(dataFiles)
         applicationRepository = ApplicationRepository(this)
+        reminderRepository = ReminderRepository(this)
+        ReminderAlarm.schedule(this, reminderRepository)
         mapRepository = MapRepository(universityRepository, dataFiles)
         costRepository = CostRepository(this, dataFiles)
         // guides.json is small, so it is read right away and the guide screens can use it directly.
@@ -74,6 +81,7 @@ class BD2GermanyApplication : Application() {
             appVersionCode = BuildConfigInfo.versionCode(this),
             validators = mapOf(
                 ProgramRepository.FILE to { text: String -> check(programRepository.parse(text).isNotEmpty()) },
+                ProgramDetails.FILE to { text: String -> check(ProgramDetails.parse(text).count > 0) },
                 UniversityRepository.FILE to { text: String -> check(UniversityRepository.parse(text, emptyList()).isNotEmpty()) },
                 PhraseRepository.FILE to { text: String -> check(PhraseRepository.parse(text).isNotEmpty()) },
                 MapRepository.FILE to { text: String -> check(MapRepository.parse(text, emptyList()).places.isNotEmpty()) },

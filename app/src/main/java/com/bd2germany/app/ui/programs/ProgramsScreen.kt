@@ -63,6 +63,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.bd2germany.app.data.programs.Degree
 import com.bd2germany.app.data.programs.Intake
 import com.bd2germany.app.data.programs.Program
+import com.bd2germany.app.data.programs.ProgramFacts
+import com.bd2germany.app.ui.components.DaadCredit
 import com.bd2germany.app.ui.components.DaadLinkCard
 import com.bd2germany.app.ui.components.ScreenScaffold
 import com.bd2germany.app.ui.theme.BdGreen
@@ -139,6 +141,7 @@ fun ProgramsScreen(
             items(state.results, key = { it.id }) { program ->
                 ProgramCard(
                     program = program,
+                    facts = state.details?.factsFor(program),
                     saved = program.id in state.savedIds,
                     onToggleSaved = { viewModel.toggleSaved(program.id) },
                     onClick = { onOpenProgram(program.id) },
@@ -197,6 +200,7 @@ fun BrandChip(label: String, selected: Boolean, onClick: () -> Unit) {
 @Composable
 private fun ProgramCard(
     program: Program,
+    facts: ProgramFacts?,
     saved: Boolean,
     onToggleSaved: () -> Unit,
     onClick: () -> Unit,
@@ -243,9 +247,11 @@ private fun ProgramCard(
             Spacer(Modifier.height(10.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Tag(program.degree.name, BdGreen)
-                program.intakes.forEach { Tag(it.name, Color(0xFF6366F1)) }
-                Tag(if (program.isTuitionFree) "No tuition" else "€${program.tuitionPerSemester}/sem", if (program.isTuitionFree) Color(0xFF0EA5E9) else Color(0xFFF59E0B))
+                (facts?.intakes ?: program.intakes).forEach { Tag(it.name, Color(0xFF6366F1)) }
+                // Most programmes have no checked fee yet, and then nothing is claimed about it.
+                if (facts?.tuitionFloor != null) Tag(facts.tuitionText, if (facts.tuitionPerSemester == 0) Color(0xFF0EA5E9) else Color(0xFFF59E0B))
             }
+            if (program.fromDaad) DaadCredit()
         }
     }
 }

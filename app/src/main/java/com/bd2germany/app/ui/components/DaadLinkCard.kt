@@ -27,7 +27,7 @@ import androidx.compose.ui.unit.dp
 import com.bd2germany.app.ui.theme.InkMuted
 import com.bd2germany.app.ui.web.LocalOpenWeb
 
-/** DAAD's official database of international programmes. DAAD allows linking to it as a whole. */
+/** DAAD's official database of international programmes. Must be named and linked wherever its data is shown. */
 const val DAAD_PROGRAMMES_URL = "https://www.daad.de/international-programmes"
 
 @Composable
@@ -62,4 +62,18 @@ fun DaadLinkCard(modifier: Modifier = Modifier) {
             Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, contentDescription = null, tint = blue)
         }
     }
+}
+
+/** The credit DAAD asks for wherever programmes from its database are shown. */
+@Composable
+fun DaadCredit(modifier: Modifier = Modifier) {
+    val openWeb = LocalOpenWeb.current
+    Text(
+        "Source: DAAD International Programmes",
+        style = MaterialTheme.typography.labelMedium,
+        color = Color(0xFF1D4ED8),
+        modifier = modifier
+            .clickable { openWeb(DAAD_PROGRAMMES_URL, "DAAD programmes") }
+            .padding(vertical = 8.dp),
+    )
 }

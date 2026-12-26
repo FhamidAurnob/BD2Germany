@@ -10,6 +10,7 @@ import com.bd2germany.app.BD2GermanyApplication
 import com.bd2germany.app.data.programs.Degree
 import com.bd2germany.app.data.programs.Intake
 import com.bd2germany.app.data.programs.Program
+import com.bd2germany.app.data.programs.ProgramDetails
 import com.bd2germany.app.data.programs.ProgramRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -34,23 +35,24 @@ data class ProgramsUiState(
     val fields: List<String> = emptyList(),
     val results: List<Program> = emptyList(),
     val savedIds: Set<String> = emptySet(),
+    val details: ProgramDetails? = null,
     val total: Int = 0,
 )
 
 class ProgramsViewModel(private val repo: ProgramRepository) : ViewModel() {
 
-    private val programs = MutableStateFlow<List<Program>?>(null)
+    private val programs = MutableStateFlow<Pair<List<Program>, ProgramDetails>?>(null)
     private val filters = MutableStateFlow(ProgramFilters())
 
-    val state: StateFlow<ProgramsUiState> = combine(programs, filters, repo.savedIds) { all, f, saved ->
-        if (all == null) return@combine ProgramsUiState(loading = true, filters = f)
+    val state: StateFlow<ProgramsUiState> = combine(programs, filters, repo.savedIds) { loaded, f, saved ->
+        val (all, details) = loaded ?: return@combine ProgramsUiState(loading = true, filters = f)
         val q = f.query.trim().lowercase()
         val results = all.filter { p ->
             (q.isEmpty() || listOf(p.name, p.university, p.city, p.field, p.state).any { it.lowercase().contains(q) }) &&
                 (f.degree == null || p.degree == f.degree) &&
-                (f.intake == null || f.intake in p.intakes) &&
+                (f.intake == null || f.intake in details.factsFor(p).intakes) &&
                 (f.field == null || p.field == f.field) &&
-                (!f.tuitionFreeOnly || p.isTuitionFree) &&
+                (!f.tuitionFreeOnly || details.factsFor(p).tuitionPerSemester == 0) &&
                 (!f.savedOnly || p.id in saved)
         }
         ProgramsUiState(
@@ -60,11 +62,12 @@ class ProgramsViewModel(private val repo: ProgramRepository) : ViewModel() {
             results = results,
             savedIds = saved,
             total = all.size,
+            details = details,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ProgramsUiState())
 
     init {
-        viewModelScope.launch { programs.value = repo.all() }
+        viewModelScope.launch { programs.value = repo.all() to repo.details() }
     }
 
     fun onQuery(q: String) = filters.update { it.copy(query = q) }
