@@ -50,6 +50,12 @@ test('DAAD programmes can reach the AI, mygermanuniversity.com ones cannot', asy
   assert.match(await sent(banned), /PROGRAMMES\nnone found/);
 });
 
+test('a university rejection gets no visa facts, a visa refusal does', () => {
+  const ids = (text) => findFacts(facts, 'rejection', text).map((f) => f.id);
+  assert.ok(!ids('Ihre Bewerbung wurde abgelehnt. Klage beim Verwaltungsgericht innerhalb eines Monats').some((id) => id.startsWith('visa-')));
+  assert.ok(ids('Your application for a national visa has been refused').includes('visa-refused-deadline'));
+});
+
 test('programme lines say what is checked and never turn unknown into 0', () => {
   const line = (id) => describeProgram(programs.find((p) => p.id === id));
   assert.match(line('ubonn-cs'), /Winter deadline: 1 May.*IELTS at least 7.*university's page on 2026-/);

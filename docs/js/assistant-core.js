@@ -43,9 +43,13 @@ const PINNED = {
   rejection: ['formal-rejection', 'ua-negative', 'ua-result', 'visa-refused-options', 'visa-refused-deadline'],
 };
 
+const ABOUT_VISA = /\bvisa|visum|embassy|botschaft|remonstrat|ভিসা|দূতাবাস/i;
+
 export function findFacts(facts, mode, query, limit = 7) {
-  const pinned = (PINNED[mode] || []).map((id) => facts.find((f) => f.id === id)).filter(Boolean);
-  const found = search(facts, query, (f) => [[f.title, 3], [f.keywords, 2], [f.text, 1]], limit);
+  // A university's rejection and a visa refusal have different rules and courts, so never offer visa facts for the first.
+  const allowed = MODES[mode]?.needsDoc && mode !== 'letter' && !ABOUT_VISA.test(query) ? facts.filter((f) => !f.id.startsWith('visa-')) : facts;
+  const pinned = (PINNED[mode] || []).map((id) => allowed.find((f) => f.id === id)).filter(Boolean);
+  const found = search(allowed, query, (f) => [[f.title, 3], [f.keywords, 2], [f.text, 1]], limit);
   return [...new Set([...pinned, ...found])].slice(0, limit);
 }
 
