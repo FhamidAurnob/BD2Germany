@@ -84,7 +84,7 @@ calculators, admission chances, guides and checklists, German phrases, the trans
   GitHub Pages works too (*Settings → Pages → branch `main`, folder `/docs`*).
 - **Pages for Google:** Netlify also runs `tools/build_seo_pages.mjs`, which writes `/programs/<id>/` for each programme
   and `sitemap.xml`. Programmes without a checked official source are labelled "Not verified yet"; DAAD-linked rows are left out.
-- **Database (not live yet):** `supabase/migrations/` holds the tables and access rules, `tools/build_db_seed.mjs` the import.
+- **Database (not live yet):** Firebase. `firebase/firestore.rules` says who may read and write what; `firebase/tests/` checks it.
 - **Try it locally:** run `python -m http.server` inside `docs/` and open http://localhost:8000.
 - **Translator on the web:** Chrome's on-device Translator where the browser supports it, otherwise the free
   MyMemory service (limited per day). Voice input uses the browser's speech recognition (Chrome or Edge);
