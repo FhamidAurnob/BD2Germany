@@ -1,7 +1,8 @@
 // Homepage: search, next deadlines, what the site covers and the route to Germany.
 import { $, esc, icon, plural } from './ui.js';
-import { daadCredit, hasDetails } from './cards.js';
+import { daadCredit } from './cards.js';
 import { daysLabel, formatDate, programDeadlines, urgency } from './dates.js';
+import { factsFor, isSourced } from './facts.js';
 import { journeyLine } from './journey.js';
 
 // One row per date and intake, so a day shared by many programmes doesn't fill the board.
@@ -38,7 +39,8 @@ const topFields = (programs, size = 8) => {
 
 export function homeView({ data, guides, apkCard }) {
   const { programs, universities } = data;
-  const detailed = programs.filter(hasDetails).length;
+  // Only dates read from an official page count here, never our unchecked starter values.
+  const withDeadline = programs.map(factsFor).filter((f) => isSourced(f) && !f.discontinued && f.deadlines.length).length;
   const fields = topFields(programs);
   const most = fields[0]?.[1] || 1;
   const cities = new Set(universities.map((u) => u.city).filter(Boolean)).size;
@@ -61,7 +63,7 @@ export function homeView({ data, guides, apkCard }) {
     <div class="wrap home">
       <section class="stat-strip" aria-label="What is on this site">
         ${stat('#/programs', programs.length, 'programmes', updated('programs'))}
-        ${stat('#/programs', detailed, 'with deadlines and requirements', 'Confirm them with the university')}
+        ${stat('#/programs', withDeadline, 'with checked deadlines', 'Read from official university pages')}
         ${stat('#/universities', universities.length, 'universities', updated('universities'))}
         ${stat('#/map', cities, 'cities', 'Each with a university on our list')}
       </section>
