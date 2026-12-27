@@ -17,6 +17,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.bd2germany.app.BD2GermanyApplication
 import com.bd2germany.app.ui.about.AboutScreen
+import com.bd2germany.app.ui.account.AccountScreen
 import com.bd2germany.app.ui.applications.ApplicationsScreen
 import com.bd2germany.app.ui.auth.AuthScreen
 import com.bd2germany.app.ui.chances.ChancesScreen
@@ -45,6 +46,7 @@ object Routes {
     const val SPLASH = "splash"
     const val AUTH = "auth"
     const val HOME = "home"
+    const val ACCOUNT = "account"
     const val PROGRAMS = "programs"
     const val PROGRAM = "program/{id}"
     const val FINDER = "finder"
@@ -101,12 +103,14 @@ fun AppNavGraph(navController: NavHostController = rememberNavController()) {
             }
             composable(Routes.AUTH, enterTransition = { fadeIn(tween(500)) }) {
                 AuthScreen(onSignedIn = {
-                    navController.navigate(Routes.HOME) { popUpTo(Routes.AUTH) { inclusive = true } }
+                    // Opened from the account page, the home page is still underneath.
+                    if (!navController.popBackStack(Routes.HOME, inclusive = false)) {
+                        navController.navigate(Routes.HOME) { popUpTo(Routes.AUTH) { inclusive = true } }
+                    }
                 })
             }
             composable(Routes.HOME, enterTransition = { fadeIn(tween(500)) }) {
                 HomeScreen(
-                    onLoggedOut = { navController.navigate(Routes.AUTH) { popUpTo(Routes.HOME) { inclusive = true } } },
                     onOpen = { route ->
                         navController.navigate(
                             when (route) {
@@ -116,6 +120,13 @@ fun AppNavGraph(navController: NavHostController = rememberNavController()) {
                             },
                         )
                     },
+                )
+            }
+            composable(Routes.ACCOUNT) {
+                AccountScreen(
+                    onBack = back,
+                    onSignIn = { navController.navigate(Routes.AUTH) },
+                    onSignedOut = { navController.navigate(Routes.AUTH) { popUpTo(Routes.HOME) { inclusive = true } } },
                 )
             }
             composable(Routes.PROGRAMS) {

@@ -30,7 +30,7 @@ for **bachelor's and master's** applicants in **every subject**, from engineerin
 public health and the humanities.
 
 - 🆓 **Free** and works **offline** for almost everything
-- 🔒 **Private**: accounts, saved programs and applications stay on the phone
+- 🔒 **Private**: works without an account, and then everything stays on the phone; an optional account syncs it with the website
 - 🇧🇩 **Built for Bangladesh**: Bangladeshi grading (CGPA /4, GPA /5, percentage), credits and Bangla translations
 
 ---
@@ -90,6 +90,9 @@ calculators, admission chances, guides and checklists, German phrases, the trans
 - **Accounts:** optional sign-in and sync with Firebase. The project's web config is in
   `docs/js/firebase-config.js`; after changing the rules, publish `firebase/firestore.rules` in the Firebase console. The rules decide who may read and
   write what; `cd firebase && npm install && npm test` checks them (needs Java 25). `docs/js/account.js` is the sign-in page, `docs/js/sync.js` how two devices are combined.
+  The Android app uses the same accounts and data (`app/.../data/account`, `data/auth/OnlineAuthRepository.kt`, rules in `domain/SyncRules.kt`);
+  change `sync.js` and `SyncRules.kt` together. "Continue with Google" in the app works only for APKs whose signing key is registered:
+  Firebase console > Project settings > Your apps > Android app `com.bd2germany.app` > SHA-1 fingerprint. Add the new SHA-1 there if the signing key ever changes.
 - **Admin dashboard (`#/admin`):** admins edit, add or hide programmes and answer students' mistake reports. An admin is an account
   with a document `admins/<user id>`, added by hand in the Firebase console. Edits are saved as drafts in Firestore and laid over
   `programs.json` and `program-details.json` during the Netlify build once published (`tools/apply_admin_edits.mjs`), so they reach the site
@@ -388,7 +391,7 @@ tools/                         # programs_template.xlsx + xlsx_to_json.py, colle
 - [x] German daily-life phrasebook
 - [ ] Verify the program data with official university sources
 - [ ] Pilot with Bangladeshi students and collect feedback
-- [ ] Optional cloud sync for accounts
+- [x] Optional cloud sync for accounts
 - [ ] Bangla interface
 
 ---

@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.bd2germany.app.data.account.JsonStore
 import com.bd2germany.app.data.programs.Intake
 import com.bd2germany.app.data.programs.Program
 import com.bd2germany.app.data.programs.ProgramFacts
@@ -56,9 +57,10 @@ data class TrackedApplication(
     val progress: Float get() = doneSteps.size.toFloat() / APPLICATION_STEPS.size
 }
 
-/** The student's own list of universities and programs to apply to, stored on the phone. */
+/** The student's own list of universities and programs to apply to, in the website's format. */
 class ApplicationRepository(context: Context) {
     private val store = context.applicationContext.applicationsStore
+    val synced = JsonStore("apps", store, KEY)
 
     val applications: Flow<List<TrackedApplication>> = store.data.map { prefs ->
         parse(prefs[KEY]).sortedWith(

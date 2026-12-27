@@ -165,7 +165,7 @@ fun ApplicationsScreen(onBack: () -> Unit, onOpenProgram: (String) -> Unit, onFi
         AlertDialog(
             onDismissRequest = { confirmDelete = null },
             title = { Text("Remove from your list?") },
-            text = { Text("${app.program.ifBlank { app.university }} and its progress will be removed from this phone.") },
+            text = { Text("${app.program.ifBlank { app.university }} and its progress will be removed.") },
             confirmButton = {
                 TextButton(onClick = {
                     scope.launch { repo.remove(app.id) }

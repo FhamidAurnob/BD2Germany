@@ -1,6 +1,7 @@
 package com.bd2germany.app.data.programs
 
 import android.content.Context
+import com.bd2germany.app.data.account.StringSetStore
 import com.bd2germany.app.data.remote.DataFiles
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
@@ -23,6 +24,7 @@ class ProgramRepository(context: Context, private val dataFiles: DataFiles) {
 
     private val appContext = context.applicationContext
     private val prefs = appContext.userPrefs
+    val syncedSaved = StringSetStore("saved", prefs, SAVED)
     private val mutex = Mutex()
     private var cache: List<Program>? = null
     private var detailsCache: ProgramDetails? = null

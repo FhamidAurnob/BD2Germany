@@ -1,5 +1,6 @@
 package com.bd2germany.app.ui.auth
 
+import android.app.Activity
 import android.util.Patterns
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -31,6 +32,7 @@ data class AuthUiState(
     val passwordError: String? = null,
     val confirmError: String? = null,
     val generalError: String? = null,
+    val notice: String? = null,
     val signedIn: Boolean = false,
 ) {
     /** 0 = empty, 1 = weak, 2 = fair, 3 = good, 4 = strong */
@@ -52,7 +54,7 @@ class AuthViewModel(private val repository: AuthRepository) : ViewModel() {
     val state: StateFlow<AuthUiState> = _state.asStateFlow()
 
     fun setMode(mode: AuthMode) = _state.update {
-        it.copy(mode = mode, nameError = null, emailError = null, passwordError = null, confirmError = null, generalError = null)
+        it.copy(mode = mode, nameError = null, emailError = null, passwordError = null, confirmError = null, generalError = null, notice = null)
     }
 
     fun onNameChange(v: String) = _state.update { it.copy(name = v, nameError = null, generalError = null) }
@@ -65,13 +67,33 @@ class AuthViewModel(private val repository: AuthRepository) : ViewModel() {
     fun submit() {
         val s = _state.value
         if (s.isLoading || !validate(s)) return
-        _state.update { it.copy(isLoading = true, generalError = null) }
+        _state.update { it.copy(isLoading = true, generalError = null, notice = null) }
         viewModelScope.launch {
             val result = when (s.mode) {
                 AuthMode.Login -> repository.login(s.email, s.password)
                 AuthMode.Register -> repository.register(s.name, s.email, s.password)
             }
             handle(result)
+        }
+    }
+
+    fun continueWithGoogle(activity: Activity) {
+        if (_state.value.isLoading) return
+        _state.update { it.copy(isLoading = true, generalError = null, notice = null) }
+        viewModelScope.launch { handle(repository.loginWithGoogle(activity)) }
+    }
+
+    fun forgotPassword() {
+        val email = _state.value.email
+        if (_state.value.isLoading) return
+        if (!isEmail(email)) {
+            _state.update { it.copy(emailError = "Type your email here first") }
+            return
+        }
+        _state.update { it.copy(isLoading = true, generalError = null, notice = null) }
+        viewModelScope.launch {
+            val problem = repository.sendPasswordReset(email)
+            _state.update { it.copy(isLoading = false, generalError = problem, notice = if (problem == null) "If that email has an account, a reset link is on its way. Check your spam folder too." else null) }
         }
     }
 
@@ -85,6 +107,7 @@ class AuthViewModel(private val repository: AuthRepository) : ViewModel() {
         when (result) {
             is AuthResult.Success -> it.copy(isLoading = false, signedIn = true)
             is AuthResult.Error -> it.copy(isLoading = false, generalError = result.message)
+            AuthResult.Cancelled -> it.copy(isLoading = false)
         }
     }
 
@@ -93,7 +116,7 @@ class AuthViewModel(private val repository: AuthRepository) : ViewModel() {
         val nameError = if (register && s.name.isBlank()) "Please enter your name" else null
         val emailError = when {
             s.email.isBlank() -> "Please enter your email"
-            !Patterns.EMAIL_ADDRESS.matcher(s.email.trim()).matches() -> "This email doesn't look right"
+            !isEmail(s.email) -> "This email doesn't look right"
             else -> null
         }
         val passwordError = when {
@@ -105,6 +128,8 @@ class AuthViewModel(private val repository: AuthRepository) : ViewModel() {
         _state.update { it.copy(nameError = nameError, emailError = emailError, passwordError = passwordError, confirmError = confirmError) }
         return listOf(nameError, emailError, passwordError, confirmError).all { it == null }
     }
+
+    private fun isEmail(text: String) = Patterns.EMAIL_ADDRESS.matcher(text.trim()).matches()
 
     companion object {
         val Factory: ViewModelProvider.Factory = viewModelFactory {

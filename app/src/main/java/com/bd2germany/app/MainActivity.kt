@@ -22,4 +22,9 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
+
+    override fun onStart() {
+        super.onStart()
+        (application as BD2GermanyApplication).accountSync.onForeground()
+    }
 }
