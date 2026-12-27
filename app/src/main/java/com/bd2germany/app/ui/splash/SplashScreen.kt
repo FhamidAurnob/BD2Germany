@@ -61,18 +61,18 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bd2germany.app.ui.theme.BD2GermanyTheme
-import com.bd2germany.app.ui.theme.BdGreen
-import com.bd2germany.app.ui.theme.BdRed
-import com.bd2germany.app.ui.theme.Brand
-import com.bd2germany.app.ui.theme.DeGold
-import com.bd2germany.app.ui.theme.DeRed
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
+import com.bd2germany.app.ui.theme.LightPalette
+import com.bd2germany.app.ui.theme.RedOnNavy
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.sin
 import kotlin.random.Random
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+
+/** The red dot of the logo (docs/favicon.svg). */
+private val DestinationRed = Color(0xFFD7193A)
 
 private data class Star(val x: Float, val y: Float, val radius: Float, val phase: Float)
 
@@ -125,7 +125,7 @@ fun SplashScreen(onFinished: () -> Unit) {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Brand.nightSky),
+            .background(LightPalette.navy),
     ) {
         // Twinkling stars across the whole screen
         Canvas(Modifier.fillMaxSize()) {
@@ -155,8 +155,8 @@ fun SplashScreen(onFinished: () -> Unit) {
 
             Text(
                 text = buildAnnotatedString {
-                    withStyle(SpanStyle(color = BdGreen)) { append("BD") }
-                    withStyle(SpanStyle(color = DeGold)) { append("2") }
+                    withStyle(SpanStyle(color = Color.White)) { append("BD") }
+                    withStyle(SpanStyle(color = RedOnNavy)) { append("2") }
                     withStyle(SpanStyle(color = Color.White)) { append("Germany") }
                 },
                 style = MaterialTheme.typography.displaySmall.copy(fontSize = 40.sp),
@@ -186,7 +186,7 @@ fun SplashScreen(onFinished: () -> Unit) {
         Text(
             text = buildAnnotatedString {
                 withStyle(SpanStyle(color = Color.White.copy(alpha = 0.55f))) { append("Made by ") }
-                withStyle(SpanStyle(color = DeGold, fontWeight = FontWeight.SemiBold)) { append("Fhamid") }
+                withStyle(SpanStyle(color = Color.White, fontWeight = FontWeight.SemiBold)) { append("Fhamid") }
             },
             style = MaterialTheme.typography.labelLarge.copy(letterSpacing = 1.sp),
             modifier = Modifier
@@ -229,24 +229,23 @@ private fun FlightRoute(progress: Float, landing: Float, pulse: Float, modifier:
         if (travelled > 0f) {
             val flown = Path()
             measure.getSegment(0f, travelled, flown, true)
-            drawPath(flown, color = DeGold.copy(alpha = 0.22f), style = Stroke(width = 10.dp.toPx(), cap = StrokeCap.Round))
+            drawPath(flown, color = Color.White.copy(alpha = 0.14f), style = Stroke(width = 10.dp.toPx(), cap = StrokeCap.Round))
             drawPath(
                 flown,
-                color = DeGold,
+                color = Color.White,
                 style = Stroke(width = 2.5.dp.toPx(), cap = StrokeCap.Round, pathEffect = PathEffect.dashPathEffect(floatArrayOf(18f, 12f))),
             )
         }
 
-        // Bangladesh: green disc with red sun, always pulsing
-        pulseRing(start, BdGreen, pulse)
-        drawCircle(BdGreen, radius = 14.dp.toPx(), center = start)
-        drawCircle(BdRed, radius = 6.5.dp.toPx(), center = start.copy(x = start.x - 1.dp.toPx()))
+        // Bangladesh: a white ring, always pulsing
+        pulseRing(start, Color.White, pulse)
+        drawCircle(Color.White, radius = 11.dp.toPx(), center = start)
+        drawCircle(LightPalette.navy, radius = 6.5.dp.toPx(), center = start)
 
-        // Germany: lights up gold when the plane lands
+        // Germany: lights up red when the plane lands
         val landScale = 0.55f + 0.45f * landing
-        if (landing > 0f) pulseRing(end, DeGold, pulse)
-        drawCircle(DeGold.copy(alpha = 0.35f + 0.65f * landing), radius = 12.dp.toPx() * landScale, center = end)
-        drawCircle(DeRed.copy(alpha = landing), radius = 5.dp.toPx() * landScale, center = end)
+        if (landing > 0f) pulseRing(end, RedOnNavy, pulse)
+        drawCircle(DestinationRed.copy(alpha = 0.35f + 0.65f * landing), radius = 13.dp.toPx() * landScale, center = end)
 
         drawLabel(textMeasurer, "BANGLADESH", start + Offset(0f, 26.dp.toPx()), labelStyle)
         drawLabel(textMeasurer, "GERMANY", end + Offset(0f, 24.dp.toPx()), labelStyle.copy(color = labelStyle.color.copy(alpha = 0.3f + 0.55f * landing)))
@@ -288,7 +287,7 @@ private fun DrawScope.drawLabel(
 @Composable
 private fun LoadingDots(twinkle: Float, modifier: Modifier = Modifier) {
     Row(modifier, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        listOf(BdGreen, DeGold, BdRed).forEachIndexed { i, c ->
+        listOf(Color.White, RedOnNavy, Color.White).forEachIndexed { i, c ->
             val a = 0.3f + 0.7f * abs(sin(twinkle * 1.5f + i * 0.8f))
             Box(
                 Modifier

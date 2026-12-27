@@ -73,13 +73,15 @@ import com.bd2germany.app.domain.AssistantMode
 import com.bd2germany.app.domain.AssistantSearch
 import com.bd2germany.app.domain.OfficialFact
 import com.bd2germany.app.ui.components.DaadCredit
-import com.bd2germany.app.ui.components.GradientButton
+import com.bd2germany.app.ui.components.PrimaryButton
 import com.bd2germany.app.ui.components.ScreenScaffold
 import com.bd2germany.app.ui.programs.BrandChip
 import com.bd2germany.app.ui.programs.InfoCard
-import com.bd2germany.app.ui.theme.BdGreen
 import com.bd2germany.app.ui.theme.InkMuted
 import com.bd2germany.app.ui.theme.Outline
+import com.bd2germany.app.ui.theme.Primary
+import com.bd2germany.app.ui.theme.PrimarySoft
+import com.bd2germany.app.ui.theme.Warn
 import com.bd2germany.app.ui.web.LocalOpenWeb
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -108,9 +110,6 @@ private fun hint(mode: AssistantMode) = when (mode) {
         examples = listOf("I have a BSc in Computer Science, CGPA 3.4, IELTS 7. Which master's fits?", "Master's in textile engineering, CGPA 3.1, IELTS 6.5"),
     )
 }
-
-private val Warning = Color(0xFFB45309)
-private val LinkBlue = Color(0xFF1D4ED8)
 
 /** Answers about studying in Germany. Official facts and AI advice are always shown apart. */
 @Composable
@@ -175,7 +174,7 @@ private fun AskForm(draft: AssistantDraft, state: AssistantState, onSend: (Strin
         Field(draft.question, hint.question, lines = 2..5, max = AssistantSearch.MAX_QUESTION, error = missing && !mode.needsDoc) { draft.question = it; missing = false }
         if (missing) Text(if (mode.needsDoc) "Paste your text first." else "Type a question first.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
         Spacer(Modifier.height(12.dp))
-        GradientButton(
+        PrimaryButton(
             text = if (mode.needsDoc) "Get feedback" else "Ask",
             loading = state.busy,
             onClick = { if ((if (mode.needsDoc) draft.doc else draft.question).isBlank()) missing = true else onSend(draft.question) },
@@ -200,7 +199,7 @@ private fun AskForm(draft: AssistantDraft, state: AssistantState, onSend: (Strin
 @Composable
 private fun Turn(turn: AssistantTurn, onOpenProgram: (String) -> Unit, onOpenGuide: (String) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Surface(shape = RoundedCornerShape(20.dp), color = BdGreen.copy(alpha = 0.10f), modifier = Modifier.fillMaxWidth()) {
+        Surface(shape = RoundedCornerShape(12.dp), color = PrimarySoft, modifier = Modifier.fillMaxWidth()) {
             Column(Modifier.padding(14.dp)) {
                 Text(turn.mode.label, style = MaterialTheme.typography.labelMedium, color = InkMuted)
                 if (turn.question.isNotEmpty()) Text(turn.question, style = MaterialTheme.typography.bodyLarge)
@@ -211,7 +210,7 @@ private fun Turn(turn: AssistantTurn, onOpenProgram: (String) -> Unit, onOpenGui
         val reply = turn.reply
         if (reply == null) {
             Row(Modifier.padding(8.dp).semantics { liveRegion = LiveRegionMode.Polite }, verticalAlignment = Alignment.CenterVertically) {
-                CircularProgressIndicator(color = BdGreen, strokeWidth = 2.dp, modifier = Modifier.size(20.dp))
+                CircularProgressIndicator(color = Primary, strokeWidth = 2.dp, modifier = Modifier.size(20.dp))
                 Spacer(Modifier.width(12.dp))
                 Text("Checking the sources and writing an answer…", style = MaterialTheme.typography.bodyMedium, color = InkMuted)
             }
@@ -294,7 +293,7 @@ private fun Programs(icon: ImageVector, title: String, programs: List<Program>, 
         Column {
             programs.forEach { p ->
                 Column(Modifier.fillMaxWidth().clickable { onOpen(p.id) }.padding(vertical = 6.dp)) {
-                    Text(p.name, style = MaterialTheme.typography.labelLarge, color = LinkBlue)
+                    Text(p.name, style = MaterialTheme.typography.labelLarge, color = Primary)
                     Small("${p.university}, ${p.city}${if (p.fromDaad) " · Source: DAAD" else ""}")
                 }
             }
@@ -313,7 +312,7 @@ private fun ColumnScope.AdviceText(text: String) {
         val item = bullet.find(line)
         if (item != null) {
             Row(Modifier.padding(start = 4.dp, bottom = 6.dp)) {
-                Text(item.groupValues[1].ifEmpty { "•" }, style = MaterialTheme.typography.bodyMedium, color = BdGreen, modifier = Modifier.width(22.dp))
+                Text(item.groupValues[1].ifEmpty { "•" }, style = MaterialTheme.typography.bodyMedium, color = Primary, modifier = Modifier.width(22.dp))
                 Text(bold(item.groupValues[2]), style = MaterialTheme.typography.bodyMedium)
             }
         } else {
@@ -335,10 +334,10 @@ private fun Notice(text: String) {
     Text(
         text,
         style = MaterialTheme.typography.bodyMedium,
-        color = Warning,
+        color = Warn,
         modifier = Modifier
             .fillMaxWidth()
-            .background(Warning.copy(alpha = 0.10f), RoundedCornerShape(12.dp))
+            .background(Warn.copy(alpha = 0.10f), RoundedCornerShape(8.dp))
             .padding(12.dp),
     )
 }
@@ -350,7 +349,7 @@ private fun Small(text: String) = Text(text, style = MaterialTheme.typography.bo
 private fun LinkText(text: String, onClick: () -> Unit) = Text(
     text,
     style = MaterialTheme.typography.labelLarge,
-    color = LinkBlue,
+    color = Primary,
     modifier = Modifier.fillMaxWidth().clickable(onClick = onClick).padding(vertical = 8.dp),
 )
 
@@ -362,7 +361,7 @@ private fun Field(value: String, hint: String, lines: IntRange, max: Int, error:
     minLines = lines.first,
     maxLines = lines.last,
     isError = error,
-    shape = RoundedCornerShape(16.dp),
-    colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = BdGreen, unfocusedBorderColor = Outline, cursorColor = BdGreen),
+    shape = RoundedCornerShape(12.dp),
+    colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = Primary, unfocusedBorderColor = Outline, cursorColor = Primary),
     modifier = Modifier.fillMaxWidth(),
 )

@@ -23,7 +23,7 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.bd2germany.app.BD2GermanyApplication
-import com.bd2germany.app.ui.theme.BdGreen
+import com.bd2germany.app.ui.theme.Primary
 import com.bd2germany.app.update.ReleaseInfo
 import com.bd2germany.app.update.UpdateConfig
 import com.bd2germany.app.update.UpdateState
@@ -40,7 +40,7 @@ fun UpdateDialog() {
         UpdateState.UpToDate -> InfoDialog("You're up to date", "You have the latest version of BD2Germany.") { updater.dismiss() }
         is UpdateState.Available -> AlertDialog(
             onDismissRequest = { updater.dismiss() },
-            icon = { Icon(Icons.Outlined.SystemUpdate, contentDescription = null, tint = BdGreen) },
+            icon = { Icon(Icons.Outlined.SystemUpdate, contentDescription = null, tint = Primary) },
             title = { Text("Update available: ${s.release.version}") },
             text = { ReleaseText(s.release) },
             confirmButton = { TextButton(onClick = { updater.download() }) { Text("Update now") } },
@@ -53,11 +53,11 @@ fun UpdateDialog() {
         )
         is UpdateState.Downloading -> AlertDialog(
             onDismissRequest = {},
-            icon = { Icon(Icons.Outlined.SystemUpdate, contentDescription = null, tint = BdGreen) },
+            icon = { Icon(Icons.Outlined.SystemUpdate, contentDescription = null, tint = Primary) },
             title = { Text("Downloading ${s.release.version}") },
             text = {
                 Column {
-                    LinearProgressIndicator(progress = { s.progress }, modifier = Modifier.fillMaxWidth(), color = BdGreen)
+                    LinearProgressIndicator(progress = { s.progress }, modifier = Modifier.fillMaxWidth(), color = Primary)
                     Spacer(Modifier.height(8.dp))
                     Text("${(s.progress * 100).toInt()}%", style = MaterialTheme.typography.bodySmall)
                 }

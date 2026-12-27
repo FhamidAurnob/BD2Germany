@@ -5,6 +5,7 @@ import android.widget.Toast
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -64,8 +65,10 @@ import com.bd2germany.app.ui.components.TtsHelpCard
 import com.bd2germany.app.ui.components.rememberTextToSpeech
 import com.bd2germany.app.ui.components.rememberVoiceMissing
 import com.bd2germany.app.ui.programs.BrandChip
-import com.bd2germany.app.ui.theme.BdGreen
 import com.bd2germany.app.ui.theme.InkMuted
+import com.bd2germany.app.ui.theme.Outline
+import com.bd2germany.app.ui.theme.Primary
+import com.bd2germany.app.ui.theme.Warn
 import java.util.Locale
 
 private data class ShownPhrase(val category: PhraseCategory, val phrase: Phrase)
@@ -113,7 +116,7 @@ fun PhrasesScreen(onBack: () -> Unit) {
 
     ScreenScaffold(
         title = "German for daily life",
-        subtitle = if (all == null) "Loading…" else "${shown.size} phrases · tap 🔊 to listen",
+        subtitle = if (all == null) "Loading…" else "${shown.size} phrases · tap the speaker to listen",
         onBack = onBack,
         headerExtra = {
             TextField(
@@ -126,10 +129,10 @@ fun PhrasesScreen(onBack: () -> Unit) {
                 } else null,
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                shape = RoundedCornerShape(18.dp),
+                shape = RoundedCornerShape(12.dp),
                 colors = TextFieldDefaults.colors(
-                    focusedContainerColor = Color.White,
-                    unfocusedContainerColor = Color.White,
+                    focusedContainerColor = MaterialTheme.colorScheme.surface,
+                    unfocusedContainerColor = MaterialTheme.colorScheme.surface,
                     focusedIndicatorColor = Color.Transparent,
                     unfocusedIndicatorColor = Color.Transparent,
                 ),
@@ -140,7 +143,7 @@ fun PhrasesScreen(onBack: () -> Unit) {
         },
     ) {
         if (all == null) {
-            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = BdGreen) }
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = Primary) }
             return@ScreenScaffold
         }
 
@@ -197,9 +200,9 @@ private fun PhraseCard(phrase: Phrase, category: String?, onSpeak: () -> Unit, m
     val appear = remember { Animatable(0f) }
     LaunchedEffect(Unit) { appear.animateTo(1f, spring(dampingRatio = Spring.DampingRatioLowBouncy, stiffness = Spring.StiffnessMediumLow)) }
     Surface(
-        shape = RoundedCornerShape(18.dp),
+        shape = RoundedCornerShape(12.dp),
         color = MaterialTheme.colorScheme.surface,
-        shadowElevation = 1.dp,
+        border = BorderStroke(1.dp, Outline),
         modifier = modifier
             .fillMaxWidth()
             .graphicsLayer {
@@ -210,7 +213,7 @@ private fun PhraseCard(phrase: Phrase, category: String?, onSpeak: () -> Unit, m
         Row(Modifier.padding(start = 14.dp, top = 12.dp, bottom = 12.dp, end = 4.dp), verticalAlignment = Alignment.Top) {
             Column(Modifier.weight(1f)) {
                 if (category != null) {
-                    Text(category.uppercase(), style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp, letterSpacing = 0.8.sp), color = BdGreen)
+                    Text(category.uppercase(), style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp, letterSpacing = 0.8.sp), color = Primary)
                     Spacer(Modifier.height(2.dp))
                 }
                 Text(phrase.german, style = MaterialTheme.typography.titleMedium)
@@ -218,7 +221,7 @@ private fun PhraseCard(phrase: Phrase, category: String?, onSpeak: () -> Unit, m
                 Text(
                     "/ ${phrase.pronunciation} /",
                     style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, fontStyle = FontStyle.Italic),
-                    color = Color(0xFFB7791F),
+                    color = Warn,
                 )
                 Spacer(Modifier.height(4.dp))
                 LangLine("EN", phrase.english)
@@ -228,10 +231,10 @@ private fun PhraseCard(phrase: Phrase, category: String?, onSpeak: () -> Unit, m
                 Box(
                     Modifier
                         .size(34.dp)
-                        .clip(RoundedCornerShape(10.dp))
-                        .background(BdGreen.copy(alpha = 0.12f)),
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(Primary.copy(alpha = 0.12f)),
                     contentAlignment = Alignment.Center,
-                ) { Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = "Listen", tint = BdGreen, modifier = Modifier.size(18.dp)) }
+                ) { Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = "Listen", tint = Primary, modifier = Modifier.size(18.dp)) }
             }
         }
     }

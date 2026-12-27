@@ -3,6 +3,7 @@ package com.bd2germany.app.ui.ects
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
@@ -52,7 +53,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
@@ -66,11 +66,13 @@ import com.bd2germany.app.domain.EctsCalculator
 import com.bd2germany.app.ui.components.ScreenScaffold
 import com.bd2germany.app.ui.programs.BrandChip
 import com.bd2germany.app.ui.programs.InfoCard
-import com.bd2germany.app.ui.theme.BdGreen
-import com.bd2germany.app.ui.theme.DeGold
-import com.bd2germany.app.ui.theme.DeRed
+import com.bd2germany.app.ui.theme.Danger
+import com.bd2germany.app.ui.theme.Good
 import com.bd2germany.app.ui.theme.InkMuted
+import com.bd2germany.app.ui.theme.OnPrimary
 import com.bd2germany.app.ui.theme.Outline
+import com.bd2germany.app.ui.theme.Primary
+import com.bd2germany.app.ui.theme.Warn
 
 private fun fmt(v: Double): String = if (v % 1.0 == 0.0) v.toInt().toString() else String.format(java.util.Locale.US, "%.1f", v)
 
@@ -79,7 +81,7 @@ fun EctsScreen(onBack: () -> Unit, vm: EctsViewModel = viewModel()) {
     val s by vm.state.collectAsStateWithLifecycle()
     val factor = s.factor
 
-    ScreenScaffold(title = "ECTS matcher", subtitle = "Compare your courses with a program's requirements", onBack = onBack) {
+    ScreenScaffold(title = "ECTS matcher", subtitle = "Compare your courses with a programme's requirements", onBack = onBack) {
         Column(
             Modifier
                 .fillMaxSize()
@@ -93,19 +95,19 @@ fun EctsScreen(onBack: () -> Unit, vm: EctsViewModel = viewModel()) {
             InfoCard(Icons.Outlined.SwapHoriz, "1. Convert your credits") {
                 SmallNumberField("Total credits of your bachelor's", s.totalCredits, Modifier.fillMaxWidth(), vm::setTotalCredits)
                 Spacer(Modifier.height(10.dp))
-                Surface(shape = RoundedCornerShape(14.dp), color = BdGreen.copy(alpha = 0.10f), modifier = Modifier.fillMaxWidth()) {
+                Surface(shape = RoundedCornerShape(8.dp), color = Primary.copy(alpha = 0.10f), modifier = Modifier.fillMaxWidth()) {
                     Text(
                         if (factor != null) "1 credit = ${String.format(java.util.Locale.US, "%.3f", factor)} ECTS  ·  whole bachelor's = ${fmt(EctsCalculator.BACHELOR_ECTS)} ECTS (Germany counts it as 180, whether it took 3 or 4 years)"
                         else "Enter your bachelor's total credits",
                         style = MaterialTheme.typography.labelLarge,
-                        color = BdGreen,
+                        color = Primary,
                         modifier = Modifier.padding(12.dp),
                     )
                 }
             }
 
-            InfoCard(Icons.Outlined.Rule, "2. Program requirements") {
-                Text("Start from a typical template, then edit to match the program's official list.", style = MaterialTheme.typography.bodyMedium, color = InkMuted)
+            InfoCard(Icons.Outlined.Rule, "2. Programme requirements") {
+                Text("Start from a typical template, then edit to match the programme's official list.", style = MaterialTheme.typography.bodyMedium, color = InkMuted)
                 Spacer(Modifier.height(10.dp))
                 Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     ectsTemplates.forEach { t -> BrandChip(t.name, false) { vm.applyTemplate(t) } }
@@ -145,13 +147,13 @@ private fun MatchSummary(percent: Int, hasRequirements: Boolean) {
     val animated by animateFloatAsState(percent / 100f, tween(700), label = "match")
     val color by animateColorAsState(
         when {
-            percent >= 90 -> BdGreen
-            percent >= 60 -> DeGold
-            else -> DeRed
+            percent >= 90 -> Good
+            percent >= 60 -> Warn
+            else -> Danger
         },
         label = "match-color",
     )
-    Surface(shape = RoundedCornerShape(24.dp), color = MaterialTheme.colorScheme.surface, shadowElevation = 2.dp, modifier = Modifier.fillMaxWidth()) {
+    Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.surface, border = BorderStroke(1.dp, Outline), modifier = Modifier.fillMaxWidth()) {
         Row(Modifier.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(96.dp), contentAlignment = Alignment.Center) {
                 Canvas(Modifier.fillMaxSize()) {
@@ -184,10 +186,10 @@ private fun MatchSummary(percent: Int, hasRequirements: Boolean) {
 @Composable
 private fun CategoryRow(m: EctsCalculator.CategoryMatch, onRemove: () -> Unit) {
     val progress by animateFloatAsState(m.progress, tween(600), label = "cat-progress")
-    val color = if (m.isMet) BdGreen else if (m.progress >= 0.5f) DeGold else DeRed
+    val color = if (m.isMet) Good else if (m.progress >= 0.5f) Warn else Danger
     Column(Modifier.padding(vertical = 6.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            if (m.isMet) Icon(Icons.Outlined.CheckCircle, contentDescription = "Met", tint = BdGreen, modifier = Modifier.size(18.dp).padding(end = 2.dp))
+            if (m.isMet) Icon(Icons.Outlined.CheckCircle, contentDescription = "Met", tint = Good, modifier = Modifier.size(18.dp).padding(end = 2.dp))
             Text(m.category.name, style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
             Text("${fmt(m.matchedEcts)} / ${fmt(m.category.requiredEcts)} ECTS", style = MaterialTheme.typography.labelMedium, color = color)
             IconButton(onClick = onRemove, modifier = Modifier.size(32.dp)) {
@@ -242,7 +244,7 @@ private fun AddCourseForm(categories: List<EctsCalculator.Category>, onAdd: (Str
     Spacer(Modifier.height(8.dp))
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Box(Modifier.weight(1f)) {
-            OutlinedButton(onClick = { menuOpen = true }, shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth()) {
+            OutlinedButton(onClick = { menuOpen = true }, shape = RoundedCornerShape(8.dp), modifier = Modifier.fillMaxWidth()) {
                 Text(selected?.name ?: "Choose requirement", color = if (selected == null) InkMuted else MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f), maxLines = 1)
                 Icon(Icons.Outlined.ArrowDropDown, contentDescription = null, tint = InkMuted)
             }
@@ -266,8 +268,8 @@ private fun AddButton(enabled: Boolean, onClick: () -> Unit) {
     FilledIconButton(
         onClick = onClick,
         enabled = enabled,
-        colors = IconButtonDefaults.filledIconButtonColors(containerColor = BdGreen, contentColor = Color.White),
-        shape = RoundedCornerShape(14.dp),
+        colors = IconButtonDefaults.filledIconButtonColors(containerColor = Primary, contentColor = OnPrimary),
+        shape = RoundedCornerShape(8.dp),
         modifier = Modifier.size(52.dp),
     ) { Icon(Icons.Outlined.Add, contentDescription = "Add") }
 }
@@ -279,8 +281,8 @@ private fun SmallTextField(label: String, value: String, modifier: Modifier = Mo
         onValueChange = onChange,
         label = { Text(label, maxLines = 1) },
         singleLine = true,
-        shape = RoundedCornerShape(14.dp),
-        colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = BdGreen, focusedLabelColor = BdGreen, unfocusedBorderColor = Outline, cursorColor = BdGreen),
+        shape = RoundedCornerShape(8.dp),
+        colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = Primary, focusedLabelColor = Primary, unfocusedBorderColor = Outline, cursorColor = Primary),
         modifier = modifier,
     )
 }
@@ -293,8 +295,8 @@ private fun SmallNumberField(label: String, value: String, modifier: Modifier = 
         label = { Text(label, maxLines = 1) },
         singleLine = true,
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-        shape = RoundedCornerShape(14.dp),
-        colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = BdGreen, focusedLabelColor = BdGreen, unfocusedBorderColor = Outline, cursorColor = BdGreen),
+        shape = RoundedCornerShape(8.dp),
+        colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = Primary, focusedLabelColor = Primary, unfocusedBorderColor = Outline, cursorColor = Primary),
         modifier = modifier,
     )
 }

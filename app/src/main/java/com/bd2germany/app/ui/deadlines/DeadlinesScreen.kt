@@ -5,6 +5,7 @@ import android.os.Build
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -50,7 +51,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -74,15 +74,18 @@ import com.bd2germany.app.ui.finder.StatusTag
 import com.bd2germany.app.ui.programs.InfoCard
 import com.bd2germany.app.ui.programs.KeyValue
 import com.bd2germany.app.ui.programs.Tag
-import com.bd2germany.app.ui.theme.BdGreen
-import com.bd2germany.app.ui.theme.DeRed
+import com.bd2germany.app.ui.theme.Danger
+import com.bd2germany.app.ui.theme.Good
 import com.bd2germany.app.ui.theme.InkMuted
+import com.bd2germany.app.ui.theme.OnPrimary
+import com.bd2germany.app.ui.theme.Outline
+import com.bd2germany.app.ui.theme.Primary
+import com.bd2germany.app.ui.theme.Warn
 import java.time.LocalDate
 import java.time.YearMonth
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-private val Amber = Color(0xFF9A5B00)
 private val MonthName: DateTimeFormatter = DateTimeFormatter.ofPattern("MMMM yyyy", Locale.ENGLISH)
 
 /** uni-assist needs 4 to 6 weeks and advises applying about 8 weeks before the deadline. */
@@ -219,16 +222,16 @@ fun DeadlinesScreen(onBack: () -> Unit, onOpenProgram: (String) -> Unit) {
                 }
             }
             item(key = "own") {
-                TextButton(onClick = { adding = true }) { Text("Add your own reminder", color = BdGreen) }
+                TextButton(onClick = { adding = true }) { Text("Add your own reminder", color = Primary) }
             }
             // Reminders can arrive from the website before this phone was asked for permission.
             if (reminders.any { it.date >= today } && !ReminderAlarm.canNotify(context) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 item(key = "permission") {
-                    TextButton(onClick = { askPermission.launch(Manifest.permission.POST_NOTIFICATIONS) }) { Text("Allow notifications to get your reminders on this phone", color = DeRed) }
+                    TextButton(onClick = { askPermission.launch(Manifest.permission.POST_NOTIFICATIONS) }) { Text("Allow notifications to get your reminders on this phone", color = Danger) }
                 }
             }
             if (day != null) {
-                item(key = "day") { TextButton(onClick = { day = null }) { Text("Show all dates", color = BdGreen) } }
+                item(key = "day") { TextButton(onClick = { day = null }) { Text("Show all dates", color = Primary) } }
             }
             if (loaded != null && shown.isEmpty()) {
                 item(key = "empty") { Text("No upcoming deadlines match these filters.", style = MaterialTheme.typography.bodyMedium, color = InkMuted) }
@@ -303,18 +306,18 @@ private fun MonthCalendar(month: YearMonth, today: LocalDate, selected: LocalDat
 
 @Composable
 private fun DayCell(date: LocalDate?, isToday: Boolean, isSelected: Boolean, count: Int, onDay: (LocalDate) -> Unit, modifier: Modifier) {
-    val shape = RoundedCornerShape(10.dp)
+    val shape = RoundedCornerShape(8.dp)
     var m = modifier.padding(2.dp).height(44.dp).clip(shape)
     if (isToday) m = m.border(1.dp, InkMuted, shape)
     if (date != null && count > 0) {
-        m = m.background(if (isSelected) BdGreen else BdGreen.copy(alpha = 0.16f))
+        m = m.background(if (isSelected) Primary else Primary.copy(alpha = 0.16f))
             .clickable { onDay(date) }
             .semantics { contentDescription = "${Deadlines.format(date)}, $count deadline${if (count == 1) "" else "s"}" }
     }
     Box(m, contentAlignment = Alignment.Center) {
         if (date != null) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                val color = if (isSelected) Color.White else MaterialTheme.colorScheme.onSurface
+                val color = if (isSelected) OnPrimary else MaterialTheme.colorScheme.onSurface
                 Text("${date.dayOfMonth}", style = MaterialTheme.typography.bodyMedium, fontWeight = if (count > 0) FontWeight.Bold else FontWeight.Normal, color = color)
                 if (count > 0) Text("$count", style = MaterialTheme.typography.labelMedium, color = color)
             }
@@ -325,10 +328,10 @@ private fun DayCell(date: LocalDate?, isToday: Boolean, isSelected: Boolean, cou
 @Composable
 private fun DeadlineCard(item: Item, today: LocalDate, reminderOn: Boolean, onToggle: () -> Unit, onOpen: (() -> Unit)?) {
     val left = Deadlines.daysBetween(today, item.closes)
-    val color = if (left <= 14) DeRed else if (left <= 45) Amber else MaterialTheme.colorScheme.onSurface
-    val shape = RoundedCornerShape(22.dp)
+    val color = if (left <= 14) Danger else if (left <= 45) Warn else MaterialTheme.colorScheme.onSurface
+    val shape = RoundedCornerShape(12.dp)
     Surface(
-        shape = shape, color = MaterialTheme.colorScheme.surface, shadowElevation = 2.dp,
+        shape = shape, color = MaterialTheme.colorScheme.surface, border = BorderStroke(1.dp, Outline),
         modifier = Modifier.fillMaxWidth().clip(shape).then(if (onOpen != null) Modifier.clickable(onClick = onOpen) else Modifier),
     ) {
         Row(Modifier.padding(16.dp)) {
@@ -355,7 +358,7 @@ private fun DeadlineCard(item: Item, today: LocalDate, reminderOn: Boolean, onTo
                     if (d == null) {
                         if (!item.isOwn) Tag("Your own date", InkMuted)
                     } else {
-                        if (item.facts?.isSourced == true) Tag(if (d.confirmed) "Named for this intake" else "Expected", if (d.confirmed) BdGreen else Amber)
+                        if (item.facts?.isSourced == true) Tag(if (d.confirmed) "Named for this intake" else "Expected", if (d.confirmed) Good else Warn)
                         else item.facts?.let { StatusTag(it) }
                     }
                 }
@@ -376,7 +379,7 @@ private fun DeadlineCard(item: Item, today: LocalDate, reminderOn: Boolean, onTo
                 Icon(
                     if (item.isOwn) Icons.Outlined.DeleteOutline else if (reminderOn) Icons.Filled.NotificationsActive else Icons.Outlined.NotificationsNone,
                     contentDescription = if (item.isOwn) "Remove reminder" else if (reminderOn) "Turn reminder off" else "Remind me",
-                    tint = if (reminderOn && !item.isOwn) BdGreen else InkMuted,
+                    tint = if (reminderOn && !item.isOwn) Primary else InkMuted,
                 )
             }
         }

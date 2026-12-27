@@ -1,6 +1,5 @@
 package com.bd2germany.app.data.universities
 
-import android.content.Context
 import android.net.Uri
 import com.bd2germany.app.data.remote.DataFiles
 import com.bd2germany.app.data.programs.Program
@@ -53,6 +52,8 @@ class UniversityRepository(private val programs: ProgramRepository, private val 
         /** Parses universities.json; throws if the file is broken. */
         fun parse(text: String, allPrograms: List<Program>): List<University> {
             val arr = JSONObject(text).getJSONArray("universities")
+            // Once per programme: reading a web address is slow, and there are thousands of pairs.
+            val programHosts = allPrograms.map { host(it.website) to it }
             return List(arr.length()) { i ->
                 val o = arr.getJSONObject(i)
                 val website = o.getString("website")
@@ -66,7 +67,7 @@ class UniversityRepository(private val programs: ProgramRepository, private val 
                     type = o.getString("type"),
                     website = website,
                     domains = domains,
-                    programs = allPrograms.filter { host(it.website) in hosts },
+                    programs = programHosts.filter { it.first in hosts }.map { it.second },
                 )
             }
         }

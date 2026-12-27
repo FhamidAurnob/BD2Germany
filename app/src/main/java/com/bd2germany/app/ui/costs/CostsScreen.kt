@@ -1,5 +1,6 @@
 package com.bd2germany.app.ui.costs
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -22,7 +23,15 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.AccountBalance
+import androidx.compose.material.icons.outlined.AddCircleOutline
 import androidx.compose.material.icons.outlined.ArrowDropDown
+import androidx.compose.material.icons.outlined.Badge
+import androidx.compose.material.icons.outlined.EditNote
+import androidx.compose.material.icons.outlined.Flight
+import androidx.compose.material.icons.outlined.HealthAndSafety
+import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.School
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -61,11 +70,14 @@ import com.bd2germany.app.domain.CostCalculator.formatBdt
 import com.bd2germany.app.domain.CostCalculator.formatEur
 import com.bd2germany.app.domain.CostCalculator.plain
 import com.bd2germany.app.ui.components.ScreenScaffold
-import com.bd2germany.app.ui.theme.BdGreen
-import com.bd2germany.app.ui.theme.BdRed
+import com.bd2germany.app.ui.theme.Accent
+import com.bd2germany.app.ui.theme.Danger
+import com.bd2germany.app.ui.theme.Good
 import com.bd2germany.app.ui.theme.InkMuted
-import com.bd2germany.app.ui.theme.Navy900
+import com.bd2germany.app.ui.theme.Navy
 import com.bd2germany.app.ui.theme.Outline
+import com.bd2germany.app.ui.theme.Primary
+import com.bd2germany.app.ui.theme.Warn
 import com.bd2germany.app.ui.web.LocalOpenWeb
 
 /** Full Germany budget in taka and euros; every amount can be changed and is remembered. */
@@ -83,7 +95,7 @@ fun CostsScreen(onBack: () -> Unit) {
     ScreenScaffold(title = "Germany cost calculator", subtitle = "What you need to have ready, in taka and euros", onBack = onBack) {
         val c = config
         if (c == null) {
-            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = BdGreen) }
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = Primary) }
         } else {
             CostsContent(c, cityRents, plan) { plan = it; app.costRepository.savePlan(it) }
         }
@@ -105,7 +117,10 @@ internal fun CostsContent(config: CostCalculator.Config, cityRents: Map<String, 
             SettingsCard(config, cityRents, plan, onPlan)
             config.groups.forEach { group ->
                 CostCard {
-                    Text("${group.icon}  ${group.title}", style = MaterialTheme.typography.titleLarge)
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        GroupIcon(group.id, 24)
+                        Text(group.title, style = MaterialTheme.typography.titleLarge)
+                    }
                     Spacer(Modifier.height(6.dp))
                     summary.lines.filter { it.item.group == group.id }.forEachIndexed { i, line ->
                         if (i > 0) HorizontalDivider(Modifier.padding(vertical = 10.dp), color = Outline)
@@ -114,13 +129,13 @@ internal fun CostsContent(config: CostCalculator.Config, cityRents: Map<String, 
                 }
             }
             Text("${config.note} Amounts last updated ${config.updated}.", style = MaterialTheme.typography.labelMedium, color = InkMuted)
-            OutlinedButton(onClick = { onPlan(Plan()) }, shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth()) {
-                Text("Reset to suggested amounts", color = BdGreen)
+            OutlinedButton(onClick = { onPlan(Plan()) }, shape = RoundedCornerShape(8.dp), modifier = Modifier.fillMaxWidth()) {
+                Text("Reset to suggested amounts", color = Primary)
             }
         }
         // The total stays in view while the student edits the lines above.
         Row(
-            Modifier.fillMaxWidth().background(Navy900).navigationBarsPadding().padding(horizontal = 20.dp, vertical = 12.dp),
+            Modifier.fillMaxWidth().background(Navy).navigationBarsPadding().padding(horizontal = 20.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text("Money to have ready", color = Color.White.copy(alpha = 0.8f), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
@@ -131,7 +146,7 @@ internal fun CostsContent(config: CostCalculator.Config, cityRents: Map<String, 
 
 @Composable
 private fun CostCard(content: @Composable () -> Unit) {
-    Surface(shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surface, shadowElevation = 1.dp, modifier = Modifier.fillMaxWidth()) {
+    Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.surface, border = BorderStroke(1.dp, Outline), modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp)) { content() }
     }
 }
@@ -143,18 +158,19 @@ private fun SummaryCard(config: CostCalculator.Config, s: CostCalculator.Summary
     Text(formatEur(s.eur), style = MaterialTheme.typography.titleMedium, color = InkMuted)
     Spacer(Modifier.height(12.dp))
     val spent = if (s.eur > 0) (s.spentEur / s.eur).toFloat().coerceIn(0f, 1f) else 0f
-    Box(Modifier.fillMaxWidth().height(10.dp).clip(CircleShape).background(BdGreen)) {
-        Box(Modifier.fillMaxWidth(spent).height(10.dp).background(BdRed))
+    Box(Modifier.fillMaxWidth().height(10.dp).clip(CircleShape).background(Primary)) {
+        Box(Modifier.fillMaxWidth(spent).height(10.dp).background(Accent))
     }
     Spacer(Modifier.height(10.dp))
-    SplitRow(BdRed, "You spend", s.spentEur, s)
-    SplitRow(BdGreen, "Stays yours (blocked account, rent deposit)", s.yoursEur, s)
+    SplitRow(Accent, "You spend", s.spentEur, s)
+    SplitRow(Primary, "Stays yours (blocked account, rent deposit)", s.yoursEur, s)
     HorizontalDivider(Modifier.padding(vertical = 10.dp), color = Outline)
     config.groups.forEach { g ->
         val eur = s.groupEur[g.id] ?: 0.0
         if (eur > 0) {
             Row(Modifier.fillMaxWidth().padding(vertical = 3.dp)) {
-                Text("${g.icon}  ${g.title}", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+                GroupIcon(g.id, 18)
+                Text(g.title, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
                 Text(formatBdt(s.bdt(eur)), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
             }
         }
@@ -167,7 +183,7 @@ private fun SummaryCard(config: CostCalculator.Config, s: CostCalculator.Summary
                 if (m.left >= 0) "${formatEur(m.left)} is left for food, phone and transport."
                 else "you are ${formatEur(-m.left)} short before food. Look for a cheaper room or city.",
             style = MaterialTheme.typography.bodyMedium,
-            color = if (m.left >= 0) InkMuted else BdRed,
+            color = if (m.left >= 0) InkMuted else Danger,
         )
     }
 }
@@ -202,7 +218,7 @@ private fun SettingsCard(config: CostCalculator.Config, cityRents: Map<String, D
     Text("City (sets the rent)", style = MaterialTheme.typography.labelLarge)
     Spacer(Modifier.height(4.dp))
     Box {
-        OutlinedButton(onClick = { menu = true }, shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth()) {
+        OutlinedButton(onClick = { menu = true }, shape = RoundedCornerShape(8.dp), modifier = Modifier.fillMaxWidth()) {
             Text(plan.city?.let(cityText) ?: average, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f))
             Icon(Icons.Outlined.ArrowDropDown, contentDescription = null, tint = InkMuted)
         }
@@ -223,7 +239,7 @@ private fun CostLine(line: CostCalculator.Line, s: CostCalculator.Summary, chang
     val toggle = { onChange { it.copy(on = !line.on) } }
     Column {
         Row(Modifier.fillMaxWidth().clickable(onClick = toggle), verticalAlignment = Alignment.CenterVertically) {
-            Checkbox(checked = line.on, onCheckedChange = { toggle() }, colors = CheckboxDefaults.colors(checkedColor = BdGreen))
+            Checkbox(checked = line.on, onCheckedChange = { toggle() }, colors = CheckboxDefaults.colors(checkedColor = Primary))
             Text(item.title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
             Text(
                 if (line.on) formatBdt(s.bdt(line.eur)) else "not included",
@@ -243,7 +259,7 @@ private fun CostLine(line: CostCalculator.Line, s: CostCalculator.Summary, chang
             }
         }
         Spacer(Modifier.height(6.dp))
-        val tint = if (item.official) BdGreen else Color(0xFF92600A)
+        val tint = if (item.official) Good else Warn
         Surface(shape = RoundedCornerShape(8.dp), color = tint.copy(alpha = 0.12f)) {
             Text(if (item.official) "Official" else "Estimate", style = MaterialTheme.typography.labelMedium, color = tint, modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp))
         }
@@ -256,7 +272,7 @@ private fun CostLine(line: CostCalculator.Line, s: CostCalculator.Summary, chang
 
 @Composable
 private fun SourceLink(text: String, onClick: () -> Unit) {
-    TextButton(onClick = onClick) { Text(text, style = MaterialTheme.typography.labelMedium, color = BdGreen) }
+    TextButton(onClick = onClick) { Text(text, style = MaterialTheme.typography.labelMedium, color = Primary) }
 }
 
 @Composable
@@ -267,8 +283,25 @@ private fun NumberField(label: String, value: String, modifier: Modifier = Modif
         label = { Text(label, maxLines = 1) },
         singleLine = true,
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-        shape = RoundedCornerShape(14.dp),
-        colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = BdGreen, focusedLabelColor = BdGreen, unfocusedBorderColor = Outline, cursorColor = BdGreen),
+        shape = RoundedCornerShape(8.dp),
+        colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = Primary, focusedLabelColor = Primary, unfocusedBorderColor = Outline, cursorColor = Primary),
         modifier = modifier,
     )
+}
+
+/** costs.json carries emojis for older app versions; the app now draws its own icons, like the website. */
+@Composable
+private fun GroupIcon(id: String, size: Int) {
+    val icon = when (id) {
+        "apply" -> Icons.Outlined.EditNote
+        "visa" -> Icons.Outlined.Badge
+        "funds" -> Icons.Outlined.AccountBalance
+        "insurance" -> Icons.Outlined.HealthAndSafety
+        "travel" -> Icons.Outlined.Flight
+        "home" -> Icons.Outlined.Home
+        "uni" -> Icons.Outlined.School
+        else -> Icons.Outlined.AddCircleOutline
+    }
+    Icon(icon, contentDescription = null, tint = Primary, modifier = Modifier.size(size.dp))
+    Spacer(Modifier.width(10.dp))
 }

@@ -33,7 +33,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
 import com.bd2germany.app.ui.components.ScreenScaffold
-import com.bd2germany.app.ui.theme.DeGold
+import com.bd2germany.app.ui.theme.Gold
 
 /**
  * Opens a web page inside the app. Provided by the nav graph so any screen can
@@ -122,7 +122,7 @@ fun WebScreen(url: String, title: String, onBack: () -> Unit) {
             if (progress in 0..99) {
                 LinearProgressIndicator(
                     progress = { progress / 100f },
-                    color = DeGold,
+                    color = Gold,
                     trackColor = Color.Transparent,
                     modifier = Modifier
                         .fillMaxWidth()

@@ -101,6 +101,8 @@ calculators, admission chances, guides and checklists, German phrases, the trans
 - **Look:** colours, light and dark mode are variables at the top of `docs/css/style.css`; the menu is `docs/js/nav.js`; shared
   parts (icons, page header, long lists) are in `docs/js/ui.js`. When you replace a data file, set its date in
   `docs/data/updated.json`, which the homepage shows as "Updated".
+- **The app has the same look:** its colours are in `app/src/main/java/com/bd2germany/app/ui/theme/Color.kt`, a copy of the
+  variables in `style.css`, and follow the phone's light or dark mode. Change both together.
 - **Try it locally:** run `python -m http.server` inside `docs/` and open http://localhost:8000.
 - **Translator on the web:** Chrome's on-device Translator where the browser supports it, otherwise the free
   MyMemory service (limited per day). Voice input uses the browser's speech recognition (Chrome or Edge);

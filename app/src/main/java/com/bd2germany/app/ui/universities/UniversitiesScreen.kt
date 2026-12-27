@@ -2,6 +2,7 @@ package com.bd2germany.app.ui.universities
 
 import android.content.Intent
 import android.net.Uri
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -55,15 +56,16 @@ import com.bd2germany.app.BD2GermanyApplication
 import com.bd2germany.app.data.universities.University
 import com.bd2germany.app.ui.components.DaadCredit
 import com.bd2germany.app.ui.components.DaadLinkCard
-import com.bd2germany.app.ui.components.GradientButton
+import com.bd2germany.app.ui.components.PrimaryButton
 import com.bd2germany.app.ui.components.ScreenScaffold
 import com.bd2germany.app.ui.programs.BrandChip
 import com.bd2germany.app.ui.programs.InfoCard
 import com.bd2germany.app.ui.programs.KeyValue
 import com.bd2germany.app.ui.programs.Tag
 import com.bd2germany.app.ui.programs.UniversityBadge
-import com.bd2germany.app.ui.theme.BdGreen
 import com.bd2germany.app.ui.theme.InkMuted
+import com.bd2germany.app.ui.theme.Outline
+import com.bd2germany.app.ui.theme.Primary
 
 @Composable
 fun UniversitiesScreen(onBack: () -> Unit, onOpenUniversity: (String) -> Unit) {
@@ -98,10 +100,10 @@ fun UniversitiesScreen(onBack: () -> Unit, onOpenUniversity: (String) -> Unit) {
                     { IconButton(onClick = { query = "" }) { Icon(Icons.Outlined.Close, contentDescription = "Clear") } }
                 } else null,
                 singleLine = true,
-                shape = RoundedCornerShape(18.dp),
+                shape = RoundedCornerShape(12.dp),
                 colors = TextFieldDefaults.colors(
-                    focusedContainerColor = Color.White,
-                    unfocusedContainerColor = Color.White,
+                    focusedContainerColor = MaterialTheme.colorScheme.surface,
+                    unfocusedContainerColor = MaterialTheme.colorScheme.surface,
                     focusedIndicatorColor = Color.Transparent,
                     unfocusedIndicatorColor = Color.Transparent,
                 ),
@@ -112,7 +114,7 @@ fun UniversitiesScreen(onBack: () -> Unit, onOpenUniversity: (String) -> Unit) {
         },
     ) {
         if (all == null) {
-            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = BdGreen) }
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = Primary) }
             return@ScreenScaffold
         }
         Column(Modifier.padding(vertical = 10.dp)) {
@@ -122,7 +124,7 @@ fun UniversitiesScreen(onBack: () -> Unit, onOpenUniversity: (String) -> Unit) {
                     .padding(horizontal = 16.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                BrandChip("Has programs in app", withPrograms) { withPrograms = !withPrograms }
+                BrandChip("Has programmes in app", withPrograms) { withPrograms = !withPrograms }
                 list.map { it.type }.distinct().sorted().forEach { t -> BrandChip(t, type == t) { type = if (type == t) null else t } }
             }
             Spacer(Modifier.height(8.dp))
@@ -160,12 +162,12 @@ fun UniversitiesScreen(onBack: () -> Unit, onOpenUniversity: (String) -> Unit) {
 @Composable
 private fun UniversityRow(u: University, modifier: Modifier = Modifier, onClick: () -> Unit) {
     Surface(
-        shape = RoundedCornerShape(20.dp),
+        shape = RoundedCornerShape(12.dp),
         color = MaterialTheme.colorScheme.surface,
-        shadowElevation = 1.dp,
+        border = BorderStroke(1.dp, Outline),
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(20.dp))
+            .clip(RoundedCornerShape(12.dp))
             .clickable(onClick = onClick),
     ) {
         Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -180,7 +182,7 @@ private fun UniversityRow(u: University, modifier: Modifier = Modifier, onClick:
                 }
                 if (u.programs.isNotEmpty()) {
                     Spacer(Modifier.height(6.dp))
-                    Tag("${u.programs.size} program${if (u.programs.size == 1) "" else "s"} in app", BdGreen)
+                    Tag("${u.programs.size} programme${if (u.programs.size == 1) "" else "s"} in app", Primary)
                 }
             }
             Icon(Icons.Outlined.ChevronRight, contentDescription = null, tint = InkMuted)
@@ -202,7 +204,7 @@ fun UniversityDetailScreen(
 
     ScreenScaffold(title = u?.name ?: "University", subtitle = u?.location, onBack = onBack) {
         if (u == null) {
-            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = BdGreen) }
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = Primary) }
             return@ScreenScaffold
         }
         LazyColumn(
@@ -221,7 +223,7 @@ fun UniversityDetailScreen(
                 }
             }
             item {
-                GradientButton(
+                PrimaryButton(
                     text = "Visit university website",
                     onClick = { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(u.website))) },
                 )
@@ -235,19 +237,19 @@ fun UniversityDetailScreen(
             }
             item {
                 Text(
-                    if (u.programs.isEmpty()) "Programs" else "Programs in this app (${u.programs.size})",
+                    if (u.programs.isEmpty()) "Programmes" else "Programmes in this app (${u.programs.size})",
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.padding(top = 6.dp),
                 )
             }
             if (u.programs.isEmpty()) {
                 item {
-                    Surface(shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.surface) {
+                    Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.surface) {
                         Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
                             Icon(Icons.Outlined.Language, contentDescription = null, tint = InkMuted)
                             Spacer(Modifier.width(10.dp))
                             Text(
-                                "We don't have this university's programs yet. Check its website, or search for it on DAAD below.",
+                                "We don't have this university's programmes yet. Check its website, or search for it on DAAD below.",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = InkMuted,
                             )
@@ -263,12 +265,12 @@ fun UniversityDetailScreen(
             }
             items(u.programs, key = { it.id }) { p ->
                 Surface(
-                    shape = RoundedCornerShape(18.dp),
+                    shape = RoundedCornerShape(12.dp),
                     color = MaterialTheme.colorScheme.surface,
-                    shadowElevation = 1.dp,
+                    border = BorderStroke(1.dp, Outline),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(18.dp))
+                        .clip(RoundedCornerShape(12.dp))
                         .clickable { onOpenProgram(p.id) },
                 ) {
                     Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -276,8 +278,8 @@ fun UniversityDetailScreen(
                             Text(p.name, style = MaterialTheme.typography.titleMedium)
                             Spacer(Modifier.height(6.dp))
                             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                Tag(p.degree.name, BdGreen)
-                                p.intakes.forEach { Tag(it.name, Color(0xFF6366F1)) }
+                                Tag(p.degree.name, Primary)
+                                p.intakes.forEach { Tag(it.name, Primary) }
                             }
                         }
                         Icon(Icons.Outlined.ChevronRight, contentDescription = null, tint = InkMuted)

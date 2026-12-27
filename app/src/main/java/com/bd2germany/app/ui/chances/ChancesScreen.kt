@@ -33,8 +33,6 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -55,23 +53,26 @@ import com.bd2germany.app.data.programs.Program
 import com.bd2germany.app.data.programs.ProgramDetails
 import com.bd2germany.app.domain.ChanceEstimator
 import com.bd2germany.app.domain.ChanceEstimator.Level
+import com.bd2germany.app.ui.components.AppSwitch
 import com.bd2germany.app.ui.components.ScreenScaffold
 import com.bd2germany.app.ui.components.toDecimal
 import com.bd2germany.app.ui.programs.BrandChip
 import com.bd2germany.app.ui.programs.InfoCard
 import com.bd2germany.app.ui.programs.UniversityBadge
-import com.bd2germany.app.ui.theme.BdGreen
-import com.bd2germany.app.ui.theme.DeGold
-import com.bd2germany.app.ui.theme.DeRed
+import com.bd2germany.app.ui.theme.Danger
+import com.bd2germany.app.ui.theme.Good
+import com.bd2germany.app.ui.theme.Info
 import com.bd2germany.app.ui.theme.InkMuted
 import com.bd2germany.app.ui.theme.Outline
+import com.bd2germany.app.ui.theme.Primary
+import com.bd2germany.app.ui.theme.Warn
 import kotlin.math.roundToInt
 
 private fun levelColor(level: Level): Color = when (level) {
-    Level.Strong -> BdGreen
-    Level.GoodMatch -> Color(0xFF0EA5E9)
-    Level.Ambitious -> Color(0xFFF59E0B)
-    Level.Unlikely -> DeRed
+    Level.Strong -> Good
+    Level.GoodMatch -> Info
+    Level.Ambitious -> Warn
+    Level.Unlikely -> Danger
     Level.NotEligible -> InkMuted
 }
 
@@ -98,7 +99,7 @@ fun ChancesScreen(onBack: () -> Unit, onOpenProgram: (String) -> Unit, highlight
         .map { it to ChanceEstimator.estimate(profile, it.competitiveGrade, details?.factsFor(it)?.ieltsMin ?: it.ieltsMin, it.germanLevel) }
         .sortedWith(compareByDescending<Pair<Program, ChanceEstimator.Estimate>> { it.first.id == highlightProgramId }.thenByDescending { it.second.score })
 
-    ScreenScaffold(title = "Admission chances", subtitle = "A rough guide for master's programs", onBack = onBack) {
+    ScreenScaffold(title = "Admission chances", subtitle = "A rough guide for master's programmes", onBack = onBack) {
         LazyColumn(
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -133,9 +134,9 @@ fun ChancesScreen(onBack: () -> Unit, onOpenProgram: (String) -> Unit, highlight
                 ResultCard(program, estimate, highlighted = program.id == highlightProgramId) { onOpenProgram(program.id) }
             }
             item {
-                Surface(shape = RoundedCornerShape(16.dp), color = DeGold.copy(alpha = 0.14f)) {
+                Surface(shape = RoundedCornerShape(12.dp), color = Warn.copy(alpha = 0.12f)) {
                     Row(Modifier.padding(12.dp)) {
-                        Icon(Icons.Outlined.Info, contentDescription = null, tint = Color(0xFFB7791F))
+                        Icon(Icons.Outlined.Info, contentDescription = null, tint = Warn)
                         Spacer(Modifier.width(10.dp))
                         Text(
                             "This is an estimate from simple rules, not a promise. Universities also judge your statement of purpose, recommendation letters and how well your courses match. Bachelor's admission depends on Studienkolleg or prior university study, so it isn't scored here.",
@@ -153,13 +154,13 @@ private fun ResultCard(program: Program, estimate: ChanceEstimator.Estimate, hig
     val color = levelColor(estimate.level)
     val bar by animateFloatAsState(estimate.score.toFloat(), tween(600), label = "chance-bar")
     Surface(
-        shape = RoundedCornerShape(20.dp),
+        shape = RoundedCornerShape(12.dp),
         color = MaterialTheme.colorScheme.surface,
         shadowElevation = if (highlighted) 4.dp else 1.dp,
-        border = if (highlighted) androidx.compose.foundation.BorderStroke(2.dp, DeGold) else null,
+        border = if (highlighted) androidx.compose.foundation.BorderStroke(2.dp, Primary) else null,
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(20.dp))
+            .clip(RoundedCornerShape(12.dp))
             .clickable(onClick = onClick),
     ) {
         Column(Modifier.padding(14.dp)) {
@@ -175,7 +176,7 @@ private fun ResultCard(program: Program, estimate: ChanceEstimator.Estimate, hig
                     color = color,
                     style = MaterialTheme.typography.labelLarge,
                     modifier = Modifier
-                        .clip(RoundedCornerShape(10.dp))
+                        .clip(RoundedCornerShape(8.dp))
                         .background(color.copy(alpha = 0.12f))
                         .padding(horizontal = 10.dp, vertical = 5.dp),
                 )
@@ -212,8 +213,8 @@ private fun NumberInput(label: String, value: String, modifier: Modifier = Modif
         label = { Text(label, maxLines = 1) },
         singleLine = true,
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-        shape = RoundedCornerShape(14.dp),
-        colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = BdGreen, focusedLabelColor = BdGreen, unfocusedBorderColor = Outline, cursorColor = BdGreen),
+        shape = RoundedCornerShape(8.dp),
+        colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = Primary, focusedLabelColor = Primary, unfocusedBorderColor = Outline, cursorColor = Primary),
         modifier = modifier,
     )
 }
@@ -223,14 +224,14 @@ private fun LabeledSlider(label: String, valueText: String, value: Float, range:
     Column {
         Row {
             Text(label, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
-            Text(valueText, style = MaterialTheme.typography.labelLarge, color = BdGreen)
+            Text(valueText, style = MaterialTheme.typography.labelLarge, color = Primary)
         }
         Slider(
             value = value,
             onValueChange = onChange,
             valueRange = range,
             steps = steps,
-            colors = SliderDefaults.colors(thumbColor = BdGreen, activeTrackColor = BdGreen, inactiveTrackColor = Outline),
+            colors = SliderDefaults.colors(thumbColor = Primary, activeTrackColor = Primary, inactiveTrackColor = Outline),
         )
     }
 }
@@ -239,6 +240,6 @@ private fun LabeledSlider(label: String, valueText: String, value: Float, range:
 private fun ToggleRow(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
     Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(label, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
-        Switch(checked = checked, onCheckedChange = onChange, colors = SwitchDefaults.colors(checkedTrackColor = BdGreen))
+        AppSwitch(checked, onChange)
     }
 }
