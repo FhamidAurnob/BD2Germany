@@ -9,14 +9,14 @@ import com.google.firebase.firestore.firestoreSettings
 import com.google.firebase.firestore.memoryCacheSettings
 
 /**
- * The Firebase project that holds accounts and synced data, shared with the website
- * (docs/js/firebase-config.js). These values are public by design: firebase/firestore.rules decides who may
+ * The Firebase project that holds accounts and synced data, shared with the website. The key and app ID belong to
+ * the Android app registered there. These values are public by design: firebase/firestore.rules decides who may
  * read what. Never put a service account key here. google-services.json is not needed, because this replaces it.
  */
 object FirebaseSetup {
-    private const val API_KEY = "AIzaSyAv42RDs2Xl1e9Kx-7dd3M1xq1Ri894ZbY"
+    private const val API_KEY = "AIzaSyAPov_XMnNvr-RWKEEoSYLpPXpPz2j4RPI"
     private const val PROJECT_ID = "bd2germany"
-    private const val APP_ID = "1:950024820280:web:41bfbf3ddd5956a396f8cd"
+    private const val APP_ID = "1:950024820280:android:254e9a64af990f5f96f8cd"
 
     /** The website's Google client, for which Google issues the sign-in token. */
     const val GOOGLE_CLIENT_ID = "950024820280-b18fmr82f1m6tfstfpbmad6let0hcvc5.apps.googleusercontent.com"
