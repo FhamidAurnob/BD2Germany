@@ -139,7 +139,7 @@ fun AboutScreen(onBack: () -> Unit) {
             }
             Appear(4) {
                 Section(Icons.Outlined.Lock, BdGreen, "Your privacy") {
-                    Body("Your account, saved programs, checklist and application list stay on this phone. Nothing is uploaded to a server.")
+                    Body("Without an account, everything you save stays on this phone. If you sign in, your email address, saved programs, applications, checklist, reminders, German grade and chances profile are also kept in your account, so you can use them on the website and on another phone. Google Firebase stores them in Frankfurt. You can delete your account at any time from the account page.")
                 }
             }
             Appear(5) { UpdatesSection() }

@@ -24,7 +24,7 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.Logout
+import androidx.compose.material.icons.outlined.AccountCircle
 import androidx.compose.material.icons.outlined.AccountBalance
 import androidx.compose.material.icons.outlined.Calculate
 import androidx.compose.material.icons.outlined.Euro
@@ -49,7 +49,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -65,7 +64,6 @@ import com.bd2germany.app.ui.theme.Brand
 import com.bd2germany.app.ui.theme.DeGold
 import com.bd2germany.app.ui.theme.InkMuted
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 
 private data class Feature(val title: String, val subtitle: String, val icon: ImageVector, val tint: Color, val route: String)
 
@@ -88,10 +86,9 @@ private val features = listOf(
 
 /** Home: welcome header plus a tile for each feature. */
 @Composable
-fun HomeScreen(onLoggedOut: () -> Unit, onOpen: (String) -> Unit) {
+fun HomeScreen(onOpen: (String) -> Unit) {
     val app = LocalContext.current.applicationContext as BD2GermanyApplication
     val user by app.authRepository.currentUser.collectAsState(initial = null)
-    val scope = rememberCoroutineScope()
 
     LazyVerticalGrid(
         columns = GridCells.Fixed(2),
@@ -119,13 +116,8 @@ fun HomeScreen(onLoggedOut: () -> Unit, onOpen: (String) -> Unit) {
                             Text(if (user?.isGuest == true || user == null) "Hallo! 👋" else "Hallo, ${user?.name?.substringBefore(' ')} 👋", color = Color.White, style = MaterialTheme.typography.headlineMedium)
                             Text("What do you want to do today?", color = Color.White.copy(alpha = 0.75f), style = MaterialTheme.typography.bodyMedium)
                         }
-                        IconButton(onClick = {
-                            scope.launch {
-                                app.authRepository.logout()
-                                onLoggedOut()
-                            }
-                        }) {
-                            Icon(Icons.AutoMirrored.Outlined.Logout, contentDescription = "Log out", tint = Color.White)
+                        IconButton(onClick = { onOpen("account") }) {
+                            Icon(Icons.Outlined.AccountCircle, contentDescription = "Your account", tint = Color.White)
                         }
                     }
                     Spacer(Modifier.height(18.dp))

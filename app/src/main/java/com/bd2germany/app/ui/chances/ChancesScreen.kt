@@ -37,13 +37,10 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -59,6 +56,7 @@ import com.bd2germany.app.data.programs.ProgramDetails
 import com.bd2germany.app.domain.ChanceEstimator
 import com.bd2germany.app.domain.ChanceEstimator.Level
 import com.bd2germany.app.ui.components.ScreenScaffold
+import com.bd2germany.app.ui.components.toDecimal
 import com.bd2germany.app.ui.programs.BrandChip
 import com.bd2germany.app.ui.programs.InfoCard
 import com.bd2germany.app.ui.programs.UniversityBadge
@@ -67,6 +65,7 @@ import com.bd2germany.app.ui.theme.DeGold
 import com.bd2germany.app.ui.theme.DeRed
 import com.bd2germany.app.ui.theme.InkMuted
 import com.bd2germany.app.ui.theme.Outline
+import kotlin.math.roundToInt
 
 private fun levelColor(level: Level): Color = when (level) {
     Level.Strong -> BdGreen
@@ -78,22 +77,20 @@ private fun levelColor(level: Level): Color = when (level) {
 
 @Composable
 fun ChancesScreen(onBack: () -> Unit, onOpenProgram: (String) -> Unit, highlightProgramId: String? = null) {
-    val repo = (LocalContext.current.applicationContext as BD2GermanyApplication).programRepository
+    val app = LocalContext.current.applicationContext as BD2GermanyApplication
+    val repo = app.programRepository
     val programs by produceState(initialValue = emptyList<Program>()) { value = repo.all() }
 
     val details by produceState<ProgramDetails?>(initialValue = null) { value = repo.details() }
 
-    var grade by rememberSaveable { mutableStateOf("2.5") }
-    var ielts by rememberSaveable { mutableStateOf("6.5") }
-    var ects by rememberSaveable { mutableFloatStateOf(80f) }
-    var work by rememberSaveable { mutableIntStateOf(0) }
-    var gre by rememberSaveable { mutableStateOf(false) }
-    var pub by rememberSaveable { mutableStateOf(false) }
-    var field by rememberSaveable { mutableStateOf<String?>(null) }
+    val stored by app.profileRepository.profileJson.collectAsState()
+    val mine = remember(stored) { app.profileRepository.chances() }
+    val save = app.profileRepository::saveChances
+    val (grade, ielts, ects, work, gre, pub, field) = mine
 
-    val g = grade.toDoubleOrNull()?.takeIf { it in 1.0..4.0 }
+    val g = grade.toDecimal()?.takeIf { it in 1.0..4.0 }
     val profile = g?.let {
-        ChanceEstimator.Profile(it, ielts.toDoubleOrNull(), ects.toInt(), work, gre, pub)
+        ChanceEstimator.Profile(it, ielts.toDecimal(), ects, work, gre, pub)
     }
     val masters = programs.filter { it.degree == Degree.Master }
     val results = if (profile == null) emptyList() else masters
@@ -112,21 +109,21 @@ fun ChancesScreen(onBack: () -> Unit, onOpenProgram: (String) -> Unit, highlight
             item {
                 InfoCard(Icons.Outlined.Person, "Your profile") {
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        NumberInput("German grade (1.0–4.0)", grade, Modifier.weight(1f)) { grade = it }
-                        NumberInput("IELTS", ielts, Modifier.weight(0.6f)) { ielts = it }
+                        NumberInput("German grade (1.0–4.0)", grade, Modifier.weight(1f)) { save(mine.copy(grade = it)) }
+                        NumberInput("IELTS", ielts, Modifier.weight(0.6f)) { save(mine.copy(ielts = it)) }
                     }
                     Text("Don't know your German grade? Use the VPD calculator first.", style = MaterialTheme.typography.labelMedium, color = InkMuted, modifier = Modifier.padding(top = 4.dp))
                     Spacer(Modifier.height(12.dp))
-                    LabeledSlider("Subject match (from ECTS matcher)", "${ects.toInt()}%", ects, 0f..100f, 19) { ects = it }
-                    LabeledSlider("Work experience", if (work == 0) "None" else "$work yr", work.toFloat(), 0f..5f, 4) { work = it.toInt() }
-                    ToggleRow("GRE score", gre) { gre = it }
-                    ToggleRow("Research paper / publication", pub) { pub = it }
+                    LabeledSlider("Subject match (from ECTS matcher)", "$ects%", ects.toFloat(), 0f..100f, 19) { save(mine.copy(ects = it.roundToInt())) }
+                    LabeledSlider("Work experience", if (work == 0) "None" else "$work yr", work.toFloat(), 0f..5f, 4) { save(mine.copy(work = it.roundToInt())) }
+                    ToggleRow("GRE score", gre) { save(mine.copy(gre = it)) }
+                    ToggleRow("Research paper / publication", pub) { save(mine.copy(pub = it)) }
                 }
             }
             item {
                 Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    BrandChip("All fields", field == null) { field = null }
-                    masters.map { it.field }.distinct().sorted().forEach { f -> BrandChip(f, field == f) { field = f } }
+                    BrandChip("All fields", field == null) { save(mine.copy(field = null)) }
+                    masters.map { it.field }.distinct().sorted().forEach { f -> BrandChip(f, field == f) { save(mine.copy(field = f)) } }
                 }
             }
             if (profile == null) {

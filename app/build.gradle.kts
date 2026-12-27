@@ -16,8 +16,8 @@ android {
         targetSdk = 35
         // GitHub raises both automatically for every release (.github/workflows/release-apk.yml).
         // Change versionName yourself only for a bigger jump, e.g. 0.6.0; never lower either one.
-        versionCode = 10
-        versionName = "0.5.5"
+        versionCode = 11
+        versionName = "0.6.0"
         vectorDrawables { useSupportLibrary = true }
     }
 
@@ -56,6 +56,10 @@ android {
     buildFeatures {
         compose = true
     }
+    testOptions {
+        // Android's own classes, such as Log, do nothing in unit tests instead of failing.
+        unitTests.isReturnDefaultValues = true
+    }
 }
 
 dependencies {
@@ -87,6 +91,16 @@ dependencies {
 
     // Map of Germany with OpenStreetMap tiles (free, no API key)
     implementation(libs.osmdroid.android)
+
+    // Accounts and sync, in the same Firebase project as the website (data/account/FirebaseSetup.kt)
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.auth)
+    implementation(libs.firebase.firestore)
+    implementation(libs.androidx.credentials)
+    implementation(libs.androidx.credentials.play)
+    implementation(libs.googleid)
+    // Firebase replaces the small ListenableFuture library with an empty one, but CameraX needs the class to compile.
+    implementation(libs.guava)
 
     testImplementation(libs.junit)
     // Real org.json for unit tests (Android's copy only exists on a phone)

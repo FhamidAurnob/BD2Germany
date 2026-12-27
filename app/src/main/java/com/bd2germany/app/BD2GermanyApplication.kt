@@ -6,9 +6,14 @@ import androidx.core.content.pm.PackageInfoCompat
 import org.osmdroid.config.Configuration
 import com.bd2germany.app.data.applications.ApplicationRepository
 import com.bd2germany.app.data.costs.CostRepository
-import com.bd2germany.app.data.auth.AuthRepository
+import com.bd2germany.app.data.account.AccountSync
+import com.bd2germany.app.data.account.FirebaseSetup
+import com.bd2germany.app.data.account.FirestoreCloud
+import com.bd2germany.app.data.account.PrefsSyncMeta
 import com.bd2germany.app.data.auth.LocalAuthRepository
+import com.bd2germany.app.data.auth.OnlineAuthRepository
 import com.bd2germany.app.data.phrases.PhraseRepository
+import com.bd2germany.app.data.profile.ProfileRepository
 import com.bd2germany.app.data.programs.ProgramDetails
 import com.bd2germany.app.data.programs.ProgramRepository
 import com.bd2germany.app.data.reminders.ReminderAlarm
@@ -30,7 +35,11 @@ import kotlinx.coroutines.withContext
 
 /** Simple manual dependency container, shared by every screen. */
 class BD2GermanyApplication : Application() {
-    lateinit var authRepository: AuthRepository
+    lateinit var authRepository: OnlineAuthRepository
+        private set
+    lateinit var accountSync: AccountSync
+        private set
+    lateinit var profileRepository: ProfileRepository
         private set
     lateinit var programRepository: ProgramRepository
         private set
@@ -63,14 +72,16 @@ class BD2GermanyApplication : Application() {
         val versionName = BuildConfigInfo.versionName(this)
         Http.userAgent = "BD2Germany-Android/$versionName"
         dataFiles = DataFiles(this)
-        authRepository = LocalAuthRepository(this)
         programRepository = ProgramRepository(this, dataFiles)
         checklistRepository = ChecklistRepository(this)
         universityRepository = UniversityRepository(programRepository, dataFiles)
         phraseRepository = PhraseRepository(dataFiles)
         applicationRepository = ApplicationRepository(this)
         reminderRepository = ReminderRepository(this)
-        ReminderAlarm.schedule(this, reminderRepository)
+        profileRepository = ProfileRepository(this)
+        startAccounts()
+        // Runs now and after every change, including reminders that arrive from another device.
+        appScope.launch { reminderRepository.reminders.collect { ReminderAlarm.schedule(this@BD2GermanyApplication, reminderRepository) } }
         mapRepository = MapRepository(universityRepository, dataFiles)
         costRepository = CostRepository(this, dataFiles)
         // guides.json is small, so it is read right away and the guide screens can use it directly.
@@ -107,6 +118,19 @@ class BD2GermanyApplication : Application() {
             osmdroidTileCache = java.io.File(cacheDir, "osmdroid/tiles")
             userAgentValue = "$packageName/$versionName"
         }
+    }
+
+    /** Sign-in and syncing with the website. Guests never contact Firebase's servers. */
+    private fun startAccounts() {
+        FirebaseSetup.start(this)
+        accountSync = AccountSync(
+            stores = listOf(programRepository.syncedSaved, applicationRepository.synced, checklistRepository.synced) + profileRepository.synced + reminderRepository.synced,
+            meta = PrefsSyncMeta(this),
+            cloud = FirestoreCloud(FirebaseSetup.db),
+            scope = appScope,
+        )
+        authRepository = OnlineAuthRepository(FirebaseSetup.auth, FirebaseSetup.db, LocalAuthRepository(this), accountSync)
+        appScope.launch { authRepository.onlineUser.collect { accountSync.onUser(it?.uid) } }
     }
 
     /** Makes screens opened from now on use the newly downloaded data. */

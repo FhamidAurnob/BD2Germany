@@ -58,6 +58,7 @@ import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
@@ -75,6 +76,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -86,6 +88,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.bd2germany.app.ui.components.GradientButton
+import com.bd2germany.app.ui.components.findActivity
 import com.bd2germany.app.ui.theme.BD2GermanyTheme
 import com.bd2germany.app.ui.theme.BdGreen
 import com.bd2germany.app.ui.theme.BdGreenLight
@@ -105,6 +108,7 @@ fun AuthScreen(
     viewModel: AuthViewModel = viewModel(factory = AuthViewModel.Factory),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val context = LocalContext.current
 
     LaunchedEffect(state.signedIn) { if (state.signedIn) onSignedIn() }
 
@@ -117,12 +121,14 @@ fun AuthScreen(
         onConfirmChange = viewModel::onConfirmChange,
         onTogglePassword = viewModel::togglePasswordVisible,
         onSubmit = viewModel::submit,
+        onGoogle = { context.findActivity()?.let(viewModel::continueWithGoogle) },
+        onForgot = viewModel::forgotPassword,
         onGuest = viewModel::continueAsGuest,
     )
 }
 
 @Composable
-private fun AuthContent(
+internal fun AuthContent(
     state: AuthUiState,
     onModeChange: (AuthMode) -> Unit,
     onNameChange: (String) -> Unit,
@@ -131,6 +137,8 @@ private fun AuthContent(
     onConfirmChange: (String) -> Unit,
     onTogglePassword: () -> Unit,
     onSubmit: () -> Unit,
+    onGoogle: () -> Unit,
+    onForgot: () -> Unit,
     onGuest: () -> Unit,
 ) {
     val isRegister = state.mode == AuthMode.Register
@@ -253,14 +261,35 @@ private fun AuthContent(
                     ) {
                         ErrorBanner(state.generalError.orEmpty())
                     }
+                    state.notice?.let {
+                        Text(it, color = MaterialTheme.colorScheme.onSurface, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 16.dp))
+                    }
+                    if (!isRegister) {
+                        TextButton(onClick = { focus.clearFocus(); onForgot() }, modifier = Modifier.align(Alignment.End)) {
+                            Text("Forgot password?", color = BdGreen)
+                        }
+                    }
 
-                    Spacer(Modifier.height(24.dp))
+                    Spacer(Modifier.height(if (isRegister) 24.dp else 8.dp))
                     GradientButton(
                         text = if (isRegister) "Create my account" else "Log in",
                         loading = state.isLoading,
                         onClick = { focus.clearFocus(); onSubmit() },
                     )
                     Spacer(Modifier.height(12.dp))
+                    OutlinedButton(
+                        onClick = { focus.clearFocus(); onGoogle() },
+                        enabled = !state.isLoading,
+                        shape = RoundedCornerShape(18.dp),
+                        modifier = Modifier.fillMaxWidth().height(56.dp),
+                    ) { Text("Continue with Google", color = MaterialTheme.colorScheme.onSurface, style = MaterialTheme.typography.labelLarge) }
+                    Text(
+                        "What you saved on this phone is added to your account and synced with the BD2Germany website. Google Firebase stores it in Frankfurt.",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = InkMuted,
+                        modifier = Modifier.padding(top = 12.dp),
+                    )
+                    Spacer(Modifier.height(4.dp))
                     Row(
                         Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.Center,
@@ -362,7 +391,7 @@ private fun HeaderText(isRegister: Boolean) {
                 )
                 Spacer(Modifier.height(6.dp))
                 Text(
-                    if (register) "Create a free account to save universities and track your applications."
+                    if (register) "Create a free account to keep your plans on every device."
                     else "Welcome back. Log in to continue planning your studies in Germany.",
                     color = Color.White.copy(alpha = 0.75f),
                     style = MaterialTheme.typography.bodyMedium,
@@ -512,6 +541,6 @@ private fun ErrorBanner(message: String) {
 @Composable
 private fun AuthPreview() {
     BD2GermanyTheme {
-        AuthContent(AuthUiState(mode = AuthMode.Register, password = "Hallo123"), {}, {}, {}, {}, {}, {}, {}, {})
+        AuthContent(AuthUiState(mode = AuthMode.Register, password = "Hallo123"), {}, {}, {}, {}, {}, {}, {}, {}, {}, {})
     }
 }

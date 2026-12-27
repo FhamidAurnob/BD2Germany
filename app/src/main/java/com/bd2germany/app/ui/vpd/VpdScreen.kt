@@ -33,6 +33,7 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -45,10 +46,12 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.bd2germany.app.BD2GermanyApplication
 import com.bd2germany.app.domain.GradeConverter
 import com.bd2germany.app.ui.components.ScreenScaffold
 import com.bd2germany.app.ui.programs.BrandChip
@@ -74,6 +77,9 @@ fun VpdScreen(onBack: () -> Unit) {
     var min by rememberSaveable { mutableStateOf("2.00") }
 
     val result = GradeConverter.convert(grade.toDoubleOrNull(), max.toDoubleOrNull(), min.toDoubleOrNull())
+    val profile = (LocalContext.current.applicationContext as BD2GermanyApplication).profileRepository
+    // Remembered for the admission chances and the website's dashboard.
+    LaunchedEffect(result) { if (result is GradeConverter.Result.Ok) profile.saveGermanGrade(result.truncated) }
 
     ScreenScaffold(title = "VPD grade calculator", subtitle = "Convert your grade to the German scale", onBack = onBack) {
         Column(
