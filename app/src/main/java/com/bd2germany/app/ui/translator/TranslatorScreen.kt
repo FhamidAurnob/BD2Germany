@@ -105,12 +105,15 @@ import com.bd2germany.app.ui.components.ScreenScaffold
 import com.bd2germany.app.ui.components.TtsHelpCard
 import com.bd2germany.app.ui.components.rememberTextToSpeech
 import com.bd2germany.app.ui.components.rememberVoiceMissing
-import com.bd2germany.app.ui.theme.BdGreen
-import com.bd2germany.app.ui.theme.BdRed
-import com.bd2germany.app.ui.theme.DeGold
+import com.bd2germany.app.ui.theme.Danger
 import com.bd2germany.app.ui.theme.Ink
 import com.bd2germany.app.ui.theme.InkMuted
+import com.bd2germany.app.ui.theme.LightPalette
+import com.bd2germany.app.ui.theme.Navy
+import com.bd2germany.app.ui.theme.OnPrimary
 import com.bd2germany.app.ui.theme.Outline
+import com.bd2germany.app.ui.theme.Primary
+import com.bd2germany.app.ui.theme.Warn
 import java.util.Locale
 
 @Composable
@@ -176,8 +179,8 @@ fun TranslatorScreen(onBack: () -> Unit, vm: TranslatorViewModel = viewModel()) 
             }
 
             s.message?.let { msg ->
-                Surface(shape = RoundedCornerShape(14.dp), color = BdRed.copy(alpha = 0.08f), modifier = Modifier.fillMaxWidth()) {
-                    Text(msg, color = BdRed, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(12.dp))
+                Surface(shape = RoundedCornerShape(8.dp), color = Danger.copy(alpha = 0.08f), modifier = Modifier.fillMaxWidth()) {
+                    Text(msg, color = Danger, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(12.dp))
                 }
             }
 
@@ -211,26 +214,26 @@ fun TranslatorScreen(onBack: () -> Unit, vm: TranslatorViewModel = viewModel()) 
 @Composable
 private fun TargetSwitch(target: TargetLanguage, onChange: (TargetLanguage) -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Surface(shape = RoundedCornerShape(12.dp), color = Color.White.copy(alpha = 0.14f)) {
+        Surface(shape = RoundedCornerShape(8.dp), color = Color.White.copy(alpha = 0.14f)) {
             Text("Deutsch", color = Color.White, style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp))
         }
-        Text("  →  ", color = DeGold, style = MaterialTheme.typography.titleMedium)
+        Text("  →  ", color = Color.White, style = MaterialTheme.typography.titleMedium)
         Row(
             Modifier
-                .clip(RoundedCornerShape(12.dp))
+                .clip(RoundedCornerShape(8.dp))
                 .background(Color.White.copy(alpha = 0.14f))
                 .padding(3.dp),
         ) {
             TargetLanguage.entries.forEach { t ->
                 val selected = t == target
                 val bg by animateColorAsState(if (selected) Color.White else Color.Transparent, label = "target-bg")
-                val fg by animateColorAsState(if (selected) Ink else Color.White, label = "target-fg")
+                val fg by animateColorAsState(if (selected) LightPalette.ink else Color.White, label = "target-fg")
                 Text(
                     t.label,
                     color = fg,
                     style = MaterialTheme.typography.labelLarge,
                     modifier = Modifier
-                        .clip(RoundedCornerShape(10.dp))
+                        .clip(RoundedCornerShape(8.dp))
                         .background(bg)
                         .clickable { onChange(t) }
                         .padding(horizontal = 14.dp, vertical = 7.dp),
@@ -253,7 +256,7 @@ private fun ModeTabs(mode: InputMode, onChange: (InputMode) -> Unit) {
         Modifier
             .fillMaxWidth()
             .height(54.dp)
-            .clip(RoundedCornerShape(18.dp))
+            .clip(RoundedCornerShape(12.dp))
             .background(MaterialTheme.colorScheme.surface)
             .padding(4.dp),
     ) {
@@ -263,13 +266,13 @@ private fun ModeTabs(mode: InputMode, onChange: (InputMode) -> Unit) {
                 .offset(x = third * position)
                 .width(third)
                 .fillMaxHeight()
-                .clip(RoundedCornerShape(14.dp))
-                .background(BdGreen),
+                .clip(RoundedCornerShape(8.dp))
+                .background(Primary),
         )
         Row(Modifier.fillMaxSize()) {
             items.forEach { (m, label, icon) ->
                 val selected = m == mode
-                val color by animateColorAsState(if (selected) Color.White else InkMuted, label = "tab-color")
+                val color by animateColorAsState(if (selected) OnPrimary else InkMuted, label = "tab-color")
                 Row(
                     Modifier
                         .weight(1f)
@@ -289,10 +292,10 @@ private fun ModeTabs(mode: InputMode, onChange: (InputMode) -> Unit) {
 
 @Composable
 private fun ModelBanner(status: ModelStatus, target: TargetLanguage, onRetry: () -> Unit) {
-    Surface(shape = RoundedCornerShape(16.dp), color = DeGold.copy(alpha = 0.16f), modifier = Modifier.fillMaxWidth()) {
+    Surface(shape = RoundedCornerShape(12.dp), color = Warn.copy(alpha = 0.12f), modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Outlined.Download, contentDescription = null, tint = Color(0xFFB7791F))
+                Icon(Icons.Outlined.Download, contentDescription = null, tint = Warn)
                 Spacer(Modifier.width(10.dp))
                 Text(
                     when (status) {
@@ -305,9 +308,9 @@ private fun ModelBanner(status: ModelStatus, target: TargetLanguage, onRetry: ()
             }
             Spacer(Modifier.height(10.dp))
             if (status == ModelStatus.Failed) {
-                OutlinedButton(onClick = onRetry, shape = RoundedCornerShape(12.dp)) { Text("Try again", color = Ink) }
+                OutlinedButton(onClick = onRetry, shape = RoundedCornerShape(8.dp)) { Text("Try again", color = Ink) }
             } else {
-                LinearProgressIndicator(color = BdGreen, trackColor = Outline, modifier = Modifier.fillMaxWidth().clip(CircleShape))
+                LinearProgressIndicator(color = Primary, trackColor = Outline, modifier = Modifier.fillMaxWidth().clip(CircleShape))
             }
         }
     }
@@ -315,10 +318,10 @@ private fun ModelBanner(status: ModelStatus, target: TargetLanguage, onRetry: ()
 
 @Composable
 private fun TypeInput(text: String, onChange: (String) -> Unit, onClear: () -> Unit) {
-    Surface(shape = RoundedCornerShape(22.dp), color = MaterialTheme.colorScheme.surface, shadowElevation = 2.dp, modifier = Modifier.fillMaxWidth()) {
+    Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.surface, border = BorderStroke(1.dp, Outline), modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = 12.dp, top = 6.dp)) {
-                Text("DEUTSCH", style = MaterialTheme.typography.labelMedium, color = BdGreen, modifier = Modifier.weight(1f))
+                Text("DEUTSCH", style = MaterialTheme.typography.labelMedium, color = Primary, modifier = Modifier.weight(1f))
                 if (text.isNotEmpty()) {
                     IconButton(onClick = onClear) { Icon(Icons.Outlined.Close, contentDescription = "Clear", tint = InkMuted) }
                 }
@@ -333,7 +336,7 @@ private fun TypeInput(text: String, onChange: (String) -> Unit, onClear: () -> U
                     unfocusedContainerColor = Color.Transparent,
                     focusedIndicatorColor = Color.Transparent,
                     unfocusedIndicatorColor = Color.Transparent,
-                    cursorColor = BdGreen,
+                    cursorColor = Primary,
                 ),
                 modifier = Modifier
                     .fillMaxWidth()
@@ -348,7 +351,7 @@ private fun SpeakInput(heard: String, onListen: () -> Unit) {
     val loop = rememberInfiniteTransition(label = "mic")
     val pulse by loop.animateFloat(0f, 1f, infiniteRepeatable(tween(1600, easing = LinearEasing), RepeatMode.Restart), label = "mic-pulse")
 
-    Surface(shape = RoundedCornerShape(22.dp), color = MaterialTheme.colorScheme.surface, shadowElevation = 2.dp, modifier = Modifier.fillMaxWidth()) {
+    Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.surface, border = BorderStroke(1.dp, Outline), modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Box(Modifier.size(150.dp), contentAlignment = Alignment.Center) {
                 listOf(0f, 0.5f).forEach { shift ->
@@ -358,25 +361,25 @@ private fun SpeakInput(heard: String, onListen: () -> Unit) {
                             .size(150.dp)
                             .scale(0.55f + 0.45f * p)
                             .clip(CircleShape)
-                            .background(BdGreen.copy(alpha = 0.25f * (1f - p))),
+                            .background(Primary.copy(alpha = 0.25f * (1f - p))),
                     )
                 }
                 Box(
                     Modifier
                         .size(84.dp)
                         .clip(CircleShape)
-                        .background(BdGreen)
+                        .background(Primary)
                         .clickable(onClick = onListen),
                     contentAlignment = Alignment.Center,
-                ) { Icon(Icons.Outlined.Mic, contentDescription = "Start listening", tint = Color.White, modifier = Modifier.size(38.dp)) }
+                ) { Icon(Icons.Outlined.Mic, contentDescription = "Start listening", tint = OnPrimary, modifier = Modifier.size(38.dp)) }
             }
             Text("Tap and let someone speak German", style = MaterialTheme.typography.titleMedium)
             Text("Lectures, shop staff, the Bürgeramt…", style = MaterialTheme.typography.bodyMedium, color = InkMuted)
             if (heard.isNotBlank()) {
                 Spacer(Modifier.height(14.dp))
-                Surface(shape = RoundedCornerShape(14.dp), color = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxWidth()) {
+                Surface(shape = RoundedCornerShape(8.dp), color = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(12.dp)) {
-                        Text("HEARD (DEUTSCH)", style = MaterialTheme.typography.labelMedium, color = BdGreen)
+                        Text("HEARD (DEUTSCH)", style = MaterialTheme.typography.labelMedium, color = Primary)
                         Text(heard, style = MaterialTheme.typography.bodyLarge)
                     }
                 }
@@ -406,8 +409,8 @@ private fun CameraInput(
             Modifier
                 .fillMaxWidth()
                 .height(340.dp)
-                .clip(RoundedCornerShape(24.dp))
-                .background(Ink),
+                .clip(RoundedCornerShape(12.dp))
+                .background(Navy),
             contentAlignment = Alignment.Center,
         ) {
             if (hasPermission) {
@@ -417,7 +420,7 @@ private fun CameraInput(
                     Modifier
                         .fillMaxWidth(0.82f)
                         .height(170.dp)
-                        .border(BorderStroke(2.dp, Color.White.copy(alpha = 0.8f)), RoundedCornerShape(18.dp)),
+                        .border(BorderStroke(2.dp, Color.White.copy(alpha = 0.8f)), RoundedCornerShape(12.dp)),
                 )
                 Row(
                     Modifier
@@ -436,7 +439,7 @@ private fun CameraInput(
                             .background(Color.White)
                             .padding(5.dp)
                             .clip(CircleShape)
-                            .background(if (scanning) InkMuted else BdGreen)
+                            .background(if (scanning) InkMuted else Primary)
                             .clickable(enabled = !scanning) {
                                 imageCapture.takePicture(
                                     ContextCompat.getMainExecutor(context),
@@ -457,7 +460,7 @@ private fun CameraInput(
                         contentAlignment = Alignment.Center,
                     ) {
                         if (scanning) CircularProgressIndicator(color = Color.White, strokeWidth = 2.dp, modifier = Modifier.size(28.dp))
-                        else Icon(Icons.Outlined.Translate, contentDescription = "Scan and translate", tint = Color.White)
+                        else Icon(Icons.Outlined.Translate, contentDescription = "Scan and translate", tint = OnPrimary)
                     }
                     Spacer(Modifier.size(48.dp))
                 }
@@ -467,20 +470,20 @@ private fun CameraInput(
                     Spacer(Modifier.height(10.dp))
                     Text("Point your camera at signs, letters or forms", color = Color.White, style = MaterialTheme.typography.titleMedium)
                     Spacer(Modifier.height(12.dp))
-                    OutlinedButton(onClick = { permissionLauncher.launch(Manifest.permission.CAMERA) }, shape = RoundedCornerShape(12.dp)) {
+                    OutlinedButton(onClick = { permissionLauncher.launch(Manifest.permission.CAMERA) }, shape = RoundedCornerShape(8.dp)) {
                         Text("Allow camera", color = Color.White)
                     }
                     OutlinedButton(
                         onClick = { pickLauncher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(8.dp),
                     ) { Text("Pick a photo instead", color = Color.White) }
                 }
             }
         }
         if (recognized.isNotBlank()) {
-            Surface(shape = RoundedCornerShape(18.dp), color = MaterialTheme.colorScheme.surface, shadowElevation = 1.dp, modifier = Modifier.fillMaxWidth()) {
+            Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.surface, border = BorderStroke(1.dp, Outline), modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(14.dp)) {
-                    Text("FOUND TEXT (DEUTSCH)", style = MaterialTheme.typography.labelMedium, color = BdGreen)
+                    Text("FOUND TEXT (DEUTSCH)", style = MaterialTheme.typography.labelMedium, color = Primary)
                     Spacer(Modifier.height(4.dp))
                     Text(recognized, style = MaterialTheme.typography.bodyMedium)
                 }
@@ -531,15 +534,15 @@ private fun RoundIconButton(icon: ImageVector, description: String, size: Int, o
 @Composable
 private fun OutputCard(target: TargetLanguage, text: String, loading: Boolean, onCopy: () -> Unit, onSpeak: () -> Unit) {
     Surface(
-        shape = RoundedCornerShape(22.dp),
-        color = BdGreen.copy(alpha = 0.08f),
-        border = BorderStroke(1.dp, BdGreen.copy(alpha = 0.25f)),
+        shape = RoundedCornerShape(12.dp),
+        color = Primary.copy(alpha = 0.08f),
+        border = BorderStroke(1.dp, Primary.copy(alpha = 0.25f)),
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(target.label.uppercase(), style = MaterialTheme.typography.labelMedium, color = BdGreen, modifier = Modifier.weight(1f))
-                if (loading) CircularProgressIndicator(color = BdGreen, strokeWidth = 2.dp, modifier = Modifier.size(16.dp))
+                Text(target.label.uppercase(), style = MaterialTheme.typography.labelMedium, color = Primary, modifier = Modifier.weight(1f))
+                if (loading) CircularProgressIndicator(color = Primary, strokeWidth = 2.dp, modifier = Modifier.size(16.dp))
             }
             Spacer(Modifier.height(8.dp))
             AnimatedContent(targetState = text, transitionSpec = { fadeIn(tween(200)) togetherWith fadeOut(tween(120)) }, label = "output") { t ->
@@ -552,8 +555,8 @@ private fun OutputCard(target: TargetLanguage, text: String, loading: Boolean, o
             }
             if (text.isNotBlank()) {
                 Row(horizontalArrangement = Arrangement.End, modifier = Modifier.fillMaxWidth()) {
-                    IconButton(onClick = onSpeak) { Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = "Read aloud", tint = BdGreen) }
-                    IconButton(onClick = onCopy) { Icon(Icons.Outlined.ContentCopy, contentDescription = "Copy", tint = BdGreen) }
+                    IconButton(onClick = onSpeak) { Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = "Read aloud", tint = Primary) }
+                    IconButton(onClick = onCopy) { Icon(Icons.Outlined.ContentCopy, contentDescription = "Copy", tint = Primary) }
                 }
             }
         }

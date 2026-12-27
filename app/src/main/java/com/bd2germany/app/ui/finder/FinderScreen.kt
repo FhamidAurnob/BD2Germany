@@ -2,6 +2,7 @@ package com.bd2germany.app.ui.finder
 
 import android.content.Intent as AndroidIntent
 import android.net.Uri
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -33,7 +34,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -58,9 +58,12 @@ import com.bd2germany.app.ui.components.toDecimal
 import com.bd2germany.app.ui.programs.InfoCard
 import com.bd2germany.app.ui.programs.KeyValue
 import com.bd2germany.app.ui.programs.Tag
-import com.bd2germany.app.ui.theme.BdGreen
-import com.bd2germany.app.ui.theme.DeRed
+import com.bd2germany.app.ui.theme.Danger
+import com.bd2germany.app.ui.theme.Good
 import com.bd2germany.app.ui.theme.InkMuted
+import com.bd2germany.app.ui.theme.Outline
+import com.bd2germany.app.ui.theme.Primary
+import com.bd2germany.app.ui.theme.Warn
 import java.time.LocalDate
 
 private enum class Scale(val label: String, val max: Double, val min: Double) {
@@ -70,14 +73,13 @@ private enum class Scale(val label: String, val max: Double, val min: Double) {
     German("German grade (1.0 to 4.0)", 0.0, 0.0),
 }
 
-private val Amber = Color(0xFF9A5B00)
 
 /** Where the facts come from, in the same words on every screen. */
 @Composable
 fun StatusTag(f: ProgramFacts) = when (f.status) {
-    FactStatus.Verified -> Tag("Checked ${f.lastChecked?.let { Deadlines.format(LocalDate.parse(it)) }.orEmpty()}", BdGreen)
-    FactStatus.Daad -> Tag("From DAAD ${f.lastChecked?.let { Deadlines.format(LocalDate.parse(it)) }.orEmpty()}", BdGreen)
-    FactStatus.Estimate -> Tag("Unchecked estimate", Amber)
+    FactStatus.Verified -> Tag("Checked ${f.lastChecked?.let { Deadlines.format(LocalDate.parse(it)) }.orEmpty()}", Good)
+    FactStatus.Daad -> Tag("From DAAD ${f.lastChecked?.let { Deadlines.format(LocalDate.parse(it)) }.orEmpty()}", Good)
+    FactStatus.Estimate -> Tag("Unchecked estimate", Warn)
     FactStatus.Listing -> Tag("Details not known yet", InkMuted)
 }
 
@@ -157,7 +159,7 @@ fun FinderScreen(onBack: () -> Unit, onOpenProgram: (String) -> Unit) {
                             { m -> if (test != ProgramMatcher.Test.None) DecimalField("Score", score, { score = it }, m, if (test == ProgramMatcher.Test.Ielts) "e.g. 6.5" else "e.g. 90") else Spacer(m) },
                         )
                         TextButton(onClick = { showAreas = !showAreas }) {
-                            Text(if (showAreas) "Hide credits by subject" else "Add credits by subject to check ECTS", color = BdGreen)
+                            Text(if (showAreas) "Hide credits by subject" else "Add credits by subject to check ECTS", color = Primary)
                         }
                         if (showAreas) {
                             Text(
@@ -222,13 +224,13 @@ private fun Pair2(first: @Composable (Modifier) -> Unit, second: @Composable (Mo
 private fun MatchCard(m: ProgramMatcher.Match, today: LocalDate, intake: Intake?, onOpen: () -> Unit, onSource: (String) -> Unit) {
     val f = m.facts
     val (label, color) = when (m.verdict) {
-        Verdict.Fits -> "Meets what we could compare" to BdGreen
-        Verdict.Gap -> "Something is missing" to DeRed
+        Verdict.Fits -> "Meets what we could compare" to Good
+        Verdict.Gap -> "Something is missing" to Danger
         Verdict.Unknown -> (if (f.isSourced) "Check the points below" else "Not enough checked data") to InkMuted
     }
     Surface(
-        shape = RoundedCornerShape(22.dp), color = MaterialTheme.colorScheme.surface, shadowElevation = 2.dp,
-        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).clickable(onClick = onOpen),
+        shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.surface, border = BorderStroke(1.dp, Outline),
+        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable(onClick = onOpen),
     ) {
         Column(Modifier.padding(16.dp)) {
             Text(label, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = color)
@@ -248,9 +250,9 @@ private fun MatchCard(m: ProgramMatcher.Match, today: LocalDate, intake: Intake?
             KeyValue("Apply through", f.viaText)
             m.checks.forEach { c ->
                 val (mark, tint) = when (c.state) {
-                    State.Ok -> "Met" to BdGreen
-                    State.No -> "Missing" to DeRed
-                    State.Ask -> "Check" to Amber
+                    State.Ok -> "Met" to Good
+                    State.No -> "Missing" to Danger
+                    State.Ask -> "Check" to Warn
                 }
                 Row(Modifier.padding(top = 6.dp)) {
                     Text(mark, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = tint, modifier = Modifier.width(58.dp))
@@ -265,7 +267,7 @@ private fun MatchCard(m: ProgramMatcher.Match, today: LocalDate, intake: Intake?
                 if (m.program.isPrivate) Tag("Private", InkMuted)
             }
             TextButton(onClick = { onSource(f.source ?: m.program.website) }, contentPadding = PaddingValues(0.dp)) {
-                Text(if (m.program.fromDaad) "Programme page on DAAD" else "Open official page", color = BdGreen)
+                Text(if (m.program.fromDaad) "Programme page on DAAD" else "Open official page", color = Primary)
             }
             if (m.program.fromDaad) DaadCredit()
         }

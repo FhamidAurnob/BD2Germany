@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Icon
@@ -22,13 +21,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import com.bd2germany.app.ui.theme.Brand
+import com.bd2germany.app.ui.theme.MutedOnNavy
+import com.bd2germany.app.ui.theme.Navy
 
 /**
- * Shared page layout: a rounded gradient header with back button, title and
+ * Shared page layout: a navy header with back button, title and
  * subtitle, optional extra header content (such as a search bar), then the body.
  */
 @Composable
@@ -49,8 +48,7 @@ fun ScreenScaffold(
         Box(
             Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp))
-                .background(Brand.header)
+                .background(Navy)
                 .statusBarsPadding()
                 .padding(start = 8.dp, end = 12.dp, top = 4.dp, bottom = 18.dp),
         ) {
@@ -63,7 +61,7 @@ fun ScreenScaffold(
                     Column(Modifier.weight(1f)) {
                         Text(title, color = Color.White, style = MaterialTheme.typography.titleLarge)
                         if (subtitle != null) {
-                            Text(subtitle, color = Color.White.copy(alpha = 0.72f), style = MaterialTheme.typography.bodyMedium)
+                            Text(subtitle, color = MutedOnNavy, style = MaterialTheme.typography.bodyMedium)
                         }
                     }
                     actions()

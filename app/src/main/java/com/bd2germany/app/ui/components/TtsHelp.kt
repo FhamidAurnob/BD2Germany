@@ -55,8 +55,10 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import com.bd2germany.app.ui.theme.BdGreen
+import com.bd2germany.app.ui.theme.Good
 import com.bd2germany.app.ui.theme.InkMuted
+import com.bd2germany.app.ui.theme.Primary
+import com.bd2germany.app.ui.theme.Warn
 import java.util.Locale
 
 /** Google's free engine ("Speech Recognition & Synthesis"). It pronounces German and Bangla well. */
@@ -193,7 +195,7 @@ val TTS_FIX_STEPS = listOf(
     "Install \"Speech Recognition & Synthesis\" by Google from the Play Store (free). Skip this if it is already installed.",
     "Open Settings › Text-to-speech output and set Preferred engine to \"Speech Recognition & Synthesis\" (it may be called Google).",
     "Tap the gear icon next to the engine › Install voice data › choose Deutsch (German) and download it. Download বাংলা (Bangla) too if you want Bangla read aloud.",
-    "Come back to BD2Germany and tap 🔊 again. The new voice is used straight away.",
+    "Come back to BD2Germany and tap the speaker again. The new voice is used straight away.",
 )
 
 /**
@@ -210,11 +212,10 @@ fun TtsHelpCard(
 ) {
     var expanded by rememberSaveable { mutableStateOf(false) }
     val open = expanded || voiceMissing
-    val amber = Color(0xFFB45309)
-    val tint = if (voiceMissing) amber else BdGreen
+    val tint = if (voiceMissing) Warn else Good
 
     Surface(
-        shape = RoundedCornerShape(18.dp),
+        shape = RoundedCornerShape(12.dp),
         color = tint.copy(alpha = 0.07f),
         border = BorderStroke(1.dp, tint.copy(alpha = 0.22f)),
         modifier = modifier.fillMaxWidth(),
@@ -223,7 +224,7 @@ fun TtsHelpCard(
             Row(
                 Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(18.dp))
+                    .clip(RoundedCornerShape(12.dp))
                     .clickable(enabled = !voiceMissing) { expanded = !expanded }
                     .padding(horizontal = 14.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -237,7 +238,7 @@ fun TtsHelpCard(
                         color = tint,
                     )
                     Text(
-                        if (voiceMissing) "🔊 will be silent or sound wrong until you add one. It takes 2 minutes."
+                        if (voiceMissing) "The speaker will be silent or sound wrong until you add one. It takes 2 minutes."
                         else "Fix it with Google's free voice in 2 minutes.",
                         style = MaterialTheme.typography.labelMedium,
                         color = InkMuted,
@@ -281,7 +282,7 @@ fun TtsHelpCard(
 
 /** The two actions students need: get Google's engine, and open text-to-speech settings. */
 @Composable
-fun TtsFixButtons(tint: Color = BdGreen, modifier: Modifier = Modifier) {
+fun TtsFixButtons(tint: Color = Primary, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         OutlinedButton(

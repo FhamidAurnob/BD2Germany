@@ -1,12 +1,9 @@
 package com.bd2germany.app.ui.programs
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -43,9 +40,9 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -67,9 +64,13 @@ import com.bd2germany.app.data.programs.ProgramFacts
 import com.bd2germany.app.ui.components.DaadCredit
 import com.bd2germany.app.ui.components.DaadLinkCard
 import com.bd2germany.app.ui.components.ScreenScaffold
-import com.bd2germany.app.ui.theme.BdGreen
-import com.bd2germany.app.ui.theme.DeGold
+import com.bd2germany.app.ui.theme.Gold
+import com.bd2germany.app.ui.theme.Good
 import com.bd2germany.app.ui.theme.InkMuted
+import com.bd2germany.app.ui.theme.OnPrimary
+import com.bd2germany.app.ui.theme.Outline
+import com.bd2germany.app.ui.theme.Primary
+import com.bd2germany.app.ui.theme.PrimarySoft
 
 @Composable
 fun ProgramsScreen(
@@ -81,15 +82,15 @@ fun ProgramsScreen(
     val f = state.filters
 
     ScreenScaffold(
-        title = "Find programs",
-        subtitle = if (state.loading) "Loading…" else "${state.results.size} of ${state.total} programs",
+        title = "Find programmes",
+        subtitle = if (state.loading) "Loading…" else "${state.results.size} of ${state.total} programmes",
         onBack = onBack,
         actions = {
             IconButton(onClick = viewModel::toggleSavedOnly) {
                 Icon(
                     if (f.savedOnly) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder,
                     contentDescription = "Show saved only",
-                    tint = if (f.savedOnly) DeGold else Color.White,
+                    tint = if (f.savedOnly) Gold else Color.White,
                 )
             }
         },
@@ -104,10 +105,10 @@ fun ProgramsScreen(
                 } else null,
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                shape = RoundedCornerShape(18.dp),
+                shape = RoundedCornerShape(12.dp),
                 colors = TextFieldDefaults.colors(
-                    focusedContainerColor = Color.White,
-                    unfocusedContainerColor = Color.White,
+                    focusedContainerColor = MaterialTheme.colorScheme.surface,
+                    unfocusedContainerColor = MaterialTheme.colorScheme.surface,
                     focusedIndicatorColor = Color.Transparent,
                     unfocusedIndicatorColor = Color.Transparent,
                 ),
@@ -120,7 +121,7 @@ fun ProgramsScreen(
         FilterRow(state, viewModel)
 
         if (state.loading) {
-            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = BdGreen) }
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = Primary) }
             return@ScreenScaffold
         }
 
@@ -188,10 +189,10 @@ fun BrandChip(label: String, selected: Boolean, onClick: () -> Unit) {
         selected = selected,
         onClick = onClick,
         label = { Text(label) },
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(8.dp),
         colors = FilterChipDefaults.filterChipColors(
-            selectedContainerColor = BdGreen,
-            selectedLabelColor = Color.White,
+            selectedContainerColor = Primary,
+            selectedLabelColor = OnPrimary,
             containerColor = MaterialTheme.colorScheme.surface,
         ),
     )
@@ -210,16 +211,16 @@ private fun ProgramCard(
     LaunchedEffect(Unit) { appear.animateTo(1f, spring(dampingRatio = Spring.DampingRatioLowBouncy, stiffness = Spring.StiffnessMediumLow)) }
 
     Surface(
-        shape = RoundedCornerShape(22.dp),
+        shape = RoundedCornerShape(12.dp),
         color = MaterialTheme.colorScheme.surface,
-        shadowElevation = 2.dp,
+        border = BorderStroke(1.dp, Outline),
         modifier = modifier
             .fillMaxWidth()
             .graphicsLayer {
                 alpha = appear.value.coerceIn(0f, 1f)
                 translationY = (1f - appear.value) * 24.dp.toPx()
             }
-            .clip(RoundedCornerShape(22.dp))
+            .clip(RoundedCornerShape(12.dp))
             .clickable(onClick = onClick),
     ) {
         Column(Modifier.padding(16.dp)) {
@@ -234,7 +235,7 @@ private fun ProgramCard(
                     Icon(
                         if (saved) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder,
                         contentDescription = if (saved) "Remove from saved" else "Save",
-                        tint = if (saved) DeGold else InkMuted,
+                        tint = if (saved) Gold else InkMuted,
                     )
                 }
             }
@@ -246,10 +247,10 @@ private fun ProgramCard(
             }
             Spacer(Modifier.height(10.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Tag(program.degree.name, BdGreen)
-                (facts?.intakes ?: program.intakes).forEach { Tag(it.name, Color(0xFF6366F1)) }
+                Tag(program.degree.name, Primary)
+                (facts?.intakes ?: program.intakes).forEach { Tag(it.name, Primary) }
                 // Most programmes have no checked fee yet, and then nothing is claimed about it.
-                if (facts?.tuitionFloor != null) Tag(facts.tuitionText, if (facts.tuitionPerSemester == 0) Color(0xFF0EA5E9) else Color(0xFFF59E0B))
+                if (facts?.tuitionFloor != null) Tag(facts.tuitionText, if (facts.tuitionPerSemester == 0) Good else InkMuted)
             }
             if (program.fromDaad) DaadCredit()
         }
@@ -263,16 +264,14 @@ fun UniversityBadge(university: String, size: Int = 46) {
         .take(2)
         .joinToString("") { it.first().toString() }
         .ifEmpty { university.take(2) }
-    val palette = listOf(BdGreen, Color(0xFF6366F1), Color(0xFF0EA5E9), Color(0xFFF59E0B), Color(0xFFEC4899), Color(0xFF14B8A6))
-    val color = palette[(university.hashCode() and 0x7fffffff) % palette.size]
     Box(
         Modifier
             .size(size.dp)
-            .clip(RoundedCornerShape(14.dp))
-            .background(color.copy(alpha = 0.14f)),
+            .clip(RoundedCornerShape(8.dp))
+            .background(PrimarySoft),
         contentAlignment = Alignment.Center,
     ) {
-        Text(initials, color = color, style = MaterialTheme.typography.titleMedium)
+        Text(initials, color = Primary, style = MaterialTheme.typography.titleMedium)
     }
 }
 
@@ -300,8 +299,8 @@ private fun EmptyState(onClear: () -> Unit) {
     ) {
         Icon(Icons.Outlined.SearchOff, contentDescription = null, tint = InkMuted, modifier = Modifier.size(56.dp))
         Spacer(Modifier.height(12.dp))
-        Text("No programs match", style = MaterialTheme.typography.titleMedium)
+        Text("No programmes match", style = MaterialTheme.typography.titleMedium)
         Text("Try fewer filters or a different search.", style = MaterialTheme.typography.bodyMedium, color = InkMuted)
-        TextButton(onClick = onClear) { Text("Clear filters", color = BdGreen) }
+        TextButton(onClick = onClear) { Text("Clear filters", color = Primary) }
     }
 }

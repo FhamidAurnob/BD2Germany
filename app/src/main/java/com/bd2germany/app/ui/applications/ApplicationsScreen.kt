@@ -11,6 +11,7 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -33,6 +34,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.PlaylistAddCheck
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.CheckBox
@@ -41,7 +43,6 @@ import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.Event
 import androidx.compose.material.icons.outlined.ExpandLess
 import androidx.compose.material.icons.outlined.ExpandMore
-import androidx.compose.material.icons.automirrored.outlined.PlaylistAddCheck
 import androidx.compose.material.icons.outlined.StarBorder
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
@@ -74,25 +75,28 @@ import com.bd2germany.app.data.applications.APPLICATION_STEPS
 import com.bd2germany.app.data.applications.AppStatus
 import com.bd2germany.app.data.applications.ApplicationRepository
 import com.bd2germany.app.data.applications.TrackedApplication
-import com.bd2germany.app.ui.components.GradientButton
+import com.bd2germany.app.ui.components.PrimaryButton
 import com.bd2germany.app.ui.components.ScreenScaffold
 import com.bd2germany.app.ui.programs.BrandChip
 import com.bd2germany.app.ui.programs.Tag
 import com.bd2germany.app.ui.programs.UniversityBadge
-import com.bd2germany.app.ui.theme.BdGreen
-import com.bd2germany.app.ui.theme.BdRed
-import com.bd2germany.app.ui.theme.DeGold
+import com.bd2germany.app.ui.theme.Danger
+import com.bd2germany.app.ui.theme.Gold
+import com.bd2germany.app.ui.theme.Good
+import com.bd2germany.app.ui.theme.Info
 import com.bd2germany.app.ui.theme.InkMuted
 import com.bd2germany.app.ui.theme.Outline
+import com.bd2germany.app.ui.theme.Primary
+import com.bd2germany.app.ui.theme.Warn
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 fun statusColor(s: AppStatus): Color = when (s) {
-    AppStatus.Shortlisted -> Color(0xFF6366F1)
-    AppStatus.Preparing -> Color(0xFFF59E0B)
-    AppStatus.Applied -> Color(0xFF0EA5E9)
-    AppStatus.Admitted -> BdGreen
-    AppStatus.Rejected -> BdRed
+    AppStatus.Shortlisted -> Primary
+    AppStatus.Preparing -> Warn
+    AppStatus.Applied -> Info
+    AppStatus.Admitted -> Good
+    AppStatus.Rejected -> Danger
 }
 
 /** The student's own list of favourite universities and programs, with progress for each application. */
@@ -142,7 +146,7 @@ fun ApplicationsScreen(onBack: () -> Unit, onOpenProgram: (String) -> Unit, onFi
                 }
                 item(key = "hint") {
                     Text(
-                        "Tip: open any program and tap \"Add to my applications\" to add it here with its deadline.",
+                        "Tip: open any programme and tap \"Add to my applications\" to add it here with its deadline.",
                         style = MaterialTheme.typography.labelMedium,
                         color = InkMuted,
                         modifier = Modifier.padding(horizontal = 4.dp, vertical = 8.dp),
@@ -170,7 +174,7 @@ fun ApplicationsScreen(onBack: () -> Unit, onOpenProgram: (String) -> Unit, onFi
                 TextButton(onClick = {
                     scope.launch { repo.remove(app.id) }
                     confirmDelete = null
-                }) { Text("Remove", color = BdRed) }
+                }) { Text("Remove", color = Danger) }
             },
             dismissButton = { TextButton(onClick = { confirmDelete = null }) { Text("Cancel") } },
         )
@@ -181,11 +185,11 @@ fun ApplicationsScreen(onBack: () -> Unit, onOpenProgram: (String) -> Unit, onFi
 private fun Summary(list: List<TrackedApplication>) {
     val overall = if (list.isEmpty()) 0f else list.map { it.progress }.average().toFloat()
     val animated by animateFloatAsState(overall, tween(700), label = "overall")
-    Surface(shape = RoundedCornerShape(22.dp), color = MaterialTheme.colorScheme.surface, shadowElevation = 2.dp) {
+    Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.surface, border = BorderStroke(1.dp, Outline)) {
         Column(Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("Overall progress", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-                Text("${(animated * 100).toInt()}%", style = MaterialTheme.typography.titleMedium, color = BdGreen)
+                Text("${(animated * 100).toInt()}%", style = MaterialTheme.typography.titleMedium, color = Primary)
             }
             Spacer(Modifier.height(10.dp))
             ProgressBar(animated)
@@ -201,7 +205,7 @@ private fun Summary(list: List<TrackedApplication>) {
 }
 
 @Composable
-private fun ProgressBar(value: Float, color: Color = BdGreen) {
+private fun ProgressBar(value: Float, color: Color = Primary) {
     Box(
         Modifier
             .fillMaxWidth()
@@ -236,9 +240,9 @@ private fun ApplicationCard(
     val color = statusColor(app.status)
 
     Surface(
-        shape = RoundedCornerShape(22.dp),
+        shape = RoundedCornerShape(12.dp),
         color = MaterialTheme.colorScheme.surface,
-        shadowElevation = 2.dp,
+        border = BorderStroke(1.dp, Outline),
         modifier = modifier
             .fillMaxWidth()
             .graphicsLayer {
@@ -266,14 +270,14 @@ private fun ApplicationCard(
                         Icon(
                             if (app.favourite) Icons.Filled.Star else Icons.Outlined.StarBorder,
                             contentDescription = if (app.favourite) "Remove from favourites" else "Mark as favourite",
-                            tint = if (app.favourite) DeGold else InkMuted,
+                            tint = if (app.favourite) Gold else InkMuted,
                         )
                     }
                 }
                 Spacer(Modifier.height(10.dp))
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     Tag(app.status.label, color)
-                    Tag(app.intake, Color(0xFF6366F1))
+                    Tag(app.intake, Primary)
                     if (app.deadline.isNotBlank()) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(Icons.Outlined.Event, contentDescription = null, tint = InkMuted, modifier = Modifier.size(14.dp))
@@ -308,7 +312,7 @@ private fun ApplicationCard(
                         Row(
                             Modifier
                                 .fillMaxWidth()
-                                .clip(RoundedCornerShape(10.dp))
+                                .clip(RoundedCornerShape(8.dp))
                                 .clickable { scope.launch { repo.toggleStep(app.id, i) } }
                                 .padding(vertical = 6.dp, horizontal = 2.dp),
                             verticalAlignment = Alignment.CenterVertically,
@@ -316,7 +320,7 @@ private fun ApplicationCard(
                             Icon(
                                 if (done) Icons.Outlined.CheckBox else Icons.Outlined.CheckBoxOutlineBlank,
                                 contentDescription = null,
-                                tint = if (done) BdGreen else InkMuted,
+                                tint = if (done) Good else InkMuted,
                             )
                             Spacer(Modifier.width(10.dp))
                             Text(step, style = MaterialTheme.typography.bodyMedium, color = if (done) InkMuted else MaterialTheme.colorScheme.onSurface)
@@ -331,13 +335,13 @@ private fun ApplicationCard(
                     Spacer(Modifier.height(8.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         if (app.programId != null) {
-                            TextButton(onClick = { onOpenProgram(app.programId) }) { Text("Open program", color = BdGreen) }
+                            TextButton(onClick = { onOpenProgram(app.programId) }) { Text("Open programme", color = Primary) }
                         }
                         Spacer(Modifier.weight(1f))
                         TextButton(onClick = onDelete) {
-                            Icon(Icons.Outlined.DeleteOutline, contentDescription = null, tint = BdRed, modifier = Modifier.size(18.dp))
+                            Icon(Icons.Outlined.DeleteOutline, contentDescription = null, tint = Danger, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(4.dp))
-                            Text("Remove", color = BdRed)
+                            Text("Remove", color = Danger)
                         }
                     }
                 }
@@ -362,8 +366,8 @@ private fun EditableField(label: String, value: String, singleLine: Boolean = tr
         label = { Text(label) },
         singleLine = singleLine,
         minLines = if (singleLine) 1 else 2,
-        shape = RoundedCornerShape(14.dp),
-        colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = BdGreen, focusedLabelColor = BdGreen, unfocusedBorderColor = Outline, cursorColor = BdGreen),
+        shape = RoundedCornerShape(8.dp),
+        colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = Primary, focusedLabelColor = Primary, unfocusedBorderColor = Outline, cursorColor = Primary),
         modifier = Modifier.fillMaxWidth(),
     )
 }
@@ -381,9 +385,9 @@ private fun EmptyApplications(onAdd: () -> Unit, onFindPrograms: () -> Unit) {
             Modifier
                 .size(84.dp)
                 .clip(CircleShape)
-                .background(BdGreen.copy(alpha = 0.12f)),
+                .background(Primary.copy(alpha = 0.12f)),
             contentAlignment = Alignment.Center,
-        ) { Icon(Icons.AutoMirrored.Outlined.PlaylistAddCheck, contentDescription = null, tint = BdGreen, modifier = Modifier.size(40.dp)) }
+        ) { Icon(Icons.AutoMirrored.Outlined.PlaylistAddCheck, contentDescription = null, tint = Primary, modifier = Modifier.size(40.dp)) }
         Spacer(Modifier.height(16.dp))
         Text("Your application list is empty", style = MaterialTheme.typography.titleMedium)
         Spacer(Modifier.height(4.dp))
@@ -393,8 +397,8 @@ private fun EmptyApplications(onAdd: () -> Unit, onFindPrograms: () -> Unit) {
             color = InkMuted,
         )
         Spacer(Modifier.height(20.dp))
-        GradientButton(text = "Add a university", onClick = onAdd)
-        TextButton(onClick = onFindPrograms) { Text("Browse programs first", color = BdGreen) }
+        PrimaryButton(text = "Add a university", onClick = onAdd)
+        TextButton(onClick = onFindPrograms) { Text("Browse programmes first", color = Primary) }
     }
 }
 
@@ -404,14 +408,14 @@ private fun AddApplicationDialog(onDismiss: () -> Unit, onAdd: (String, String, 
     var prog by rememberSaveable { mutableStateOf("") }
     var deadline by rememberSaveable { mutableStateOf("") }
     var intake by rememberSaveable { mutableStateOf("Winter") }
-    val fieldColors = OutlinedTextFieldDefaults.colors(focusedBorderColor = BdGreen, focusedLabelColor = BdGreen, unfocusedBorderColor = Outline, cursorColor = BdGreen)
+    val fieldColors = OutlinedTextFieldDefaults.colors(focusedBorderColor = Primary, focusedLabelColor = Primary, unfocusedBorderColor = Outline, cursorColor = Primary)
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text("Add to my applications") },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 OutlinedTextField(uni, { uni = it }, label = { Text("University") }, singleLine = true, colors = fieldColors, modifier = Modifier.fillMaxWidth())
-                OutlinedTextField(prog, { prog = it }, label = { Text("Program (optional)") }, singleLine = true, colors = fieldColors, modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(prog, { prog = it }, label = { Text("Programme (optional)") }, singleLine = true, colors = fieldColors, modifier = Modifier.fillMaxWidth())
                 OutlinedTextField(deadline, { deadline = it }, label = { Text("Deadline, e.g. 15 Jan") }, singleLine = true, colors = fieldColors, modifier = Modifier.fillMaxWidth())
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     BrandChip("Winter intake", intake == "Winter") { intake = "Winter" }
@@ -420,7 +424,7 @@ private fun AddApplicationDialog(onDismiss: () -> Unit, onAdd: (String, String, 
             }
         },
         confirmButton = {
-            TextButton(onClick = { onAdd(uni, prog, intake, deadline) }, enabled = uni.isNotBlank()) { Text("Add", color = if (uni.isNotBlank()) BdGreen else InkMuted) }
+            TextButton(onClick = { onAdd(uni, prog, intake, deadline) }, enabled = uni.isNotBlank()) { Text("Add", color = if (uni.isNotBlank()) Primary else InkMuted) }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
     )

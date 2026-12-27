@@ -8,6 +8,7 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -37,26 +38,17 @@ import androidx.compose.material.icons.outlined.SystemUpdate
 import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.TextButton
-import androidx.compose.ui.platform.LocalUriHandler
-import com.bd2germany.app.update.UpdateConfig
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.bd2germany.app.BD2GermanyApplication
-import com.bd2germany.app.data.remote.DataUpdater
-import com.bd2germany.app.update.UpdateState
-import kotlinx.coroutines.launch
-import java.text.DateFormat
-import java.util.Date
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -64,19 +56,30 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.bd2germany.app.BD2GermanyApplication
+import com.bd2germany.app.data.remote.DataUpdater
 import com.bd2germany.app.ui.components.ScreenScaffold
-import com.bd2germany.app.ui.theme.BdGreen
-import com.bd2germany.app.ui.theme.BdRed
-import com.bd2germany.app.ui.theme.Brand
-import com.bd2germany.app.ui.theme.DeGold
+import com.bd2germany.app.ui.theme.Accent
 import com.bd2germany.app.ui.theme.InkMuted
+import com.bd2germany.app.ui.theme.LightPalette
+import com.bd2germany.app.ui.theme.Navy
+import com.bd2germany.app.ui.theme.Outline
+import com.bd2germany.app.ui.theme.Primary
+import com.bd2germany.app.ui.theme.RedOnNavy
 import com.bd2germany.app.ui.web.LocalOpenWeb
+import com.bd2germany.app.update.UpdateConfig
+import com.bd2germany.app.update.UpdateState
+import java.text.DateFormat
+import java.util.Date
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 /** About the app: who made it, what it does, where the data comes from and what it can't promise. */
 @Composable
@@ -98,7 +101,7 @@ fun AboutScreen(onBack: () -> Unit) {
         ) {
             HeroCard()
             Appear(1) {
-                Section(Icons.Outlined.Favorite, BdRed, "Why this app") {
+                Section(Icons.Outlined.Favorite, Primary, "Why this app") {
                     Body(
                         "Applying to Germany from Bangladesh means juggling uni-assist, VPD, ECTS, blocked accounts, the visa portal and a new language. " +
                             "BD2Germany puts the tools and steps in one place, for every subject: engineering, business, environmental science, languages, social sciences and more.",
@@ -106,9 +109,9 @@ fun AboutScreen(onBack: () -> Unit) {
                 }
             }
             Appear(2) {
-                Section(Icons.Outlined.Info, Color(0xFF6366F1), "What's inside") {
+                Section(Icons.Outlined.Info, Primary, "What's inside") {
                     listOf(
-                        "Program and university search with winter/summer intakes",
+                        "Programme and university search with winter/summer intakes",
                         "Interactive Germany map with your location, nearest universities and city costs",
                         "Study assistant: answers from official sources, with AI feedback on your CV and letters",
                         "VPD grade calculator and ECTS matcher",
@@ -121,14 +124,15 @@ fun AboutScreen(onBack: () -> Unit) {
                 }
             }
             Appear(3) {
-                Section(Icons.Outlined.Source, Color(0xFF0EA5E9), "Data and credits") {
+                Section(Icons.Outlined.Source, Primary, "Data and credits") {
                     Bullet("University list: Hipolabs world universities list (MIT licence)")
                     Bullet("City data: GeoNames (CC BY 4.0)")
                     Bullet("Map: © OpenStreetMap contributors (ODbL), shown with osmdroid (Apache 2.0); public transport map: ÖPNVKarte by memomaps.de (CC BY-SA)")
                     Bullet("Translation and text recognition: Google ML Kit, on the phone")
                     Bullet("Visa information: German Embassy Dhaka, plus tips shared by students in the SiGBa community")
                     Bullet("Most programmes: DAAD International Programmes database, used with DAAD's permission")
-                    Bullet("Program details were compiled for this pilot and must be checked on each university's website")
+                    Bullet("Typeface: Barlow by Jeremy Tribby (SIL Open Font License)")
+                    Bullet("Programme details were compiled for this pilot and must be checked on each university's website")
                     Spacer(Modifier.height(6.dp))
                     LinkRow("DAAD International Programmes database") {
                         openWeb("https://www.daad.de/international-programmes", "DAAD programmes")
@@ -139,15 +143,15 @@ fun AboutScreen(onBack: () -> Unit) {
                 }
             }
             Appear(4) {
-                Section(Icons.Outlined.Lock, BdGreen, "Your privacy") {
-                    Body("Without an account, everything you save stays on this phone. If you sign in, your email address, saved programs, applications, checklist, reminders, German grade and chances profile are also kept in your account, so you can use them on the website and on another phone. Google Firebase stores them in Frankfurt. You can delete your account at any time from the account page.")
+                Section(Icons.Outlined.Lock, Primary, "Your privacy") {
+                    Body("Without an account, everything you save stays on this phone. If you sign in, your email address, saved programmes, applications, checklist, reminders, German grade and chances profile are also kept in your account, so you can use them on the website and on another phone. Google Firebase stores them in Frankfurt. You can delete your account at any time from the account page.")
                     Spacer(Modifier.height(8.dp))
                     Body("What you ask the study assistant is sent to the AI service named on its page, which writes the answer. BD2Germany does not store it.")
                 }
             }
             Appear(5) { UpdatesSection() }
             Appear(6) {
-                Section(Icons.Outlined.WarningAmber, Color(0xFFB7791F), "Please note") {
+                Section(Icons.Outlined.WarningAmber, Primary, "Please note") {
                     Body(
                         "BD2Germany is an independent student project. It is not affiliated with DAAD, uni-assist, the German Embassy or any university. " +
                             "Rules, fees and deadlines change often: always confirm on the official websites before you act.",
@@ -157,9 +161,9 @@ fun AboutScreen(onBack: () -> Unit) {
             Text(
                 buildAnnotatedString {
                     append("Made with ")
-                    withStyle(SpanStyle(color = BdRed)) { append("♥") }
+                    withStyle(SpanStyle(color = Accent)) { append("♥") }
                     append(" by ")
-                    withStyle(SpanStyle(color = BdGreen)) { append("Fhamid") }
+                    withStyle(SpanStyle(color = Primary)) { append("Fhamid") }
                     append(" for students from Bangladesh")
                 },
                 style = MaterialTheme.typography.labelLarge,
@@ -183,9 +187,9 @@ private fun UpdatesSection() {
     var dataMessage by remember { mutableStateOf<String?>(null) }
     var checkingData by remember { mutableStateOf(false) }
 
-    Section(Icons.Outlined.SystemUpdate, BdGreen, "Updates") {
+    Section(Icons.Outlined.SystemUpdate, Primary, "Updates") {
         Body(
-            "New programs, universities, guides, phrases and map places download by themselves when you're online. " +
+            "New programmes, universities, guides, phrases and map places download by themselves when you're online. " +
                 "New app versions are offered here and when you open the app.",
         )
         Spacer(Modifier.height(8.dp))
@@ -241,8 +245,8 @@ private fun HeroCard() {
     Box(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(28.dp))
-            .background(Brand.nightSky)
+            .clip(RoundedCornerShape(12.dp))
+            .background(Navy)
             .padding(24.dp),
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
@@ -251,13 +255,13 @@ private fun HeroCard() {
                     .size(76.dp)
                     .graphicsLayer { translationY = (kotlin.math.sin(float) * 6).dp.toPx() }
                     .clip(CircleShape)
-                    .background(Brand.goldAccent),
+                    .background(Color.White),
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
                     Icons.Filled.Flight,
                     contentDescription = null,
-                    tint = Color(0xFF0B1630),
+                    tint = LightPalette.navy,
                     modifier = Modifier
                         .size(38.dp)
                         .graphicsLayer { rotationZ = 45f + kotlin.math.sin(float) * 6f },
@@ -266,8 +270,8 @@ private fun HeroCard() {
             Spacer(Modifier.height(14.dp))
             Text(
                 buildAnnotatedString {
-                    withStyle(SpanStyle(color = BdGreen)) { append("BD") }
-                    withStyle(SpanStyle(color = DeGold)) { append("2") }
+                    withStyle(SpanStyle(color = Color.White)) { append("BD") }
+                    withStyle(SpanStyle(color = RedOnNavy)) { append("2") }
                     withStyle(SpanStyle(color = Color.White)) { append("Germany") }
                 },
                 style = MaterialTheme.typography.headlineMedium.copy(fontSize = 30.sp),
@@ -278,7 +282,7 @@ private fun HeroCard() {
                 Text(
                     buildAnnotatedString {
                         withStyle(SpanStyle(color = Color.White.copy(alpha = 0.7f))) { append("Made by ") }
-                        withStyle(SpanStyle(color = DeGold)) { append("Fhamid") }
+                        withStyle(SpanStyle(color = Color.White)) { append("Fhamid") }
                     },
                     style = MaterialTheme.typography.labelLarge,
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
@@ -305,13 +309,13 @@ private fun Appear(index: Int, content: @Composable () -> Unit) {
 
 @Composable
 private fun Section(icon: ImageVector, tint: Color, title: String, content: @Composable () -> Unit) {
-    Surface(shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surface, shadowElevation = 1.dp, modifier = Modifier.fillMaxWidth()) {
+    Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.surface, border = BorderStroke(1.dp, Outline), modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(
                     Modifier
                         .size(34.dp)
-                        .clip(RoundedCornerShape(10.dp))
+                        .clip(RoundedCornerShape(8.dp))
                         .background(tint.copy(alpha = 0.12f)),
                     contentAlignment = Alignment.Center,
                 ) { Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(18.dp)) }
@@ -337,7 +341,7 @@ private fun Bullet(text: String) {
                 .padding(top = 7.dp)
                 .size(6.dp)
                 .clip(CircleShape)
-                .background(BdGreen),
+                .background(Primary),
         )
         Spacer(Modifier.width(10.dp))
         Text(text, style = MaterialTheme.typography.bodyMedium)
@@ -349,12 +353,12 @@ private fun LinkRow(text: String, onClick: () -> Unit) {
     Row(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(8.dp))
             .clickable(onClick = onClick)
             .padding(vertical = 8.dp, horizontal = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(text, style = MaterialTheme.typography.labelLarge, color = Color(0xFF1D4ED8), modifier = Modifier.weight(1f))
-        Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, contentDescription = null, tint = Color(0xFF1D4ED8))
+        Text(text, style = MaterialTheme.typography.labelLarge, color = Primary, modifier = Modifier.weight(1f))
+        Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, contentDescription = null, tint = Primary)
     }
 }

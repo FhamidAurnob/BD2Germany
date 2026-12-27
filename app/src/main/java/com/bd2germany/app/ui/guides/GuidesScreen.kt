@@ -8,6 +8,7 @@ import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -39,8 +40,8 @@ import androidx.compose.material.icons.outlined.DirectionsBus
 import androidx.compose.material.icons.outlined.Flight
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Map
-import androidx.compose.material.icons.outlined.RecordVoiceOver
 import androidx.compose.material.icons.outlined.Payments
+import androidx.compose.material.icons.outlined.RecordVoiceOver
 import androidx.compose.material.icons.outlined.School
 import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.material.icons.outlined.WorkspacePremium
@@ -70,15 +71,12 @@ import com.bd2germany.app.data.guides.GuideContent
 import com.bd2germany.app.data.guides.PRONUNCIATION_GUIDE_ID
 import com.bd2germany.app.ui.components.ScreenScaffold
 import com.bd2germany.app.ui.components.TtsFixButtons
-import com.bd2germany.app.ui.theme.BdGreen
-import com.bd2germany.app.ui.theme.BdRed
-import com.bd2germany.app.ui.theme.DeGold
 import com.bd2germany.app.ui.theme.InkMuted
+import com.bd2germany.app.ui.theme.OnPrimary
 import com.bd2germany.app.ui.theme.Outline
+import com.bd2germany.app.ui.theme.Primary
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-
-private val guideColors = listOf(BdGreen, Color(0xFF6366F1), Color(0xFF0EA5E9), Color(0xFFF59E0B), BdRed, Color(0xFF14B8A6), Color(0xFFEC4899))
 
 private fun iconFor(key: String): ImageVector = when (key) {
     "map" -> Icons.Outlined.Map
@@ -105,7 +103,7 @@ fun GuidesScreen(onBack: () -> Unit, onOpenGuide: (String) -> Unit) {
                 .navigationBarsPadding(),
         ) {
             itemsIndexed(GuideContent.guides, key = { _, g -> g.id }) { i, guide ->
-                GuideCard(guide, guideColors[i % guideColors.size], i) { onOpenGuide(guide.id) }
+                GuideCard(guide, Primary, i) { onOpenGuide(guide.id) }
             }
         }
     }
@@ -119,23 +117,23 @@ private fun GuideCard(guide: Guide, color: Color, index: Int, onClick: () -> Uni
         appear.animateTo(1f, spring(dampingRatio = Spring.DampingRatioLowBouncy, stiffness = Spring.StiffnessMediumLow))
     }
     Surface(
-        shape = RoundedCornerShape(20.dp),
+        shape = RoundedCornerShape(12.dp),
         color = MaterialTheme.colorScheme.surface,
-        shadowElevation = 1.dp,
+        border = BorderStroke(1.dp, Outline),
         modifier = Modifier
             .fillMaxWidth()
             .graphicsLayer {
                 alpha = appear.value.coerceIn(0f, 1f)
                 translationX = (1f - appear.value) * 40.dp.toPx()
             }
-            .clip(RoundedCornerShape(20.dp))
+            .clip(RoundedCornerShape(12.dp))
             .clickable(onClick = onClick),
     ) {
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(
                 Modifier
                     .size(48.dp)
-                    .clip(RoundedCornerShape(14.dp))
+                    .clip(RoundedCornerShape(8.dp))
                     .background(color.copy(alpha = 0.12f)),
                 contentAlignment = Alignment.Center,
             ) { Icon(iconFor(guide.iconKey), contentDescription = null, tint = color) }
@@ -190,7 +188,7 @@ fun GuideDetailScreen(guideId: String, onBack: () -> Unit) {
                                 .fillMaxWidth(progress)
                                 .height(10.dp)
                                 .clip(CircleShape)
-                                .background(BdGreen),
+                                .background(Primary),
                         )
                     }
                     Spacer(Modifier.height(16.dp))
@@ -212,9 +210,9 @@ fun GuideDetailScreen(guideId: String, onBack: () -> Unit) {
                 item {
                     Spacer(Modifier.height(8.dp))
                     TextButton(onClick = { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }) {
-                        Icon(Icons.AutoMirrored.Outlined.OpenInNew, contentDescription = null, tint = BdGreen, modifier = Modifier.size(18.dp))
+                        Icon(Icons.AutoMirrored.Outlined.OpenInNew, contentDescription = null, tint = Primary, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text("Official source", color = BdGreen)
+                        Text("Official source", color = Primary)
                     }
                 }
             }
@@ -230,23 +228,23 @@ private fun TimelineStep(number: Int, title: String, body: String, isLast: Boole
                 Modifier
                     .size(32.dp)
                     .clip(CircleShape)
-                    .background(BdGreen),
+                    .background(Primary),
                 contentAlignment = Alignment.Center,
-            ) { Text("$number", color = Color.White, style = MaterialTheme.typography.labelLarge) }
+            ) { Text("$number", color = OnPrimary, style = MaterialTheme.typography.labelLarge) }
             if (!isLast) {
                 Box(
                     Modifier
                         .width(2.dp)
                         .fillMaxHeight()
-                        .background(BdGreen.copy(alpha = 0.25f)),
+                        .background(Primary.copy(alpha = 0.25f)),
                 )
             }
         }
         Spacer(Modifier.width(12.dp))
         Surface(
-            shape = RoundedCornerShape(18.dp),
+            shape = RoundedCornerShape(12.dp),
             color = MaterialTheme.colorScheme.surface,
-            shadowElevation = 1.dp,
+            border = BorderStroke(1.dp, Outline),
             modifier = Modifier
                 .weight(1f)
                 .padding(bottom = 14.dp),
@@ -262,16 +260,16 @@ private fun TimelineStep(number: Int, title: String, body: String, isLast: Boole
 
 @Composable
 private fun ChecklistRow(text: String, checked: Boolean, onToggle: () -> Unit) {
-    val box by animateColorAsState(if (checked) BdGreen else Color.Transparent, label = "check-bg")
-    val border by animateColorAsState(if (checked) BdGreen else Outline, label = "check-border")
+    val box by animateColorAsState(if (checked) Primary else Color.Transparent, label = "check-bg")
+    val border by animateColorAsState(if (checked) Primary else Outline, label = "check-border")
     Surface(
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(12.dp),
         color = MaterialTheme.colorScheme.surface,
-        shadowElevation = 1.dp,
+        border = BorderStroke(1.dp, Outline),
         modifier = Modifier
             .fillMaxWidth()
             .padding(bottom = 10.dp)
-            .clip(RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(12.dp))
             .clickable(onClick = onToggle),
     ) {
         Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -285,7 +283,7 @@ private fun ChecklistRow(text: String, checked: Boolean, onToggle: () -> Unit) {
                     .background(if (checked) box else MaterialTheme.colorScheme.surface),
                 contentAlignment = Alignment.Center,
             ) {
-                if (checked) Icon(Icons.Outlined.Check, contentDescription = null, tint = Color.White, modifier = Modifier.size(18.dp))
+                if (checked) Icon(Icons.Outlined.Check, contentDescription = null, tint = OnPrimary, modifier = Modifier.size(18.dp))
             }
             Spacer(Modifier.width(12.dp))
             Text(

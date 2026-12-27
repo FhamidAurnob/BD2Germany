@@ -1,5 +1,7 @@
 package com.bd2germany.app.data.map
 
+import androidx.annotation.DrawableRes
+import com.bd2germany.app.R
 import com.bd2germany.app.data.remote.DataFiles
 import com.bd2germany.app.data.universities.University
 import com.bd2germany.app.data.universities.UniversityRepository
@@ -9,11 +11,11 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 
-enum class PlaceCategory(val label: String, val emoji: String) {
-    CITY("Cities & universities", "🎓"),
-    OFFICE("Embassies & offices", "🏛️"),
-    AIRPORT("Airports", "✈️"),
-    STATION("Main stations", "🚉"),
+enum class PlaceCategory(val label: String, @DrawableRes val icon: Int) {
+    CITY("Cities & universities", R.drawable.ic_map_university),
+    OFFICE("Embassies & offices", R.drawable.ic_map_office),
+    AIRPORT("Airports", R.drawable.ic_map_airport),
+    STATION("Main stations", R.drawable.ic_map_station),
 }
 
 data class MapCity(

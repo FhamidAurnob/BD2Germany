@@ -13,6 +13,8 @@ import android.net.Uri
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.DrawableRes
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -73,10 +75,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -86,6 +90,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.bd2germany.app.BD2GermanyApplication
+import com.bd2germany.app.R
 import com.bd2germany.app.data.map.GermanyMap
 import com.bd2germany.app.data.map.MapCity
 import com.bd2germany.app.data.map.MapPlace
@@ -94,11 +99,14 @@ import com.bd2germany.app.data.map.PlaceCategory
 import com.bd2germany.app.data.universities.University
 import com.bd2germany.app.domain.Geo
 import com.bd2germany.app.ui.components.ScreenScaffold
-import com.bd2germany.app.ui.theme.BdGreen
-import com.bd2germany.app.ui.theme.BdRed
-import com.bd2germany.app.ui.theme.DeGold
+import com.bd2germany.app.ui.theme.Danger
+import com.bd2germany.app.ui.theme.Good
 import com.bd2germany.app.ui.theme.InkMuted
-import com.bd2germany.app.ui.theme.Navy900
+import com.bd2germany.app.ui.theme.LightPalette
+import com.bd2germany.app.ui.theme.OnPrimary
+import com.bd2germany.app.ui.theme.Outline
+import com.bd2germany.app.ui.theme.Primary
+import com.bd2germany.app.ui.theme.PrimarySoft
 import kotlinx.coroutines.delay
 import org.osmdroid.events.MapListener
 import org.osmdroid.events.ScrollEvent
@@ -193,10 +201,10 @@ fun MapScreen(
     ScreenScaffold(title = "Germany map", subtitle = "Cities, universities & student places", onBack = onBack) {
         val d = data
         if (d == null) {
-            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = BdGreen) }
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = Primary) }
             return@ScreenScaffold
         }
-        TabRow(selectedTabIndex = tab, containerColor = Color.Transparent, contentColor = BdGreen) {
+        TabRow(selectedTabIndex = tab, containerColor = Color.Transparent, contentColor = Primary) {
             Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text("Map") })
             Tab(selected = tab == 1, onClick = { tab = 1 }, text = { Text("Student cities") })
         }
@@ -380,7 +388,8 @@ private fun MapTab(
     }
 
     Box(Modifier.fillMaxSize()) {
-        AndroidView(factory = { mapView }, modifier = Modifier.fillMaxSize())
+        // Clipped, because the map otherwise also draws over the page header.
+        AndroidView(factory = { mapView }, modifier = Modifier.fillMaxSize().clipToBounds())
 
         Column(Modifier.fillMaxWidth().padding(12.dp)) {
             TextField(
@@ -392,10 +401,10 @@ private fun MapTab(
                     if (query.isNotEmpty()) IconButton(onClick = { query = "" }) { Icon(Icons.Outlined.Close, contentDescription = "Clear") }
                 },
                 singleLine = true,
-                shape = RoundedCornerShape(16.dp),
+                shape = RoundedCornerShape(12.dp),
                 colors = TextFieldDefaults.colors(
-                    focusedContainerColor = Color.White,
-                    unfocusedContainerColor = Color.White,
+                    focusedContainerColor = MaterialTheme.colorScheme.surface,
+                    unfocusedContainerColor = MaterialTheme.colorScheme.surface,
                     focusedIndicatorColor = Color.Transparent,
                     unfocusedIndicatorColor = Color.Transparent,
                 ),
@@ -412,11 +421,12 @@ private fun MapTab(
                         FilterChip(
                             selected = transit,
                             onClick = { onTransit(!transit) },
-                            label = { Text("🚌 Public transport lines") },
+                            label = { Text("Public transport lines") },
                             colors = FilterChipDefaults.filterChipColors(
-                                containerColor = Color.White,
-                                selectedContainerColor = Color(0xFFB45309),
-                                selectedLabelColor = Color.White,
+                                containerColor = MaterialTheme.colorScheme.surface,
+                                selectedContainerColor = Primary,
+                                selectedLabelColor = OnPrimary,
+                                selectedLeadingIconColor = OnPrimary,
                             ),
                         )
                     }
@@ -425,11 +435,13 @@ private fun MapTab(
                         FilterChip(
                             selected = on,
                             onClick = { onLayers(if (on) layers - cat else layers + cat) },
-                            label = { Text("${cat.emoji} ${cat.label}") },
+                            label = { Text(cat.label) },
+                            leadingIcon = { Icon(painterResource(cat.icon), contentDescription = null, modifier = Modifier.size(18.dp)) },
                             colors = FilterChipDefaults.filterChipColors(
-                                containerColor = Color.White,
-                                selectedContainerColor = Navy900,
-                                selectedLabelColor = Color.White,
+                                containerColor = MaterialTheme.colorScheme.surface,
+                                selectedContainerColor = Primary,
+                                selectedLabelColor = OnPrimary,
+                                selectedLeadingIconColor = OnPrimary,
                             ),
                         )
                     }
@@ -455,12 +467,12 @@ private fun MapTab(
                 },
                 icon = { Icon(Icons.Outlined.MyLocation, contentDescription = null) },
                 text = { Text(if (locating && me == null) "Finding you…" else "My location") },
-                containerColor = if (me != null) Color(0xFF2563EB) else BdGreen,
-                contentColor = Color.White,
+                containerColor = Primary,
+                contentColor = OnPrimary,
             )
             Spacer(Modifier.height(10.dp))
             Surface(
-                shape = RoundedCornerShape(22.dp),
+                shape = RoundedCornerShape(12.dp),
                 shadowElevation = 8.dp,
                 color = MaterialTheme.colorScheme.surface,
                 modifier = Modifier.fillMaxWidth().heightIn(max = 340.dp),
@@ -487,7 +499,7 @@ private fun MapTab(
                 modifier = Modifier
                     .padding(top = 4.dp)
                     .clip(RoundedCornerShape(6.dp))
-                    .background(Color.White.copy(alpha = 0.85f))
+                    .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.85f))
                     .padding(horizontal = 6.dp, vertical = 2.dp),
             )
         }
@@ -501,12 +513,12 @@ private fun SearchResults(data: GermanyMap, query: String, onPick: (Selection) -
     val unis = data.cities.flatMap { c -> c.universities.map { it to c } }
         .filter { (u, c) -> "${u.name} ${c.name}".lowercase().contains(q) }.take(8)
     val places = data.places.filter { "${it.name} ${it.city}".lowercase().contains(q) }.take(5)
-    Surface(shape = RoundedCornerShape(16.dp), shadowElevation = 6.dp, modifier = Modifier.padding(top = 8.dp).fillMaxWidth().heightIn(max = 320.dp)) {
+    Surface(shape = RoundedCornerShape(12.dp), shadowElevation = 6.dp, modifier = Modifier.padding(top = 8.dp).fillMaxWidth().heightIn(max = 320.dp)) {
         LazyColumn(contentPadding = PaddingValues(8.dp)) {
             if (cities.isEmpty() && unis.isEmpty() && places.isEmpty()) item { Text("Nothing found.", color = InkMuted, modifier = Modifier.padding(12.dp)) }
-            items(cities) { c -> ListRow("🏙️", c.name, "${plural(c.universities.size)} · ${c.state}") { onPick(Selection.City(c.name)) } }
-            items(unis) { (u, c) -> ListRow("🎓", u.name, c.name) { onPick(Selection.Uni(u.id)) } }
-            items(places) { p -> ListRow(p.category.emoji, p.name, p.city) { onPick(Selection.Place(p.id)) } }
+            items(cities) { c -> ListRow(R.drawable.ic_map_city, c.name, "${plural(c.universities.size)} · ${c.state}") { onPick(Selection.City(c.name)) } }
+            items(unis) { (u, c) -> ListRow(R.drawable.ic_map_university, u.name, c.name) { onPick(Selection.Uni(u.id)) } }
+            items(places) { p -> ListRow(p.category.icon, p.name, p.city) { onPick(Selection.Place(p.id)) } }
         }
     }
 }
@@ -515,7 +527,7 @@ private fun SearchResults(data: GermanyMap, query: String, onPick: (Selection) -
 private fun NearestPanel(data: GermanyMap, me: GeoPoint?, onSelect: (Selection?, Boolean) -> Unit) {
     val uriHandler = LocalUriHandler.current
     if (me == null) {
-        Text("📍 Find universities near you", style = MaterialTheme.typography.titleMedium)
+        Text("Find universities near you", style = MaterialTheme.typography.titleMedium)
         Text(
             "Tap My location and allow location access. Tap any pin to see its details. Your position stays on your phone.",
             style = MaterialTheme.typography.bodyMedium, color = InkMuted,
@@ -527,10 +539,10 @@ private fun NearestPanel(data: GermanyMap, me: GeoPoint?, onSelect: (Selection?,
         .sortedBy { it.third }.take(8)
     Text("Nearest universities", style = MaterialTheme.typography.titleMedium)
     Spacer(Modifier.height(6.dp))
-    nearest.forEach { (u, c, km) -> ListRow("🎓", u.name, c.name, trailing = Geo.formatKm(km)) { onSelect(Selection.Uni(u.id), true) } }
+    nearest.forEach { (u, c, km) -> ListRow(R.drawable.ic_map_university, u.name, c.name, trailing = Geo.formatKm(km)) { onSelect(Selection.Uni(u.id), true) } }
     data.places.filter { it.category == PlaceCategory.AIRPORT }
         .minByOrNull { Geo.distanceKm(me.latitude, me.longitude, it.lat, it.lon) }?.let { a ->
-            ListRow("✈️", "Nearest airport: ${a.name}", Geo.formatKm(Geo.distanceKm(me.latitude, me.longitude, a.lat, a.lon))) { onSelect(Selection.Place(a.id), true) }
+            ListRow(R.drawable.ic_map_airport, "Nearest airport: ${a.name}", Geo.formatKm(Geo.distanceKm(me.latitude, me.longitude, a.lat, a.lon))) { onSelect(Selection.Place(a.id), true) }
         }
     Spacer(Modifier.height(6.dp))
     Text("Near me", style = MaterialTheme.typography.labelLarge)
@@ -548,13 +560,13 @@ private fun CityPanel(
 ) {
     val uriHandler = LocalUriHandler.current
     BackRow { onSelect(null, false) }
-    Text(c.state.uppercase(), style = MaterialTheme.typography.labelSmall, color = BdGreen, fontWeight = FontWeight.Bold)
+    Text(c.state.uppercase(), style = MaterialTheme.typography.labelSmall, color = Primary, fontWeight = FontWeight.Bold)
     Text(c.name, style = MaterialTheme.typography.titleLarge)
     val facts = listOfNotNull(
-        c.population.takeIf { it > 0 }?.let { "👥 %,d people".format(java.util.Locale.US, it) },
-        me?.let { "📍 ${Geo.formatKm(Geo.distanceKm(it.latitude, it.longitude, c.lat, c.lon))} from you" },
+        c.population.takeIf { it > 0 }?.let { "%,d people".format(java.util.Locale.US, it) },
+        me?.let { "${Geo.formatKm(Geo.distanceKm(it.latitude, it.longitude, c.lat, c.lon))} from you" },
     )
-    if (facts.isNotEmpty()) Text(facts.joinToString("   "), style = MaterialTheme.typography.bodySmall, color = InkMuted)
+    if (facts.isNotEmpty()) Text(facts.joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = InkMuted)
     c.about?.let { Text(it, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 6.dp)) }
     c.rent?.let { rent ->
         Row(Modifier.padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -566,14 +578,14 @@ private fun CityPanel(
     Spacer(Modifier.height(8.dp))
     Text(if (c.universities.isEmpty()) "No universities from our list here" else "Universities here (${c.universities.size})", style = MaterialTheme.typography.titleSmall)
     c.universities.forEach { u ->
-        val programs = if (u.programs.isNotEmpty()) " · ${u.programs.size} programs in app" else ""
-        ListRow("🎓", u.name, u.type + programs) { onSelect(Selection.Uni(u.id), false) }
+        val programs = if (u.programs.isNotEmpty()) " · ${u.programs.size} programmes in app" else ""
+        ListRow(R.drawable.ic_map_university, u.name, u.type + programs) { onSelect(Selection.Uni(u.id), false) }
     }
     Spacer(Modifier.height(6.dp))
     Text("Getting around", style = MaterialTheme.typography.titleSmall)
     Column(Modifier.padding(top = 6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        PillButton(if (transit) "🚌 Hide transport lines" else "🚌 Show transport lines") { onTransit(!transit) }
-        PillButton("🎫 Deutschlandticket guide") { onOpenGuide("transport") }
+        PillButton(if (transit) "Hide transport lines" else "Show transport lines") { onTransit(!transit) }
+        PillButton("Deutschlandticket guide") { onOpenGuide("transport") }
     }
     Spacer(Modifier.height(6.dp))
     Text("Find in ${c.name}", style = MaterialTheme.typography.titleSmall)
@@ -590,21 +602,21 @@ private fun UniversityPanel(
 ) {
     val uriHandler = LocalUriHandler.current
     BackRow { onSelect(null, false) }
-    Text(u.type.uppercase(), style = MaterialTheme.typography.labelSmall, color = BdGreen, fontWeight = FontWeight.Bold)
+    Text(u.type.uppercase(), style = MaterialTheme.typography.labelSmall, color = Primary, fontWeight = FontWeight.Bold)
     Text(u.name, style = MaterialTheme.typography.titleLarge)
     val dist = me?.let { " · ${Geo.formatKm(Geo.distanceKm(it.latitude, it.longitude, c.lat, c.lon))} from you" }.orEmpty()
-    Text("📍 ${listOfNotNull(c.name, c.state.ifEmpty { null }).joinToString(", ")}$dist", style = MaterialTheme.typography.bodySmall, color = InkMuted)
+    Text("${listOfNotNull(c.name, c.state.ifEmpty { null }).joinToString(", ")}$dist", style = MaterialTheme.typography.bodySmall, color = InkMuted)
     Row(Modifier.padding(vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         OutlinedButton(onClick = { runCatching { uriHandler.openUri(transitDirections("${u.name}, ${c.name}, Germany", me)) } }) {
             Icon(Icons.Outlined.DirectionsBus, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(6.dp))
             Text("How to get there")
         }
-        OutlinedButton(onClick = { onOpenUniversity(u.id) }) { Text("Details & programs") }
+        OutlinedButton(onClick = { onOpenUniversity(u.id) }) { Text("Details & programmes") }
     }
     Text("The pin shows the city centre. How to get there finds the exact campus and the bus, tram or train route from where you are.", style = MaterialTheme.typography.bodySmall, color = InkMuted)
     Spacer(Modifier.height(6.dp))
-    ListRow("🏙️", "About ${c.name}", listOfNotNull(c.rent?.let { "Rent ~€$it" }, plural(c.universities.size)).joinToString(" · ")) {
+    ListRow(R.drawable.ic_map_city, "About ${c.name}", listOfNotNull(c.rent?.let { "Rent ~€$it" }, plural(c.universities.size)).joinToString(" · ")) {
         onSelect(Selection.City(c.name), false)
     }
 }
@@ -613,7 +625,7 @@ private fun UniversityPanel(
 private fun PlacePanel(p: MapPlace, data: GermanyMap, me: GeoPoint?, onSelect: (Selection?, Boolean) -> Unit) {
     val uriHandler = LocalUriHandler.current
     BackRow { onSelect(null, false) }
-    Text("${p.category.emoji} ${p.category.label}".uppercase(), style = MaterialTheme.typography.labelSmall, color = BdGreen, fontWeight = FontWeight.Bold)
+    Text(p.category.label.uppercase(), style = MaterialTheme.typography.labelSmall, color = Primary, fontWeight = FontWeight.Bold)
     Text(p.name, style = MaterialTheme.typography.titleLarge)
     val dist = me?.let { " · ${Geo.formatKm(Geo.distanceKm(it.latitude, it.longitude, p.lat, p.lon))} from you" }.orEmpty()
     Text((p.address ?: p.city) + dist, style = MaterialTheme.typography.bodySmall, color = InkMuted)
@@ -627,10 +639,10 @@ private fun PlacePanel(p: MapPlace, data: GermanyMap, me: GeoPoint?, onSelect: (
         p.website?.let { site -> OutlinedButton(onClick = { runCatching { uriHandler.openUri(site) } }) { Text("Website") } }
     }
     if (p.category == PlaceCategory.STATION || p.category == PlaceCategory.AIRPORT) {
-        PillButton("🚆 Train times & tickets (DB)") { runCatching { uriHandler.openUri(DB_URL) } }
+        PillButton("Train times & tickets (DB)") { runCatching { uriHandler.openUri(DB_URL) } }
         Spacer(Modifier.height(6.dp))
     }
-    data.cityByName[p.city]?.let { c -> ListRow("🏙️", "About ${c.name}", "Universities, rent and services") { onSelect(Selection.City(c.name), false) } }
+    data.cityByName[p.city]?.let { c -> ListRow(R.drawable.ic_map_city, "About ${c.name}", "Universities, rent and services") { onSelect(Selection.City(c.name), false) } }
 }
 
 @Composable
@@ -644,18 +656,18 @@ private fun CitiesTab(data: GermanyMap, budget: Int, me: GeoPoint?, onBudget: (I
         modifier = Modifier.fillMaxSize().navigationBarsPadding(),
     ) {
         item {
-            Surface(shape = RoundedCornerShape(20.dp), shadowElevation = 1.dp, color = MaterialTheme.colorScheme.surface) {
+            Surface(shape = RoundedCornerShape(12.dp), border = BorderStroke(1.dp, Outline), color = MaterialTheme.colorScheme.surface) {
                 Column(Modifier.padding(16.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text("My rent budget", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-                        Text(if (budget == 0) "Any" else "≤ €$budget", style = MaterialTheme.typography.titleMedium, color = BdGreen)
+                        Text(if (budget == 0) "Any" else "≤ €$budget", style = MaterialTheme.typography.titleMedium, color = Primary)
                     }
                     Text("For a room in a shared flat (WG). Cities above your budget fade out here and on the map.", style = MaterialTheme.typography.bodySmall, color = InkMuted)
                     Slider(
                         value = budget.toFloat(),
                         onValueChange = { onBudget(((it / 25).toInt() * 25)) },
                         valueRange = 0f..800f,
-                        colors = SliderDefaults.colors(thumbColor = BdGreen, activeTrackColor = BdGreen),
+                        colors = SliderDefaults.colors(thumbColor = Primary, activeTrackColor = Primary),
                     )
                 }
             }
@@ -663,20 +675,20 @@ private fun CitiesTab(data: GermanyMap, budget: Int, me: GeoPoint?, onBudget: (I
         items(cities, key = { it.name }) { c ->
             val fits = budget == 0 || (c.rent ?: 0) <= budget
             Surface(
-                shape = RoundedCornerShape(20.dp),
-                shadowElevation = 1.dp,
+                shape = RoundedCornerShape(12.dp),
+                border = BorderStroke(1.dp, Outline),
                 color = MaterialTheme.colorScheme.surface,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(20.dp))
+                    .clip(RoundedCornerShape(12.dp))
                     .alpha(if (fits) 1f else 0.55f)
                     .clickable { onOpenCity(c.name) },
             ) {
                 Column(Modifier.padding(16.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(c.name, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f), color = if (fits) Color.Unspecified else InkMuted)
-                        Surface(shape = CircleShape, color = (if (fits) BdGreen else BdRed).copy(alpha = 0.12f)) {
-                            Text("~€${c.rent}", color = if (fits) BdGreen else BdRed, style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp))
+                        Surface(shape = CircleShape, color = (if (fits) Good else Danger).copy(alpha = 0.12f)) {
+                            Text("~€${c.rent}", color = if (fits) Good else Danger, style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp))
                         }
                     }
                     c.about?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = InkMuted, modifier = Modifier.padding(vertical = 4.dp)) }
@@ -692,18 +704,18 @@ private fun CitiesTab(data: GermanyMap, budget: Int, me: GeoPoint?, onBudget: (I
 // ---------------------------------------------------------------- small pieces
 
 @Composable
-private fun ListRow(emoji: String, title: String, subtitle: String, trailing: String? = null, onClick: () -> Unit) {
+private fun ListRow(@DrawableRes icon: Int, title: String, subtitle: String, trailing: String? = null, onClick: () -> Unit) {
     Row(
         Modifier
             .fillMaxWidth()
             .padding(vertical = 3.dp)
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(8.dp))
             .background(MaterialTheme.colorScheme.background)
             .clickable(onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 9.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(emoji)
+        Icon(painterResource(icon), contentDescription = null, tint = Primary, modifier = Modifier.size(20.dp))
         Spacer(Modifier.width(10.dp))
         Column(Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.labelLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
@@ -717,7 +729,7 @@ private fun ListRow(emoji: String, title: String, subtitle: String, trailing: St
 @Composable
 private fun BackRow(onClick: () -> Unit) {
     Row(
-        Modifier.clip(RoundedCornerShape(10.dp)).clickable(onClick = onClick).padding(vertical = 4.dp, horizontal = 2.dp),
+        Modifier.clip(RoundedCornerShape(8.dp)).clickable(onClick = onClick).padding(vertical = 4.dp, horizontal = 2.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null, tint = InkMuted, modifier = Modifier.size(16.dp))
@@ -730,7 +742,7 @@ private fun BackRow(onClick: () -> Unit) {
 private fun CostBox(label: String, value: String, modifier: Modifier = Modifier) {
     Column(
         modifier
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(8.dp))
             .background(MaterialTheme.colorScheme.background)
             .padding(10.dp),
     ) {
@@ -743,7 +755,7 @@ private fun CostBox(label: String, value: String, modifier: Modifier = Modifier)
 private fun PillButton(text: String, onClick: () -> Unit) {
     Surface(
         shape = RoundedCornerShape(50),
-        color = DeGold.copy(alpha = 0.22f),
+        color = PrimarySoft,
         modifier = Modifier.clip(RoundedCornerShape(50)).clickable(onClick = onClick),
     ) {
         Text(text, style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp))
@@ -756,7 +768,7 @@ private fun ServiceChips(services: List<Service>, onClick: (Service) -> Unit) {
         items(services) { s ->
             Surface(
                 shape = RoundedCornerShape(50),
-                color = DeGold.copy(alpha = 0.22f),
+                color = PrimarySoft,
                 modifier = Modifier.clip(RoundedCornerShape(50)).clickable { onClick(s) },
             ) {
                 Text("${s.label} ↗", style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp))
@@ -773,12 +785,12 @@ private fun plural(n: Int) = if (n == 1) "1 university" else "$n universities"
 private fun cityIcon(context: Context, c: MapCity, fits: Boolean, withLabel: Boolean): BitmapDrawable {
     val dp = context.resources.displayMetrics.density
     val big = c.universities.size >= 5
-    val text = "🎓 ${c.universities.size}"
+    val text = "${c.universities.size}"
     val pill = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = when {
             !fits -> android.graphics.Color.rgb(148, 163, 184)
-            big -> BdGreen.toArgb()
-            else -> Navy900.toArgb()
+            big -> LightPalette.accent.toArgb()
+            else -> LightPalette.navy.toArgb()
         }
     }
     val border = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = android.graphics.Color.WHITE }
@@ -788,13 +800,14 @@ private fun cityIcon(context: Context, c: MapCity, fits: Boolean, withLabel: Boo
         typeface = Typeface.DEFAULT_BOLD
     }
     val labelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Navy900.toArgb()
+        color = LightPalette.navy.toArgb()
         textSize = 12f * dp
         typeface = Typeface.DEFAULT_BOLD
         setShadowLayer(3f * dp, 0f, 0f, android.graphics.Color.WHITE)
     }
     val padX = 8f * dp
-    val pillW = textPaint.measureText(text) + 2 * padX
+    val iconSize = 14f * dp
+    val pillW = iconSize + 4f * dp + textPaint.measureText(text) + 2 * padX
     val pillH = textPaint.textSize + 10f * dp
     val labelW = if (withLabel) labelPaint.measureText(c.name) + 8f * dp else 0f
     val w = maxOf(pillW + 4 * dp, labelW)
@@ -806,28 +819,33 @@ private fun cityIcon(context: Context, c: MapCity, fits: Boolean, withLabel: Boo
     canvas.drawRoundRect(outer, outer.height() / 2, outer.height() / 2, border)
     val inner = RectF(left, 2 * dp, left + pillW, pillH + 2 * dp)
     canvas.drawRoundRect(inner, inner.height() / 2, inner.height() / 2, pill)
-    canvas.drawText(text, left + padX, inner.centerY() - (textPaint.descent() + textPaint.ascent()) / 2, textPaint)
+    canvas.drawIcon(context, R.drawable.ic_map_university, left + padX + iconSize / 2, inner.centerY(), iconSize, android.graphics.Color.WHITE)
+    canvas.drawText(text, left + padX + iconSize + 4f * dp, inner.centerY() - (textPaint.descent() + textPaint.ascent()) / 2, textPaint)
     if (withLabel) canvas.drawText(c.name, (w - labelPaint.measureText(c.name)) / 2, h - 4f * dp, labelPaint)
     return BitmapDrawable(context.resources, bmp)
 }
 
-/** A white circle with the category's emoji and a coloured ring. */
+/** A white circle with the category's icon and a coloured ring. */
 private fun placeIcon(context: Context, category: PlaceCategory): BitmapDrawable {
     val dp = context.resources.displayMetrics.density
     val size = (34 * dp).toInt()
     val bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
     val canvas = Canvas(bmp)
     val r = size / 2f
-    val ring = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = when (category) {
-            PlaceCategory.OFFICE -> BdRed.toArgb()
-            PlaceCategory.STATION -> android.graphics.Color.rgb(20, 184, 166)
-            else -> DeGold.toArgb()
-        }
-    }
-    canvas.drawCircle(r, r, r, ring)
-    canvas.drawCircle(r, r, r - 2.5f * dp, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = android.graphics.Color.WHITE })
-    val emoji = Paint(Paint.ANTI_ALIAS_FLAG).apply { textSize = 17f * dp; textAlign = Paint.Align.CENTER }
-    canvas.drawText(category.emoji, r, r - (emoji.descent() + emoji.ascent()) / 2, emoji)
+    val color = when (category) {
+        PlaceCategory.OFFICE -> LightPalette.accent
+        PlaceCategory.STATION -> LightPalette.info
+        else -> LightPalette.primary
+    }.toArgb()
+    canvas.drawCircle(r, r, r, Paint(Paint.ANTI_ALIAS_FLAG).apply { this.color = color })
+    canvas.drawCircle(r, r, r - 2.5f * dp, Paint(Paint.ANTI_ALIAS_FLAG).apply { this.color = android.graphics.Color.WHITE })
+    canvas.drawIcon(context, category.icon, r, r, 18f * dp, color)
     return BitmapDrawable(context.resources, bmp)
+}
+
+private fun Canvas.drawIcon(context: Context, @DrawableRes icon: Int, x: Float, y: Float, size: Float, color: Int) {
+    val drawable = ContextCompat.getDrawable(context, icon)?.mutate() ?: return
+    drawable.setTint(color)
+    drawable.setBounds((x - size / 2).toInt(), (y - size / 2).toInt(), (x + size / 2).toInt(), (y + size / 2).toInt())
+    drawable.draw(this)
 }

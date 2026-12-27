@@ -3,6 +3,7 @@ package com.bd2germany.app.ui.programs
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -53,15 +54,18 @@ import com.bd2germany.app.BD2GermanyApplication
 import com.bd2germany.app.data.programs.Program
 import com.bd2germany.app.data.programs.ProgramDetails
 import com.bd2germany.app.domain.Deadlines
-import com.bd2germany.app.ui.components.GradientButton
-import com.bd2germany.app.ui.components.ScreenScaffold
 import com.bd2germany.app.ui.components.DaadCredit
+import com.bd2germany.app.ui.components.PrimaryButton
+import com.bd2germany.app.ui.components.SecondaryButton
+import com.bd2germany.app.ui.components.ScreenScaffold
 import com.bd2germany.app.ui.finder.StatusTag
-import com.bd2germany.app.ui.theme.BdGreen
-import com.bd2germany.app.ui.theme.DeGold
+import com.bd2germany.app.ui.theme.Gold
 import com.bd2germany.app.ui.theme.InkMuted
-import kotlinx.coroutines.launch
+import com.bd2germany.app.ui.theme.Outline
+import com.bd2germany.app.ui.theme.Primary
+import com.bd2germany.app.ui.theme.Warn
 import java.time.LocalDate
+import kotlinx.coroutines.launch
 
 @Composable
 fun ProgramDetailScreen(programId: String, onBack: () -> Unit, onCheckChances: () -> Unit) {
@@ -79,7 +83,7 @@ fun ProgramDetailScreen(programId: String, onBack: () -> Unit, onCheckChances: (
     val p = program
     val f = p?.let { details?.factsFor(it) }
     ScreenScaffold(
-        title = p?.university ?: "Program",
+        title = p?.university ?: "Programme",
         subtitle = p?.let { "${it.city}, ${it.state}" },
         onBack = onBack,
         actions = {
@@ -89,14 +93,14 @@ fun ProgramDetailScreen(programId: String, onBack: () -> Unit, onCheckChances: (
                     Icon(
                         if (isSaved) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder,
                         contentDescription = if (isSaved) "Remove from saved" else "Save",
-                        tint = if (isSaved) DeGold else Color.White,
+                        tint = if (isSaved) Gold else Color.White,
                     )
                 }
             }
         },
     ) {
         if (p == null || f == null) {
-            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = BdGreen) }
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = Primary) }
             return@ScreenScaffold
         }
         Column(
@@ -162,9 +166,9 @@ fun ProgramDetailScreen(programId: String, onBack: () -> Unit, onCheckChances: (
                 f.note?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = InkMuted) }
             }
 
-            Surface(shape = RoundedCornerShape(16.dp), color = DeGold.copy(alpha = 0.14f)) {
+            Surface(shape = RoundedCornerShape(12.dp), color = Warn.copy(alpha = 0.12f)) {
                 Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Outlined.Info, contentDescription = null, tint = Color(0xFFB7791F))
+                    Icon(Icons.Outlined.Info, contentDescription = null, tint = Warn)
                     Spacer(Modifier.width(10.dp))
                     Text(
                         "Deadlines, fees and requirements change every year. Always confirm on the official university page before applying.",
@@ -174,7 +178,7 @@ fun ProgramDetailScreen(programId: String, onBack: () -> Unit, onCheckChances: (
             }
 
             val onList = tracked.any { it.programId == p.id }
-            GradientButton(
+            PrimaryButton(
                 text = if (onList) "✓ On my applications list" else "Add to my applications",
                 onClick = {
                     if (onList) {
@@ -184,16 +188,14 @@ fun ProgramDetailScreen(programId: String, onBack: () -> Unit, onCheckChances: (
                         Toast.makeText(context, "Added to My applications", Toast.LENGTH_SHORT).show()
                     }
                 },
-                brush = androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(Color(0xFFEC4899), Color(0xFF8B5CF6))),
             )
-            GradientButton(
+            SecondaryButton(
                 text = if (p.fromDaad) "Open programme page on DAAD" else "Open official website",
                 onClick = { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(f.source ?: p.website))) },
             )
-            GradientButton(
+            SecondaryButton(
                 text = "Check my admission chances",
                 onClick = onCheckChances,
-                brush = com.bd2germany.app.ui.theme.Brand.goldAccent,
             )
             Spacer(Modifier.height(12.dp))
         }
@@ -202,9 +204,9 @@ fun ProgramDetailScreen(programId: String, onBack: () -> Unit, onCheckChances: (
 
 @Composable
 private fun FactTile(icon: ImageVector, label: String, value: String, modifier: Modifier = Modifier) {
-    Surface(shape = RoundedCornerShape(18.dp), color = MaterialTheme.colorScheme.surface, shadowElevation = 1.dp, modifier = modifier) {
+    Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.surface, border = BorderStroke(1.dp, Outline), modifier = modifier) {
         Column(Modifier.padding(12.dp)) {
-            Icon(icon, contentDescription = null, tint = BdGreen, modifier = Modifier.size(20.dp))
+            Icon(icon, contentDescription = null, tint = Primary, modifier = Modifier.size(20.dp))
             Spacer(Modifier.height(6.dp))
             Text(label, style = MaterialTheme.typography.labelMedium, color = InkMuted)
             Text(value, style = MaterialTheme.typography.titleMedium, maxLines = 1)
@@ -214,16 +216,16 @@ private fun FactTile(icon: ImageVector, label: String, value: String, modifier: 
 
 @Composable
 fun InfoCard(icon: ImageVector, title: String, content: @Composable () -> Unit) {
-    Surface(shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surface, shadowElevation = 1.dp, modifier = Modifier.fillMaxWidth()) {
+    Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.surface, border = BorderStroke(1.dp, Outline), modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(
                     Modifier
                         .size(34.dp)
-                        .clip(RoundedCornerShape(10.dp))
-                        .background(BdGreen.copy(alpha = 0.12f)),
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(Primary.copy(alpha = 0.12f)),
                     contentAlignment = Alignment.Center,
-                ) { Icon(icon, contentDescription = null, tint = BdGreen, modifier = Modifier.size(18.dp)) }
+                ) { Icon(icon, contentDescription = null, tint = Primary, modifier = Modifier.size(18.dp)) }
                 Spacer(Modifier.width(10.dp))
                 Text(title, style = MaterialTheme.typography.titleMedium)
             }

@@ -40,14 +40,14 @@ import androidx.compose.ui.unit.dp
 import com.bd2germany.app.BD2GermanyApplication
 import com.bd2germany.app.data.account.SyncStatus
 import com.bd2germany.app.data.auth.User
-import com.bd2germany.app.ui.components.GradientButton
+import com.bd2germany.app.ui.components.PrimaryButton
 import com.bd2germany.app.ui.components.ScreenScaffold
 import com.bd2germany.app.ui.components.SwitchRow
 import com.bd2germany.app.ui.components.findActivity
 import com.bd2germany.app.ui.programs.InfoCard
-import com.bd2germany.app.ui.theme.BdGreen
-import com.bd2germany.app.ui.theme.DeRed
+import com.bd2germany.app.ui.theme.Danger
 import com.bd2germany.app.ui.theme.InkMuted
+import com.bd2germany.app.ui.theme.Primary
 import kotlinx.coroutines.launch
 
 /** Everything the account page can do. Each action returns what went wrong, or null. */
@@ -118,12 +118,12 @@ internal fun AccountContent(user: User?, status: SyncStatus, emailsOn: Boolean?,
             } else {
                 InfoCard(Icons.Outlined.Sync, "Use your plans on every device") {
                     Text(
-                        "Sign in to keep your saved programs, applications, checklist and reminders in your account. " +
+                        "Sign in to keep your saved programmes, applications, checklist and reminders in your account. " +
                             "You'll see the same list on the BD2Germany website and on a new phone. What you have saved here is added to it.",
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     Spacer(Modifier.height(14.dp))
-                    GradientButton("Sign in or register", onClick = onSignIn)
+                    PrimaryButton("Sign in or register", onClick = onSignIn)
                     Text("Optional. Everything in the app works without an account.", style = MaterialTheme.typography.labelMedium, color = InkMuted, modifier = Modifier.padding(top = 10.dp))
                 }
                 PrivacyCard()
@@ -189,7 +189,7 @@ private fun EmailCard(user: User, emailsOn: Boolean?, actions: AccountActions) {
 @Composable
 private fun PrivacyCard() = InfoCard(Icons.Outlined.Lock, "What an account stores") {
     Text(
-        "Your email address, saved programs, applications, checklist, reminders, German grade and chances profile. Google Firebase stores this data in Frankfurt and handles sign-in, " +
+        "Your email address, saved programmes, applications, checklist, reminders, German grade and chances profile. Google Firebase stores this data in Frankfurt and handles sign-in, " +
             "for which Google may keep your email address in the United States. Other students can't open it; the person who runs BD2Germany can see it in the database. " +
             "Don't write passport or bank details in your notes.",
         style = MaterialTheme.typography.bodyMedium, color = InkMuted,
@@ -203,7 +203,7 @@ private fun DeleteCard(user: User, actions: AccountActions) {
     var busy by remember { mutableStateOf(false) }
     var password by remember { mutableStateOf("") }
     var error by remember { mutableStateOf<String?>(null) }
-    TextButton(onClick = { asking = true; error = null }) { Text("Delete my account", color = DeRed) }
+    TextButton(onClick = { asking = true; error = null }) { Text("Delete my account", color = Danger) }
     if (!asking) return
     AlertDialog(
         onDismissRequest = { if (!busy) asking = false },
@@ -234,13 +234,13 @@ private fun DeleteCard(user: User, actions: AccountActions) {
                         if (error == null) asking = false
                     }
                 },
-            ) { Text(if (busy) "Deleting…" else "Delete", color = DeRed) }
+            ) { Text(if (busy) "Deleting…" else "Delete", color = Danger) }
         },
-        dismissButton = { TextButton(enabled = !busy, onClick = { asking = false }) { Text("Cancel", color = BdGreen) } },
+        dismissButton = { TextButton(enabled = !busy, onClick = { asking = false }) { Text("Cancel", color = Primary) } },
     )
 }
 
 @Composable
 private fun Problem(text: String?) {
-    if (text != null) Text(text, style = MaterialTheme.typography.bodyMedium, color = DeRed, modifier = Modifier.padding(top = 10.dp))
+    if (text != null) Text(text, style = MaterialTheme.typography.bodyMedium, color = Danger, modifier = Modifier.padding(top = 10.dp))
 }
