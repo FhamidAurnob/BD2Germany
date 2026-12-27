@@ -86,8 +86,11 @@ main { min-height: 70vh; outline: none !important; }
 .top-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
 .tabs, .scrim { display: none; }
 @media (max-width: 1023px) {
-  :root { --side: 0px; --tabs: calc(62px + env(safe-area-inset-bottom)); }
-  .side { width: min(290px, 84vw); transform: translateX(-100%); visibility: hidden; transition: transform .25s ease, visibility .25s; }
+  /* --below: space under the phone tabs. Netlify's free plan fixes its badge (an iframe it adds to
+     the page) to the bottom-right corner, so the tabs sit above it. Without the badge this is 0. */
+  :root { --side: 0px; --below: env(safe-area-inset-bottom, 0px); --tabs: calc(62px + var(--below)); }
+  :root:has(#nl-badge-frame) { --below: max(64px, env(safe-area-inset-bottom, 0px)); }
+  .side { padding-bottom: calc(16px + var(--below)); width: min(290px, 84vw); transform: translateX(-100%); visibility: hidden; transition: transform .25s ease, visibility .25s; }
   .menu-open .side { transform: none; visibility: visible; }
   .menu-open { overflow: hidden; }
   .scrim { display: block; position: fixed; inset: 0; z-index: 190; background: rgba(4,10,22,.55); opacity: 0; pointer-events: none; transition: opacity .25s; }
@@ -96,7 +99,7 @@ main { min-height: 70vh; outline: none !important; }
   .topbar .brand { display: inline-flex; }
   .top-search { max-width: none; }
   body { padding-bottom: var(--tabs); }
-  .tabs { position: fixed; inset: auto 0 0; z-index: 150; display: grid; grid-template-columns: repeat(5, 1fr); background: var(--surface); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+  .tabs { position: fixed; inset: auto 0 0; z-index: 150; display: grid; grid-template-columns: repeat(5, 1fr); background: var(--surface); border-top: 1px solid var(--line); padding-bottom: var(--below); }
   .tabs a, .tabs button { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 61px; border: 0; background: none; color: var(--muted); font-size: .75rem; font-weight: 500; text-decoration: none; cursor: pointer; }
   .tabs .ic { width: 22px; height: 22px; }
   .tabs .active { color: var(--primary); font-weight: 600; }
