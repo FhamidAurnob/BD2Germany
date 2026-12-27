@@ -110,6 +110,7 @@ fun AboutScreen(onBack: () -> Unit) {
                     listOf(
                         "Program and university search with winter/summer intakes",
                         "Interactive Germany map with your location, nearest universities and city costs",
+                        "Study assistant: answers from official sources, with AI feedback on your CV and letters",
                         "VPD grade calculator and ECTS matcher",
                         "Admission chance estimate",
                         "Step-by-step guides, including the visa portal (CSP)",
@@ -140,6 +141,8 @@ fun AboutScreen(onBack: () -> Unit) {
             Appear(4) {
                 Section(Icons.Outlined.Lock, BdGreen, "Your privacy") {
                     Body("Without an account, everything you save stays on this phone. If you sign in, your email address, saved programs, applications, checklist, reminders, German grade and chances profile are also kept in your account, so you can use them on the website and on another phone. Google Firebase stores them in Frankfurt. You can delete your account at any time from the account page.")
+                    Spacer(Modifier.height(8.dp))
+                    Body("What you ask the study assistant is sent to the AI service named on its page, which writes the answer. BD2Germany does not store it.")
                 }
             }
             Appear(5) { UpdatesSection() }

@@ -2,8 +2,13 @@ package com.bd2germany.app.update
 
 /** Where the app looks for updates. Change these if the website or GitHub repository moves. */
 object UpdateConfig {
+    const val WEBSITE = "https://bd2germany.netlify.app"
+
+    /** The study assistant's server side (netlify/functions/assistant.mjs). */
+    const val ASSISTANT_URL = "$WEBSITE/api/assistant"
+
     /** Folder on the website with the latest data files and manifest.json (built by tools/build_app_data.mjs). */
-    const val DATA_BASE_URL = "https://bd2germany.netlify.app/app-data/"
+    const val DATA_BASE_URL = "$WEBSITE/app-data/"
 
     /** GitHub repository whose Releases hold new APKs. */
     const val GITHUB_REPO = "FhamidAurnob/BD2Germany"
