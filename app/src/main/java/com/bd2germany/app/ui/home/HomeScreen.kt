@@ -35,6 +35,7 @@ import androidx.compose.material.icons.outlined.FactCheck
 import androidx.compose.material.icons.outlined.Forum
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Map
+import androidx.compose.material.icons.outlined.QuestionAnswer
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.material.icons.outlined.TravelExplore
@@ -70,6 +71,7 @@ private data class Feature(val title: String, val subtitle: String, val icon: Im
 private val features = listOf(
     Feature("Find programs", "Every subject, both intakes", Icons.Outlined.Search, BdGreen, "programs"),
     Feature("Programme finder", "See which programmes fit your grades", Icons.Outlined.TravelExplore, Color(0xFF1D4ED8), "finder"),
+    Feature("Study assistant", "Ask in English or Bangla", Icons.Outlined.QuestionAnswer, Color(0xFF7C3AED), "assistant"),
     Feature("Deadline tracker", "Countdown and reminders", Icons.Outlined.CalendarMonth, BdRed, "deadlines"),
     Feature("Universities", "All 300+ German universities", Icons.Outlined.AccountBalance, Color(0xFF8B5CF6), "universities"),
     Feature("Germany map", "Cities, unis & places near you", Icons.Outlined.Map, Color(0xFF0D9488), "map"),

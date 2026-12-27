@@ -22,7 +22,10 @@ const FILES = {
   'map.json': 'places',
   'guides.json': 'guides',
   'costs.json': 'items',
+  'official-facts.json': 'facts',
 };
+// Edited on the website's side; the copy in assets/ is only what a new APK starts with.
+const FROM_WEBSITE = new Set(['official-facts.json']);
 
 // Apps older than this versionCode stop receiving data updates. Raise it if you
 // change a file's layout in a way older app versions can't read.
@@ -33,7 +36,7 @@ mkdirSync(out, { recursive: true });
 
 const files = {};
 for (const [name, key] of Object.entries(FILES)) {
-  const bytes = readFileSync(join(assets, name));
+  const bytes = readFileSync(join(FROM_WEBSITE.has(name) ? join(root, 'docs', 'data') : assets, name));
   let data;
   try {
     data = JSON.parse(bytes.toString('utf8'));

@@ -19,6 +19,7 @@ import com.bd2germany.app.BD2GermanyApplication
 import com.bd2germany.app.ui.about.AboutScreen
 import com.bd2germany.app.ui.account.AccountScreen
 import com.bd2germany.app.ui.applications.ApplicationsScreen
+import com.bd2germany.app.ui.assistant.AssistantScreen
 import com.bd2germany.app.ui.auth.AuthScreen
 import com.bd2germany.app.ui.chances.ChancesScreen
 import com.bd2germany.app.ui.costs.CostsScreen
@@ -47,6 +48,7 @@ object Routes {
     const val AUTH = "auth"
     const val HOME = "home"
     const val ACCOUNT = "account"
+    const val ASSISTANT = "assistant"
     const val PROGRAMS = "programs"
     const val PROGRAM = "program/{id}"
     const val FINDER = "finder"
@@ -138,6 +140,13 @@ fun AppNavGraph(navController: NavHostController = rememberNavController()) {
             }
             composable(Routes.FINDER) { FinderScreen(onBack = back, onOpenProgram = { navController.navigate(Routes.program(it)) }) }
             composable(Routes.DEADLINES) { DeadlinesScreen(onBack = back, onOpenProgram = { navController.navigate(Routes.program(it)) }) }
+            composable(Routes.ASSISTANT) {
+                AssistantScreen(
+                    onBack = back,
+                    onOpenProgram = { navController.navigate(Routes.program(it)) },
+                    onOpenGuide = { navController.navigate(Routes.guide(it)) },
+                )
+            }
             composable(Routes.VPD) { VpdScreen(onBack = back) }
             composable(Routes.ECTS) { EctsScreen(onBack = back) }
             composable(Routes.COSTS) { CostsScreen(onBack = back) }

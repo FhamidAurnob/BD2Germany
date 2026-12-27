@@ -121,7 +121,10 @@ The assistant page (`docs/js/assistant.js`) calls `/api/assistant`, a Netlify Fu
   `CLOUDFLARE_AI_TOKEN` (a token with only the Workers AI permission), then redeploy. `BD2G_GROQ_KEY` (Groq) also works,
   alone or as a backup. **Never put a key in this repository.** Without a key, the page shows matching facts and guides.
   Open `/api/assistant` on the site to see whether it is on and which setting is missing.
-- **Update a fact:** read its source page, edit the text and change `checked` to today's date.
+- **In the app:** the assistant screen (`ui/assistant/`) uses the same `/api/assistant`. Its search and privacy rules are a copy of
+  `docs/js/assistant-core.js` in `domain/AssistantSearch.kt`; change both together.
+- **Update a fact:** read its source page, edit the text in `docs/data/official-facts.json` and change `checked` to today's date.
+  Netlify sends the file to installed apps too. Copy it to `app/src/main/assets/` so that new installs start with it.
 - **Programmes:** DAAD programmes are used with DAAD's agreement: always name DAAD as the source and link its database. Entries from mygermanuniversity.com are never sent to the AI.
 - **Tests:** `node --test tools/*.test.mjs`
 
@@ -204,6 +207,7 @@ Unit tests for the grade converter, ECTS calculator and chance estimator live in
 | `app/src/main/assets/phrases.json` | 166 phrases in 17 situations | Written for this app |
 | `app/src/main/assets/guides.json` | The step-by-step guides (visa, CSP, money, transport, ...) | Written for this app; each guide links its official source |
 | `app/src/main/assets/costs.json` | Exchange rate, official fees and estimates for the cost calculator (app **and** website) | Each line names its source, link and the date it was checked |
+| `app/src/main/assets/official-facts.json` | Official facts for the study assistant (copy of `docs/data/official-facts.json`, edit that one) | Each fact names its source, link and the date it was read |
 
 **About DAAD:** 2,140 of the listed programs carry names and links from the official
 [DAAD International Programmes](https://www.daad.de/international-programmes) database, used with DAAD's permission. Keep the DAAD

@@ -74,6 +74,23 @@ internal object Http {
         }
     }
 
+    /** Sends [json] and returns the status code with the body, also for error statuses. */
+    fun postJson(url: String, json: String, origin: String, readTimeoutMs: Int): Pair<Int, String> {
+        val c = connect(url, "application/json", noCache = true, method = "POST", followRedirects = false)
+        try {
+            c.readTimeout = readTimeoutMs
+            c.doOutput = true
+            c.setRequestProperty("Content-Type", "application/json")
+            c.setRequestProperty("Origin", origin)
+            c.outputStream.use { it.write(json.toByteArray()) }
+            val code = c.responseCode
+            val body = (if (code < 400) c.inputStream else c.errorStream)?.bufferedReader()?.use { it.readText() }.orEmpty()
+            return code to body
+        } finally {
+            c.disconnect()
+        }
+    }
+
     fun getBytes(url: String, noCache: Boolean = false): ByteArray {
         val c = open(url, noCache = noCache)
         try {

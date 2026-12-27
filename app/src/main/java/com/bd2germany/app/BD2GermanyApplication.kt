@@ -10,6 +10,7 @@ import com.bd2germany.app.data.account.AccountSync
 import com.bd2germany.app.data.account.FirebaseSetup
 import com.bd2germany.app.data.account.FirestoreCloud
 import com.bd2germany.app.data.account.PrefsSyncMeta
+import com.bd2germany.app.data.assistant.AssistantRepository
 import com.bd2germany.app.data.auth.LocalAuthRepository
 import com.bd2germany.app.data.auth.OnlineAuthRepository
 import com.bd2germany.app.data.phrases.PhraseRepository
@@ -57,6 +58,8 @@ class BD2GermanyApplication : Application() {
         private set
     lateinit var costRepository: CostRepository
         private set
+    lateinit var assistantRepository: AssistantRepository
+        private set
     lateinit var dataFiles: DataFiles
         private set
     lateinit var dataUpdater: DataUpdater
@@ -84,6 +87,7 @@ class BD2GermanyApplication : Application() {
         appScope.launch { reminderRepository.reminders.collect { ReminderAlarm.schedule(this@BD2GermanyApplication, reminderRepository) } }
         mapRepository = MapRepository(universityRepository, dataFiles)
         costRepository = CostRepository(this, dataFiles)
+        assistantRepository = AssistantRepository(this, dataFiles, programRepository, appScope)
         // guides.json is small, so it is read right away and the guide screens can use it directly.
         GuideContent.replace(dataFiles.load(GUIDES_FILE) { GuideContent.parse(it) })
 
@@ -97,6 +101,7 @@ class BD2GermanyApplication : Application() {
                 PhraseRepository.FILE to { text: String -> check(PhraseRepository.parse(text).isNotEmpty()) },
                 MapRepository.FILE to { text: String -> check(MapRepository.parse(text, emptyList()).places.isNotEmpty()) },
                 CostRepository.FILE to { text: String -> check(CostRepository.parse(text).items.isNotEmpty()) },
+                AssistantRepository.FILE to { text: String -> check(AssistantRepository.parse(text).isNotEmpty()) },
                 GUIDES_FILE to { text: String -> check(GuideContent.parse(text).isNotEmpty()) },
             ),
             onUpdated = { changed -> reloadData(changed) },
