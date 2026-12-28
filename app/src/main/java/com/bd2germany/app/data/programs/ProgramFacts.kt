@@ -71,6 +71,10 @@ data class ProgramFacts(
             else -> "Not known"
         }
 
+    /** How many of the main points are known. Among equal matches, the finder shows fuller entries first. */
+    val knownPoints: Int
+        get() = listOfNotNull(deadlines.firstOrNull(), tuitionFloor ?: tuitionNote, semesterContribution, applyVia, ieltsMin ?: toeflMin ?: englishLevel).size
+
     /** True when the facts were read from a page we can link to, not estimated or missing. */
     val isSourced: Boolean get() = status == FactStatus.Verified || status == FactStatus.Daad
 

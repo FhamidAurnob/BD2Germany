@@ -36,6 +36,14 @@ test('the finder keeps programmes without details in the list, after the checked
   assert.equal(all.filter((r) => /daad\.de/.test(r.p.website)).length, programs.filter((p) => p.degree === 'Master' && /daad\.de/.test(p.website) && !F.factsFor(p).discontinued).length);
 });
 
+test('among equal matches the finder shows programmes with more known facts first', () => {
+  const student = { germanGrade: null, test: 'ielts', score: null, totalCredits: 160, credits: {} };
+  const all = L.findPrograms(programs, F.factsFor, student, { degree: 'Master', maxTuition: null });
+  const key = (r) => `${r.f.status}|${r.verdict}|${r.gaps}|${r.ok}`;
+  for (let i = 1; i < all.length; i++) if (key(all[i]) === key(all[i - 1])) assert.ok(F.knownPoints(all[i - 1].f) >= F.knownPoints(all[i].f), all[i].p.id);
+  assert.equal(F.knownPoints({ deadlines: [], tuitionPerSemester: 0 }), 1);
+});
+
 test('website and app hold the same facts, each with a source and a date', () => {
   const text = read('docs/data/program-details.json');
   assert.equal(text, read('app/src/main/assets/program-details.json'));

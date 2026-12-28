@@ -238,16 +238,27 @@ private fun MatchCard(m: ProgramMatcher.Match, today: LocalDate, intake: Intake?
             Text("${m.program.university}, ${m.program.city}", style = MaterialTheme.typography.bodyMedium, color = InkMuted)
             Spacer(Modifier.height(8.dp))
             val next = Deadlines.nextMain(f.deadlines, today, intake)
-            KeyValue("Apply by", next?.let { Deadlines.format(it.closes) } ?: "Not known")
             if (next != null) {
+                KeyValue("Apply by", Deadlines.format(next.closes))
                 Text(
                     "${Deadlines.daysText(Deadlines.daysBetween(today, next.closes)).replaceFirstChar(Char::uppercase)}, for ${next.intake}${if (next.confirmed) "" else ", expected"}",
                     style = MaterialTheme.typography.labelMedium, color = InkMuted,
                 )
             }
-            KeyValue("Tuition", f.tuitionText)
-            KeyValue("Semester fee", f.semesterContribution?.let { "About €$it" } ?: "Not known")
-            KeyValue("Apply through", f.viaText)
+            val via = ProgramFacts.viaLabel(f.applyVia)
+            if (f.tuitionFloor != null) KeyValue("Tuition", f.tuitionText)
+            else f.tuitionNote?.let { Text("Tuition: $it", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(vertical = 4.dp)) }
+            f.semesterContribution?.let { KeyValue("Semester fee", "About €$it") }
+            via?.let { KeyValue("Apply through", it) }
+            val missing = listOfNotNull(
+                "deadline".takeIf { next == null },
+                "tuition".takeIf { f.tuitionFloor == null && f.tuitionNote == null },
+                "semester fee".takeIf { f.semesterContribution == null },
+                "how to apply".takeIf { via == null },
+            )
+            if (missing.isNotEmpty()) {
+                Text("Not known yet: ${missing.joinToString()}. Check the page linked below.", style = MaterialTheme.typography.labelMedium, color = InkMuted, modifier = Modifier.padding(top = 4.dp))
+            }
             m.checks.forEach { c ->
                 val (mark, tint) = when (c.state) {
                     State.Ok -> "Met" to Good
@@ -267,7 +278,7 @@ private fun MatchCard(m: ProgramMatcher.Match, today: LocalDate, intake: Intake?
                 if (m.program.isPrivate) Tag("Private", InkMuted)
             }
             TextButton(onClick = { onSource(f.source ?: m.program.website) }, contentPadding = PaddingValues(0.dp)) {
-                Text(if (m.program.fromDaad) "Programme page on DAAD" else "Open official page", color = Primary)
+                Text(if (m.program.fromDaad && (f.source == null || f.status == FactStatus.Daad)) "Programme page on DAAD" else "Open official page", color = Primary)
             }
             if (m.program.fromDaad) DaadCredit()
         }

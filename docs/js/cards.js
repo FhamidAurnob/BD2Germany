@@ -40,7 +40,7 @@ const fact = (label, value, cls = '') => `<div><dt>${label}</dt><dd class="${cls
 
 export function programCard(p, isSaved = saved().has(p.id)) {
   const f = factsFor(p);
-  const tuition = tuitionText(p);
+  const tuition = tuitionText(p) ?? (f.tuitionNote && esc(f.tuitionNote));
   const facts = [
     ...programDeadlines(p).map((d) => fact(`${d.intake} deadline`, `${d.text} <span class="due ${urgency(d.days)}">${daysLabel(d.days)}</span>`)),
     tuition && fact('Tuition', tuition, tuition === 'No tuition' ? 'ok' : ''),
