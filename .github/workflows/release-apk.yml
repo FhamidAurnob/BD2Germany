@@ -7,8 +7,8 @@
 #      (e.g. to 0.6.0) and that isn't released yet, it keeps yours.
 #   2. Commits that bump back to main, so the code on GitHub and your PC stays in step.
 #   3. Builds the APK, signed with YOUR key from the repository secrets (see README,
-#      "Automatic releases"). Without the secret it stops: an APK signed with another key
-#      would not install over the app students already have.
+#      "Automatic releases"). Without the secret, or if the finished APK has another signature,
+#      it stops: such an APK would not install over the app students already have.
 #   4. Publishes release v<versionName> with BD2Germany-<versionName>.apk attached and the
 #      commit titles since the last release as "what's new".
 #
@@ -42,6 +42,11 @@ jobs:
     timeout-minutes: 45
     env:
       GH_TOKEN: ${{ github.token }}
+      # Where Gradle looks for debug.keystore. Without this it uses the runner's XDG_CONFIG_HOME instead of
+      # ~/.android and quietly makes a new key, as happened for 0.5.3 to 0.8.0.
+      ANDROID_USER_HOME: /home/runner/android-signing
+      # Certificate of the key that signed 0.5.0 to 0.5.2 (public, not a secret). Must never change.
+      SIGNING_CERT_SHA256: 2059ad2efa34cb8d126f825932b3dc855ff9681ee684251406817770e2721ee4
     steps:
       - name: Check out main
         uses: actions/checkout@v5
@@ -98,10 +103,10 @@ jobs:
         env:
           SIGNING_KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
         run: |
-          # Debug builds are signed with ~/.android/debug.keystore. Using the same file as your PC
-          # makes these APKs install over the ones students already have.
-          mkdir -p ~/.android
-          echo "$SIGNING_KEYSTORE_BASE64" | base64 --decode > ~/.android/debug.keystore
+          # Debug builds are signed with this file. Using the same one as your PC makes these APKs
+          # install over the ones students already have.
+          mkdir -p "$ANDROID_USER_HOME"
+          echo "$SIGNING_KEYSTORE_BASE64" | base64 --decode > "$ANDROID_USER_HOME/debug.keystore"
 
       - name: Build the APK
         run: |
@@ -109,6 +114,15 @@ jobs:
           mkdir -p dist
           cp app/build/outputs/apk/debug/app-debug.apk "dist/BD2Germany-${{ steps.version.outputs.name }}.apk"
           ls -lh dist
+
+      - name: Check that the APK has the permanent signature
+        run: |
+          apksigner=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n1)/apksigner
+          cert=$("$apksigner" verify --print-certs dist/*.apk | sed -n 's/.*certificate SHA-256 digest: //p' | head -n1)
+          if [ "$cert" != "$SIGNING_CERT_SHA256" ]; then
+            echo "::error title=Wrong signing key::This APK would not install over the app students have, so nothing was released. Expected certificate $SIGNING_CERT_SHA256, got ${cert:-none}. Check the secret SIGNING_KEYSTORE_BASE64 (README, 'Automatic releases')."
+            exit 1
+          fi
 
       - name: Commit the version bump to main
         if: steps.version.outputs.bumped == 'true'
@@ -135,13 +149,20 @@ jobs:
             range="$previous..HEAD"
           fi
           {
+            echo "Have version 0.5.3 to 0.8.0? Android will say the app conflicts with another package. To fix this once:"
+            echo "1. Version 0.6.0 or newer: sign in with your email (account icon on the home page), so your saved lists are kept in your account. Older versions: write down what you saved."
+            echo "2. Uninstall BD2Germany, then install this version from https://github.com/$GITHUB_REPOSITORY/releases/latest"
+            echo
             echo "What's new in $name:"
             echo
             git log "$range" --no-merges --format='- %s' \
               | grep -v -E '^- Release [0-9.]+( \[skip ci\])?$' | head -n 30 || true
           } > notes.md
           cat notes.md
-          gh release create "v$name" "dist/BD2Germany-$name.apk" \
+          # The copy without a version number gives the website one link that is always the newest app:
+          # https://github.com/<repo>/releases/latest/download/BD2Germany.apk
+          cp "dist/BD2Germany-$name.apk" dist/BD2Germany.apk
+          gh release create "v$name" "dist/BD2Germany-$name.apk" dist/BD2Germany.apk \
             --target "$(git rev-parse HEAD)" \
             --title "BD2Germany $name" \
             --notes-file notes.md \

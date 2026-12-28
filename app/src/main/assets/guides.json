@@ -18,6 +18,10 @@
     {
      "title": "Install it over the old app",
      "body": "Open the downloaded file. If Android asks, allow your browser to install apps. The new version replaces the old one and keeps your account and saved data. Don't uninstall first, or your saved data is lost."
+    },
+    {
+     "title": "If Android says there is a conflict with another package",
+     "body": "This happens once if you have version 0.5.3 to 0.8.0, because those were signed differently by mistake. In version 0.6.0 or newer, first sign in with your email (account icon on the home page), so that your saved lists are kept in your account. In older versions, write down what you saved. Then uninstall BD2Germany and install the new version. Later updates install normally again."
     }
    ],
    "source": "https://github.com/FhamidAurnob/BD2Germany/releases/latest"
