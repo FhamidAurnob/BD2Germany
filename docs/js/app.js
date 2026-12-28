@@ -17,8 +17,8 @@ import { assistantView } from './assistant.js';
 import { accountsOn, accountView, adminView, initAccount, keptWhere, reportView } from './account.js';
 
 const VERSION = '0.6.0-web';
-// Android app download (Google Drive). Update this link when a new APK is shared.
-const APK_URL = 'https://drive.google.com/file/d/1T9CvGvL6zkzb32EjyTQh8nXlLxjeCrOt/view?usp=sharing';
+// Always the newest release: .github/workflows/release-apk.yml attaches BD2Germany.apk to each one.
+const APK_URL = 'https://github.com/FhamidAurnob/BD2Germany/releases/latest/download/BD2Germany.apk';
 const EMBASSY_URL = 'https://dhaka.diplo.de/bd-en/service/2685884-2685884';
 
 const daadCard = (text = 'Looking for more programmes? Search the official DAAD International Programmes database (opens on daad.de).') => `
@@ -34,7 +34,7 @@ const apkCard = () => `
   <div class="card apk">
     ${icon('smartphone', 'lead')}
     <div class="grow"><b>Get BD2Germany on Android</b>
-      <p>Free APK with the same tools, offline guides and camera translation. It opens on Google Drive: tap the download icon, then open the file to install.</p>
+      <p>Free APK with the same tools, offline guides and camera translation. The button downloads the newest version: open the file to install it.</p>
       <p class="small apk-note">First time? Android may ask you to allow installs from this source: tap <b>Settings</b>, then turn on <b>Allow from this source</b> for your browser or Files app, then go back and tap <b>Install</b>. The app checks for updates by itself.</p></div>
     ${apkButton()}
   </div>`;
