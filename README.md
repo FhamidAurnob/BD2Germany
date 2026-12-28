@@ -323,6 +323,10 @@ already have (your PC's debug key, see *Signing* below). Without it, nothing is 
 2. On GitHub: **Settings → Secrets and variables → Actions → New repository secret**. Name it
    `SIGNING_KEYSTORE_BASE64`, paste, and press **Add secret**.
 
+The workflow compares every APK with the certificate of 0.5.0 to 0.5.2 (`SIGNING_CERT_SHA256`) and publishes nothing if
+it differs. Versions 0.5.3 to 0.8.0 were each signed with a throwaway key by mistake, so students who have one of them must
+uninstall it once. Google sign-in in the app needs the same key's SHA-1 in Firebase (*Project settings → Your apps*).
+
 **Publishing an update by hand (only if the workflow can't be used)**
 
 1. In `app/build.gradle.kts` raise `versionCode` (e.g. 4 → 5) and `versionName` (e.g. `0.4.0` → `0.5.0`).
