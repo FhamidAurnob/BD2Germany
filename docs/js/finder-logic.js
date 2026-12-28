@@ -1,7 +1,7 @@
 // Compares a student with a programme's stated requirements. Pure functions, no page code.
 // Same rules as the Android app (domain/ProgramMatcher.kt).
 import { ectsFactor } from './logic.js';
-import { isPrivate, isSourced, tuitionFloor } from './facts.js';
+import { isPrivate, isSourced, knownPoints, tuitionFloor } from './facts.js';
 
 /** Subject areas a student can enter credits for. Other areas are shown for the student to check. */
 export const AREAS = [
@@ -93,5 +93,5 @@ export function findPrograms(programs, factsFor, student, filters) {
       const checks = checkRequirements(student, f);
       return { p, f, checks, verdict: verdict(f, checks), ok: checks.filter((c) => c.state === 'ok').length, gaps: checks.filter((c) => c.state === 'no').length };
     })
-    .sort((a, b) => STATUS[a.f.status] - STATUS[b.f.status] || ORDER[a.verdict] - ORDER[b.verdict] || a.gaps - b.gaps || b.ok - a.ok || a.p.name.localeCompare(b.p.name));
+    .sort((a, b) => STATUS[a.f.status] - STATUS[b.f.status] || ORDER[a.verdict] - ORDER[b.verdict] || a.gaps - b.gaps || b.ok - a.ok || knownPoints(b.f) - knownPoints(a.f) || a.p.name.localeCompare(b.p.name));
 }

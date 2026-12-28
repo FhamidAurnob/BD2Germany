@@ -123,6 +123,7 @@ object ProgramMatcher {
                     .thenBy { it.verdict }
                     .thenBy { m -> m.checks.count { it.state == State.No } }
                     .thenByDescending { m -> m.checks.count { it.state == State.Ok } }
+                    .thenByDescending { it.facts.knownPoints }
                     .thenBy { it.program.name },
             )
 }

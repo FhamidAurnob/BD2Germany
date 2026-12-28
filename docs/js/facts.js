@@ -45,6 +45,10 @@ export const isSourced = (f) => f.status === 'verified' || f.status === 'daad';
 export const nextMain = (f, today, semester = '') => f.deadlines.filter((d) => !d.label && (!semester || d.semester === semester))
   .map((d) => nextDates(d, today)).sort((a, b) => a.closes.localeCompare(b.closes))[0];
 
+/** How many of the main points are known. Among equal matches, the finder shows fuller entries first. */
+export const knownPoints = (f) => [f.deadlines[0], tuitionFloor(f) ?? f.tuitionNote, f.semesterContribution, f.applyVia, f.ieltsMin ?? f.toeflMin ?? f.englishLevel]
+  .filter((x) => x != null).length;
+
 export const isPrivate = (p) => /private/i.test(p.uniType || '');
 
 /** Lowest tuition a non-EU student can expect, or null when unknown. */

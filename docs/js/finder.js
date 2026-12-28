@@ -79,21 +79,26 @@ export function finderView({ data }) {
         const label = { fits: 'Meets what we could compare', gap: 'Something is missing', unknown: isSourced(f) ? 'Check the points below' : 'Not enough checked data' }[verdict];
         const mark = { ok: icon('check'), no: icon('x'), ask: '?' };
         const word = { ok: 'Met', no: 'Missing', ask: 'Check yourself' };
+        const link = safeUrl(f.source || p.website);
+        const linkText = fromDaad({ website: link }) ? 'Programme page on DAAD' : 'Official page';
+        const facts = [
+          ['Apply by', next && `${longDate(next.closes)} <span class="muted small">${inDays(daysBetween(today, next.closes))}, for ${next.semester.toLowerCase()} ${next.startYear}${next.confirmed ? '' : ', expected'}</span>`, 'deadline'],
+          ['Tuition', tuitionText(p) ?? (f.tuitionNote && esc(f.tuitionNote)), 'tuition'],
+          ['Semester fee', f.semesterContribution != null && `About ${euro(f.semesterContribution)}`, 'semester fee'],
+          ['Apply through', viaLabel(f.applyVia), 'how to apply'],
+        ];
+        const missing = facts.filter(([, value]) => !value).map(([, , name]) => name);
         return `<article class="card pl-card">
           <div class="pl-verdict ${verdict}">${label}</div>
           <h3><a href="#/program/${encodeURIComponent(p.id)}">${esc(f.currentName || p.name)}</a></h3>
           <div class="muted small">${esc(p.university)}, ${esc(p.city)}</div>
-          <dl class="pl-facts">
-            <div><dt>Apply by</dt><dd>${next ? `${longDate(next.closes)} <span class="muted small">${inDays(daysBetween(today, next.closes))}, for ${next.semester.toLowerCase()} ${next.startYear}${next.confirmed ? '' : ', expected'}</span>` : 'Not known'}</dd></div>
-            <div><dt>Tuition</dt><dd>${tuitionText(p) ?? 'Not known'}</dd></div>
-            <div><dt>Semester fee</dt><dd>${f.semesterContribution != null ? `About ${euro(f.semesterContribution)}` : 'Not known'}</dd></div>
-            <div><dt>Apply through</dt><dd>${viaLabel(f.applyVia) || 'Not known'}</dd></div>
-          </dl>
+          ${missing.length < facts.length ? `<dl class="pl-facts">${facts.filter(([, value]) => value).map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>` : ''}
+          ${missing.length ? `<p class="small muted">Not known yet: ${missing.join(', ')}. Check ${link ? 'the page linked below' : 'with the university'}.</p>` : ''}
           ${checks.length ? `<ul class="pl-checks">${checks.map((c) => `<li class="${c.state}"><span aria-hidden="true">${mark[c.state]}</span><span><span class="sr">${word[c.state]}: </span><b>${c.label}.</b> ${esc(c.text)}</span></li>`).join('')}</ul>` : ''}
           ${f.background && isSourced(f) ? `<p class="small"><b>Background.</b> ${esc(f.background)}</p>` : ''}
           ${f.note ? `<p class="small muted">${esc(f.note)}</p>` : ''}
           <div class="row pl-foot">${statusTag(f)}${isPrivate(p) ? '<span class="tag">Private</span>' : ''}<span class="grow"></span>
-            ${safeUrl(f.source || p.website) ? `<a class="small" href="${esc(safeUrl(f.source || p.website))}" target="_blank" rel="noopener">${fromDaad(p) ? 'Programme page on DAAD' : 'Official page'} ${icon('external-link')}</a>` : ''}</div>
+            ${link ? `<a class="small" href="${esc(link)}" target="_blank" rel="noopener">${linkText} ${icon('external-link')}</a>` : ''}</div>
           ${fromDaad(p) ? `<p class="source">Source: ${daadCredit}</p>` : ''}
         </article>`;
       };

@@ -6,6 +6,7 @@ import com.bd2germany.app.data.programs.Intake
 import com.bd2germany.app.data.programs.Program
 import com.bd2germany.app.data.programs.ProgramDeadline
 import com.bd2germany.app.data.programs.ProgramDetails
+import com.bd2germany.app.data.programs.ProgramFacts
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -73,6 +74,17 @@ class PlannerTest {
         assertEquals(ProgramMatcher.State.Ok, checks.first { it.text.startsWith("Mathematics") }.state) // 16 credits = 18 ECTS
         assertEquals(ProgramMatcher.State.No, checks.first { it.text.startsWith("Programming") }.state)
         assertEquals(ProgramMatcher.Verdict.Gap, ProgramMatcher.verdict(f, checks))
+    }
+
+    @Test fun fullerEntriesComeFirstAmongEqualMatches() {
+        val facts = mapOf(
+            "a" to ProgramFacts(FactStatus.Verified, emptyList()),
+            "b" to ProgramFacts(FactStatus.Verified, emptyList(), tuitionPerSemester = 0, semesterContribution = 300),
+        )
+        assertEquals(2, facts.getValue("b").knownPoints)
+        val student = ProgramMatcher.Student(null, ProgramMatcher.Test.Ielts, null, 160.0, emptyMap())
+        val found = ProgramMatcher.find(listOf(program("a"), program("b")), { facts.getValue(it.id) }, student, ProgramMatcher.Filters(Degree.Master, null, null, null, null))
+        assertEquals(listOf("b", "a"), found.map { it.program.id })
     }
 
     @Test fun everyCheckedProgrammeExistsAndHasASource() {
