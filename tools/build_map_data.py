@@ -22,8 +22,8 @@ import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-UNI_FILES = [ROOT / "docs/data/universities.json", ROOT / "app/src/main/assets/universities.json"]
-OUT_FILES = [ROOT / "docs/data/map.json", ROOT / "app/src/main/assets/map.json"]
+UNI_FILES = [ROOT / "docs/data/universities.json"]
+OUT_FILES = [ROOT / "docs/data/map.json"]
 
 # GeoNames admin1 codes for Germany
 STATES = {
@@ -40,77 +40,10 @@ STATE_ALIASES = {
     "brandenburg": "11", "mecklenburg-vorpommern": "12", "berlin": "16",
 }
 
-# Main campus city for universities whose city is empty in universities.json.
-CITY_FOR_UNI = {
-    "augustana-hochschule-neuendettelsau": "Neuendettelsau",
-    "bits-business-and-information-technology-school-ggmbh": "Iserlohn",
-    "deutsch-ordens-fachhochschule-riedlingen-hochschule-fur-wirt": "Riedlingen",
-    "diploma-fachhochschule-olsnitz-vogtland": "Bad Sooden-Allendorf",
-    "duale-hochschule-baden-wurttemberg": "Stuttgart",
-    "duale-hochschule-baden-wurttemberg-center-for-advanced-studi": "Heilbronn",
-    "ebs-universitat": "Oestrich-Winkel",
-    "europa-fachhochschule-fresenius": "Idstein",
-    "europa-universitat-viadrina": "Frankfurt (Oder)",
-    "european-business-school-schlo-reichartshausen": "Oestrich-Winkel",
-    "european-college-of-liberal-arts": "Berlin",
-    "european-management-school": "Mainz",
-    "europaische-betriebswirtschafts-akademie": "Munich",
-    "europaische-fachhochschule": "Brühl|07",
-    "evangelische-fachhochschule-fur-religionspadagogik-und-gemei": "Moritzburg",
-    "evangelische-fachhochschule-rheinland-westfalen-lippe": "Bochum",
-    "fachhochschule-der-wirtschaft": "Paderborn",
-    "fachhochschule-des-mittelstandes-fhm": "Bielefeld",
-    "fachhochschule-furtwangen-hochschule-fur-technik-und-wirtsch": "Furtwangen",
-    "fachhochschule-fur-die-wirtschaft": "Paderborn",
-    "fachhochschule-fur-oekonomie-und-management-fom": "Essen",
-    "fachhochschule-lausitz": "Senftenberg",
-    "fachhochschule-lippe": "Lemgo",
-    "fachhochschule-niederrhein": "Krefeld",
-    "fachhochschule-nordostniedersachsen": "Lüneburg",
-    "fachhochschule-und-berufskollegs-nta-prof-dr-grubler-gemein-": "Isny",
-    "fachhochschule-weihenstephan": "Freising",
-    "fachhochschule-westkuste-hochschule-fur-wirtschaft-und-techn": "Heide|10",
-    "freie-kunst-studienstatte-ottersberg": "Ottersberg",
-    "gustav-siewerth-akademie": "Weilheim|01",
-    "hertie-school-of-governance": "Berlin",
-    "hochschule-fur-bankwirtschaft-hfb-private-fachhochschule-der": "Frankfurt am Main",
-    "hochschule-fur-internationales-management": "Heidelberg",
-    "hochschule-fur-musik-carl-maria-von-weber": "Dresden",
-    "hochschule-fur-politik-hfp": "Munich",
-    "hochschule-fur-technik-und-wirtschaft-des-saarlandes": "Saarbrücken",
-    "hochschule-harz-hochschule-fur-angewandte-wissenschaften-fh": "Wernigerode",
-    "hochschule-rheinmain": "Wiesbaden",
-    "hwp-hamburger-universitat-fur-wirtschaft-und-politik": "Hamburg",
-    "international-university-in-germany": "Bruchsal",
-    "ist-hochschule-fur-management": "Düsseldorf",
-    "iu-internationale-hochschule-gmbh": "Erfurt",
-    "karl-schiller-berufskolleg-ksbk": "Dortmund",
-    "karlshochschule-international-university": "Karlsruhe",
-    "katholische-fachhochschule-norddeutschland": "Osnabrück",
-    "katholische-fachhochschule-nordrhein-westfalen": "Cologne",
-    "katholische-universitat-eichstatt": "Eichstätt",
-    "kirchliche-hochschule-bethel": "Bielefeld",
-    "kunstakademie-dusseldorf": "Düsseldorf",
-    "muthesius-hochschule-fachhochschule-fur-kunst-und-gestaltung": "Kiel",
-    "nordakademie-staatlich-anerkannte-private-fachhochschule-mit": "Elmshorn",
-    "ostfalia-hochschule-fur-angewandte-wissenschaften": "Wolfenbüttel",
-    "philosophisch-theologische-hochschule-der-salesianer-don-bos": "Benediktbeuern",
-    "philosophisch-theologische-hochschule-sankt-georgen": "Frankfurt am Main",
-    "philosophisch-theologische-hochschule-vallendar-der-gesellsc": "Vallendar",
-    "popakademie-baden-wurttemberg": "Mannheim",
-    "private-hanseuniversitat": "Rostock",
-    "srh-university-of-applied-sciences": "Berlin",
-    "staatlich-anerkannte-fachhochschule-fur-kunsttherapie": "Nürtingen",
-    "staatliche-hochschule-fur-musik": "Trossingen",
-    "technische-fachhochschule-wildau": "Wildau",
-    "technische-hochschule-mittelhessen": "Gießen",
-    "theologische-hochschule-friedensau": "Möckern|14",
-    "westphalian-university-of-applied-sciences": "Gelsenkirchen",
-    "whu-otto-beisheim-school-of-management": "Vallendar",
-}
-
-# Universities whose city in universities.json is wrong for the map.
-CITY_FIX = {"biberach-university-of-applied-sciences": "Biberach an der Riß"}
+# cityForUni: main campus city for universities whose city is empty in universities.json.
+# cityFix: universities whose city in universities.json is wrong for the map.
+_CITIES = json.loads((ROOT / "tools/map_cities.json").read_text(encoding="utf-8"))
+CITY_FOR_UNI, CITY_FIX = _CITIES["cityForUni"], _CITIES["cityFix"]
 
 # Curated places. Coordinates are approximate (building level); the app links
 # to Google Maps / OpenStreetMap with the address for exact directions.

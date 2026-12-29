@@ -1,8 +1,8 @@
 // Sends the daily reminder emails. Run by .github/workflows/reminder-emails.yml; see README, "Reminder emails".
 // The workflow log is public: print only counts and error codes here, never names, addresses or deadlines.
-import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { daysBetween, addDays } from '../../docs/js/facts.js';
+import { readLocked } from '../data_lock.mjs';
 import { dueItems, email, SITE } from './digest.mjs';
 
 const MAX_MAILS = 450; // Gmail stops an account at 500 a day
@@ -53,7 +53,7 @@ async function lastRun(today) {
 async function liveFacts() {
   const json = await fetch(`${SITE}/data/program-details.json`, { signal: AbortSignal.timeout(20000) })
     .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
-    .catch(() => { console.warn('The live site did not answer; using the facts in the repository.'); return JSON.parse(readFileSync(new URL('../../docs/data/program-details.json', import.meta.url), 'utf8')); });
+    .catch(() => { console.warn('The live site did not answer; using the facts in the repository.'); return JSON.parse(readLocked('program-details.json')); });
   return new Map(json.details.map((d) => [d.id, d]));
 }
 

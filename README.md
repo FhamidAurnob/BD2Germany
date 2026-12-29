@@ -80,11 +80,11 @@ public health and the humanities.
 BD2Germany also runs in the browser, with the same features: program search, universities, VPD and ECTS
 calculators, admission chances, guides and checklists, German phrases, the translator and My applications.
 
-- **Code:** [`docs/`](docs/): plain HTML, CSS and JavaScript, no build step. Data is in `docs/data/`.
+- **Code:** [`docs/`](docs/): plain HTML, CSS and JavaScript. Data is in `docs/data/`.
 - **Hosting:** free on [Netlify](https://www.netlify.com/). `netlify.toml` tells Netlify to publish the `docs/`
-  folder with no build step. Connect the repository once (*Add new site → Import an existing project → GitHub →
+  folder after the build steps listed there. It needs the environment variable `DATA_KEY`. Connect the repository once (*Add new site → Import an existing project → GitHub →
   BD2Germany*), keep the detected settings and deploy; every push to `main` then updates the site.
-  GitHub Pages works too (*Settings → Pages → branch `main`, folder `/docs`*).
+  GitHub Pages doesn't work, because only the Netlify build can unlock the lists.
 - **Pages for Google:** Netlify also runs `tools/build_seo_pages.mjs`, which writes `/programs/<id>/` for each programme
   and `sitemap.xml`. Programmes without a checked official source are labelled "Not verified yet", and DAAD listings show their source and leave unknown details blank.
 - **Accounts:** optional sign-in and sync with Firebase. The project's web config is in
@@ -103,13 +103,13 @@ calculators, admission chances, guides and checklists, German phrases, the trans
   `docs/data/updated.json`, which the homepage shows as "Updated".
 - **The app has the same look:** its colours are in `app/src/main/java/com/bd2germany/app/ui/theme/Color.kt`, a copy of the
   variables in `style.css`, and follow the phone's light or dark mode. Change both together.
-- **Try it locally:** run `python -m http.server` inside `docs/` and open http://localhost:8000.
+- **Try it locally:** unlock the lists (`node tools/data_lock.mjs unlock`), run `python -m http.server` inside `docs/` and open http://localhost:8000.
 - **Translator on the web:** Chrome's on-device Translator where the browser supports it, otherwise the free
   MyMemory service (limited per day). Voice input uses the browser's speech recognition (Chrome or Edge);
   camera and photo text reading uses Tesseract.js in the browser.
 - **Your data:** saved programs, checklist ticks and applications are kept in the browser's local storage. Students who sign in also have them in their account.
 - The website lists 126 starter programs with estimated details, plus 2,140 program names and links from the DAAD
-  International Programmes database, and the Hipolabs/GeoNames university list. It is free for everyone. When you update program data, copy the new file to `docs/data/programs.json`.
+  International Programmes database, and the Hipolabs/GeoNames university list. It is free for everyone. The lists are encrypted in this repository, see [Locked lists](#-locked-lists).
 
 ---
 
@@ -128,7 +128,7 @@ The assistant page (`docs/js/assistant.js`) calls `/api/assistant`, a Netlify Fu
 - **Update a fact:** read its source page, edit the text in `docs/data/official-facts.json` and change `checked` to today's date.
   Netlify sends the file to installed apps too. Copy it to `app/src/main/assets/` so that new installs start with it.
 - **Programmes:** DAAD programmes are used with DAAD's agreement: always name DAAD as the source and link its database. Entries from mygermanuniversity.com are never sent to the AI.
-- **Tests:** `node --test tools/*.test.mjs`
+- **Tests:** `node tools/data_lock.mjs unlock`, then `node --test tools/*.test.mjs`
 
 ## 📱 Screenshots
 
@@ -202,10 +202,10 @@ Unit tests for the grade converter, ECTS calculator and chance estimator live in
 
 | File | Contents | Source |
 |---|---|---|
-| `app/src/main/assets/programs.json` | 176 programs, 67 universities, 21 fields | Starter estimates, **not verified** |
-| `app/src/main/assets/program-details.json` | Checked deadlines, fees and requirements, each with a source link and the date it was read (identical copy in `docs/data/`) | University pages, read by hand; entries with `"origin": "daad"` come from DAAD via `tools/collect_daad.mjs` |
-| `app/src/main/assets/universities.json` | 321 institutions with city, state, type, website | [Hipolabs university-domains-list](https://github.com/Hipo/university-domains-list) (MIT) + [GeoNames](https://www.geonames.org/) (CC BY 4.0). Cities are matched from names automatically, so a few are missing. |
-| `app/src/main/assets/map.json` | City coordinates, student places, rent estimates (also `docs/data/map.json`) | City coordinates from [GeoNames](https://www.geonames.org/) (CC BY 4.0); places and rents curated, approximate. Rebuild with `python tools/build_map_data.py`. Map tiles © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors; public transport tiles by [ÖPNVKarte](https://www.öpnvkarte.de) / memomaps.de (CC BY-SA). |
+| `programs.json` 🔒 | 176 starter programs, plus names and links from DAAD | Starter estimates, **not verified** |
+| `program-details.json` 🔒 | Checked deadlines, fees and requirements, each with a source link and the date it was read | University pages, read by hand; entries with `"origin": "daad"` come from DAAD via `tools/collect_daad.mjs` |
+| `universities.json` 🔒 | 321 institutions with city, state, type, website | [Hipolabs university-domains-list](https://github.com/Hipo/university-domains-list) (MIT) + [GeoNames](https://www.geonames.org/) (CC BY 4.0). Cities are matched from names automatically, so a few are missing. |
+| `map.json` 🔒 | City coordinates, student places, rent estimates | City coordinates from [GeoNames](https://www.geonames.org/) (CC BY 4.0); places and rents curated, approximate. Rebuild with `python tools/build_map_data.py`. Map tiles © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors; public transport tiles by [ÖPNVKarte](https://www.öpnvkarte.de) / memomaps.de (CC BY-SA). |
 | `app/src/main/assets/phrases.json` | 166 phrases in 17 situations | Written for this app |
 | `app/src/main/assets/guides.json` | The step-by-step guides (visa, CSP, money, transport, ...) | Written for this app; each guide links its official source |
 | `app/src/main/assets/costs.json` | Exchange rate, official fees and estimates for the cost calculator (app **and** website) | Each line names its source, link and the date it was checked |
@@ -214,6 +214,25 @@ Unit tests for the grade converter, ECTS calculator and chance estimator live in
 **About DAAD:** 2,140 of the listed programs carry names and links from the official
 [DAAD International Programmes](https://www.daad.de/international-programmes) database, used with DAAD's permission. Keep the DAAD
 credit and link wherever these programs are shown. BD2Germany is free for everyone and is not affiliated with DAAD. The app and website also link to the DAAD search itself.
+
+### 🔒 Locked lists
+
+The files marked 🔒 are in this repository only as encrypted copies in `data/locked/`. The Netlify build, the Release APK
+workflow and Android Studio open them with a key. The website and the app still show the lists to everyone who uses them;
+this only hides the files on GitHub.
+
+- **The key** is 44 characters. It is saved as `DATA_KEY` in two places: GitHub (*Settings > Secrets and variables > Actions*) and
+  Netlify (*Project configuration > Environment variables*). On your PC, save it as `data-key.txt` in the project folder; Git ignores
+  that file. **Never commit or post the key, and keep a backup:** without it the locked files can't be opened.
+- **To edit a list** (needs [Node.js](https://nodejs.org/)):
+  ```bash
+  node tools/data_lock.mjs unlock   # writes the readable files to docs/data/ and tools/
+  # edit them
+  node tools/data_lock.mjs lock     # updates data/locked/; commit that folder and push
+  ```
+  The readable files are in `.gitignore`, so they can't be committed by accident. After `git pull`, run `unlock` again.
+- **Pull requests** that touch the lists are checked on GitHub with the key (`.github/workflows/check-lists.yml`).
+- **Without the key** the Netlify deploy and the app release stop with a message, and the website and app stay as they were.
 
 ### 💶 Updating fees and the exchange rate
 
@@ -228,25 +247,26 @@ Edit `app/src/main/assets/costs.json` on GitHub and commit to `main`. Netlify co
 
 You can maintain programs in a spreadsheet instead of editing JSON by hand:
 
-1. Fill in `tools/programs_template.xlsx` (sheet **Programs**; row 2 explains each column).
+1. Unlock the lists (see above) and fill in `tools/programs_template.xlsx` (sheet **Programs**; row 2 explains each column).
 2. Convert it:
    ```bash
    pip install openpyxl
    python tools/xlsx_to_json.py
    ```
-3. The script checks required fields and duplicate IDs, then writes `app/src/main/assets/programs.json`.
+3. The script checks required fields and duplicate IDs, then writes `docs/data/programs.json`. This **replaces the whole list**
+   with the spreadsheet's rows, so check the result before you lock and commit it.
 
 ### ✏️ Updating deadlines, fees and requirements
 
 The programme finder and the deadline tracker read `program-details.json`. Anything missing there is shown as unknown.
 
-- **By hand:** edit `docs/data/program-details.json`, set `source` and `lastChecked`, and copy the file to `app/src/main/assets/`.
+- **By hand:** unlock the lists, edit `docs/data/program-details.json`, set `source` and `lastChecked`, and lock again.
   `lastChecked` is the day someone read the live page, and students see it as "Checked", so change it only after opening the page.
   If you could only read a saved copy (a search or archive copy), add `"savedCopy": true`; the site then says so instead of "Checked".
   Dates are `MM-DD`; `year` is the year the semester starts and is only set when the university's page names that intake.
-- **From DAAD:** `node tools/collect_daad.mjs` reads the pages of all DAAD programs (about an hour) and updates both copies. It never
+- **From DAAD:** `node tools/collect_daad.mjs` reads the pages of all DAAD programs (about an hour). Unlock before and lock afterwards. It never
   changes entries checked by hand, and writes nothing if DAAD is offline or its pages have changed. Try `--limit 20 --dry-run` first.
-- **Check:** `node --test tools/*.test.mjs`
+- **Check** (with the lists unlocked)**:** `node --test tools/*.test.mjs`
 
 ---
 
@@ -281,16 +301,16 @@ The app updates itself in two ways.
 
 ### 1. Data updates (automatic)
 
-Programs, universities, phrases, map places and guides live in `app/src/main/assets/*.json`. When you push a change
-to `main`, Netlify runs `tools/build_app_data.mjs`, which copies those files to
+Programs, universities and map places are the locked lists in `data/locked/`; phrases, guides and costs live in
+`app/src/main/assets/*.json`. When you push a change to `main`, Netlify runs `tools/build_app_data.mjs`, which copies those files to
 `https://bd2germany.netlify.app/app-data/` with a `manifest.json` of their SHA-256 hashes. When students open the app
 (at most every 3 hours, or with **About → Check for updates**), it downloads only the files that changed, checks each
 download against its hash, makes sure it parses, and then uses it. Offline, it keeps the last good copy or the one
 inside the APK. If a JSON file is broken, the Netlify deploy fails instead of sending it to students.
 
-So to fix a deadline or add a program or guide: **edit the JSON in `app/src/main/assets/`, commit, push to `main`.**
-That's it. (The website's own copies in `docs/data/` and `docs/js/guides.js` are separate; update them too if the
-website should change.)
+So to fix a deadline or add a program, edit the [locked lists](#-locked-lists); for a guide or phrase, **edit the JSON in
+`app/src/main/assets/`, commit, push to `main`.** (The website's own copies of the phrases, `docs/data/phrases.json`, and guides,
+`docs/js/guides.js`, are separate; update them too if the website should change.)
 
 New screens, features or code changes still need a new APK (below). The website address and GitHub repository the app
 uses are in `app/src/main/java/com/bd2germany/app/update/UpdateConfig.kt`.
@@ -309,7 +329,7 @@ the **Release APK** workflow (`.github/workflows/release-apk.yml`) raises `versi
 `BD2Germany-0.5.4.apk` attached and the commit titles as "what's new". Within 12 hours every student who opens the
 app is offered the update. Watch it under the repository's **Actions** tab.
 
-- Changes only to data files in `app/src/main/assets/` don't build an APK: students get those as data updates
+- Changes only to data files in `app/src/main/assets/` or `data/locked/` don't build an APK: students get those as data updates
   (section 1). Website, docs and README changes don't either.
 - For a bigger jump, set `versionName` yourself (e.g. `0.6.0`) in the same change; the workflow keeps it.
 - To release without a code change, open **Actions → Release APK → Run workflow**.
@@ -366,7 +386,7 @@ Android only installs an update over the existing app when both APKs are signed 
 
 ```text
 app/src/main/
-├── assets/                    # programs.json, universities.json, phrases.json
+├── assets/                    # phrases.json, guides.json, costs.json, official-facts.json
 └── java/com/bd2germany/app/
     ├── data/                  # repositories: programs, universities, phrases, guides,
     │                          #   applications, auth, translation engine
@@ -375,7 +395,8 @@ app/src/main/
     └── ui/                    # one package per screen (splash, auth, home, programs,
                                #   universities, vpd, ects, chances, guides, applications,
                                #   translator, phrases, web, about) + components & theme
-tools/                         # programs_template.xlsx + xlsx_to_json.py, collect_daad.mjs, tests
+data/locked/                   # encrypted programme and university lists
+tools/                         # data_lock.mjs, xlsx_to_json.py, collect_daad.mjs, tests
 ```
 
 ### Tech stack

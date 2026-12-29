@@ -34,5 +34,6 @@ jobs:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          DATA_KEY: ${{ secrets.DATA_KEY }} # only used if the live site doesn't answer
           GITHUB_TOKEN: ${{ github.token }}
         run: node send.mjs ${{ github.event_name == 'workflow_dispatch' && '--test' || '' }}

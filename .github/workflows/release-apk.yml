@@ -63,6 +63,15 @@ jobs:
             exit 1
           fi
 
+      - name: Check the key for the locked lists
+        env:
+          DATA_KEY: ${{ secrets.DATA_KEY }}
+        run: |
+          if [ -z "$DATA_KEY" ]; then
+            echo "::error title=Data key missing::Add the repository secret DATA_KEY (see README, 'Locked lists'). Nothing was released."
+            exit 1
+          fi
+
       - name: Pick the next version
         id: version
         run: |
@@ -109,6 +118,8 @@ jobs:
           echo "$SIGNING_KEYSTORE_BASE64" | base64 --decode > "$ANDROID_USER_HOME/debug.keystore"
 
       - name: Build the APK
+        env:
+          DATA_KEY: ${{ secrets.DATA_KEY }}
         run: |
           bash ./gradlew --no-daemon assembleDebug
           mkdir -p dist

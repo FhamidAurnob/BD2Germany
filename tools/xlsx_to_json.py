@@ -1,4 +1,4 @@
-"""Convert tools/programs_template.xlsx into app/src/main/assets/programs.json.
+"""Convert tools/programs_template.xlsx into docs/data/programs.json.
 
 Usage (from the project folder):  python tools/xlsx_to_json.py
 Needs: pip install openpyxl
@@ -11,7 +11,7 @@ from openpyxl import load_workbook
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "tools" / "programs_template.xlsx"
-OUT = ROOT / "app" / "src" / "main" / "assets" / "programs.json"
+OUT = ROOT / "docs" / "data" / "programs.json"
 REQUIRED = ["id", "university", "city", "state", "uniType", "name", "degree", "field", "language", "intakes",
             "uniAssist", "tuitionPerSemester", "semesterContribution", "durationSemesters", "ects", "requirements", "website"]
 

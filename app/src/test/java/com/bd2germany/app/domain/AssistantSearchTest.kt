@@ -14,7 +14,7 @@ import java.io.File
 class AssistantSearchTest {
     private val facts = AssistantRepository.parse(File("src/main/assets/official-facts.json").readText())
     private val guides = GuideContent.parse(File("src/main/assets/guides.json").readText())
-    private val programs = JSONObject(File("src/main/assets/programs.json").readText()).getJSONArray("programs").let { a ->
+    private val programs = JSONObject(File("build/lists-for-tests/programs.json").readText()).getJSONArray("programs").let { a ->
         List(a.length()) { i ->
             val o = a.getJSONObject(i)
             Program(

@@ -1,6 +1,6 @@
 // Reads deadlines, fees and requirements from DAAD's International Programmes database for the
 // programmes in programs.json that link to it, and writes them to program-details.json
-// (docs/data and app/src/main/assets, always identical).
+// in docs/data. Unlock the lists first and lock them afterwards (tools/data_lock.mjs).
 //
 //   node tools/collect_daad.mjs               all DAAD programmes (about an hour)
 //   node tools/collect_daad.mjs --limit 20    only the first 20
@@ -21,7 +21,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const TARGETS = ['docs/data/program-details.json', 'app/src/main/assets/program-details.json'].map((f) => join(root, f));
+const TARGET = join(root, 'docs/data/program-details.json');
 const HOST = 'www2.daad.de';
 const PAUSE = 1500; // milliseconds between requests
 const TRIES = 3;
@@ -174,7 +174,7 @@ async function main(args) {
   if (!(limit > 0)) throw new Stop('--limit needs a number above 0');
   const today = new Date().toISOString().slice(0, 10);
   const { programs } = JSON.parse(readFileSync(join(root, 'docs/data/programs.json'), 'utf8'));
-  const file = JSON.parse(readFileSync(TARGETS[0], 'utf8'));
+  const file = JSON.parse(readFileSync(TARGET, 'utf8'));
   const byHand = new Set(file.details.filter((d) => d.origin !== 'daad').map((d) => d.id));
   const old = new Map(file.details.filter((d) => d.origin === 'daad').map((d) => [d.id, d]));
   const todo = programs.filter((p) => {
@@ -217,8 +217,8 @@ async function main(args) {
   const { details: _, ...head } = file;
   const text = `${JSON.stringify({ ...head, updated: today }, null, 1).slice(0, -2)},\n "details": [\n${details.map((d) => `  ${JSON.stringify(d)}`).join(',\n')}\n ]\n}\n`;
   JSON.parse(text);
-  for (const t of TARGETS) writeFileSync(`${t}.tmp`, text);
-  for (const t of TARGETS) renameSync(`${t}.tmp`, t);
+  writeFileSync(`${TARGET}.tmp`, text);
+  renameSync(`${TARGET}.tmp`, TARGET);
   console.log(`program-details.json now has ${details.length} programmes.`);
 }
 

@@ -1,5 +1,5 @@
 // Lays the edits an admin published in the dashboard (Firestore, published/programs) over the
-// programme files, in both copies. Netlify runs this first on every deploy; the changes exist only
+// programme files. Netlify runs this first on every deploy; the changes exist only
 // in that build and are never committed. If the database can't be read, the deploy stops and the
 // site stays as it was, instead of silently going back to the unedited data.
 //
@@ -14,15 +14,13 @@ const load = (name) => import(`data:text/javascript,${encodeURIComponent(readFil
 
 export async function applyTo(edits) {
   const { applyEdits } = await load('edits.js');
-  for (const folder of [join(root, 'docs', 'data'), join(root, 'app', 'src', 'main', 'assets')]) {
-    const [pFile, dFile] = ['programs.json', 'program-details.json'].map((n) => join(folder, n));
-    const p = JSON.parse(readFileSync(pFile, 'utf8'));
-    const d = JSON.parse(readFileSync(dFile, 'utf8'));
-    const out = applyEdits(p.programs, d.details, edits);
-    if (out.programs.length < p.programs.length / 2) throw new Error('The edits would hide more than half of all programmes');
-    writeFileSync(pFile, JSON.stringify({ ...p, programs: out.programs }));
-    writeFileSync(dFile, JSON.stringify({ ...d, details: out.details }));
-  }
+  const [pFile, dFile] = ['programs.json', 'program-details.json'].map((n) => join(root, 'docs', 'data', n));
+  const p = JSON.parse(readFileSync(pFile, 'utf8'));
+  const d = JSON.parse(readFileSync(dFile, 'utf8'));
+  const out = applyEdits(p.programs, d.details, edits);
+  if (out.programs.length < p.programs.length / 2) throw new Error('The edits would hide more than half of all programmes');
+  writeFileSync(pFile, JSON.stringify({ ...p, programs: out.programs }));
+  writeFileSync(dFile, JSON.stringify({ ...d, details: out.details }));
 }
 
 async function fetchEdits() {
