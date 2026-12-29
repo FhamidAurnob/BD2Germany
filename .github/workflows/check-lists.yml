@@ -1,0 +1,28 @@
+# Checks that the locked lists open with the repository secret DATA_KEY and pass the data tests, so a
+# wrong key or a broken list is noticed before a merge. The log is public: the tests print no list contents
+# unless one fails, and then only programme ids.
+name: Check lists
+
+on:
+  pull_request:
+    paths: ["data/locked/**", "tools/**", "docs/js/**", "docs/data/**", "netlify/**", ".github/workflows/check-lists.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    # Pull requests from forks don't get the key.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Unlock the lists
+        env:
+          DATA_KEY: ${{ secrets.DATA_KEY }}
+        run: node tools/data_lock.mjs unlock
+      - run: node --test tools/*.test.mjs

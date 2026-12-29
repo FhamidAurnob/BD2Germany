@@ -231,6 +231,7 @@ this only hides the files on GitHub.
   node tools/data_lock.mjs lock     # updates data/locked/; commit that folder and push
   ```
   The readable files are in `.gitignore`, so they can't be committed by accident. After `git pull`, run `unlock` again.
+- **Pull requests** that touch the lists are checked on GitHub with the key (`.github/workflows/check-lists.yml`).
 - **Without the key** the Netlify deploy and the app release stop with a message, and the website and app stay as they were.
 
 ### 💶 Updating fees and the exchange rate
