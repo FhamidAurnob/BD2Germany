@@ -44,9 +44,8 @@ test('among equal matches the finder shows programmes with more known facts firs
   assert.equal(F.knownPoints({ deadlines: [], tuitionPerSemester: 0 }), 1);
 });
 
-test('website and app hold the same facts, each with a source and a date', () => {
+test('every checked fact has a source and a date', () => {
   const text = read('docs/data/program-details.json');
-  assert.equal(text, read('app/src/main/assets/program-details.json'));
   const ids = new Set(programs.map((p) => p.id));
   for (const d of JSON.parse(text).details) assert.ok(ids.has(d.id) && /^https?:/.test(d.source) && /^\d{4}-\d\d-\d\d$/.test(d.lastChecked), d.id);
 });

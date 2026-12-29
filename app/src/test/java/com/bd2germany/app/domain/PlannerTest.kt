@@ -19,7 +19,7 @@ import java.time.LocalDateTime
 
 class PlannerTest {
     private val today = LocalDate.of(2026, 12, 26)
-    private val details = ProgramDetails.parse(File("src/main/assets/program-details.json").readText())
+    private val details = ProgramDetails.parse(File("build/lists-for-tests/program-details.json").readText())
 
     private fun program(id: String, ects: Int = 120, requirements: String = "x") = Program(
         id, "Uni", "Bonn", "NRW", "University", "M.Sc. Computer Science", Degree.Master, "Computer Science", "English", listOf(Intake.Winter),
@@ -88,17 +88,15 @@ class PlannerTest {
     }
 
     @Test fun everyCheckedProgrammeExistsAndHasASource() {
-        val programs = JSONObject(File("src/main/assets/programs.json").readText()).getJSONArray("programs")
+        val programs = JSONObject(File("build/lists-for-tests/programs.json").readText()).getJSONArray("programs")
         val ids = List(programs.length()) { programs.getJSONObject(it).getString("id") }.toSet()
-        val rows = JSONObject(File("src/main/assets/program-details.json").readText()).getJSONArray("details")
+        val rows = JSONObject(File("build/lists-for-tests/program-details.json").readText()).getJSONArray("details")
         for (i in 0 until rows.length()) {
             val o = rows.getJSONObject(i)
             assertTrue(o.getString("id"), o.getString("id") in ids)
             assertTrue(o.getString("source").startsWith("http"))
             LocalDate.parse(o.getString("lastChecked"))
         }
-        // The website and the app must show the same facts.
-        assertEquals(File("src/main/assets/program-details.json").readText(), File("../docs/data/program-details.json").readText())
     }
 
     @Test fun remindersComeUpOnce() {

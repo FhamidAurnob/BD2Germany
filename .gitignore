@@ -30,3 +30,13 @@ firestore-debug.log
 firebase-debug.log
 *service-account*.json
 *firebase-adminsdk*.json
+
+# Locked lists: only data/locked/*.enc is committed (tools/data_lock.mjs; README, "Locked lists")
+data-key.txt
+/data/locked/.state.json
+programs.json
+program-details.json
+universities.json
+map.json
+/tools/map_cities.json
+programs_template.xlsx

@@ -1,7 +1,7 @@
 // Copies the app's data files into the website so installed apps can download them
 // (docs/app-data/), and writes docs/app-data/manifest.json with each file's SHA-256.
 // Netlify runs this on every deploy (see netlify.toml), so you never run it by hand:
-// edit a file in app/src/main/assets/, push to main, and the app picks it up.
+// edit a file, push to main, and the app picks it up (README, "Data updates").
 //
 // Run locally to test:  node tools/build_app_data.mjs
 import { createHash } from 'node:crypto';
@@ -24,8 +24,9 @@ const FILES = {
   'costs.json': 'items',
   'official-facts.json': 'facts',
 };
-// Edited on the website's side; the copy in assets/ is only what a new APK starts with.
-const FROM_WEBSITE = new Set(['official-facts.json']);
+// Read from docs/data/: the locked lists (tools/data_lock.mjs), and official-facts.json, whose copy in
+// assets/ is only what a new APK starts with.
+const FROM_WEBSITE = new Set(['programs.json', 'program-details.json', 'universities.json', 'map.json', 'official-facts.json']);
 
 // Apps older than this versionCode stop receiving data updates. Raise it if you
 // change a file's layout in a way older app versions can't read.
